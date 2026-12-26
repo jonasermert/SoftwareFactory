@@ -4,7 +4,7 @@ Everyone signs in with their own GitHub account, on the web and in the Windows a
 
 The device flow needs neither a client secret nor a callback URL. Each person enters a short code on GitHub.
 
-Watch the video (2:36, no narration): [English](videos/github-login-en.mp4) · [Deutsch](videos/github-login-de.mp4)
+Watch the video from the first start to your projects (2:36, no narration): [English](videos/github-login-en.mp4) · [Deutsch](videos/github-login-de.mp4)
 
 Sign-in works right after the start. Software Factory includes the client ID of the public GitHub App [Software Factory for Flutter](https://github.com/apps/software-factory-for-flutter), which can only read. GitHub shows its name and publisher when you enter the code.
 

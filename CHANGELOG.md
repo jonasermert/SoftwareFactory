@@ -2,6 +2,8 @@
 
 ## Unreleased · Pure Dart migration
 
+- Watch the updated sign-in video in [English](docs/videos/github-login-en.mp4) or [German](docs/videos/github-login-de.mp4). It starts the published Docker image and no longer asks you to create a GitHub App.
+
 - Run the published image for AMD64 and ARM64 with [compose.ghcr.yaml](compose.ghcr.yaml), without building it. The workflow now recognizes image IDs from newer Docker versions.
 
 - [2.0.0-rc.15 for Docker](docs/releases/2.0.0-rc.15.md) includes the GitHub App for signing in. You no longer create your own app or set a client ID. `FACTORY_GITHUB_CLIENT_ID` still selects another app.

@@ -853,6 +853,8 @@ Everyone signs in with their own GitHub account and manages its own Flutter proj
 
 *Plays automatically · 2:36 · sample data. [Open with player controls and sound](docs/videos/github-login-en.mp4), 2 MB. [Deutsche Fassung](docs/videos/github-login-de.mp4)*
 
+The video starts the ready-made Docker image, signs in with GitHub and opens your projects. It also shows how to include private projects and organizations.
+
 1. **GitHub App included** · Software Factory signs in with the public app [Software Factory for Flutter](https://github.com/apps/software-factory-for-flutter). It has read-only access to Metadata, Contents, Issues and Pull requests. You do not need to create anything.
 2. **Use your own app (optional)** · Create a GitHub App with **Device Flow** and the same permissions. Export its public client ID as `FACTORY_GITHUB_CLIENT_ID` before starting the server. A client secret is not needed. For Docker Compose, use the [override file](docs/github-login.md#docker-compose).
 3. **Sign in** · Choose **Sign in with GitHub**, open GitHub from the dashboard and enter the displayed code. Your Flutter projects are loaded in the background. **Projects → GitHub-Sync** shows the progress.
@@ -2010,6 +2012,8 @@ Alle melden sich mit ihrem eigenen GitHub-Konto an und verwalten ihre eigenen Fl
 <a href="docs/videos/github-login-de.mp4"><img src="docs/videos/github-login-de.gif" width="640" alt="Video: Mit GitHub bei SoftwareFactory anmelden, 2 Minuten 36 Sekunden"></a>
 
 *Läuft automatisch · 2:36 · Beispieldaten. [Mit Steuerung und Ton öffnen](docs/videos/github-login-de.mp4), 2 MB. [English version](docs/videos/github-login-en.mp4)*
+
+Das Video startet das fertige Docker-Image, meldet sich mit GitHub an und öffnet deine Projekte. Es zeigt auch, wie du private Projekte und Organisationen freigibst.
 
 1. **GitHub App ist enthalten** · Software Factory meldet dich über die öffentliche App [Software Factory for Flutter](https://github.com/apps/software-factory-for-flutter) an. Sie darf Metadata, Contents, Issues und Pull requests nur lesen. Du musst nichts anlegen.
 2. **Eigene App verwenden (optional)** · Lege eine GitHub App mit **Device Flow** und denselben Rechten an. Setze ihre öffentliche Client-ID vor dem Serverstart als `FACTORY_GITHUB_CLIENT_ID`. Ein Client-Secret ist nicht nötig. Für Docker Compose gibt es eine [Zusatzdatei](docs/github-login.md#docker-compose).
