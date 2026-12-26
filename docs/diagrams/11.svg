@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="543" height="606" viewBox="0 0 543 606" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">Run analysis and measurement data</title><rect x="0" y="0" width="543" height="606" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">11</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">Run analysis and measurement data</text><path d="M20 64 H523" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.30000000000001 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 488.62)">
+
+<g id="edge1" class="edge">
+<title>R&#45;&gt;V</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M117.5,-444.23C117.5,-437.28 117.5,-429.16 117.5,-421.58"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="120.23,-421.46 117.5,-413.66 114.77,-421.46 120.23,-421.46"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>V&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M117.5,-376.23C117.5,-369.28 117.5,-361.16 117.5,-353.58"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="120.23,-353.46 117.5,-345.66 114.77,-353.46 120.23,-353.46"/>
+</g>
+
+<g id="edge3" class="edge">
+<title>F&#45;&gt;M</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M145.86,-308.29C158.48,-300.44 173.78,-290.93 188.44,-281.82"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="189.94,-284.1 195.12,-277.66 187.06,-279.46 189.94,-284.1"/>
+</g>
+
+<g id="edge5" class="edge">
+<title>M&#45;&gt;P</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M218.15,-216.76C208.12,-204.62 196.65,-190.75 187.16,-179.28"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="189.19,-177.45 182.12,-173.18 184.98,-180.93 189.19,-177.45"/>
+<text text-anchor="middle" x="220.5" y="-191.6" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge6" class="edge">
+<title>M&#45;&gt;A</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M264.22,-216.75C277.84,-194.56 291.14,-163.38 281.5,-136 278.42,-127.26 273.03,-118.93 267.22,-111.73"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="268.97,-109.58 261.82,-105.44 264.83,-113.13 268.97,-109.58"/>
+<text text-anchor="middle" x="298" y="-151.1" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge4" class="edge">
+<title>U&#45;&gt;M</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M339.91,-308.29C327.19,-300.44 311.77,-290.93 296.99,-281.82"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="298.33,-279.43 290.26,-277.66 295.46,-284.08 298.33,-279.43"/>
+</g>
+
+<g id="edge7" class="edge">
+<title>P&#45;&gt;A</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M187.6,-135.81C196.5,-127.98 207.08,-118.67 216.56,-110.33"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="218.55,-112.21 222.61,-105.01 214.95,-108.11 218.55,-112.21"/>
+</g>
+
+<g id="edge8" class="edge">
+<title>A&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M215.96,-67.99C203.65,-59.86 188.87,-50.1 175.81,-41.48"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="177.17,-39.11 169.16,-37.1 174.17,-43.67 177.17,-39.11"/>
+</g>
+
+<g id="edge9" class="edge">
+<title>A&#45;&gt;E</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M269.04,-67.99C281.35,-59.86 296.13,-50.1 309.19,-41.48"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="310.83,-43.67 315.84,-37.1 307.83,-39.11 310.83,-43.67"/>
+</g>
+
+<g id="node1" class="node">
+<title>R</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M192.5,-481.42C192.5,-481.42 42.5,-481.42 42.5,-481.42 36.5,-481.42 30.5,-475.42 30.5,-469.42 30.5,-469.42 30.5,-456.42 30.5,-456.42 30.5,-450.42 36.5,-444.42 42.5,-444.42 42.5,-444.42 192.5,-444.42 192.5,-444.42 198.5,-444.42 204.5,-450.42 204.5,-456.42 204.5,-456.42 204.5,-469.42 204.5,-469.42 204.5,-475.42 198.5,-481.42 192.5,-481.42"/>
+<text text-anchor="middle" x="117.5" y="-459.42" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">Local running reports</text>
+</g>
+
+<g id="node2" class="node">
+<title>V</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M215,-413.42C215,-413.42 20,-413.42 20,-413.42 14,-413.42 8,-407.42 8,-401.42 8,-401.42 8,-388.42 8,-388.42 8,-382.42 14,-376.42 20,-376.42 20,-376.42 215,-376.42 215,-376.42 221,-376.42 227,-382.42 227,-388.42 227,-388.42 227,-401.42 227,-401.42 227,-407.42 221,-413.42 215,-413.42"/>
+<text text-anchor="middle" x="117.5" y="-391.42" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Check format and UTC time</text>
+</g>
+
+<g id="node3" class="node">
+<title>F</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M223,-345.42C223,-345.42 12,-345.42 12,-345.42 6,-345.42 0,-339.42 0,-333.42 0,-333.42 0,-320.42 0,-320.42 0,-314.42 6,-308.42 12,-308.42 12,-308.42 223,-308.42 223,-308.42 229,-308.42 235,-314.42 235,-320.42 235,-320.42 235,-333.42 235,-333.42 235,-339.42 229,-345.42 223,-345.42"/>
+<text text-anchor="middle" x="117.5" y="-323.42" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Filtering the project and period</text>
+</g>
+
+<g id="node4" class="node">
+<title>M</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="436.65,-247.21 339.58,-277.63 145.42,-277.63 48.35,-247.21 145.42,-216.79 339.58,-216.79 436.65,-247.21"/>
+<text text-anchor="middle" x="242.5" y="-243.71" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Appropriate measurement file?</text>
+</g>
+
+<g id="node5" class="node">
+<title>U</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M466,-345.42C466,-345.42 271,-345.42 271,-345.42 265,-345.42 259,-339.42 259,-333.42 259,-333.42 259,-320.42 259,-320.42 259,-314.42 265,-308.42 271,-308.42 271,-308.42 466,-308.42 466,-308.42 472,-308.42 478,-314.42 478,-320.42 478,-320.42 478,-333.42 478,-333.42 478,-339.42 472,-345.42 466,-345.42"/>
+<text text-anchor="middle" x="368.5" y="-323.42" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">usage with Project and SHA</text>
+</g>
+
+<g id="node6" class="node">
+<title>P</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M257.5,-173C257.5,-173 77.5,-173 77.5,-173 71.5,-173 65.5,-167 65.5,-161 65.5,-161 65.5,-148 65.5,-148 65.5,-142 71.5,-136 77.5,-136 77.5,-136 257.5,-136 257.5,-136 263.5,-136 269.5,-142 269.5,-148 269.5,-148 269.5,-161 269.5,-161 269.5,-167 263.5,-173 257.5,-173"/>
+<text text-anchor="middle" x="167.5" y="-151" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Validate measured values</text>
+</g>
+
+<g id="node7" class="node">
+<title>A</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M294.5,-105C294.5,-105 190.5,-105 190.5,-105 184.5,-105 178.5,-99 178.5,-93 178.5,-93 178.5,-80 178.5,-80 178.5,-74 184.5,-68 190.5,-68 190.5,-68 294.5,-68 294.5,-68 300.5,-68 306.5,-74 306.5,-80 306.5,-80 306.5,-93 306.5,-93 306.5,-99 300.5,-105 294.5,-105"/>
+<text text-anchor="middle" x="242.5" y="-83" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Grouping runs</text>
+</g>
+
+<g id="node8" class="node">
+<title>D</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M238,-37C238,-37 47,-37 47,-37 41,-37 35,-31 35,-25 35,-25 35,-12 35,-12 35,-6 41,0 47,0 47,0 238,0 238,0 244,0 250,-6 250,-12 250,-12 250,-25 250,-25 250,-31 244,-37 238,-37"/>
+<text text-anchor="middle" x="142.5" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Diagrams and comparisons</text>
+</g>
+
+<g id="node9" class="node">
+<title>E</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M398.5,-37C398.5,-37 286.5,-37 286.5,-37 280.5,-37 274.5,-31 274.5,-25 274.5,-25 274.5,-12 274.5,-12 274.5,-6 280.5,0 286.5,0 286.5,0 398.5,0 398.5,0 404.5,0 410.5,-6 410.5,-12 410.5,-12 410.5,-25 410.5,-25 410.5,-31 404.5,-37 398.5,-37"/>
+<text text-anchor="middle" x="342.5" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">CSV and JSON</text>
+</g>
+</g>
+</g></svg>

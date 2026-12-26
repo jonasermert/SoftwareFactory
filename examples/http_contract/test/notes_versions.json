@@ -1,0 +1,6 @@
+{
+  "v1": {"title": "Draft", "status": "draft"},
+  "breaking": {"heading": "Draft", "status": "draft"},
+  "v2": {"title": "Draft", "status": "draft", "tag": "local"},
+  "future": {"title": "Draft", "status": "scheduled"}
+}

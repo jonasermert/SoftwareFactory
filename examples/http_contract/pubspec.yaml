@@ -1,0 +1,12 @@
+name: factory_http_contract
+description: Loopback-only repository contract and widget test.
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  material_ui: ^1.14.0
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

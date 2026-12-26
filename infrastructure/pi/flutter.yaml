@@ -1,0 +1,19 @@
+services:
+  dashboard:
+    image: softwarefactory-tools:arm64-REVISION
+    build:
+      dockerfile: infrastructure/Dockerfile.tools
+    environment:
+      FACTORY_WEB_TOOLS: "1"
+      FACTORY_WEB_CHECKOUTS: /run/factory/checkouts.json
+      FACTORY_N8N_COMMIT: ${FACTORY_N8N_COMMIT:?Pin a reviewed commit}
+      HOME: /opt/runner/home
+      PUB_CACHE: /opt/runner/pub-cache
+      FLUTTER_ROOT: /opt/runner/flutter
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+      CI: "true"
+    volumes:
+      - ./.pi/checkouts.json:/run/factory/checkouts.json:ro
+      - ./runner:/opt/runner
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=768m,mode=1777

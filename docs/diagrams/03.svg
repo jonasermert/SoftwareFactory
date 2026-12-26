@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1075" height="497" viewBox="0 0 1075 497" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">Configuration and project review</title><rect x="0" y="0" width="1075" height="497" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">03</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">Configuration and project review</text><path d="M20 64 H1055" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.049999999999955 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 379.2)">
+
+<g id="edge1" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M610.22,-335C584.73,-326.54 554.01,-316.36 527.57,-307.59"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="528.14,-304.9 519.88,-305.04 526.42,-310.08 528.14,-304.9"/>
+</g>
+
+<g id="edge9" class="edge">
+<title>A&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M682.4,-334.74C690.54,-327.29 700.11,-318.52 708.79,-310.58"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="710.71,-312.52 714.62,-305.24 707.03,-308.49 710.71,-312.52"/>
+</g>
+
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M411.46,-275.27C359.51,-265.71 280.62,-251.18 217.14,-239.49"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="217.25,-236.74 209.08,-238.01 216.26,-242.11 217.25,-236.74"/>
+</g>
+
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M437.23,-267.91C423.78,-259.96 407.76,-250.49 393.58,-242.12"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="394.9,-239.72 386.79,-238.1 392.12,-244.42 394.9,-239.72"/>
+</g>
+
+<g id="edge5" class="edge">
+<title>C&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M496.77,-267.91C510.22,-259.96 526.24,-250.49 540.42,-242.12"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="541.88,-244.42 547.21,-238.1 539.1,-239.72 541.88,-244.42"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M467,-334.74C467,-328.15 467,-320.53 467,-313.36"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="469.73,-313.04 467,-305.24 464.27,-313.04 469.73,-313.04"/>
+</g>
+
+<g id="edge6" class="edge">
+<title>D&#45;&gt;G</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M179.44,-201C211.58,-192.4 250.43,-182.01 283.59,-173.14"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="284.61,-175.69 291.44,-171.04 283.2,-170.41 284.61,-175.69"/>
+</g>
+
+<g id="edge7" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M357,-200.74C357,-194.15 357,-186.53 357,-179.36"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="359.73,-179.04 357,-171.24 354.27,-179.04 359.73,-179.04"/>
+</g>
+
+<g id="edge8" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M517.75,-201C488.78,-192.43 453.78,-182.09 423.85,-173.25"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="424.61,-170.63 416.35,-171.04 423.06,-175.86 424.61,-170.63"/>
+</g>
+
+<g id="edge10" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M751.49,-267.74C758.68,-260.43 767.12,-251.86 774.82,-244.04"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="777.01,-245.71 780.53,-238.24 773.12,-241.88 777.01,-245.71"/>
+</g>
+
+<g id="edge11" class="edge">
+<title>I&#45;&gt;J</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M798,-200.74C798,-194.15 798,-186.53 798,-179.36"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="800.73,-179.04 798,-171.24 795.27,-179.04 800.73,-179.04"/>
+</g>
+
+<g id="edge12" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M767.42,-133.91C753.6,-125.96 737.14,-116.49 722.58,-108.12"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="723.73,-105.63 715.6,-104.1 721,-110.36 723.73,-105.63"/>
+</g>
+
+<g id="edge13" class="edge">
+<title>J&#45;&gt;L</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M828.58,-133.91C842.4,-125.96 858.86,-116.49 873.42,-108.12"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="875,-110.36 880.4,-104.1 872.27,-105.63 875,-110.36"/>
+</g>
+
+<g id="edge14" class="edge">
+<title>K&#45;&gt;M</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M715.58,-66.91C729.4,-58.96 745.86,-49.49 760.42,-41.12"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="762,-43.36 767.4,-37.1 759.27,-38.63 762,-43.36"/>
+</g>
+
+<g id="edge15" class="edge">
+<title>L&#45;&gt;M</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M880.42,-66.91C866.6,-58.96 850.14,-49.49 835.58,-41.12"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="836.73,-38.63 828.6,-37.1 834,-43.36 836.73,-38.63"/>
+</g>
+
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M733.5,-372C733.5,-372 592.5,-372 592.5,-372 586.5,-372 580.5,-366 580.5,-360 580.5,-360 580.5,-347 580.5,-347 580.5,-341 586.5,-335 592.5,-335 592.5,-335 733.5,-335 733.5,-335 739.5,-335 745.5,-341 745.5,-347 745.5,-347 745.5,-360 745.5,-360 745.5,-366 739.5,-372 733.5,-372"/>
+<text text-anchor="middle" x="663" y="-350" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">config/projects.yaml</text>
+</g>
+
+<g id="node2" class="node">
+<title>C</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M510.5,-305C510.5,-305 423.5,-305 423.5,-305 417.5,-305 411.5,-299 411.5,-293 411.5,-293 411.5,-280 411.5,-280 411.5,-274 417.5,-268 423.5,-268 423.5,-268 510.5,-268 510.5,-268 516.5,-268 522.5,-274 522.5,-280 522.5,-280 522.5,-293 522.5,-293 522.5,-299 516.5,-305 510.5,-305"/>
+<text text-anchor="middle" x="467" y="-283" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">scripts.sync</text>
+</g>
+
+<g id="node3" class="node">
+<title>B</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M537.5,-372C537.5,-372 396.5,-372 396.5,-372 390.5,-372 384.5,-366 384.5,-360 384.5,-360 384.5,-347 384.5,-347 384.5,-341 390.5,-335 396.5,-335 396.5,-335 537.5,-335 537.5,-335 543.5,-335 549.5,-341 549.5,-347 549.5,-347 549.5,-360 549.5,-360 549.5,-366 543.5,-372 537.5,-372"/>
+<text text-anchor="middle" x="467" y="-350" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">config/settings.yaml</text>
+</g>
+
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M216,-238C216,-238 12,-238 12,-238 6,-238 0,-232 0,-226 0,-226 0,-213 0,-213 0,-207 6,-201 12,-201 12,-201 216,-201 216,-201 222,-201 228,-207 228,-213 228,-213 228,-226 228,-226 228,-232 222,-238 216,-238"/>
+<text text-anchor="middle" x="114" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Repository list in factory.yaml</text>
+</g>
+
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M450,-238C450,-238 264,-238 264,-238 258,-238 252,-232 252,-226 252,-226 252,-213 252,-213 252,-207 258,-201 264,-201 264,-201 450,-201 450,-201 456,-201 462,-207 462,-213 462,-213 462,-226 462,-226 462,-232 456,-238 450,-238"/>
+<text text-anchor="middle" x="357" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Filters of both automations</text>
+</g>
+
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M655.5,-238C655.5,-238 498.5,-238 498.5,-238 492.5,-238 486.5,-232 486.5,-226 486.5,-226 486.5,-213 486.5,-213 486.5,-207 492.5,-201 498.5,-201 498.5,-201 655.5,-201 655.5,-201 661.5,-201 667.5,-207 667.5,-213 667.5,-213 667.5,-226 667.5,-226 667.5,-232 661.5,-238 655.5,-238"/>
+<text text-anchor="middle" x="577" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Routing skill with limits</text>
+</g>
+
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M421.5,-171C421.5,-171 292.5,-171 292.5,-171 286.5,-171 280.5,-165 280.5,-159 280.5,-159 280.5,-146 280.5,-146 280.5,-140 286.5,-134 292.5,-134 292.5,-134 421.5,-134 421.5,-134 427.5,-134 433.5,-140 433.5,-146 433.5,-146 433.5,-159 433.5,-159 433.5,-165 427.5,-171 421.5,-171"/>
+<text text-anchor="middle" x="357" y="-149" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Warp liest factory/</text>
+</g>
+
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M846.5,-305C846.5,-305 621.5,-305 621.5,-305 615.5,-305 609.5,-299 609.5,-293 609.5,-293 609.5,-280 609.5,-280 609.5,-274 615.5,-268 621.5,-268 621.5,-268 846.5,-268 846.5,-268 852.5,-268 858.5,-274 858.5,-280 858.5,-280 858.5,-293 858.5,-293 858.5,-299 852.5,-305 846.5,-305"/>
+<text text-anchor="middle" x="734" y="-283" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">scripts.projects checks checkout</text>
+</g>
+
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M892,-238C892,-238 704,-238 704,-238 698,-238 692,-232 692,-226 692,-226 692,-213 692,-213 692,-207 698,-201 704,-201 704,-201 892,-201 892,-201 898,-201 904,-207 904,-213 904,-213 904,-226 904,-226 904,-232 898,-238 892,-238"/>
+<text text-anchor="middle" x="798" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">scripts.quality created Plan</text>
+</g>
+
+<g id="node10" class="node">
+<title>J</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M860.5,-171C860.5,-171 735.5,-171 735.5,-171 729.5,-171 723.5,-165 723.5,-159 723.5,-159 723.5,-146 723.5,-146 723.5,-140 729.5,-134 735.5,-134 735.5,-134 860.5,-134 860.5,-134 866.5,-134 872.5,-140 872.5,-146 872.5,-146 872.5,-159 872.5,-159 872.5,-165 866.5,-171 860.5,-171"/>
+<text text-anchor="middle" x="798" y="-149" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Optional local run</text>
+</g>
+
+<g id="node11" class="node">
+<title>K</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M775,-104C775,-104 595,-104 595,-104 589,-104 583,-98 583,-92 583,-92 583,-79 583,-79 583,-73 589,-67 595,-67 595,-67 775,-67 775,-67 781,-67 787,-73 787,-79 787,-79 787,-92 787,-92 787,-98 781,-104 775,-104"/>
+<text text-anchor="middle" x="685" y="-82" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Suite selection and LCOV</text>
+</g>
+
+<g id="node12" class="node">
+<title>L</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M998.5,-104C998.5,-104 823.5,-104 823.5,-104 817.5,-104 811.5,-98 811.5,-92 811.5,-92 811.5,-79 811.5,-79 811.5,-73 817.5,-67 823.5,-67 823.5,-67 998.5,-67 998.5,-67 1004.5,-67 1010.5,-73 1010.5,-79 1010.5,-79 1010.5,-92 1010.5,-92 1010.5,-98 1004.5,-104 998.5,-104"/>
+<text text-anchor="middle" x="911" y="-82" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Limited format correction</text>
+</g>
+
+<g id="node13" class="node">
+<title>M</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M844.5,-37C844.5,-37 751.5,-37 751.5,-37 745.5,-37 739.5,-31 739.5,-25 739.5,-25 739.5,-12 739.5,-12 739.5,-6 745.5,0 751.5,0 751.5,0 844.5,0 844.5,0 850.5,0 856.5,-6 856.5,-12 856.5,-12 856.5,-25 856.5,-25 856.5,-31 850.5,-37 844.5,-37"/>
+<text text-anchor="middle" x="798" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">JSON report</text>
+</g>
+</g>
+</g></svg>

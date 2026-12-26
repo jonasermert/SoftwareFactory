@@ -1,0 +1,43 @@
+{
+  "schema": "softwarefactory.platform.v1",
+  "commit": "d36419a62004099cc4f093f8e4ec3cfecbe8777d",
+  "version": "2.0.0-rc.10",
+  "target": "pi-arm64",
+  "mode": "emulated",
+  "runtime": "28.5.2",
+  "checks": {
+    "container": {
+      "status": "passed",
+      "ms": 43293
+    },
+    "login": {
+      "status": "passed",
+      "ms": 13822
+    },
+    "status": {
+      "status": "passed",
+      "ms": 9367
+    },
+    "board": {
+      "status": "passed",
+      "ms": 163
+    },
+    "restart": {
+      "status": "passed",
+      "ms": 10756
+    },
+    "relogin": {
+      "status": "passed",
+      "ms": 11087
+    },
+    "statusAfter": {
+      "status": "passed",
+      "ms": 5701
+    },
+    "persisted": {
+      "status": "passed",
+      "ms": 66
+    }
+  },
+  "createdAt": "2026-12-24T16:06:47Z"
+}

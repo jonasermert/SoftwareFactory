@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="438" viewBox="0 0 880 438" role="img" aria-labelledby="name" font-family="Arial, Liberation Sans, sans-serif">
+<title id="name">Objekt · Ein Board, eine Datenbank</title>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#526175" stroke-width="1.3"/></marker>
+<marker id="extension" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#1c2028"/></marker>
+</defs>
+<rect x="1" y="1" width="878" height="436" rx="12" fill="#ffffff" stroke="#cad2dc" stroke-width="1.7"/>
+<rect x="18" y="14" width="7" height="28" rx="3" fill="#ff862e" stroke="none" stroke-width="1.7"/>
+<text x="38" y="35" text-anchor="start" font-size="21" fill="#1c2028" font-weight="700">Ein Board, eine Datenbank</text>
+<text x="697" y="34" text-anchor="middle" font-size="15" fill="#b64505" font-weight="700">UML  /  Objekt</text>
+<path d="M1 57H879" stroke="#cad2dc" stroke-width="1" fill="none"/>
+<g transform="translate(0 58)">
+<rect x="283" y="18" width="314" height="82" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="440" y="44" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700" text-decoration="underline">app : Dashboard</text>
+<path d="M283 57h314" stroke="#cad2dc" stroke-width="2" fill="none"/>
+<text x="440" y="84" text-anchor="middle" font-size="16" fill="#1c2028" font-weight="400">desktopMode = false</text>
+<rect x="44" y="144" width="332" height="82" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="210" y="170" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700" text-decoration="underline">auth : Access</text>
+<path d="M44 183h332" stroke="#cad2dc" stroke-width="2" fill="none"/>
+<text x="210" y="210" text-anchor="middle" font-size="16" fill="#1c2028" font-weight="400">projects = {softwarefactory}</text>
+<rect x="504" y="144" width="332" height="82" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="670" y="170" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700" text-decoration="underline">tasks : TaskBoard</text>
+<path d="M504 183h332" stroke="#cad2dc" stroke-width="2" fill="none"/>
+<text x="670" y="210" text-anchor="middle" font-size="16" fill="#1c2028" font-weight="400">unavailable = {}</text>
+<rect x="250" y="278" width="380" height="82" rx="0" fill="#e5f7f3" stroke="#526175" stroke-width="1.7"/>
+<text x="440" y="304" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700" text-decoration="underline">store : BoardStore</text>
+<path d="M250 317h380" stroke="#cad2dc" stroke-width="2" fill="none"/>
+<text x="440" y="344" text-anchor="middle" font-size="16" fill="#1c2028" font-weight="400">file = /data/board.sqlite3</text>
+<path d="M330 100V121H210V144 M550 100V121H670V144 M210 226V319H250 M670 226V319H630" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="148" y="127" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">access</text>
+<text x="730" y="127" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">board</text>
+<text x="234" y="270" text-anchor="middle" font-size="17" fill="#00655f" font-weight="700">db</text>
+<text x="694" y="270" text-anchor="middle" font-size="17" fill="#00655f" font-weight="700">db</text>
+</g></svg>

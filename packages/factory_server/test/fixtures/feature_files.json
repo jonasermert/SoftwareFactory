@@ -1,0 +1,7 @@
+{
+  "lib/modules/note_list/repository.dart": "c52644a81bafdfd0ac7fe3dc5a4ffe0f4a86336230b8a566a58c769140585624",
+  "lib/modules/note_list/page.dart": "13983f3fa1ffafe2191e9ac425122f7f5ad95c31fc7c99782e9ccd05fe59c6ac",
+  "test/modules/note_list/page_test.dart": "f5e17cc488a7cda142a4ad64d8d870fa209d8525e81e3c7c73f181d4e362f6d9",
+  "factory/proposals/note_list/route.txt": "9f70e048023748a8815907bb14abd0cbb06891feffca7f503a57b1f8ee7b73ce",
+  "factory/proposals/note_list/keys.json": "5451a47f78aea013f473908c5aa760762403823b2990d596df4313043adf30fd"
+}

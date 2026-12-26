@@ -1,0 +1,328 @@
+[
+  {
+    "id": "regression-pilot",
+    "contract": "Two independent regression tests without production changes. Verify the package first, then the app. No new package dependencies, publication or automatic merge.\n",
+    "checked": 1700000000,
+    "projects": [
+      {
+        "project": "demobutton",
+        "repository": "sample_apps/demobutton",
+        "base": "master",
+        "branch": "factory/regression-pilot-demobutton",
+        "scope": "When reducing maxDepth must not remain an outdated framework.",
+        "after": [],
+        "issue": 3,
+        "pr": 4,
+        "spec": "6f644c7dcfcc06fee6b022be543937e49461c564",
+        "status": "spec-only",
+        "head": "6f644c7dcfcc06fee6b022be543937e49461c564",
+        "draft": true,
+        "state": "OPEN",
+        "waiting": [],
+        "action": "spec",
+        "specDecision": null,
+        "decision": null,
+        "key": "b0bc476209b1030efd56358b41e660c98f905e3c04a1e907b6ca7685e0cfe17e"
+      },
+      {
+        "project": "demoexpenses",
+        "repository": "sample_apps/demoexpenses",
+        "base": "main",
+        "branch": "factory/regression-pilot-demoexpenses",
+        "scope": "After the correction of 1,234 on 1,23 Exactly one booking about 123 Cent nachweisen.",
+        "after": [
+          "demobutton"
+        ],
+        "issue": 4,
+        "pr": 5,
+        "spec": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+        "status": "waiting",
+        "head": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+        "draft": true,
+        "state": "OPEN",
+        "waiting": [
+          "demobutton"
+        ],
+        "action": null,
+        "specDecision": null,
+        "decision": null
+      }
+    ],
+    "complete": false,
+    "revision": "57045fef395c437a115c3cc368c197e09a27b69ea8301f83ee5f77d0213b980b"
+  },
+  {
+    "id": "regression-pilot",
+    "contract": "Two independent regression tests without production changes. Verify the package first, then the app. No new package dependencies, publication or automatic merge.\n",
+    "checked": 1700000000,
+    "projects": [
+      {
+        "project": "demobutton",
+        "repository": "sample_apps/demobutton",
+        "base": "master",
+        "branch": "factory/regression-pilot-demobutton",
+        "scope": "When reducing maxDepth must not remain an outdated framework.",
+        "after": [],
+        "issue": 3,
+        "pr": 4,
+        "spec": "6f644c7dcfcc06fee6b022be543937e49461c564",
+        "status": "ready-for-human",
+        "head": "1111111111111111111111111111111111111111",
+        "draft": false,
+        "state": "OPEN",
+        "reportHash": "33cc6b3f9a240f8aeafc392bcefb1b2bccce0bf3f7fedc9b5fead45fe82b7f40",
+        "steps": 7,
+        "coverage": 70.0,
+        "waiting": [],
+        "action": "accept",
+        "specDecision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        },
+        "decision": null,
+        "key": "d2de36abb8841dfb267d7f6d86d17543f128b758ed80e717a5f37350e170a7c8"
+      },
+      {
+        "project": "demoexpenses",
+        "repository": "sample_apps/demoexpenses",
+        "base": "main",
+        "branch": "factory/regression-pilot-demoexpenses",
+        "scope": "After the correction of 1,234 on 1,23 Exactly one booking about 123 Cent nachweisen.",
+        "after": [
+          "demobutton"
+        ],
+        "issue": 4,
+        "pr": 5,
+        "spec": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+        "status": "waiting",
+        "head": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+        "draft": true,
+        "state": "OPEN",
+        "waiting": [
+          "demobutton"
+        ],
+        "action": null,
+        "specDecision": null,
+        "decision": null
+      }
+    ],
+    "complete": false,
+    "revision": "012e7d5477863c963fdbf1c8319cb68373e2e02ca808c96c2b4d3d8215412045"
+  },
+  {
+    "id": "regression-pilot",
+    "contract": "Two independent regression tests without production changes. Verify the package first, then the app. No new package dependencies, publication or automatic merge.\n",
+    "checked": 1700000000,
+    "projects": [
+      {
+        "project": "demobutton",
+        "repository": "sample_apps/demobutton",
+        "base": "master",
+        "branch": "factory/regression-pilot-demobutton",
+        "scope": "When reducing maxDepth must not remain an outdated framework.",
+        "after": [],
+        "issue": 3,
+        "pr": 4,
+        "spec": "6f644c7dcfcc06fee6b022be543937e49461c564",
+        "status": "accepted",
+        "head": "1111111111111111111111111111111111111111",
+        "draft": false,
+        "state": "MERGED",
+        "reportHash": "33cc6b3f9a240f8aeafc392bcefb1b2bccce0bf3f7fedc9b5fead45fe82b7f40",
+        "steps": 7,
+        "coverage": 70.0,
+        "merged": 1700000010.0,
+        "waiting": [],
+        "action": null,
+        "specDecision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        },
+        "decision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        }
+      },
+      {
+        "project": "demoexpenses",
+        "repository": "sample_apps/demoexpenses",
+        "base": "main",
+        "branch": "factory/regression-pilot-demoexpenses",
+        "scope": "After the correction of 1,234 on 1,23 Exactly one booking about 123 Cent nachweisen.",
+        "after": [
+          "demobutton"
+        ],
+        "issue": 4,
+        "pr": 5,
+        "spec": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+        "status": "spec-only",
+        "head": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+        "draft": true,
+        "state": "OPEN",
+        "waiting": [],
+        "action": "spec",
+        "specDecision": null,
+        "decision": null,
+        "key": "dff1623dd177d0a5e834483e78da6e5b3f19d1a9b2085be1c1af9d2b5a42f353"
+      }
+    ],
+    "complete": false,
+    "revision": "3520af018108cdc674fe08ad382652dedf28004ebf7fdd3bdadc7f2af6b65647"
+  },
+  {
+    "id": "regression-pilot",
+    "contract": "Two independent regression tests without production changes. Verify the package first, then the app. No new package dependencies, publication or automatic merge.\n",
+    "checked": 1700000000,
+    "projects": [
+      {
+        "project": "demobutton",
+        "repository": "sample_apps/demobutton",
+        "base": "master",
+        "branch": "factory/regression-pilot-demobutton",
+        "scope": "When reducing maxDepth must not remain an outdated framework.",
+        "after": [],
+        "issue": 3,
+        "pr": 4,
+        "spec": "6f644c7dcfcc06fee6b022be543937e49461c564",
+        "status": "accepted",
+        "head": "1111111111111111111111111111111111111111",
+        "draft": false,
+        "state": "MERGED",
+        "reportHash": "33cc6b3f9a240f8aeafc392bcefb1b2bccce0bf3f7fedc9b5fead45fe82b7f40",
+        "steps": 7,
+        "coverage": 70.0,
+        "merged": 1700000010.0,
+        "waiting": [],
+        "action": null,
+        "specDecision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        },
+        "decision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        }
+      },
+      {
+        "project": "demoexpenses",
+        "repository": "sample_apps/demoexpenses",
+        "base": "main",
+        "branch": "factory/regression-pilot-demoexpenses",
+        "scope": "After the correction of 1,234 on 1,23 Exactly one booking about 123 Cent nachweisen.",
+        "after": [
+          "demobutton"
+        ],
+        "issue": 4,
+        "pr": 5,
+        "spec": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+        "status": "ready-for-human",
+        "head": "2222222222222222222222222222222222222222",
+        "draft": false,
+        "state": "OPEN",
+        "reportHash": "c45edd235bff44b6407f04d6d51b44d998dc63ce911817806ff3e10e4a28d4c6",
+        "steps": 6,
+        "coverage": 70.0,
+        "waiting": [],
+        "action": "accept",
+        "specDecision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        },
+        "decision": null,
+        "key": "17c84e0ad1ed927ddcfaa745bd46362a07cdfec1e0dd110236d73940edd4948e"
+      }
+    ],
+    "complete": false,
+    "revision": "28163202a9dcecdd830b61bfc81b8728dcb639cf4eb9268e5cfc66ba95246239"
+  },
+  {
+    "id": "regression-pilot",
+    "contract": "Two independent regression tests without production changes. Verify the package first, then the app. No new package dependencies, publication or automatic merge.\n",
+    "checked": 1700000000,
+    "projects": [
+      {
+        "project": "demobutton",
+        "repository": "sample_apps/demobutton",
+        "base": "master",
+        "branch": "factory/regression-pilot-demobutton",
+        "scope": "When reducing maxDepth must not remain an outdated framework.",
+        "after": [],
+        "issue": 3,
+        "pr": 4,
+        "spec": "6f644c7dcfcc06fee6b022be543937e49461c564",
+        "status": "accepted",
+        "head": "1111111111111111111111111111111111111111",
+        "draft": false,
+        "state": "MERGED",
+        "reportHash": "33cc6b3f9a240f8aeafc392bcefb1b2bccce0bf3f7fedc9b5fead45fe82b7f40",
+        "steps": 7,
+        "coverage": 70.0,
+        "merged": 1700000010.0,
+        "waiting": [],
+        "action": null,
+        "specDecision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        },
+        "decision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        }
+      },
+      {
+        "project": "demoexpenses",
+        "repository": "sample_apps/demoexpenses",
+        "base": "main",
+        "branch": "factory/regression-pilot-demoexpenses",
+        "scope": "After the correction of 1,234 on 1,23 Exactly one booking about 123 Cent nachweisen.",
+        "after": [
+          "demobutton"
+        ],
+        "issue": 4,
+        "pr": 5,
+        "spec": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+        "status": "accepted",
+        "head": "2222222222222222222222222222222222222222",
+        "draft": false,
+        "state": "MERGED",
+        "reportHash": "c45edd235bff44b6407f04d6d51b44d998dc63ce911817806ff3e10e4a28d4c6",
+        "steps": 6,
+        "coverage": 70.0,
+        "merged": 1700000011.0,
+        "waiting": [],
+        "action": null,
+        "specDecision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        },
+        "decision": {
+          "actor": "ops",
+          "verdict": "approve",
+          "reason": "Manually checked",
+          "stamp": 1700000000
+        }
+      }
+    ],
+    "complete": true,
+    "revision": "c8fd65baf67cbb626d8b74a9550de7f862245cb577b2bb55dcbb5e0be926f11b",
+    "evidence": "a70a5596a12307fd39972436256306ca5cd57f2c172f2a1a2ad84d9dcb6dc36f"
+  }
+]

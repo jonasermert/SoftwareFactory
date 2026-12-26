@@ -1,0 +1,244 @@
+[
+  {
+    "args": [
+      "softwarefactory",
+      "."
+    ],
+    "exit": 0,
+    "output": {
+      "repository": "jonasermert/softwarefactory",
+      "head": "43bbea68f689c084c4547a7fd8ae6d959c6d1c49",
+      "type": "warp-factory",
+      "tests": 280,
+      "project": "softwarefactory",
+      "status": "planned",
+      "steps": [
+        {
+          "cwd": ".",
+          "argv": [
+            "<python>",
+            "-m",
+            "scripts.sync"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "<python>",
+            "-m",
+            "scripts.knowledge",
+            "audit"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "<python>",
+            "-m",
+            "scripts.knowledge",
+            "sync"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "<python>",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "status": "skipped"
+        }
+      ],
+      "minimum": null,
+      "repairs": []
+    }
+  },
+  {
+    "args": [
+      "softwarefactory",
+      ".",
+      "--min-coverage",
+      "40"
+    ],
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "reason": "Advanced Flutter control tests require a Flutter target"
+    }
+  },
+  {
+    "args": [
+      "examples/adaptive_form"
+    ],
+    "exit": 0,
+    "output": {
+      "type": "flutter-package",
+      "directory": ".",
+      "sdk": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": [
+        "flutter"
+      ],
+      "tests": 1,
+      "layout": [],
+      "platforms": [],
+      "local": true,
+      "head": null,
+      "project": "factory_adaptive_form",
+      "status": "planned",
+      "steps": [
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "--version"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "pub",
+            "get"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "dart",
+            "format",
+            "--output=none",
+            "--set-exit-if-changed",
+            "."
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "analyze",
+            "--fatal-infos"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "test",
+            "--coverage"
+          ],
+          "status": "skipped"
+        }
+      ],
+      "minimum": null,
+      "repairs": []
+    }
+  },
+  {
+    "args": [
+      "examples/adaptive_form",
+      "--member",
+      ".."
+    ],
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "reason": "Specify relative packet folders"
+    }
+  },
+  {
+    "args": [
+      "examples/adaptive_form",
+      "--package-preview"
+    ],
+    "exit": 0,
+    "output": {
+      "type": "flutter-package",
+      "directory": ".",
+      "sdk": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": [
+        "flutter"
+      ],
+      "tests": 1,
+      "layout": [],
+      "platforms": [],
+      "local": true,
+      "head": null,
+      "project": "factory_adaptive_form",
+      "status": "planned",
+      "steps": [
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "--version"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "pub",
+            "get"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "dart",
+            "format",
+            "--output=none",
+            "--set-exit-if-changed",
+            "."
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "analyze",
+            "--fatal-infos"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "test",
+            "--coverage"
+          ],
+          "status": "skipped"
+        },
+        {
+          "cwd": ".",
+          "argv": [
+            "flutter",
+            "pub",
+            "publish",
+            "--dry-run"
+          ],
+          "status": "skipped"
+        }
+      ],
+      "minimum": null,
+      "repairs": []
+    }
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "id": 50503210807,
+    "workflow": "Web acceptance",
+    "attempt": 1,
+    "commit": "4ee4282a0fe7411e4df144b8c192a171d14bb987",
+    "jobs": [
+      {
+        "name": "container (amd64)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": []
+      },
+      {
+        "name": "browser (webkit)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": []
+      },
+      {
+        "name": "container (arm64)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": []
+      },
+      {
+        "name": "browser (firefox)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": []
+      },
+      {
+        "name": "browser (chromium)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": []
+      }
+    ]
+  },
+  {
+    "id": 50503211181,
+    "workflow": "Windows Desktop",
+    "attempt": 1,
+    "commit": "4ee4282a0fe7411e4df144b8c192a171d14bb987",
+    "jobs": [
+      {
+        "name": "portable",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": []
+      },
+      {
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      }
+    ]
+  }
+]

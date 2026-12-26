@@ -1,0 +1,41 @@
+name: Software Factory
+description: Prepare a small, testable change for Warp
+title: "[Factory] "
+body:
+  - type: markdown
+    attributes:
+      value: Apply factory-ready only after maintainer review. Never include credentials.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Objective and starting position
+      description: What will change for whom? In case of errors, please indicate the steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] Observable result
+        - [ ] Automated test or manual check
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: What remains unchanged?
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What evidence is required?
+      description: Specify test suites, available test equipment, justified coverage limit or manual testing.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Notes on the selection of workers
+      options:
+        - label: Only Markdown documentation
+        - label: User interface or accessibility
+        - label: Data access, permissions or API contract
+        - label: Release assessment without publication

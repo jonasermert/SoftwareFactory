@@ -1,0 +1,105 @@
+{
+  "manifest": "name: demo_button\nversion: '0.1.0+9'  # keep\ndependencies:\n  flutter: {sdk: flutter}\n",
+  "report": {
+    "project": "demobutton",
+    "repository": "sample_apps/demobutton",
+    "head": "a64b5d954103a8d2496ac28fd8895431b29b2b6e",
+    "status": "passed",
+    "coverage": {
+      "passed": true,
+      "covered": 9,
+      "total": 10,
+      "minimum": 0
+    },
+    "steps": [
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "cwd": ".",
+        "argv": [
+          "flutter",
+          "--version"
+        ]
+      },
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "cwd": ".",
+        "argv": [
+          "flutter",
+          "pub",
+          "get"
+        ]
+      },
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "cwd": "example",
+        "argv": [
+          "flutter",
+          "pub",
+          "get"
+        ]
+      },
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "cwd": ".",
+        "argv": [
+          "dart",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ]
+      },
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "cwd": ".",
+        "argv": [
+          "flutter",
+          "analyze",
+          "--fatal-infos"
+        ]
+      },
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "cwd": ".",
+        "argv": [
+          "flutter",
+          "test",
+          "--coverage"
+        ]
+      },
+      {
+        "status": "passed",
+        "exit_code": 0,
+        "cwd": "example",
+        "argv": [
+          "flutter",
+          "test"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "draft",
+    "project": "demobutton",
+    "repository": "sample_apps/demobutton",
+    "base": "e523db36301ca81f9c52b3ff173a14c4191a3d89",
+    "head": "a64b5d954103a8d2496ac28fd8895431b29b2b6e",
+    "version": "0.2.0+10",
+    "paths": [
+      "M\tlib/demo_button.dart"
+    ],
+    "checks": 7,
+    "notes": "# demobutton 0.2.0+10 · Draft\n\n- feat: Outline\n\nCheck compatibility manually using the diff.\n\nRevision `a64b5d954103a8d2496ac28fd8895431b29b2b6e`",
+    "changelog": "## 0.2.0+10\n\n- feat: Outline\n",
+    "readme": "Version in preparation **0.2.0+10** · 1 Changed paths\n\n- feat: Outline",
+    "manifest_patch": "--- a/pubspec.yaml\n+++ b/pubspec.yaml\n@@ -1,4 +1,4 @@\n name: demo_button\n-version: '0.1.0+9'  # keep\n+version: 0.2.0+10  # keep\n dependencies:\n   flutter: {sdk: flutter}\n",
+    "pr_title": "chore: ready demobutton 0.2.0+10 before",
+    "pr_body": "# demobutton 0.2.0+10 · Draft\n\n- feat: Outline\n\nCheck compatibility manually using the diff.\n\nRevision `a64b5d954103a8d2496ac28fd8895431b29b2b6e`\n\n- [ ] Checking Changes and Migration\n- [ ] Re-test the changed status\n- [ ] Release separately"
+  }
+}

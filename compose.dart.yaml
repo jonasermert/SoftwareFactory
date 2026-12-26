@@ -1,0 +1,25 @@
+name: softwarefactory-dart
+services:
+  dashboard:
+    image: factory-migration:${FACTORY_ARCH:-amd64}
+    pull_policy: never
+    init: true
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - dart-board:/data
+      - projects:/projects
+      - ./.factory/runs:/reports:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/app/bin/factory_server", "health"]
+      interval: 10s
+      start_period: 5s
+      timeout: 5s
+      retries: 3
+volumes:
+  dart-board:
+  projects:

@@ -1,0 +1,51 @@
+name: Dart web acceptance report
+on:
+  pull_request:
+    paths:
+      - 'tools/web_acceptance.dart'
+      - 'tools/test/web_acceptance_test.dart'
+      - 'packages/factory_browser/**'
+      - 'apps/factory_dashboard/**'
+      - 'tools/container_acceptance.dart'
+      - 'packages/factory_server/lib/src/acceptance.dart'
+      - '.github/workflows/dart-web-report.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+concurrency:
+  group: dart-web-report-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Disposable test profiles run without a GitHub account.
+  FACTORY_LOCAL_SIGN_IN: '1'
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@v4
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run playwright install --with-deps chromium firefox webkit
+        working-directory: packages/factory_browser
+      - name: Run Flutter journeys against Shelf and verify both native Docker images
+        run: dart run tools/web_acceptance.dart --out "$RUNNER_TEMP/web-acceptance.json"
+      - name: Keep the seven check outcomes including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dart-web-acceptance
+          path: ${{ runner.temp }}/web-acceptance.json
+          if-no-files-found: warn
+          retention-days: 14

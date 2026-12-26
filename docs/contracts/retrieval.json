@@ -1,0 +1,619 @@
+{
+  "index": {
+    "meta": {
+      "project": "softwarefactory",
+      "repository": "jonasermert/softwarefactory",
+      "head": "e5ac0d4df38e8c47cd445bfffc414d0a225cec65",
+      "files": 3,
+      "chunks": 6,
+      "skipped": 0,
+      "version": 1,
+      "created": "2026-12-23T00:00:00+00:00"
+    },
+    "chunks": [
+      {
+        "path": "README.md",
+        "start": 1,
+        "end": 1,
+        "text": "# Intro",
+        "hybrid": {
+          "w:intro": 0.3601577473947464,
+          "t:intro": 0.3601577473947464,
+          "c:readme": 0.4015130843056278,
+          "c:md": 0.3197760723880934,
+          "w:readme": 0.361769471948022,
+          "t:readme": 0.361769471948022,
+          "c:line": 0.10467151471266314,
+          "c:intro": 0.03889311762918327,
+          "c:long": 0.050900955804069926,
+          "c:revoked": 0.03889311762918327,
+          "c:zugriff": 0.013442639727148303,
+          "c:session": 0.025450477902034963,
+          "w:md": 0.31241687672102186,
+          "t:md": 0.31241687672102186,
+          "c:docs": 0.03602351452465999,
+          "c:checks": 0.03602351452465999,
+          "c:coverage": 0.012007838174886662
+        },
+        "literal": {
+          "w:intro": 0.6017733713074064,
+          "w:readme": 0.6044663382782948,
+          "w:md": 0.5220050339544137
+        }
+      },
+      {
+        "path": "README.md",
+        "start": 2,
+        "end": 2,
+        "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+        "hybrid": {
+          "w:long": 0.44059440900956437,
+          "t:long": 0.44059440900956437,
+          "c:line": 0.3129963312507751,
+          "c:readme": 0.05271871533178078,
+          "c:md": 0.05662066541508846,
+          "w:line": 0.44059440900956437,
+          "t:line": 0.44059440900956437,
+          "c:long": 0.299311835815199,
+          "w:readme": 0.09198162111885497,
+          "t:readme": 0.09198162111885497,
+          "c:intro": 0.009888761455285515,
+          "c:revoked": 0.009888761455285515,
+          "c:zugriff": 0.0034178555408828867,
+          "c:session": 0.006470905914402627,
+          "w:md": 0.07943348738341816,
+          "t:md": 0.07943348738341816,
+          "c:docs": 0.009159151120559223,
+          "c:checks": 0.009159151120559223,
+          "c:coverage": 0.0030530503735197406
+        },
+        "literal": {
+          "w:long": 0.6940283490364666,
+          "w:line": 0.6940283490364666,
+          "w:readme": 0.14489029216308305,
+          "w:md": 0.12512435695870566
+        }
+      },
+      {
+        "path": "README.md",
+        "start": 2,
+        "end": 2,
+        "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+        "hybrid": {
+          "w:long": 0.4294098161398784,
+          "t:long": 0.4294098161398784,
+          "c:line": 0.3172013471966533,
+          "c:readme": 0.07368278207387173,
+          "c:md": 0.08015055937203801,
+          "w:line": 0.4294098161398784,
+          "t:line": 0.4294098161398784,
+          "c:long": 0.2976224301796989,
+          "w:readme": 0.1316416485755787,
+          "t:readme": 0.1316416485755787,
+          "c:intro": 0.014152532261443026,
+          "c:revoked": 0.014152532261443026,
+          "c:zugriff": 0.004891543903250141,
+          "c:session": 0.009260988358192883,
+          "w:md": 0.11368309347090977,
+          "t:md": 0.11368309347090977,
+          "c:docs": 0.013108333364828226,
+          "c:checks": 0.013108333364828226,
+          "c:coverage": 0.004369444454942742
+        },
+        "literal": {
+          "w:long": 0.6797736461858953,
+          "w:line": 0.6797736461858953,
+          "w:readme": 0.20839421941158784,
+          "w:md": 0.17996507777372062
+        }
+      },
+      {
+        "path": "README.md",
+        "start": 3,
+        "end": 4,
+        "text": "# Access\nSession revoked",
+        "hybrid": {
+          "w:access": 0.2539905199094138,
+          "t:zugriff": 0.2539905199094138,
+          "c:session": 0.17566476843655562,
+          "c:revoked": 0.2052921030765707,
+          "c:readme": 0.4381538229567837,
+          "w:session": 0.2539905199094138,
+          "t:session": 0.2539905199094138,
+          "c:zugriff": 0.15442654554898666,
+          "c:md": 0.2966268624081073,
+          "w:revoked": 0.2539905199094138,
+          "t:revoked": 0.2539905199094138,
+          "w:readme": 0.255127140626859,
+          "t:readme": 0.255127140626859,
+          "c:line": 0.07381646690619816,
+          "c:intro": 0.0274282123291577,
+          "c:long": 0.035896382410432644,
+          "w:md": 0.2203226933776771,
+          "t:md": 0.2203226933776771,
+          "c:docs": 0.025404510243824834,
+          "c:checks": 0.025404510243824834,
+          "c:coverage": 0.008468170081274944
+        },
+        "literal": {
+          "w:access": 0.45828040645950036,
+          "w:session": 0.45828040645950036,
+          "w:revoked": 0.45828040645950036,
+          "w:readme": 0.46033123498871803,
+          "w:md": 0.39753284299502484
+        }
+      },
+      {
+        "path": "docs/checks.md",
+        "start": 1,
+        "end": 2,
+        "text": "# Reports\nLCOV Coverage",
+        "hybrid": {
+          "w:reports": 0.17354890507222837,
+          "t:reports": 0.17354890507222837,
+          "c:coverage": 0.267777576393975,
+          "c:docs": 0.31511829289389914,
+          "w:lcov": 0.17354890507222837,
+          "t:coverage": 0.34709781014445673,
+          "c:reports": 0.16497383459372716,
+          "c:checks": 0.26198433343663763,
+          "c:md": 0.3042148139861365,
+          "w:coverage": 0.17354890507222837,
+          "w:docs": 0.29384383931230906,
+          "t:docs": 0.29384383931230906,
+          "w:checks": 0.29384383931230906,
+          "t:checks": 0.29384383931230906,
+          "w:md": 0.15054405263589118,
+          "t:md": 0.15054405263589118,
+          "c:readme": 0.09257930704467679,
+          "c:long": 0.011572413380584599,
+          "c:line": 0.011572413380584599,
+          "c:intro": 0.005786206690292299,
+          "c:session": 0.005786206690292299,
+          "c:revoked": 0.005786206690292299
+        },
+        "literal": {
+          "w:reports": 0.3246829434178855,
+          "w:lcov": 0.3246829434178855,
+          "w:coverage": 0.3246829434178855,
+          "w:docs": 0.5497360102238971,
+          "w:checks": 0.5497360102238971,
+          "w:md": 0.28164445119106635
+        }
+      },
+      {
+        "path": "lib/main.dart",
+        "start": 1,
+        "end": 1,
+        "text": "void verifyLedger() {}",
+        "hybrid": {
+          "w:verify": 0.16663695036498355,
+          "t:verify": 0.16663695036498355,
+          "c:ledger": 0.1866232448541922,
+          "c:lib": 0.3659336812163481,
+          "c:main": 0.3659336812163481,
+          "w:ledger": 0.16663695036498355,
+          "t:ledger": 0.16663695036498355,
+          "c:verify": 0.13617221394837842,
+          "c:dart": 0.30020262410789594,
+          "w:lib": 0.2821408826875795,
+          "t:lib": 0.2821408826875795,
+          "w:main": 0.2821408826875795,
+          "t:main": 0.2821408826875795,
+          "w:dart": 0.2821408826875795,
+          "t:dart": 0.2821408826875795
+        },
+        "literal": {
+          "w:verify": 0.3071440505460478,
+          "w:ledger": 0.3071440505460478,
+          "w:lib": 0.5200400832078023,
+          "w:main": 0.5200400832078023,
+          "w:dart": 0.5200400832078023
+        }
+      }
+    ],
+    "idf": {
+      "md": 1.1541506798272583,
+      "readme": 1.336472236621213,
+      "intro": 2.252762968495368,
+      "long": 1.8472978603872037,
+      "line": 1.8472978603872037,
+      "session": 2.252762968495368,
+      "revoked": 2.252762968495368,
+      "zugriff": 2.252762968495368,
+      "reports": 2.252762968495368,
+      "checks": 2.252762968495368,
+      "docs": 2.252762968495368,
+      "coverage": 2.252762968495368,
+      "main": 2.252762968495368,
+      "verify": 2.252762968495368,
+      "dart": 2.252762968495368,
+      "lib": 2.252762968495368,
+      "ledger": 2.252762968495368
+    },
+    "contexts": {
+      "intro": {
+        "readme": 0.8944271909999159,
+        "md": 0.4472135954999579
+      },
+      "readme": {
+        "md": 0.9146591207600472,
+        "line": 0.3429971702850177,
+        "intro": 0.1143323900950059,
+        "long": 0.1143323900950059,
+        "revoked": 0.1143323900950059,
+        "zugriff": 0.05716619504750295,
+        "session": 0.05716619504750295
+      },
+      "md": {
+        "readme": 0.9460998335825321,
+        "docs": 0.17739371879672478,
+        "checks": 0.17739371879672478,
+        "long": 0.11826247919781652,
+        "line": 0.11826247919781652,
+        "intro": 0.05913123959890826,
+        "session": 0.05913123959890826,
+        "revoked": 0.05913123959890826,
+        "coverage": 0.05913123959890826
+      },
+      "long": {
+        "line": 0.9999885867549287,
+        "readme": 0.0033783398201180023,
+        "md": 0.0033783398201180023
+      },
+      "line": {
+        "long": 0.9999429376821963,
+        "readme": 0.010134556800833071,
+        "md": 0.00337818560027769
+      },
+      "zugriff": {
+        "session": 0.5773502691896258,
+        "revoked": 0.5773502691896258,
+        "readme": 0.5773502691896258
+      },
+      "session": {
+        "zugriff": 0.5,
+        "revoked": 0.5,
+        "readme": 0.5,
+        "md": 0.5
+      },
+      "revoked": {
+        "readme": 0.7559289460184544,
+        "zugriff": 0.3779644730092272,
+        "session": 0.3779644730092272,
+        "md": 0.3779644730092272
+      },
+      "reports": {
+        "coverage": 0.8944271909999159,
+        "docs": 0.4472135954999579
+      },
+      "coverage": {
+        "reports": 0.5547001962252291,
+        "docs": 0.5547001962252291,
+        "checks": 0.5547001962252291,
+        "md": 0.2773500981126146
+      },
+      "docs": {
+        "checks": 0.6255432421712244,
+        "md": 0.6255432421712244,
+        "coverage": 0.41702882811414954,
+        "reports": 0.20851441405707477
+      },
+      "checks": {
+        "docs": 0.6396021490668313,
+        "md": 0.6396021490668313,
+        "coverage": 0.42640143271122083
+      },
+      "verify": {
+        "ledger": 0.5773502691896258,
+        "lib": 0.5773502691896258,
+        "main": 0.5773502691896258
+      },
+      "ledger": {
+        "verify": 0.5,
+        "lib": 0.5,
+        "main": 0.5,
+        "dart": 0.5
+      },
+      "lib": {
+        "main": 0.6708203932499369,
+        "dart": 0.6708203932499369,
+        "verify": 0.22360679774997896,
+        "ledger": 0.22360679774997896
+      },
+      "main": {
+        "lib": 0.6708203932499369,
+        "dart": 0.6708203932499369,
+        "verify": 0.22360679774997896,
+        "ledger": 0.22360679774997896
+      },
+      "dart": {
+        "lib": 0.6882472016116852,
+        "main": 0.6882472016116852,
+        "ledger": 0.22941573387056174
+      }
+    }
+  },
+  "queries": [
+    {
+      "query": "linecoverage",
+      "mode": "hybrid",
+      "expected": [
+        {
+          "path": "docs/checks.md",
+          "start": 1,
+          "end": 2,
+          "text": "# Reports\nLCOV Coverage",
+          "score": 0.4301
+        },
+        {
+          "path": "README.md",
+          "start": 1,
+          "end": 1,
+          "text": "# Intro",
+          "score": 0.0537
+        },
+        {
+          "path": "README.md",
+          "start": 3,
+          "end": 4,
+          "text": "# Access\nSession revoked",
+          "score": 0.0461
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.0154
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.0108
+        }
+      ]
+    },
+    {
+      "query": "linecoverage",
+      "mode": "literal",
+      "expected": []
+    },
+    {
+      "query": "Ledger",
+      "mode": "hybrid",
+      "expected": [
+        {
+          "path": "lib/main.dart",
+          "start": 1,
+          "end": 1,
+          "text": "void verifyLedger() {}",
+          "score": 0.4581
+        }
+      ]
+    },
+    {
+      "query": "Ledger",
+      "mode": "literal",
+      "expected": [
+        {
+          "path": "lib/main.dart",
+          "start": 1,
+          "end": 1,
+          "text": "void verifyLedger() {}",
+          "score": 0.3071
+        }
+      ]
+    },
+    {
+      "query": "revoked",
+      "mode": "hybrid",
+      "expected": [
+        {
+          "path": "README.md",
+          "start": 3,
+          "end": 4,
+          "text": "# Access\nSession revoked",
+          "score": 0.5636
+        },
+        {
+          "path": "README.md",
+          "start": 1,
+          "end": 1,
+          "text": "# Intro",
+          "score": 0.1834
+        },
+        {
+          "path": "docs/checks.md",
+          "start": 1,
+          "end": 2,
+          "text": "# Reports\nLCOV Coverage",
+          "score": 0.0782
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.0381
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.0271
+        }
+      ]
+    },
+    {
+      "query": "revoked",
+      "mode": "literal",
+      "expected": [
+        {
+          "path": "README.md",
+          "start": 3,
+          "end": 4,
+          "text": "# Access\nSession revoked",
+          "score": 0.4583
+        }
+      ]
+    },
+    {
+      "query": "long",
+      "mode": "hybrid",
+      "expected": [
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.697
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.6845
+        },
+        {
+          "path": "README.md",
+          "start": 1,
+          "end": 1,
+          "text": "# Intro",
+          "score": 0.0447
+        },
+        {
+          "path": "README.md",
+          "start": 3,
+          "end": 4,
+          "text": "# Access\nSession revoked",
+          "score": 0.0319
+        }
+      ]
+    },
+    {
+      "query": "long",
+      "mode": "literal",
+      "expected": [
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.694
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.6798
+        }
+      ]
+    },
+    {
+      "query": "sitzung",
+      "mode": "hybrid",
+      "expected": [
+        {
+          "path": "README.md",
+          "start": 3,
+          "end": 4,
+          "text": "# Access\nSession revoked",
+          "score": 0.3917
+        },
+        {
+          "path": "README.md",
+          "start": 1,
+          "end": 1,
+          "text": "# Intro",
+          "score": 0.1615
+        },
+        {
+          "path": "docs/checks.md",
+          "start": 1,
+          "end": 2,
+          "text": "# Reports\nLCOV Coverage",
+          "score": 0.0841
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.0361
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.0256
+        }
+      ]
+    },
+    {
+      "query": "sitzung",
+      "mode": "literal",
+      "expected": []
+    },
+    {
+      "query": "lcov",
+      "mode": "hybrid",
+      "expected": [
+        {
+          "path": "docs/checks.md",
+          "start": 1,
+          "end": 2,
+          "text": "# Reports\nLCOV Coverage",
+          "score": 0.5417
+        },
+        {
+          "path": "README.md",
+          "start": 1,
+          "end": 1,
+          "text": "# Intro",
+          "score": 0.0537
+        },
+        {
+          "path": "README.md",
+          "start": 3,
+          "end": 4,
+          "text": "# Access\nSession revoked",
+          "score": 0.0461
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.0154
+        },
+        {
+          "path": "README.md",
+          "start": 2,
+          "end": 2,
+          "text": "Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line Long line ",
+          "score": 0.0108
+        }
+      ]
+    },
+    {
+      "query": "lcov",
+      "mode": "literal",
+      "expected": [
+        {
+          "path": "docs/checks.md",
+          "start": 1,
+          "end": 2,
+          "text": "# Reports\nLCOV Coverage",
+          "score": 0.3247
+        }
+      ]
+    }
+  ]
+}

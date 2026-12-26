@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="427" viewBox="0 0 880 427" role="img" aria-labelledby="name" font-family="Arial, Liberation Sans, sans-serif">
+<title id="name">Verteilung · Lokale Installation auf dem Raspberry Pi</title>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#526175" stroke-width="1.3"/></marker>
+<marker id="extension" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#1c2028"/></marker>
+</defs>
+<rect x="1" y="1" width="878" height="425" rx="12" fill="#ffffff" stroke="#cad2dc" stroke-width="1.7"/>
+<rect x="18" y="14" width="7" height="28" rx="3" fill="#ff862e" stroke="none" stroke-width="1.7"/>
+<text x="38" y="35" text-anchor="start" font-size="21" fill="#1c2028" font-weight="700">Lokale Installation auf dem Raspberry Pi</text>
+<text x="697" y="34" text-anchor="middle" font-size="15" fill="#b64505" font-weight="700">UML  /  Verteilung</text>
+<path d="M1 57H879" stroke="#cad2dc" stroke-width="1" fill="none"/>
+<g transform="translate(0 58)">
+<path d="M24 103 l14 -13 h206 l-14 13Z" stroke="#526175" stroke-width="2" fill="#f2f5f8"/>
+<path d="M230 103 l14 -13 v172 l-14 13Z" stroke="#526175" stroke-width="2" fill="#e5e9ef"/>
+<rect x="24" y="103" width="206" height="172" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="127" y="133" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">«device» Notebook</text>
+<rect x="42" y="164" width="170" height="54" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="127" y="197" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Browser</text>
+<text x="127" y="250" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">8765  ·  5678</text>
+<path d="M383 38 l14 -13 h453 l-14 13Z" stroke="#526175" stroke-width="2" fill="#f2f5f8"/>
+<path d="M836 38 l14 -13 v302 l-14 13Z" stroke="#526175" stroke-width="2" fill="#e5e9ef"/>
+<rect x="383" y="38" width="453" height="302" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="609" y="68" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">«device» Raspberry Pi · ARM64</text>
+<path d="M230 190H383" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="307" y="175" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">SSH</text>
+<text x="307" y="217" text-anchor="middle" font-size="15" fill="#475263" font-weight="400">Portweiterleitung</text>
+<rect x="410" y="88" width="398" height="96" rx="0" fill="#e5f7f3" stroke="#526175" stroke-width="1.7"/>
+<text x="609" y="117" text-anchor="middle" font-size="16" fill="#1c2028" font-weight="700">«executionEnvironment» Docker · dashboard</text>
+<rect x="425" y="132" width="368" height="38" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<text x="609" y="157" text-anchor="middle" font-size="16" fill="#1c2028" font-weight="400">«artifact» factory_server  +  Flutter Web</text>
+<rect x="410" y="224" width="398" height="96" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="609" y="253" text-anchor="middle" font-size="16" fill="#1c2028" font-weight="700">«executionEnvironment» Docker · n8n</text>
+<rect x="425" y="268" width="368" height="38" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<text x="609" y="293" text-anchor="middle" font-size="16" fill="#1c2028" font-weight="400">«artifact» n8n  +  factory-*.json</text>
+<path d="M608 184V224" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="625" y="210" text-anchor="start" font-size="15" fill="#475263" font-weight="400">HTTP</text>
+</g></svg>

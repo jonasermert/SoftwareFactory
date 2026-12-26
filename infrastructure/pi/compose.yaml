@@ -1,0 +1,69 @@
+name: softwarefactory-pi
+services:
+  dashboard:
+    image: softwarefactory-local:arm64-REVISION
+    platform: linux/arm64
+    pull_policy: never
+    build:
+      context: ./softwarefactory
+      dockerfile: infrastructure/Dockerfile.dart
+    init: true
+    restart: unless-stopped
+    ports: ["127.0.0.1:8765:8765"]
+    environment:
+      FACTORY_N8N_COMPOSE: "1"
+      FACTORY_N8N_PROJECT: ${FACTORY_N8N_PROJECT:-softwarefactory}
+      FACTORY_N8N_SHA256: ${FACTORY_N8N_SHA256:?Start with pi}
+    volumes:
+      - dart-board:/data
+      - projects:/projects
+      - ./reports:/reports:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "/app/bin/factory_server", "health"]
+      interval: 15s
+      timeout: 10s
+      start_period: 60s
+      retries: 5
+    logging: &logs
+      driver: local
+      options: {max-size: "10m", max-file: "3"}
+  n8n:
+    image: ${N8N_IMAGE:-docker.n8n.io/n8nio/n8n:2.50.20}
+    platform: linux/arm64
+    depends_on:
+      dashboard:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 45s
+    ports: ["127.0.0.1:5678:5678"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      TZ: Europe/Berlin
+      GENERIC_TIMEZONE: Europe/Berlin
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "168"
+      N8N_HOST: localhost
+      N8N_PROTOCOL: http
+      N8N_PORT: 5678
+      N8N_EDITOR_BASE_URL: http://localhost:5678/
+      WEBHOOK_URL: ${N8N_WEBHOOK_URL:-http://localhost:5678/}
+      N8N_ENCRYPTION_KEY:
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./softwarefactory/infrastructure/n8n/workflows:/workflows:ro
+    logging: *logs
+volumes:
+  dart-board:
+    external: true
+    name: softwarefactory-dart_dart-board
+  projects:
+  n8n_data:
+    external: true
+    name: n8n-pi_n8n_data

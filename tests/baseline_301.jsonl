@@ -1,0 +1,100 @@
+{"criterion": "Uniquely address duplicate test names in different files.", "issue": 493, "phase": 301, "result": ["a::one.dart::login", "b::one.dart::login"]}
+{"criterion": "Assign an indirectly used auxiliary module to the affected tests.", "issue": 496, "phase": 302, "result": ["test"]}
+{"criterion": "A modified build script triggers the agreed full check.", "issue": 497, "phase": 303, "result": ["x", "y"]}
+{"criterion": "Same seeds create identical fixtures.", "issue": 502, "phase": 304, "result": [926, 1500, 1390, 5915]}
+{"criterion": "Reproduction of a month change without a real waiting time.", "issue": 504, "phase": 305, "result": "2024-03-01"}
+{"criterion": "Showing a hidden dependence between two tests by reversal.", "issue": 506, "phase": 306, "result": {"order": ["b", "c", "a"], "reverse": ["a", "c", "b"], "seed": 1}}
+{"criterion": "Two parallel suites do not access the same port at the same time.", "issue": 508, "phase": 307, "result": [["a", "c"], ["b"]]}
+{"criterion": "Distribute slow tests and schedule each test exactly once.", "issue": 510, "phase": 308, "result": [{"seconds": 8, "tests": ["a"]}, {"seconds": 8, "tests": ["b", "c"]}]}
+{"criterion": "Report a surviving mutation with source line and test gap.", "issue": 512, "phase": 309, "result": [{"line": 1, "mutant": "if (x <= 0)", "survived": false}, {"line": 2, "mutant": "if (a != b)", "survived": true}]}
+{"criterion": "Missed regression leads to adjustment of the selection rule.", "issue": 514, "phase": 310, "result": ["b"]}
+{"criterion": "A modified font file prevents the silent comparison.", "issue": 515, "phase": 311, "result": ["font"]}
+{"criterion": "A permanently running animation provides a limited break.", "issue": 516, "phase": 312, "result": "timeout"}
+{"criterion": "A displaced mask must be checked before reuse.", "issue": 517, "phase": 313, "result": false}
+{"criterion": "Differentiate pure color change from a shifted button.", "issue": 518, "phase": 314, "result": {"changed": 4, "edgeShift": false}}
+{"criterion": "Marking an incorrect pixel density as incompatible.", "issue": 519, "phase": 315, "result": false}
+{"criterion": "Check start, intermediate and final conditions with controlled clock.", "issue": 520, "phase": 316, "result": ["A", "B", "C"]}
+{"criterion": "Show overlapping widgets as ambiguous assignment.", "issue": 521, "phase": 317, "result": ["a", "b"]}
+{"criterion": "The exported image must not contain the original pixels.", "issue": 522, "phase": 318, "result": [[0, 2], [0, 4]]}
+{"criterion": "A later change of the image invalidates the confirmation.", "issue": 523, "phase": 319, "result": false}
+{"criterion": "Represent missing intermediate images as a gap in the course.", "issue": 524, "phase": 320, "result": {"first": "v3", "missing": ["v2"]}}
+{"criterion": "Report incorrect time stamps with the affected entry.", "issue": 525, "phase": 321, "result": {"events": [{"dur": 2, "name": "Frame", "ts": 10}], "invalid": [1]}}
+{"criterion": "Same frame time at 60 and 120 Hertz unterschiedlich bewerten.", "issue": 526, "phase": 322, "result": [{"hz": 60, "over": false, "slow": "ui"}, {"hz": 120, "over": true, "slow": "ui"}]}
+{"criterion": "Finding an intentionally expensive line in the timeline.", "issue": 527, "phase": 323, "result": [[2, 19]]}
+{"criterion": "A delayed data source only changes the affected phase.", "issue": 528, "phase": 324, "result": {"first": 250, "interactive": 160, "total": 410}}
+{"criterion": "Differentiate a growing test cache from a one-time initialization.", "issue": 529, "phase": 325, "result": {"growth": 3, "sustained": true}}
+{"criterion": "Marking a thumbnail with an unnecessarily large source.", "issue": 530, "phase": 326, "result": [{"extraBytes": 4177920, "name": "hero"}]}
+{"criterion": "Describe the transfer burden and the tie-up of results.", "issue": 531, "phase": 327, "result": {"same": true, "saved": 20}}
+{"criterion": "Deviating measurement conditions exclude a direct comparison.", "issue": 532, "phase": 328, "result": null}
+{"criterion": "A single outlier remains visible in the raw report.", "issue": 533, "phase": 329, "result": {"median": 11, "outliers": [200], "p95": 200, "raw": [10, 11, 12, 10, 200]}}
+{"criterion": "An exceeded partial limit blocks the positive overall evaluation.", "issue": 534, "phase": 330, "result": {"missing": ["ram"], "over": ["frame"]}}
+{"criterion": "Place Groovy and Kotlin DSLs side by side.", "issue": 535, "phase": 331, "result": {"configs": ["app/build.gradle.kts", "gradle/libs.versions.toml"], "modules": ["app"]}}
+{"criterion": "Report missing JDK and inappropriate project specifications separately.", "issue": 536, "phase": 332, "result": {"agp": ["8", null]}}
+{"criterion": "Show a missing NDK version without automatic installation.", "issue": 537, "phase": 333, "result": ["build-tools;35.0.0", "platforms;android-35"]}
+{"criterion": "Exclude pure debug permission in the release.", "issue": 539, "phase": 334, "result": ["uses-permission:CAMERA"]}
+{"criterion": "Save two variants with different application IDs separately.", "issue": 541, "phase": 335, "result": [{"allowed": true, "entry": "qa.dart", "file": "qa.apk", "flavor": "qa"}, {"allowed": false, "entry": "main.dart", "file": "prod.apk", "flavor": "prod"}]}
+{"criterion": "Report a missing library only for the affected architecture.", "issue": 545, "phase": 336, "result": {"arm64-v8a": ["base/lib/arm64-v8a/libapp.so"], "assets": ["assets/a"]}}
+{"criterion": "Defective bundle with understandable fault location.", "issue": 542, "phase": 337, "result": {"archive": "demo.aab", "validated": false}}
+{"criterion": "After the update, the test card will be retained.", "issue": 544, "phase": 338, "result": [["install", 5], ["seed", "synthetic"], ["update", 6], ["verify", "synthetic"]]}
+{"criterion": "Check an unstored design after recovery.", "issue": 549, "phase": 339, "result": [[1, "rotate", "verify restored state"], [2, "background", "verify restored state"], [3, "restart", "verify restored state"]]}
+{"criterion": "A subsequently replaced APK invalidates the report.", "issue": 548, "phase": 340, "result": ["variants", "manifest", "sha256"]}
+{"criterion": "Mark a scheme separately, only available locally.", "issue": 554, "phase": 341, "result": {"schemes": ["QA"], "targets": ["Runner"], "workspaces": ["App.xcworkspace"]}}
+{"criterion": "Report the missing Mac on a Windows host as a prerequisite.", "issue": 557, "phase": 342, "result": {"available": [["ios", "Phone"]], "developer": "Xcode", "sdks": ["iphoneos18"]}}
+{"criterion": "Make an altered transitive pod version visible.", "issue": 560, "phase": 343, "result": {"Foo": "1.0"}}
+{"criterion": "Assigning a missing packet only to the target affected.", "issue": 562, "phase": 344, "result": {"Runner": {"core": "abc", "missing": null}}}
+{"criterion": "Report a missing camera description in the test project.", "issue": 563, "phase": 345, "result": {"qa": ["camera"]}}
+{"criterion": "After a termination, existing simulators remain unchanged.", "issue": 566, "phase": 346, "result": {"cleanup": ["shutdown created UDID", "delete created UDID"], "create": ["iPhone", "iOS"], "run": ["login"]}}
+{"criterion": "Report Contradictory version numbers of app and extension.", "issue": 567, "phase": 347, "result": {"metadata": {"CFBundleVersion": "12"}, "targets": ["App.app"]}}
+{"criterion": "A denied access leads to an understandable UI message.", "issue": 570, "phase": 348, "result": ["write"]}
+{"criterion": "Do not transfer private keys or profile content to export.", "issue": 571, "phase": 349, "result": {"identifier": "app"}}
+{"criterion": "A missing iPad-Sample remains with pass iPhone-Open.", "issue": 575, "phase": 350, "result": ["simulator", "iPad", "macOS"]}
+{"criterion": "Skip an unsupported goal.", "issue": 577, "phase": 351, "result": {"flags": ["--wasm"], "outputs": {"js": ["main.dart.js"], "wasm": ["main.dart.wasm"]}}}
+{"criterion": "Detection of cold and warm browser cache separately.", "issue": 580, "phase": 352, "result": {"mobile": {"bytes": 300, "interactive_ms": 23, "load_ms": 12}}}
+{"criterion": "Accidentally locating an absolute asset URL.", "issue": 581, "phase": 353, "result": ["/b", "../c"]}
+{"criterion": "Recognize Mixed Files from Old and New Versions.", "issue": 584, "phase": 354, "result": ["a"]}
+{"criterion": "Cover Unicode Filenames and Aborted Dialogue.", "issue": 585, "phase": 355, "result": {"after": "hello", "opened": "hello"}}
+{"criterion": "Retrieve an outside window on a visible surface.", "issue": 586, "phase": 356, "result": [0, 0]}
+{"criterion": "Copying in the input field must not trigger global action.", "issue": 588, "phase": 357, "result": ["Ctrl+C"]}
+{"criterion": "Personal data must not disappear during a regular update.", "issue": 590, "phase": 358, "result": {"complete": false, "failures": ["update"]}}
+{"criterion": "Name a missing runtime library before launch.", "issue": 595, "phase": 359, "result": {"desktop": true, "missing": ["libgtk.so"]}}
+{"criterion": "Highlight an action that is missing exclusively in Windows separately.", "issue": 592, "phase": 360, "result": {"web": ["login"], "windows": []}}
+{"criterion": "Mark a method call that is only available in Dart.", "issue": 596, "phase": 361, "result": [["camera.capture", "android"]]}
+{"criterion": "Differentiate incorrect number type and missing mandatory field.", "issue": 599, "phase": 362, "result": ["reply"]}
+{"criterion": "MissingPluginException leads to a planned replacement path.", "issue": 601, "phase": 363, "result": {"error": "permission_denied", "result": null}}
+{"criterion": "After closing the widget, no more events arrive.", "issue": 602, "phase": 364, "result": {"counts": {"a": 2}, "invalid": [4], "leaks": []}}
+{"criterion": "After permanent rejection, do not create an endless loop.", "issue": 605, "phase": 365, "result": ["ask", "denied", "blocked", "granted"]}
+{"criterion": "Leave the image preview after a cancellation unchanged.", "issue": 606, "phase": 366, "result": "png"}
+{"criterion": "An inaccurate test position must not simulate an accurate location.", "issue": 609, "phase": 367, "result": [{"accuracy": 10, "lat": 51, "lon": 12, "time": 1}, {"accuracy": 30, "lat": 50, "lon": 11, "time": 2}]}
+{"criterion": "A multiple-open event generates only one navigation.", "issue": 610, "phase": 368, "result": [["1", "getInitialMessage"], ["2", "backgroundHandler"]]}
+{"criterion": "Indicate a modified method name with affected device.", "issue": 613, "phase": 369, "result": {"read": ["String", "int"]}}
+{"criterion": "A successful simulation does not replace physical proof.", "issue": 615, "phase": 370, "result": {"gps": {"emulator": [], "fake": ["ok"], "hardware": ["failed"]}}}
+{"criterion": "Reject a member outside of the permitted checkout.", "issue": 616, "phase": 371, "result": {"invalid": ["b"], "unmatched": ["b"]}}
+{"criterion": "Report two disjoint version areas with their emitters.", "issue": 620, "phase": 372, "result": {"http": {"^1": ["a"], "^2": ["b"]}}}
+{"criterion": "Two possible ways to show both origins.", "issue": 618, "phase": 373, "result": ["a", "b", "c"]}
+{"criterion": "An expired override remains visible as an open risk.", "issue": 623, "phase": 374, "result": ["b"]}
+{"criterion": "Prioritize a Directly Used Package with Many Consumers Higher.", "issue": 625, "phase": 375, "result": {"affected": {"b": ["unit"], "c": []}, "changes": ["removed foo"]}}
+{"criterion": "Maintain a mandatory version coupling in the same group.", "issue": 628, "phase": 376, "result": [["a", "b"], ["c"]]}
+{"criterion": "Find an API that works only with newer dependencies.", "issue": 627, "phase": 377, "result": {"missed": ["a"], "tests": true}}
+{"criterion": "Report outdated generated files and leave the source unchanged.", "issue": 630, "phase": 378, "result": {"a": "modified", "b": "removed", "c": "added"}}
+{"criterion": "A blocked provider prevents premature takeover in the consumer.", "issue": 632, "phase": 379, "result": [{"package": "a", "requires": [], "rollback": "1", "upgrade": "2"}, {"package": "b", "requires": ["a"], "rollback": "1", "upgrade": "2"}]}
+{"criterion": "An interim packet change makes the affected group again subject to verification.", "issue": 635, "phase": 380, "result": {"diff": {"a": "modified"}, "missing": ["b"]}}
+{"criterion": "Exclude private auxiliary symbol from the evaluation.", "issue": 634, "phase": 381, "result": [[1, "App"], [2, "load"]]}
+{"criterion": "Assigning non-resolvable references to the correct symbol.", "issue": 638, "phase": 382, "result": {"html": 1, "usable": true}}
+{"criterion": "Recognize a modified API in the README example.", "issue": 639, "phase": 383, "result": {"snippet_1.dart": "void main() {}"}}
+{"criterion": "Detecting an accidentally used published package.", "issue": 644, "phase": 384, "result": {"matched": false, "passed": true}}
+{"criterion": "Separate internal cleanup from public draft.", "issue": 641, "phase": 385, "result": "## 1.2.0\n### Fix\n- Save\n### Migration\n- Rename"}
+{"criterion": "Marking a Distant Public Method as a Possible Break.", "issue": 645, "phase": 386, "result": "2.0.0"}
+{"criterion": "Exclude an unscheduled local configuration from the candidate.", "issue": 648, "phase": 387, "result": {"bytes": 123, "files": {"lib/a.dart": 123}}}
+{"criterion": "Detection of missing licence details as unclear.", "issue": 649, "phase": 388, "result": {"a": "LICENSE", "b": null}}
+{"criterion": "A package with incomplete metadata must produce an open result.", "issue": 653, "phase": 389, "result": [[1, "Warning: missing README"], [3, "ERROR: failed"]]}
+{"criterion": "Without confirmed candidates, the publication remains unaffected.", "issue": 656, "phase": 390, "result": {"missing": ["license", "checksum"], "version": "1"}}
+{"criterion": "Recognize a replaced binary file with unchanged name.", "issue": 658, "phase": 391, "result": ["sdk"]}
+{"criterion": "A missing lockfile is shown as a gap.", "issue": 662, "phase": 392, "result": {"payload": "{\"locks\":{\"a\":\"1\"},\"tools\":{\"dart\":\"3\"}}", "sha256": "99db8bdfbb3c9b05231a0f0b3e3134655dbc86ab213337f6f79a73612e9c5f2f"}}
+{"criterion": "Separating identical components from different origins.", "issue": 661, "phase": 393, "result": [{"ecosystem": "dart", "name": "core", "version": "1"}, {"ecosystem": "native", "name": "sqlite", "version": "3"}]}
+{"criterion": "Differentiate a library used only in the test from the delivered stock.", "issue": 665, "phase": 394, "result": ["A"]}
+{"criterion": "Recognize a synthetic key file without outputting its contents.", "issue": 666, "phase": 395, "result": ["a/.env.qa", "config/local.properties"]}
+{"criterion": "A private email address remains excluded from the shared report.", "issue": 674, "phase": 396, "result": {"auth": {"token": "[redacted]"}, "path": "~/app"}}
+{"criterion": "A modified input file cancels the stored assignment.", "issue": 667, "phase": 397, "result": "{\"_type\":\"https://in-toto.io/Statement/v1\",\"predicate\":{\"commit\":\"abc\",\"inputs\":[\"lock\"],\"tools\":{\"sdk\":\"3\"}},\"predicateType\":\"urn:softwarefactory:build:v1\",\"subject\":[{\"digest\":{\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"name\":\"app.apk\"}]}"}
+{"criterion": "Manipulated report and unknown key separately report.", "issue": 669, "phase": 398, "result": "match"}
+{"criterion": "Finding an Actually Changed Resource Despite Different Time Stamps.", "issue": 671, "phase": 399, "result": {"content": ["app"], "metadata": ["date"]}}
+{"criterion": "Without verified assignment, the candidate remains deferred.", "issue": 676, "phase": 400, "result": {"decision": null, "questions": ["source"], "unconfirmed": ["app"]}}

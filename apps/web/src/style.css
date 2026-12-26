@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/Geist.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: GeistMono;
+  src: url("/fonts/GeistMono.ttf");
+  font-display: swap;
+}
+@theme {
+  --color-brand: #ff862e;
+  --color-panel: #19191b;
+  --color-line: #313134;
+}
+@layer base {
+  :root {
+    color-scheme: dark;
+    font:
+      15px Geist,
+      system-ui;
+    background: #101011;
+    color: #f5f5f6;
+    overflow-wrap: anywhere;
+  }
+  body {
+    margin: 0;
+  }
+  h1 {
+    @apply text-3xl font-semibold tracking-tight;
+  }
+  h2 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+  h3,
+  strong {
+    @apply font-semibold;
+  }
+  small,
+  dt {
+    @apply text-sm text-zinc-400;
+  }
+  button,
+  select,
+  input:not([type="checkbox"]),
+  textarea {
+    @apply rounded-lg border border-line bg-zinc-900 text-sm py-2 px-3 max-w-full min-w-0;
+  }
+  button,
+  select,
+  summary,
+  a {
+    cursor: pointer;
+  }
+  button {
+    @apply inline-flex justify-center items-center gap-2 font-medium transition;
+  }
+  button:hover,
+  a:hover,
+  summary:hover {
+    color: #ff993f;
+  }
+  button:hover {
+    border-color: #ff862e;
+  }
+  button[aria-pressed="true"] {
+    background: #352419;
+    color: #ff933e;
+    border-color: #78401b;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  input[type="checkbox"] {
+    accent-color: #ff862e;
+  }
+  label {
+    @apply flex gap-2 items-center text-sm text-zinc-300 flex-wrap;
+  }
+  form {
+    @apply flex flex-col gap-3;
+  }
+  textarea {
+    min-height: 90px;
+    width: 100%;
+  }
+  dialog {
+    @apply m-auto rounded-2xl bg-panel border border-line text-white p-5 w-2xl max-w-[96vw] max-h-[92dvh];
+  }
+  dialog::backdrop {
+    background: #000b;
+  }
+  details {
+    @apply my-2;
+  }
+  summary,
+  a {
+    @apply text-brand text-sm;
+  }
+  code,
+  pre {
+    font-family: GeistMono, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  pre {
+    @apply p-3 bg-black rounded-md text-sm max-h-96 overflow-auto;
+  }
+  [role="alert"] {
+    @apply text-red-300 p-3 rounded-lg bg-red-950/40;
+  }
+  :focus-visible {
+    outline: 2px solid #ff862e;
+    outline-offset: 3px;
+  }
+}
+@layer components {
+  .row {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .stack {
+    @apply flex flex-col gap-4 min-w-0;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-panel p-4 min-w-0;
+  }
+  .cards {
+    @apply grid gap-3;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  }
+  .primary {
+    @apply bg-brand text-black hover:text-black hover:bg-orange-300 font-semibold;
+  }
+  .facts > div {
+    @apply flex flex-wrap gap-2 border-b border-line py-1 text-sm;
+  }
+  .facts dt {
+    min-width: 6rem;
+  }
+  .facts dd {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+  .markdown ul {
+    list-style: disc inside;
+  }
+  .markdown ol {
+    list-style: decimal inside;
+  }
+}

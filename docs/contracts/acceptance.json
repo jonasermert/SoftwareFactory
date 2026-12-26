@@ -1,0 +1,643 @@
+{
+  "web": {
+    "report": {
+      "schema": "softwarefactory.web-acceptance.v1",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "clean": true,
+      "host": "Linux x86_64",
+      "createdAt": "2026-12-19T13:00:00+00:00",
+      "tools": {
+        "python": "1.0",
+        "git": "1.0",
+        "node": "1.0",
+        "npm": "1.0",
+        "playwright": "1.0",
+        "docker": "1.0",
+        "buildx": "1.0"
+      },
+      "checks": {
+        "build": {
+          "status": "passed",
+          "seconds": 1,
+          "reason": "OK"
+        },
+        "http": {
+          "status": "passed",
+          "seconds": 1,
+          "reason": "OK"
+        },
+        "chromium": {
+          "status": "passed",
+          "seconds": 1,
+          "reason": "OK"
+        },
+        "firefox": {
+          "status": "passed",
+          "seconds": 1,
+          "reason": "OK"
+        },
+        "webkit": {
+          "status": "passed",
+          "seconds": 1,
+          "reason": "OK"
+        },
+        "amd64": {
+          "status": "passed",
+          "seconds": 1,
+          "reason": "OK"
+        },
+        "arm64": {
+          "status": "passed",
+          "seconds": 1,
+          "reason": "OK"
+        }
+      }
+    },
+    "current": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "match": "current",
+    "result": "passed",
+    "accepted": true
+  },
+  "reports": [
+    {
+      "schema": "softwarefactory.platform.v1",
+      "target": "pi-arm64",
+      "mode": "hardware",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "version": "2.0.0-rc.10",
+      "runtime": "27.0.1",
+      "checks": {
+        "container": {
+          "status": "passed",
+          "ms": 12
+        },
+        "login": {
+          "status": "passed",
+          "ms": 12
+        },
+        "status": {
+          "status": "passed",
+          "ms": 12
+        },
+        "board": {
+          "status": "passed",
+          "ms": 12
+        },
+        "restart": {
+          "status": "passed",
+          "ms": 12
+        },
+        "relogin": {
+          "status": "passed",
+          "ms": 12
+        },
+        "statusAfter": {
+          "status": "passed",
+          "ms": 12
+        },
+        "persisted": {
+          "status": "passed",
+          "ms": 12
+        }
+      }
+    },
+    {
+      "schema": "softwarefactory.platform.v1",
+      "target": "web-amd64",
+      "mode": "vm",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "version": "2.0.0-rc.10",
+      "runtime": "27.0.1",
+      "checks": {
+        "container": {
+          "status": "passed",
+          "ms": 12
+        },
+        "login": {
+          "status": "passed",
+          "ms": 12
+        },
+        "status": {
+          "status": "passed",
+          "ms": 12
+        },
+        "board": {
+          "status": "passed",
+          "ms": 12
+        },
+        "restart": {
+          "status": "passed",
+          "ms": 12
+        },
+        "relogin": {
+          "status": "passed",
+          "ms": 12
+        },
+        "statusAfter": {
+          "status": "passed",
+          "ms": 12
+        },
+        "persisted": {
+          "status": "passed",
+          "ms": 12
+        }
+      }
+    },
+    {
+      "schema": "softwarefactory.platform.v1",
+      "target": "windows-amd64",
+      "mode": "vm",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "version": "2.0.0-rc.10",
+      "runtime": "27.0.1",
+      "checks": {
+        "install": {
+          "status": "passed",
+          "ms": 12
+        },
+        "login": {
+          "status": "passed",
+          "ms": 12
+        },
+        "flutter": {
+          "status": "passed",
+          "ms": 12
+        },
+        "backup": {
+          "status": "passed",
+          "ms": 12
+        },
+        "restart": {
+          "status": "passed",
+          "ms": 12
+        },
+        "relogin": {
+          "status": "passed",
+          "ms": 12
+        },
+        "persisted": {
+          "status": "passed",
+          "ms": 12
+        },
+        "rehearsal": {
+          "status": "passed",
+          "ms": 12
+        }
+      }
+    },
+    {
+      "schema": "softwarefactory.platform.v1",
+      "target": "pi-arm64",
+      "mode": "emulated",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "version": "2.0.0-rc.10",
+      "runtime": "27.0.1",
+      "checks": {
+        "container": {
+          "status": "passed",
+          "ms": 12
+        },
+        "login": {
+          "status": "passed",
+          "ms": 12
+        },
+        "status": {
+          "status": "passed",
+          "ms": 12
+        },
+        "board": {
+          "status": "passed",
+          "ms": 12
+        },
+        "restart": {
+          "status": "passed",
+          "ms": 12
+        },
+        "relogin": {
+          "status": "passed",
+          "ms": 12
+        },
+        "statusAfter": {
+          "status": "passed",
+          "ms": 12
+        },
+        "persisted": {
+          "status": "passed",
+          "ms": 12
+        }
+      }
+    },
+    {
+      "schema": "softwarefactory.platform.v1",
+      "target": "pi-arm64",
+      "mode": "hardware",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "version": "2.0.0-rc.10",
+      "runtime": "27.0.1",
+      "checks": {
+        "container": {
+          "status": "passed",
+          "ms": 12
+        },
+        "login": {
+          "status": "passed",
+          "ms": 12
+        },
+        "status": {
+          "status": "passed",
+          "ms": 12
+        },
+        "board": {
+          "status": "passed",
+          "ms": 12
+        },
+        "restart": {
+          "status": "passed",
+          "ms": 12
+        },
+        "relogin": {
+          "status": "passed",
+          "ms": 12
+        },
+        "statusAfter": {
+          "status": "passed",
+          "ms": 12
+        },
+        "persisted": {
+          "status": "passed",
+          "ms": 12
+        }
+      }
+    },
+    {
+      "schema": "softwarefactory.platform.v1",
+      "target": "pi-arm64",
+      "mode": "hardware",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "version": "2.0.0-rc.10",
+      "runtime": "27.0.1",
+      "checks": {
+        "container": {
+          "status": "passed",
+          "ms": 12
+        },
+        "login": {
+          "status": "passed",
+          "ms": 12
+        },
+        "status": {
+          "status": "passed",
+          "ms": 12
+        },
+        "board": {
+          "status": "passed",
+          "ms": 12
+        },
+        "restart": {
+          "status": "passed",
+          "ms": 12
+        },
+        "relogin": {
+          "status": "passed",
+          "ms": 12
+        },
+        "statusAfter": {
+          "status": "passed",
+          "ms": 12
+        },
+        "persisted": {
+          "status": "passed",
+          "ms": 12
+        }
+      }
+    },
+    {
+      "schema": "softwarefactory.platform.v1",
+      "target": "pi-arm64",
+      "mode": "hardware",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "createdAt": "2025-01-01T10:00:00Z",
+      "version": "2.0.0-rc.10",
+      "runtime": "27.0.1",
+      "checks": {
+        "container": {
+          "status": "passed",
+          "ms": 12
+        },
+        "login": {
+          "status": "passed",
+          "ms": 12
+        },
+        "status": {
+          "status": "passed",
+          "ms": 12
+        },
+        "board": {
+          "status": "passed",
+          "ms": 12
+        },
+        "restart": {
+          "status": "passed",
+          "ms": 12
+        },
+        "relogin": {
+          "status": "passed",
+          "ms": 12
+        },
+        "statusAfter": {
+          "status": "passed",
+          "ms": 12
+        },
+        "persisted": {
+          "status": "failed",
+          "ms": 12
+        }
+      }
+    }
+  ],
+  "steps": [
+    [
+      "pi-arm64",
+      "web-amd64",
+      "windows-amd64"
+    ],
+    [
+      "pi-arm64",
+      "windows-amd64"
+    ],
+    [
+      "pi-arm64"
+    ],
+    [
+      "pi-arm64"
+    ],
+    [],
+    [],
+    [
+      "pi-arm64"
+    ]
+  ],
+  "final": {
+    "labels": {
+      "pi-arm64": "Raspberry Pi · ARM64",
+      "web-amd64": "Web · AMD64",
+      "windows-amd64": "Windows · AMD64",
+      "hardware": "Hardware",
+      "vm": "Virtual machine",
+      "emulated": "Emulation",
+      "container": "Container start",
+      "login": "Sign-in",
+      "status": "Status and web files",
+      "board": "Test card",
+      "restart": "Restart",
+      "relogin": "Re-registration",
+      "statusAfter": "Status after restart",
+      "persisted": "Stored data",
+      "install": "Installation",
+      "flutter": "Local Flutter test",
+      "backup": "Backup",
+      "rehearsal": "Restoration sample"
+    },
+    "results": [
+      {
+        "checks": {
+          "container": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "login": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "status": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "board": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "restart": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "relogin": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "statusAfter": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "persisted": {
+            "ms": 12,
+            "status": "failed"
+          }
+        },
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "createdAt": "2025-01-01T10:00:00Z",
+        "mode": "hardware",
+        "runtime": "27.0.1",
+        "schema": "softwarefactory.platform.v1",
+        "target": "pi-arm64",
+        "version": "2.0.0-rc.10",
+        "current": true,
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "checks": {
+          "container": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "login": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "status": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "board": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "restart": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "relogin": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "statusAfter": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "persisted": {
+            "ms": 12,
+            "status": "passed"
+          }
+        },
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "createdAt": "2025-01-01T10:00:00Z",
+        "mode": "emulated",
+        "runtime": "27.0.1",
+        "schema": "softwarefactory.platform.v1",
+        "target": "pi-arm64",
+        "version": "2.0.0-rc.10",
+        "current": true,
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "checks": {
+          "install": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "login": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "flutter": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "backup": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "restart": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "relogin": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "persisted": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "rehearsal": {
+            "ms": 12,
+            "status": "passed"
+          }
+        },
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "createdAt": "2025-01-01T10:00:00Z",
+        "mode": "vm",
+        "runtime": "27.0.1",
+        "schema": "softwarefactory.platform.v1",
+        "target": "windows-amd64",
+        "version": "2.0.0-rc.10",
+        "current": true,
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "checks": {
+          "container": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "login": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "status": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "board": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "restart": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "relogin": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "statusAfter": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "persisted": {
+            "ms": 12,
+            "status": "passed"
+          }
+        },
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "createdAt": "2025-01-01T10:00:00Z",
+        "mode": "vm",
+        "runtime": "27.0.1",
+        "schema": "softwarefactory.platform.v1",
+        "target": "web-amd64",
+        "version": "2.0.0-rc.10",
+        "current": true,
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "checks": {
+          "container": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "login": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "status": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "board": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "restart": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "relogin": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "statusAfter": {
+            "ms": 12,
+            "status": "passed"
+          },
+          "persisted": {
+            "ms": 12,
+            "status": "passed"
+          }
+        },
+        "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "createdAt": "2025-01-01T10:00:00Z",
+        "mode": "hardware",
+        "runtime": "27.0.1",
+        "schema": "softwarefactory.platform.v1",
+        "target": "pi-arm64",
+        "version": "2.0.0-rc.10",
+        "current": false,
+        "passed": true,
+        "accepted": false
+      }
+    ],
+    "pending": [
+      "pi-arm64"
+    ]
+  }
+}

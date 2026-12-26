@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "schema": [
+    "CREATE TABLE accounts(\n                  name TEXT PRIMARY KEY, display TEXT NOT NULL, role TEXT NOT NULL,\n                  projects TEXT NOT NULL, enabled INTEGER NOT NULL, salt BLOB NOT NULL, verifier BLOB NOT NULL)",
+    "CREATE TABLE sessions(\n                  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, hash TEXT UNIQUE,\n                  created INTEGER NOT NULL, expires INTEGER NOT NULL)",
+    "CREATE TABLE audit(\n                  id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP,\n                  actor TEXT, action TEXT, target TEXT)",
+    "CREATE TABLE failures(name TEXT, stamp INTEGER)",
+    "CREATE TABLE board_views(\n        id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL REFERENCES accounts(name),\n        name TEXT NOT NULL COLLATE NOCASE, filters TEXT NOT NULL, revision INTEGER NOT NULL,\n        startup INTEGER NOT NULL CHECK(startup IN (0,1)), UNIQUE(owner,name))",
+    "CREATE UNIQUE INDEX one_startup ON board_views(owner) WHERE startup=1",
+    "CREATE TABLE tasks(\n                    id INTEGER PRIMARY KEY, project TEXT NOT NULL, title TEXT NOT NULL,\n                    state TEXT DEFAULT 'todo' CHECK(state IN ('todo','doing','done')), revision INTEGER NOT NULL DEFAULT 1, details TEXT NOT NULL DEFAULT '{}')",
+    "CREATE TABLE task_events(\n                    id INTEGER PRIMARY KEY, task INTEGER NOT NULL REFERENCES tasks(id),\n                    kind TEXT NOT NULL, message TEXT NOT NULL,\n                    created TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))",
+    "CREATE INDEX events_by_task ON task_events(task,id)",
+    "CREATE TABLE issue_links(\n        task INTEGER PRIMARY KEY REFERENCES tasks(id),\n        repository_id INTEGER NOT NULL, number INTEGER NOT NULL,\n        repository TEXT NOT NULL, fetched TEXT NOT NULL,\n        UNIQUE(repository_id, number))",
+    "CREATE TABLE milestones(\n        id INTEGER PRIMARY KEY, project TEXT NOT NULL, goal TEXT NOT NULL,\n        start TEXT NOT NULL, end TEXT NOT NULL, revision INTEGER NOT NULL,\n        closed INTEGER NOT NULL CHECK(closed IN (0,1)))",
+    "CREATE TABLE milestone_tasks(\n        task INTEGER PRIMARY KEY REFERENCES tasks(id),\n        milestone INTEGER NOT NULL REFERENCES milestones(id))",
+    "CREATE TABLE work_orders(\n        task INTEGER NOT NULL REFERENCES tasks(id), version INTEGER NOT NULL,\n        document TEXT NOT NULL, PRIMARY KEY(task,version))",
+    "CREATE TABLE order_decisions(\n        task INTEGER NOT NULL, version INTEGER NOT NULL, stage TEXT NOT NULL,\n        sha TEXT NOT NULL, head TEXT NOT NULL, actor TEXT NOT NULL,\n        verdict TEXT NOT NULL, reason TEXT NOT NULL, evidence TEXT NOT NULL,\n        created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n        PRIMARY KEY(task,version,stage),\n        FOREIGN KEY(task,version) REFERENCES work_orders(task,version))",
+    "CREATE TABLE operations(\n      project TEXT, kind TEXT, id TEXT, body TEXT NOT NULL, PRIMARY KEY(project,kind,id))"
+  ],
+  "credentials": [
+    "e08877ffd5733cbc5e37334609e895db",
+    "60bc913b31e2f31c7d6268a447ca9d147d6720b814ca31ff33b4987e27dee39fd9b5412fb40dfbfd386600a371d4024cb3359083698121b1a322e7cf295cde7e"
+  ],
+  "task": [
+    1,
+    "softwarefactory",
+    "Synthetic task",
+    "todo",
+    1,
+    "{\"dependsOn\": [], \"priority\": \"normal\", \"due\": \"\", \"description\": \"\", \"category\": \"\", \"labels\": [], \"agent\": \"\", \"checklist\": [], \"archived\": false, \"parent\": null}"
+  ]
+}

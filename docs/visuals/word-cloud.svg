@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="606" viewBox="0 0 1440 606" role="img" aria-labelledby="title desc">
+<title id="title">Software Factory · Word cloud / Wortwolke</title>
+<desc id="desc">Selected technology terms by frequency in the bilingual README, excluding links, inline code, code blocks, image labels and the two chapter trees. Larger type indicates more mentions.</desc>
+<defs>
+<radialGradient id="glow"><stop stop-color="#292f36"/><stop offset="1" stop-color="#14171d"/></radialGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.25" fill="#c1ccdc" opacity=".14"/></pattern>
+</defs>
+<rect width="1440" height="606" fill="url(#glow)" rx="28"/>
+<rect width="1440" height="606" fill="url(#grid)" rx="28"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-weight="700" text-anchor="middle">
+<text x="227" y="68" font-size="39" fill="#b5c3d6" textLength="107" lengthAdjust="spacingAndGlyphs" data-count="6">YAML</text>
+<text x="381" y="81" font-size="49" fill="#ffe5a7" textLength="137" lengthAdjust="spacingAndGlyphs" data-count="10">LCOV</text>
+<text x="523" y="75" font-size="59" fill="#f7f8fb" textLength="82" lengthAdjust="spacingAndGlyphs" data-count="14">Git</text>
+<text x="651" y="73" font-size="34" fill="#b5c3d6" textLength="110" lengthAdjust="spacingAndGlyphs" data-count="4">SQLite</text>
+<text x="858" y="64" font-size="39" fill="#75dfb4" textLength="241" lengthAdjust="spacingAndGlyphs" data-count="6">Raspberry Pi</text>
+<text x="1077" y="78" font-size="39" fill="#f7f8fb" textLength="133" lengthAdjust="spacingAndGlyphs" data-count="6">ARM64</text>
+<text x="1221" y="70" font-size="44" fill="#f5c451" textLength="91" lengthAdjust="spacingAndGlyphs" data-count="8">SSH</text>
+<text x="129" y="178" font-size="67" fill="#b5c3d6" textLength="108" lengthAdjust="spacingAndGlyphs" data-count="17">CLI</text>
+<text x="376" y="188" font-size="90" fill="#f5c451" textLength="306" lengthAdjust="spacingAndGlyphs" data-count="26">Docker</text>
+<text x="774" y="178" font-size="90" fill="#f5c451" textLength="411" lengthAdjust="spacingAndGlyphs" data-count="26">Compose</text>
+<text x="1193" y="184" font-size="79" fill="#f7f8fb" textLength="346" lengthAdjust="spacingAndGlyphs" data-count="22">Windows</text>
+<text x="133" y="314" font-size="69" fill="#b5c3d6" textLength="145" lengthAdjust="spacingAndGlyphs" data-count="18">Web</text>
+<text x="433" y="333" font-size="120" fill="#f9fafb" textLength="374" lengthAdjust="spacingAndGlyphs" data-count="38">Flutter</text>
+<text x="785" y="332" font-size="125" fill="#f5c451" textLength="251" lengthAdjust="spacingAndGlyphs" data-count="40">Dart</text>
+<text x="1067" y="334" font-size="130" fill="#75dfb4" textLength="232" lengthAdjust="spacingAndGlyphs" data-count="42">n8n</text>
+<text x="1301" y="315" font-size="74" fill="#ffe5a7" textLength="157" lengthAdjust="spacingAndGlyphs" data-count="20">SDK</text>
+<text x="154" y="455" font-size="49" fill="#75dfb4" textLength="164" lengthAdjust="spacingAndGlyphs" data-count="10">GitHub</text>
+<text x="586" y="479" font-size="117" fill="#f7f8fb" textLength="612" lengthAdjust="spacingAndGlyphs" data-count="37">Dashboard</text>
+<text x="1056" y="464" font-size="77" fill="#ffe5a7" textLength="240" lengthAdjust="spacingAndGlyphs" data-count="21">Server</text>
+<text x="1294" y="456" font-size="54" fill="#f7f8fb" textLength="148" lengthAdjust="spacingAndGlyphs" data-count="12">JSON</text>
+<text x="267" y="562" font-size="49" fill="#f7f8fb" textLength="131" lengthAdjust="spacingAndGlyphs" data-count="10">Linux</text>
+<text x="401" y="566" font-size="32" fill="#f5c451" textLength="66" lengthAdjust="spacingAndGlyphs" data-count="3">Drift</text>
+<text x="531" y="556" font-size="49" fill="#b5c3d6" textLength="121" lengthAdjust="spacingAndGlyphs" data-count="10">Warp</text>
+<text x="698" y="573" font-size="54" fill="#ffe5a7" textLength="141" lengthAdjust="spacingAndGlyphs" data-count="12">HTTP</text>
+<text x="907" y="558" font-size="52" fill="#f7f8fb" textLength="206" lengthAdjust="spacingAndGlyphs" data-count="11">Desktop</text>
+<text x="1100" y="570" font-size="44" fill="#b5c3d6" textLength="108" lengthAdjust="spacingAndGlyphs" data-count="8">Shelf</text>
+<text x="1215" y="554" font-size="29" fill="#75dfb4" textLength="49" lengthAdjust="spacingAndGlyphs" data-count="2">API</text>
+</g>
+</svg>

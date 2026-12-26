@@ -1,0 +1,6 @@
+version: 1
+timeout_minutes: 45
+max_review_rounds: 2
+max_repair_attempts: 3
+# An optional planning limit in USD. Warp billing is managed separately.
+budget_usd: null

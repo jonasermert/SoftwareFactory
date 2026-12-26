@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="902" height="1235" viewBox="0 0 902 1235" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">From issue to release</title><rect x="0" y="0" width="902" height="1235" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">01</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">From issue to release</text><path d="M20 64 H882" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.180000000000007 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 1117.3)">
+
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M349.24,-1072.97C349.24,-1066.19 349.24,-1058.16 349.24,-1050.21"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="351.97,-1050.15 349.24,-1042.35 346.51,-1050.15 351.97,-1050.15"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M338.87,-981.47C333.58,-963.91 328.24,-941.04 328.24,-920.18 328.24,-920.18 328.24,-920.18 328.24,-757.47 328.24,-735.01 322.59,-710.07 317.45,-692.03"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="319.99,-690.97 315.15,-684.26 314.75,-692.52 319.99,-690.97"/>
+<text text-anchor="middle" x="340.74" y="-847.78" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge3" class="edge">
+<title>B&#45;&gt;K</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M389.83,-981.44C407.17,-968.86 427.09,-954.4 443.22,-942.7"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="445.17,-944.65 449.88,-937.86 441.97,-940.23 445.17,-944.65"/>
+<text text-anchor="middle" x="441.24" y="-956.28" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge4" class="edge">
+<title>K&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M485.77,-900.5C490.49,-893.25 496.04,-884.73 501.15,-876.88"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="503.72,-877.94 505.69,-869.92 499.14,-874.96 503.72,-877.94"/>
+</g>
+
+<g id="edge5" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M514.69,-832.68C514.09,-827.83 513.54,-822.56 513.24,-817.68 512.83,-810.92 512.9,-803.73 513.24,-796.78"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="515.98,-796.74 513.74,-788.78 510.53,-796.4 515.98,-796.74"/>
+</g>
+
+<g id="edge7" class="edge">
+<title>E&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M450,-728.15C419.6,-714.89 384.39,-699.54 356.8,-687.5"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="357.83,-684.97 349.59,-684.36 355.65,-689.98 357.83,-684.97"/>
+<text text-anchor="middle" x="438.24" y="-702.86" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Cancel </text>
+</g>
+
+<g id="edge6" class="edge">
+<title>E&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M517.24,-788.78C517.24,-800.19 517.24,-813.16 517.24,-824.23"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="514.51,-824.46 517.24,-832.26 519.97,-824.46 514.51,-824.46"/>
+<text text-anchor="middle" x="541.74" y="-807.28" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Revise </text>
+</g>
+
+<g id="edge8" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M521.79,-728.02C523.56,-716.56 525.57,-703.55 527.28,-692.48"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="530.02,-692.57 528.52,-684.44 524.63,-691.73 530.02,-692.57"/>
+<text text-anchor="middle" x="540.24" y="-702.86" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge9" class="edge">
+<title>F&#45;&gt;W</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M532.46,-647.09C534.01,-624.53 536.7,-585.33 538.48,-559.46"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="541.21,-559.54 539.02,-551.57 535.76,-559.16 541.21,-559.54"/>
+<text text-anchor="middle" x="583.24" y="-621.86" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Markdown only </text>
+</g>
+
+<g id="edge11" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M496.33,-647.12C486.88,-642.33 476.66,-637.11 467.24,-632.26 451.39,-624.1 434.01,-615.04 418.84,-607.1"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="419.76,-604.5 411.58,-603.3 417.23,-609.34 419.76,-604.5"/>
+<text text-anchor="middle" x="487.24" y="-621.86" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Code </text>
+</g>
+
+<g id="edge10" class="edge">
+<title>W&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M559.73,-514.19C592.78,-482.18 653.26,-412.62 621.24,-357.84 610.3,-339.12 592.61,-324.81 573.76,-314.04"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="574.93,-311.56 566.77,-310.22 572.31,-316.36 574.93,-311.56"/>
+</g>
+
+<g id="edge22" class="edge">
+<title>H&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M601.78,-294.05C650.65,-304.92 697.24,-327.76 697.24,-375.34 697.24,-759.47 697.24,-759.47 697.24,-759.47 697.24,-803.63 653.5,-826.3 609.14,-837.93"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="608.36,-835.31 601.45,-839.84 609.67,-840.61 608.36,-835.31"/>
+<text text-anchor="middle" x="767.24" y="-581.36" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Requirement changed </text>
+</g>
+
+<g id="edge17" class="edge">
+<title>H&#45;&gt;L</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M416.07,-257.05C375.98,-243.41 326.3,-226.51 283.75,-212.03"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="284.43,-209.37 276.16,-209.45 282.67,-214.54 284.43,-209.37"/>
+<text text-anchor="middle" x="394.24" y="-228.02" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Correction </text>
+</g>
+
+<g id="edge23" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M588.84,-267.2C603.5,-260.64 616.84,-251.4 626.24,-238.42 662.22,-188.78 586.64,-136.97 534.41,-108.82"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="535.38,-106.25 527.21,-105.01 532.82,-111.07 535.38,-106.25"/>
+<text text-anchor="middle" x="704.74" y="-175.81" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No release or blocked </text>
+</g>
+
+<g id="edge20" class="edge">
+<title>H&#45;&gt;R</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M475.14,-253.31C473.11,-248.47 471.36,-243.39 470.24,-238.42 467.71,-227.18 470.86,-215.08 475.35,-204.84"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="477.84,-205.96 478.8,-197.75 472.93,-203.57 477.84,-205.96"/>
+<text text-anchor="middle" x="547.24" y="-228.02" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Accepted and requested </text>
+</g>
+
+<g id="edge12" class="edge">
+<title>G&#45;&gt;Q</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M374.96,-565.99C372.08,-550.4 367.8,-527.21 364.17,-507.53"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="366.81,-506.81 362.71,-499.63 361.44,-507.8 366.81,-506.81"/>
+</g>
+
+<g id="edge15" class="edge">
+<title>Q&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M445.57,-447.09C456.56,-441.17 466.6,-433.58 474.24,-423.84 496.74,-395.18 498.75,-352.47 496.53,-321.92"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="499.24,-321.57 495.85,-314.04 493.8,-322.05 499.24,-321.57"/>
+<text text-anchor="middle" x="555.74" y="-372.94" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Passed or blocked </text>
+</g>
+
+<g id="edge13" class="edge">
+<title>Q&#45;&gt;S</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M341.23,-438.71C339.2,-433.87 337.42,-428.8 336.24,-423.84 334.7,-417.32 334.05,-410.14 333.88,-403.42"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="336.61,-403.03 333.89,-395.23 331.15,-403.03 336.61,-403.03"/>
+<text text-anchor="middle" x="404.24" y="-413.44" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Sensitive and passed </text>
+</g>
+
+<g id="edge16" class="edge">
+<title>Q&#45;&gt;L</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M277.19,-443.31C253.66,-432.18 230.24,-416.51 215.24,-394.84 178.59,-341.88 179.86,-263.42 184.67,-217.48"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="187.4,-217.63 185.56,-209.57 181.97,-217.01 187.4,-217.63"/>
+<text text-anchor="middle" x="256.24" y="-332.44" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Reproducible failure </text>
+</g>
+
+<g id="edge14" class="edge">
+<title>S&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M365.69,-357.64C385.14,-346.33 410.97,-331.31 434.14,-317.83"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="435.55,-320.18 440.92,-313.89 432.8,-315.46 435.55,-320.18"/>
+</g>
+
+<g id="edge18" class="edge">
+<title>L&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M125.24,-209.43C98.31,-226.32 73.24,-250.64 73.24,-282.63 73.24,-585.76 73.24,-585.76 73.24,-585.76 73.24,-590.15 284.61,-625.03 420.17,-646.96"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="420.04,-649.7 428.17,-648.25 420.91,-644.31 420.04,-649.7"/>
+<text text-anchor="middle" x="122.74" y="-413.44" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Targeted repair </text>
+</g>
+
+<g id="edge19" class="edge">
+<title>L&#45;&gt;I</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M286.82,-149.01C331.87,-135.39 384.33,-119.53 424.69,-107.32"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="425.66,-109.88 432.33,-105.01 424.08,-104.65 425.66,-109.88"/>
+<text text-anchor="middle" x="394.24" y="-123.6" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Stop </text>
+</g>
+
+<g id="edge24" class="edge">
+<title>I&#45;&gt;J</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M490.24,-67.81C490.24,-60.86 490.24,-52.74 490.24,-45.16"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="492.97,-45.04 490.24,-37.24 487.51,-45.04 492.97,-45.04"/>
+</g>
+
+<g id="edge21" class="edge">
+<title>R&#45;&gt;I</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M490.24,-160.29C490.24,-146.78 490.24,-128.08 490.24,-113.02"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="492.97,-112.88 490.24,-105.08 487.51,-112.88 492.97,-112.88"/>
+</g>
+
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M438.74,-1110.1C438.74,-1110.1 259.74,-1110.1 259.74,-1110.1 253.74,-1110.1 247.74,-1104.1 247.74,-1098.1 247.74,-1098.1 247.74,-1085.1 247.74,-1085.1 247.74,-1079.1 253.74,-1073.1 259.74,-1073.1 259.74,-1073.1 438.74,-1073.1 438.74,-1073.1 444.74,-1073.1 450.74,-1079.1 450.74,-1085.1 450.74,-1085.1 450.74,-1098.1 450.74,-1098.1 450.74,-1104.1 444.74,-1110.1 438.74,-1110.1"/>
+<text text-anchor="middle" x="349.24" y="-1088.1" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">Issue in the target project</text>
+</g>
+
+<g id="node2" class="node">
+<title>B</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="557.66,-1011.89 453.45,-1042.32 245.04,-1042.32 140.83,-1011.89 245.04,-981.47 453.45,-981.47 557.66,-1011.89"/>
+<text text-anchor="middle" x="349.24" y="-1008.39" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Objective and mission permitted?</text>
+</g>
+
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M392.24,-684.26C392.24,-684.26 226.24,-684.26 226.24,-684.26 220.24,-684.26 214.24,-678.26 214.24,-672.26 214.24,-672.26 214.24,-659.26 214.24,-659.26 214.24,-653.26 220.24,-647.26 226.24,-647.26 226.24,-647.26 392.24,-647.26 392.24,-647.26 398.24,-647.26 404.24,-653.26 404.24,-659.26 404.24,-659.26 404.24,-672.26 404.24,-672.26 404.24,-678.26 398.24,-684.26 392.24,-684.26"/>
+<text text-anchor="middle" x="309.24" y="-662.26" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Report reason and stop</text>
+</g>
+
+<g id="node4" class="node">
+<title>K</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M547.24,-937.68C547.24,-937.68 401.24,-937.68 401.24,-937.68 395.24,-937.68 389.24,-931.68 389.24,-925.68 389.24,-925.68 389.24,-912.68 389.24,-912.68 389.24,-906.68 395.24,-900.68 401.24,-900.68 401.24,-900.68 547.24,-900.68 547.24,-900.68 553.24,-900.68 559.24,-906.68 559.24,-912.68 559.24,-912.68 559.24,-925.68 559.24,-925.68 559.24,-931.68 553.24,-937.68 547.24,-937.68"/>
+<text text-anchor="middle" x="474.24" y="-915.68" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Select required roles</text>
+</g>
+
+<g id="node5" class="node">
+<title>D</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M589.24,-869.68C589.24,-869.68 445.24,-869.68 445.24,-869.68 439.24,-869.68 433.24,-863.68 433.24,-857.68 433.24,-857.68 433.24,-844.68 433.24,-844.68 433.24,-838.68 439.24,-832.68 445.24,-832.68 445.24,-832.68 589.24,-832.68 589.24,-832.68 595.24,-832.68 601.24,-838.68 601.24,-844.68 601.24,-844.68 601.24,-857.68 601.24,-857.68 601.24,-863.68 595.24,-869.68 589.24,-869.68"/>
+<text text-anchor="middle" x="517.24" y="-847.68" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Specification in draft</text>
+</g>
+
+<g id="node6" class="node">
+<title>E</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="651.05,-758.47 584.15,-788.89 450.34,-788.89 383.43,-758.47 450.34,-728.05 584.15,-728.05 651.05,-758.47"/>
+<text text-anchor="middle" x="517.24" y="-754.97" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Revision approved?</text>
+</g>
+
+<g id="node7" class="node">
+<title>F</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M622.24,-684.26C622.24,-684.26 440.24,-684.26 440.24,-684.26 434.24,-684.26 428.24,-678.26 428.24,-672.26 428.24,-672.26 428.24,-659.26 428.24,-659.26 428.24,-653.26 434.24,-647.26 440.24,-647.26 440.24,-647.26 622.24,-647.26 622.24,-647.26 628.24,-647.26 634.24,-653.26 634.24,-659.26 634.24,-659.26 634.24,-672.26 634.24,-672.26 634.24,-678.26 628.24,-684.26 622.24,-684.26"/>
+<text text-anchor="middle" x="531.24" y="-662.26" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Selecting suitable workers</text>
+</g>
+
+<g id="node8" class="node">
+<title>W</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M654.24,-551.26C654.24,-551.26 426.24,-551.26 426.24,-551.26 420.24,-551.26 414.24,-545.26 414.24,-539.26 414.24,-539.26 414.24,-526.26 414.24,-526.26 414.24,-520.26 420.24,-514.26 426.24,-514.26 426.24,-514.26 654.24,-514.26 654.24,-514.26 660.24,-514.26 666.24,-520.26 666.24,-526.26 666.24,-526.26 666.24,-539.26 666.24,-539.26 666.24,-545.26 660.24,-551.26 654.24,-551.26"/>
+<text text-anchor="middle" x="540.24" y="-529.26" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Documentation and link checking</text>
+</g>
+
+<g id="node9" class="node">
+<title>H</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="624.42,-283.63 557.83,-314.05 424.65,-314.05 358.07,-283.63 424.65,-253.21 557.83,-253.21 624.42,-283.63"/>
+<text text-anchor="middle" x="491.24" y="-280.13" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Independent review</text>
+</g>
+
+<g id="node10" class="node">
+<title>G</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M443.24,-603.26C443.24,-603.26 313.24,-603.26 313.24,-603.26 307.24,-603.26 301.24,-597.26 301.24,-591.26 301.24,-591.26 301.24,-578.26 301.24,-578.26 301.24,-572.26 307.24,-566.26 313.24,-566.26 313.24,-566.26 443.24,-566.26 443.24,-566.26 449.24,-566.26 455.24,-572.26 455.24,-578.26 455.24,-578.26 455.24,-591.26 455.24,-591.26 455.24,-597.26 449.24,-603.26 443.24,-603.26"/>
+<text text-anchor="middle" x="378.24" y="-581.26" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Builders and Tests</text>
+</g>
+
+<g id="node11" class="node">
+<title>Q</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="495.22,-469.05 426.23,-499.47 288.26,-499.47 219.27,-469.05 288.26,-438.63 426.23,-438.63 495.22,-469.05"/>
+<text text-anchor="middle" x="357.24" y="-465.55" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">QA verifies evidence</text>
+</g>
+
+<g id="node12" class="node">
+<title>S</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M430.74,-394.84C430.74,-394.84 239.74,-394.84 239.74,-394.84 233.74,-394.84 227.74,-388.84 227.74,-382.84 227.74,-382.84 227.74,-369.84 227.74,-369.84 227.74,-363.84 233.74,-357.84 239.74,-357.84 239.74,-357.84 430.74,-357.84 430.74,-357.84 436.74,-357.84 442.74,-363.84 442.74,-369.84 442.74,-369.84 442.74,-382.84 442.74,-382.84 442.74,-388.84 436.74,-394.84 430.74,-394.84"/>
+<text text-anchor="middle" x="335.24" y="-372.84" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Defensive safety inspection</text>
+</g>
+
+<g id="node13" class="node">
+<title>L</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="380.73,-179.21 285.49,-209.63 95,-209.63 -0.24,-179.21 95,-148.79 285.49,-148.79 380.73,-179.21"/>
+<text text-anchor="middle" x="190.24" y="-175.71" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Diagnosis and residual budget</text>
+</g>
+
+<g id="node14" class="node">
+<title>I</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M604.74,-105C604.74,-105 375.74,-105 375.74,-105 369.74,-105 363.74,-99 363.74,-93 363.74,-93 363.74,-80 363.74,-80 363.74,-74 369.74,-68 375.74,-68 375.74,-68 604.74,-68 604.74,-68 610.74,-68 616.74,-74 616.74,-80 616.74,-80 616.74,-93 616.74,-93 616.74,-99 610.74,-105 604.74,-105"/>
+<text text-anchor="middle" x="490.24" y="-83" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Report with SHA and open points</text>
+</g>
+
+<g id="node15" class="node">
+<title>R</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M563.74,-197.71C563.74,-197.71 416.74,-197.71 416.74,-197.71 410.74,-197.71 404.74,-191.71 404.74,-185.71 404.74,-185.71 404.74,-172.71 404.74,-172.71 404.74,-166.71 410.74,-160.71 416.74,-160.71 416.74,-160.71 563.74,-160.71 563.74,-160.71 569.74,-160.71 575.74,-166.71 575.74,-172.71 575.74,-172.71 575.74,-185.71 575.74,-185.71 575.74,-191.71 569.74,-197.71 563.74,-197.71"/>
+<text text-anchor="middle" x="490.24" y="-175.71" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Release assessment</text>
+</g>
+
+<g id="node16" class="node">
+<title>J</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M617.74,-37C617.74,-37 362.74,-37 362.74,-37 356.74,-37 350.74,-31 350.74,-25 350.74,-25 350.74,-12 350.74,-12 350.74,-6 356.74,0 362.74,0 362.74,0 617.74,0 617.74,0 623.74,0 629.74,-6 629.74,-12 629.74,-12 629.74,-25 629.74,-25 629.74,-31 623.74,-37 617.74,-37"/>
+<text text-anchor="middle" x="490.24" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Clearing blockade or checking merge</text>
+</g>
+</g>
+</g></svg>

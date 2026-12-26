@@ -1,0 +1,85 @@
+[
+  {
+    "route": "health",
+    "body": null,
+    "origin": true,
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "route": "snapshot",
+    "body": null,
+    "origin": true,
+    "status": 401,
+    "response": {
+      "error": "setup",
+      "localTools": false
+    }
+  },
+  {
+    "route": "tasks",
+    "body": {},
+    "origin": false,
+    "status": 403,
+    "response": null
+  },
+  {
+    "route": "login",
+    "body": {
+      "name": "tester",
+      "password": "invalid"
+    },
+    "origin": true,
+    "status": 401,
+    "response": {
+      "error": "setup"
+    }
+  },
+  {
+    "route": "snapshot",
+    "body": null,
+    "origin": true,
+    "status": 401,
+    "response": {
+      "error": "login",
+      "localTools": false
+    }
+  },
+  {
+    "route": "account",
+    "body": {
+      "action": "list"
+    },
+    "origin": true,
+    "status": 401,
+    "response": {
+      "error": "login"
+    }
+  },
+  {
+    "route": "login",
+    "body": {
+      "name": "tester",
+      "password": "invalid"
+    },
+    "origin": true,
+    "status": 401,
+    "response": {
+      "error": "invalid"
+    }
+  },
+  {
+    "route": "login",
+    "body": {
+      "name": "tester",
+      "password": "synthetic password only"
+    },
+    "origin": true,
+    "status": 200,
+    "response": {
+      "sid": 1
+    }
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "schema": "softwarefactory.platform.v1",
+  "commit": "d36419a62004099cc4f093f8e4ec3cfecbe8777d",
+  "version": "2.0.0-rc.10",
+  "target": "web-amd64",
+  "mode": "emulated",
+  "runtime": "28.5.2",
+  "checks": {
+    "container": {
+      "status": "passed",
+      "ms": 51868
+    },
+    "login": {
+      "status": "passed",
+      "ms": 17927
+    },
+    "status": {
+      "status": "passed",
+      "ms": 7097
+    },
+    "board": {
+      "status": "passed",
+      "ms": 92
+    },
+    "restart": {
+      "status": "passed",
+      "ms": 9388
+    },
+    "relogin": {
+      "status": "passed",
+      "ms": 12614
+    },
+    "statusAfter": {
+      "status": "passed",
+      "ms": 6129
+    },
+    "persisted": {
+      "status": "passed",
+      "ms": 31
+    }
+  },
+  "createdAt": "2026-12-24T16:07:07Z"
+}

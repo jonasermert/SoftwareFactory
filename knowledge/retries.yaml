@@ -1,0 +1,8 @@
+id: retries
+project: softwarefactory
+kind: Decision
+status: verified
+title: Stop repairs without progress
+text: Stop automatic formatting when a failed retry produces the same diff. Only tracked Dart files under lib and bin are eligible.
+source: scripts/repair.py
+sha256: 4f1bff5761342258f19e9995b67107aa524c82fcd80393c12c55c813159de14c

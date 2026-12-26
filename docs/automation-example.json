@@ -1,0 +1,21 @@
+{
+  "minimum_pairs": 2, "budget_cents": 100, "next_cents": 60,
+  "jobs": [{
+    "id": "checkout", "scope": "cart-v2", "completed": true,
+    "baseline": {"scope": "cart-v2", "manual_s": 600},
+    "attempts": [
+      {
+        "id": "run1", "scope": "cart-v2", "manual_s": 120, "rework_s": 40,
+        "queued": "2026-12-01T10:00:00Z", "started": "2026-12-01T10:00:30Z",
+        "cost_cents": 20,
+        "findings": [{"id": "f1", "severity": "high", "review": "confirmed"}]
+      },
+      {
+        "id": "run2", "scope": "cart-v2", "manual_s": 50, "rework_s": 10,
+        "queued": "2026-12-01T10:05:00Z", "started": "2026-12-01T10:05:15Z",
+        "cost_cents": 20,
+        "findings": [{"id": "f2", "severity": "high", "review": "false_positive"}]
+      }
+    ]
+  }]
+}

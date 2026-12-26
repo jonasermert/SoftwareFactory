@@ -1,0 +1,16 @@
+name: softwarefactory_cli
+description: Local operator CLI for the Software Factory checkout.
+publish_to: none
+resolution: workspace
+version: 2.0.0-rc.13
+environment:
+  sdk: '>=3.7.0 <4.0.0'
+executables:
+  factory: factory
+dependencies:
+  factory_quality: any
+  args: ^2.7.0
+  factory_core:
+    path: ../factory_core
+dev_dependencies:
+  test: ^1.26.0

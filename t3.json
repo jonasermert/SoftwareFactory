@@ -1,0 +1,41 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "Set up Python",
+      "command": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements-dev.txt",
+      "icon": "configure"
+    },
+    {
+      "name": "Quick checks",
+      "command": ". .venv/bin/activate && bash scripts/check_quality.sh",
+      "icon": "test"
+    },
+    {
+      "name": "Full Python suite",
+      "command": ".venv/bin/python -m unittest discover -s tests",
+      "icon": "test"
+    },
+    {
+      "name": "Set up web tools",
+      "command": "flutter pub get --enforce-lockfile && cd apps/web && npm ci && cd ../../packages/factory_browser && dart run playwright install chromium",
+      "icon": "configure"
+    },
+    {
+      "name": "Build web dashboard",
+      "command": "cd apps/web && npm run build",
+      "icon": "build"
+    },
+    {
+      "name": "Test in Chromium",
+      "command": ". .venv/bin/activate && cd apps/web && npm test",
+      "icon": "test"
+    },
+    {
+      "name": "Test Flutter dashboard",
+      "command": "cd apps/factory_dashboard && flutter pub get && flutter test",
+      "icon": "test"
+    }
+  ]
+}

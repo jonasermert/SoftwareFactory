@@ -1,0 +1,8 @@
+id: example
+project: demobutton
+kind: Project profile
+status: verified
+title: Flutter SDK for the example app
+text: Match the SDK to example/pubspec.yaml. Run package and example tests separately.
+source: docs/pilots/demobutton.md
+sha256: cba9da1487cdf4c07220b08b04950472388dd791ee7b5843d869fbfc8267c60f

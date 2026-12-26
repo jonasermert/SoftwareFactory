@@ -1,0 +1,22 @@
+{
+  "name": "Notes",
+  "version": "1.0.0",
+  "source": "Software Factory · Riverpod",
+  "license": "MIT",
+  "platforms": [
+    "android",
+    "ios",
+    "windows",
+    "web",
+    "macos",
+    "linux"
+  ],
+  "features": [
+    "routing",
+    "offline",
+    "tests"
+  ],
+  "files": {
+    "README.md": "# {{package}}\n"
+  }
+}

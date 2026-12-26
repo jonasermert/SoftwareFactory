@@ -1,0 +1,42 @@
+{
+  "asOf": "2026-12-19",
+  "source": "GitHub REST · pulls / files / reviews",
+  "rows": [
+    {
+      "project": "demobutton",
+      "issue": 3,
+      "pr": 4,
+      "base": "master",
+      "branch": "factory/regression-pilot-demobutton",
+      "head": "6f644c7dcfcc06fee6b022be543937e49461c564",
+      "merged": "2026-12-18T18:31:55Z",
+      "merge": "f70203fc52fb2fc97fd798dbfb0e579b330c07dd",
+      "reviews": 0,
+      "files": [
+        "docs/specs/regression-pilot.md"
+      ],
+      "worker": null,
+      "regression": null,
+      "cost": null,
+      "intervention": "Specification merged before implementation"
+    },
+    {
+      "project": "demoexpenses",
+      "issue": 4,
+      "pr": 5,
+      "base": "main",
+      "branch": "factory/regression-pilot-demoexpenses",
+      "head": "d8db4ffe0e835083b690315fc3697d6a90d252f2",
+      "merged": "2026-12-18T18:32:27Z",
+      "merge": "af1019d2ed103e34d8afdb0c556ec624f35b2a57",
+      "reviews": 0,
+      "files": [
+        "docs/specs/regression-pilot.md"
+      ],
+      "worker": null,
+      "regression": null,
+      "cost": null,
+      "intervention": "Specification merged before implementation"
+    }
+  ]
+}

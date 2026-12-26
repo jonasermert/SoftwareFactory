@@ -1,0 +1,176 @@
+{
+  "checks": {
+    "Browser": {
+      "commit": "c651833cbee97e72416f2fb2eb86e1860306fc33",
+      "mode": "real",
+      "status": "passed",
+      "reference": "browser",
+      "at": 999
+    },
+    "Windows": {
+      "commit": "c651833cbee97e72416f2fb2eb86e1860306fc33",
+      "mode": "simulated",
+      "status": "passed",
+      "reference": "windows",
+      "at": 1000
+    }
+  },
+  "stable": [
+    {
+      "key": "Browser",
+      "reason": "",
+      "issue": 74,
+      "next": "Check three browsers on the candidate",
+      "reference": "browser"
+    },
+    {
+      "key": "macOS",
+      "reason": "Detection missing",
+      "issue": 93,
+      "next": "On macOS Install and start",
+      "reference": "–"
+    },
+    {
+      "key": "Windows",
+      "reason": "Simulation or unknown origin",
+      "issue": 77,
+      "next": "Setup, restart and test on fresh account",
+      "reference": "windows"
+    },
+    {
+      "key": "Raspberry Pi",
+      "reason": "Detection missing",
+      "issue": 77,
+      "next": "Check ARM64 on real hardware",
+      "reference": "–"
+    },
+    {
+      "key": "Docker",
+      "reason": "Detection missing",
+      "issue": 77,
+      "next": "AMD64-Container ersetzen",
+      "reference": "–"
+    },
+    {
+      "key": "Warp",
+      "reason": "Detection missing",
+      "issue": 92,
+      "next": "Detecting the approved run",
+      "reference": "–"
+    },
+    {
+      "key": "Pilot",
+      "reason": "Detection missing",
+      "issue": 92,
+      "next": "Independent reviews and regressions",
+      "reference": "–"
+    },
+    {
+      "key": "Artifacts",
+      "reason": "Detection missing",
+      "issue": 91,
+      "next": "Parts list and SHA-256 check",
+      "reference": "–"
+    },
+    {
+      "key": "Rollback",
+      "reason": "Detection missing",
+      "issue": 76,
+      "next": "Testing for restoration on candidates",
+      "reference": "–"
+    }
+  ],
+  "evidence": {
+    "commit": "c651833cbee97e72416f2fb2eb86e1860306fc33",
+    "rows": [
+      [
+        "c651833cbee97e72416f2fb2eb86e1860306fc33",
+        "docker",
+        "amd64",
+        "container",
+        "github",
+        "passed",
+        "docker-1"
+      ],
+      [
+        "c651833cbee97e72416f2fb2eb86e1860306fc33",
+        "docker",
+        "amd64",
+        "container",
+        "github",
+        "failed",
+        "docker-2"
+      ],
+      [
+        "c651833cbee97e72416f2fb2eb86e1860306fc33",
+        "browser",
+        "unknown",
+        "webkit",
+        "github",
+        "passed",
+        "browser"
+      ],
+      [
+        "c651833cbee97e72416f2fb2eb86e1860306fc33",
+        "pi",
+        "arm64",
+        "acceptance",
+        "vm",
+        "passed",
+        "emulated"
+      ]
+    ],
+    "open": [
+      "browser · unknown · chromium · github",
+      "browser · unknown · firefox · github",
+      "docker · amd64 · container · github",
+      "docker · arm64 · container · github",
+      "windows · amd64 · portable · github",
+      "pi · arm64 · acceptance · hardware"
+    ]
+  },
+  "node": {
+    "project": "other",
+    "state": "paused",
+    "seen": 700,
+    "free": 0,
+    "arch": "arm64",
+    "os": "Linux",
+    "sdks": {
+      "git": "2.0"
+    },
+    "verified": false,
+    "actions": [
+      "commit"
+    ],
+    "overloaded": true,
+    "drain": true,
+    "clockDelta": -40
+  },
+  "request": {
+    "project": "softwarefactory",
+    "actions": [
+      "tree"
+    ],
+    "arch": "amd64",
+    "os": "Windows",
+    "sdks": {
+      "git": "3.0",
+      "dart": ""
+    }
+  },
+  "reasons": [
+    "time deviation over 30 s · Checking clocks and connection",
+    "Overload · new contracts with a maximum of 70 %",
+    "Expiry date · Complete only current contracts",
+    "Project release missing or paused",
+    "Unchecked information",
+    "Response outdated",
+    "No free space",
+    "arch does not fit",
+    "os does not fit",
+    "git Missing or deviating",
+    "dart Missing or deviating",
+    "Test action not applicable"
+  ]
+}

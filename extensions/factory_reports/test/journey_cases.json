@@ -1,0 +1,212 @@
+{
+  "journey_criteria": {
+    "request": {
+      "issues": [
+        17
+      ],
+      "steps": [
+        {
+          "id": "open",
+          "issues": [
+            17
+          ],
+          "journey": "notes",
+          "criterion": "List visible",
+          "negative": "Error without network",
+          "demo": "Load demo",
+          "examples": [
+            {
+              "input": "offline",
+              "output": "message"
+            }
+          ],
+          "alternatives": [
+            {
+              "effort": 2,
+              "rollback": "disable"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "revisions": {
+        "open": "690dd2644d1099998a3ae2f547cb5ee7c0fb31bce0cacd98bf2a88287e3dddbf"
+      },
+      "steps": [
+        {
+          "step": "open",
+          "gaps": [],
+          "alternatives": [
+            {
+              "effort": 2,
+              "rollback": "disable"
+            }
+          ],
+          "accepted": false,
+          "demonstrated": false
+        }
+      ],
+      "renew": [
+        "open"
+      ],
+      "ready": false,
+      "complete": false
+    }
+  },
+  "journey_parity": {
+    "request": {
+      "api": "v2",
+      "commit": "abc",
+      "fixture": "sample",
+      "targets": {
+        "android": {
+          "account": "test-a"
+        },
+        "web": {
+          "account": "test-b"
+        }
+      },
+      "steps": [
+        {
+          "name": "open",
+          "actions": {
+            "web": "click",
+            "android": "tap"
+          },
+          "expected": "ready"
+        }
+      ],
+      "runs": {
+        "web": [
+          {
+            "number": 1,
+            "api": "v2",
+            "fixture": "sample",
+            "commit": "abc",
+            "steps": [
+              [
+                "open",
+                "error"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "targets": {
+        "android": {
+          "missing": [],
+          "first": null,
+          "actions": [
+            "tap"
+          ],
+          "state": "missing"
+        },
+        "web": {
+          "missing": [],
+          "first": "open",
+          "actions": [
+            "click"
+          ],
+          "state": "different"
+        }
+      },
+      "retry": [
+        "android",
+        "web"
+      ],
+      "complete": false
+    }
+  },
+  "route_replay": {
+    "request": {
+      "routes": {
+        "/": {},
+        "/login": {},
+        "/notes/:id": {
+          "integers": [
+            "id"
+          ],
+          "private": true
+        }
+      },
+      "login": "/login",
+      "tabs": {
+        "a": "/",
+        "b": "/"
+      },
+      "initialTab": "a",
+      "events": [
+        {
+          "op": "cold",
+          "path": "/notes/42"
+        },
+        {
+          "op": "login"
+        },
+        {
+          "op": "tab",
+          "tab": "b"
+        },
+        {
+          "op": "open",
+          "path": "/notes/3"
+        },
+        {
+          "op": "logout"
+        },
+        {
+          "op": "tab",
+          "tab": "a"
+        }
+      ]
+    },
+    "expected": {
+      "trace": [
+        {
+          "tab": "a",
+          "path": "/login",
+          "signed": false
+        },
+        {
+          "tab": "a",
+          "path": "/notes/42",
+          "signed": true
+        },
+        {
+          "tab": "b",
+          "path": "/",
+          "signed": true
+        },
+        {
+          "tab": "b",
+          "path": "/notes/3",
+          "signed": true
+        },
+        {
+          "tab": "b",
+          "path": "/login",
+          "signed": false
+        },
+        {
+          "tab": "a",
+          "path": "/",
+          "signed": false
+        }
+      ],
+      "stacks": {
+        "a": [
+          "/"
+        ],
+        "b": [
+          "/",
+          "/login"
+        ]
+      },
+      "pending": false,
+      "guards": []
+    }
+  }
+}

@@ -1,0 +1,13 @@
+name: factory_riverpod_search
+description: Isolated provider lifecycle and widget checks for Software Factory.
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  material_ui: ^1.14.0
+  flutter:
+    sdk: flutter
+  flutter_riverpod: 2.6.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

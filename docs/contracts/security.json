@@ -1,0 +1,37 @@
+{
+  "zip": "UEsDBBQAAAAAAGUxl109sSS4LwEAAC8BAAAGAAAAYS5qc29ueyJpZCI6ICJHSFNBLWRlbW8tYWR2aXNvcnkiLCAiYWxpYXNlcyI6IFsiQ1ZFLTIwMDAtMDAwMCIsICJvdGhlciJdLCAic3VtbWFyeSI6ICJTeW50aGV0aWMgdGVzdCByZWNvcmQiLCAiZGF0YWJhc2Vfc3BlY2lmaWMiOiB7InNldmVyaXR5IjogIkhJR0gifSwgImFmZmVjdGVkIjogW3sicGFja2FnZSI6IHsibmFtZSI6ICJkZW1vIiwgImVjb3N5c3RlbSI6ICJQdWIifSwgInJhbmdlcyI6IFt7InR5cGUiOiAiRUNPU1lTVEVNIiwgImV2ZW50cyI6IFt7ImludHJvZHVjZWQiOiAiMS4wLjAifSwgeyJmaXhlZCI6ICIxLjIuMCJ9XX1dfV19UEsDBBQAAAAAAGUxl13t1VJnQQEAAEEBAAAGAAAAYi5qc29ueyJpZCI6ICJ3aXRoZHJhd24iLCAiYWxpYXNlcyI6IFsiQ1ZFLTIwMDAtMDAwMCIsICJvdGhlciJdLCAic3VtbWFyeSI6ICJTeW50aGV0aWMgdGVzdCByZWNvcmQiLCAiZGF0YWJhc2Vfc3BlY2lmaWMiOiB7InNldmVyaXR5IjogIkhJR0gifSwgImFmZmVjdGVkIjogW3sicGFja2FnZSI6IHsibmFtZSI6ICJkZW1vIiwgImVjb3N5c3RlbSI6ICJQdWIifSwgInJhbmdlcyI6IFt7InR5cGUiOiAiRUNPU1lTVEVNIiwgImV2ZW50cyI6IFt7ImludHJvZHVjZWQiOiAiMS4wLjAifSwgeyJmaXhlZCI6ICIxLjIuMCJ9XX1dfV0sICJ3aXRoZHJhd24iOiAiMjAyNi0wMS0wMSJ9UEsBAhQDFAAAAAAAZTGXXT2xJLgvAQAALwEAAAYAAAAAAAAAAAAAAIABAAAAAGEuanNvblBLAQIUAxQAAAAAAGUxl13t1VJnQQEAAEEBAAAGAAAAAAAAAAAAAACAAVMBAABiLmpzb25QSwUGAAAAAAIAAgBoAAAAuAIAAAAA",
+  "input": {
+    "demo": {
+      "source": "hosted",
+      "description": {
+        "name": "demo",
+        "url": "https://pub.dev"
+      },
+      "version": "1.1.0",
+      "dependency": "transitive"
+    },
+    "flutter": {
+      "source": "sdk"
+    }
+  },
+  "output": {
+    "checked": 1,
+    "skipped": 1,
+    "findings": [
+      {
+        "id": "GHSA-demo-advisory",
+        "summary": "Synthetic test record",
+        "severity": "HIGH",
+        "cves": [
+          "CVE-2000-0000"
+        ],
+        "name": "demo",
+        "version": "1.1.0",
+        "fixed": [
+          "1.2.0"
+        ],
+        "direct": false
+      }
+    ]
+  }
+}

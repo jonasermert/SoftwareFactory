@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="747" height="643" viewBox="0 0 747 643" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">Release prepare</title><rect x="0" y="0" width="747" height="643" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">06</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">Release prepare</text><path d="M20 64 H727" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.220000000000027 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 525.04)">
+
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M252.3,-480.71C252.3,-473.92 252.3,-465.89 252.3,-457.95"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="255.03,-457.88 252.3,-450.08 249.57,-457.88 255.03,-457.88"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M247.06,-389.34C242.99,-362.2 238.72,-320.75 243.3,-285 244.85,-272.85 248.07,-259.67 251.21,-248.64"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="253.87,-249.28 253.46,-241.03 248.63,-247.73 253.87,-249.28"/>
+<text text-anchor="middle" x="255.8" y="-311.81" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M317.61,-389.42C346.01,-376.72 379.39,-361.79 408.57,-348.74"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="409.89,-351.14 415.89,-345.46 407.66,-346.15 409.89,-351.14"/>
+<text text-anchor="middle" x="396.3" y="-364.02" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge4" class="edge">
+<title>D&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M409.53,-284.88C376.94,-271.57 339.19,-256.14 309.67,-244.08"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="310.61,-241.52 302.36,-241.09 308.55,-246.57 310.61,-241.52"/>
+<text text-anchor="middle" x="382.8" y="-259.6" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge5" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M481.3,-284.76C481.3,-273.3 481.3,-260.29 481.3,-249.21"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="484.03,-248.98 481.3,-241.18 478.57,-248.98 484.03,-248.98"/>
+<text text-anchor="middle" x="496.3" y="-259.6" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge6" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M481.3,-203.81C481.3,-196.86 481.3,-188.74 481.3,-181.16"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="484.03,-181.04 481.3,-173.24 478.57,-181.04 484.03,-181.04"/>
+</g>
+
+<g id="edge7" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M481.3,-135.81C481.3,-128.86 481.3,-120.74 481.3,-113.16"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="484.03,-113.04 481.3,-105.24 478.57,-113.04 484.03,-113.04"/>
+</g>
+
+<g id="edge8" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M481.3,-67.81C481.3,-60.86 481.3,-52.74 481.3,-45.16"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="484.03,-45.04 481.3,-37.24 478.57,-45.04 484.03,-45.04"/>
+</g>
+
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M344.8,-517.84C344.8,-517.84 159.8,-517.84 159.8,-517.84 153.8,-517.84 147.8,-511.84 147.8,-505.84 147.8,-505.84 147.8,-492.84 147.8,-492.84 147.8,-486.84 153.8,-480.84 159.8,-480.84 159.8,-480.84 344.8,-480.84 344.8,-480.84 350.8,-480.84 356.8,-486.84 356.8,-492.84 356.8,-492.84 356.8,-505.84 356.8,-505.84 356.8,-511.84 350.8,-517.84 344.8,-517.84"/>
+<text text-anchor="middle" x="252.3" y="-495.84" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">Clean checkout and report</text>
+</g>
+
+<g id="node2" class="node">
+<title>B</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="504.39,-419.63 378.34,-450.05 126.25,-450.05 0.2,-419.63 126.25,-389.21 378.34,-389.21 504.39,-419.63"/>
+<text text-anchor="middle" x="252.3" y="-416.13" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Project, SHA and mandatory audits valid?</text>
+</g>
+
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M307.8,-241C307.8,-241 210.8,-241 210.8,-241 204.8,-241 198.8,-235 198.8,-229 198.8,-229 198.8,-216 198.8,-216 198.8,-210 204.8,-204 210.8,-204 210.8,-204 307.8,-204 307.8,-204 313.8,-204 319.8,-210 319.8,-216 319.8,-216 319.8,-229 319.8,-229 319.8,-235 313.8,-241 307.8,-241"/>
+<text text-anchor="middle" x="259.3" y="-219" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Draft blocked</text>
+</g>
+
+<g id="node4" class="node">
+<title>D</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="682.01,-315.21 581.66,-345.63 380.94,-345.63 280.58,-315.21 380.94,-284.79 581.66,-284.79 682.01,-315.21"/>
+<text text-anchor="middle" x="481.3" y="-311.71" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Basis is ancestor with changes?</text>
+</g>
+
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M578.8,-241C578.8,-241 383.8,-241 383.8,-241 377.8,-241 371.8,-235 371.8,-229 371.8,-229 371.8,-216 371.8,-216 371.8,-210 377.8,-204 383.8,-204 383.8,-204 578.8,-204 578.8,-204 584.8,-204 590.8,-210 590.8,-216 590.8,-216 590.8,-229 590.8,-229 590.8,-235 584.8,-241 578.8,-241"/>
+<text text-anchor="middle" x="481.3" y="-219" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Version proposal and file list</text>
+</g>
+
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M613.3,-173C613.3,-173 349.3,-173 349.3,-173 343.3,-173 337.3,-167 337.3,-161 337.3,-161 337.3,-148 337.3,-148 337.3,-142 343.3,-136 349.3,-136 349.3,-136 613.3,-136 613.3,-136 619.3,-136 625.3,-142 625.3,-148 625.3,-148 625.3,-161 625.3,-161 625.3,-167 619.3,-173 613.3,-173"/>
+<text text-anchor="middle" x="481.3" y="-151" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Documentation fragments and PR text</text>
+</g>
+
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M604.3,-105C604.3,-105 358.3,-105 358.3,-105 352.3,-105 346.3,-99 346.3,-93 346.3,-93 346.3,-80 346.3,-80 346.3,-74 352.3,-68 358.3,-68 358.3,-68 604.3,-68 604.3,-68 610.3,-68 616.3,-74 616.3,-80 616.3,-80 616.3,-93 616.3,-93 616.3,-99 610.3,-105 604.3,-105"/>
+<text text-anchor="middle" x="481.3" y="-83" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Humans checking diff and migration</text>
+</g>
+
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M577.3,-37C577.3,-37 385.3,-37 385.3,-37 379.3,-37 373.3,-31 373.3,-25 373.3,-25 373.3,-12 373.3,-12 373.3,-6 379.3,0 385.3,0 385.3,0 577.3,0 577.3,0 583.3,0 589.3,-6 589.3,-12 589.3,-12 589.3,-25 589.3,-25 589.3,-31 583.3,-37 577.3,-37"/>
+<text text-anchor="middle" x="481.3" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Accept changes and re&#45;test</text>
+</g>
+</g>
+</g></svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="891" height="692" viewBox="0 0 891 692" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">GitHub sync</title><rect x="0" y="0" width="891" height="692" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">12</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">GitHub sync</text><path d="M20 64 H871" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.470000000000027 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 574.46)">
+
+<g id="edge1" class="edge">
+<title>UI&#45;&gt;API</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M168.2,-530.08C168.2,-523.12 168.2,-515 168.2,-507.42"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="170.93,-507.3 168.2,-499.5 165.47,-507.3 170.93,-507.3"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>API&#45;&gt;Check</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M168.2,-462.13C168.2,-455.34 168.2,-447.31 168.2,-439.37"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="170.93,-439.31 168.2,-431.51 165.47,-439.31 170.93,-439.31"/>
+</g>
+
+<g id="edge3" class="edge">
+<title>Check&#45;&gt;Off</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M160.46,-370.7C156.49,-355.64 151.7,-337.47 147.89,-323.02"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="150.51,-322.26 145.89,-315.42 145.24,-323.65 150.51,-322.26"/>
+<text text-anchor="middle" x="169.7" y="-345.44" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge4" class="edge">
+<title>Check&#45;&gt;Cache</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M243.21,-370.84C276.1,-358.03 314.81,-342.96 348.53,-329.83"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="349.81,-332.26 356.09,-326.88 347.83,-327.17 349.81,-332.26"/>
+<text text-anchor="middle" x="331.2" y="-345.44" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge5" class="edge">
+<title>Cache&#45;&gt;View</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M411.16,-266.25C403.33,-253.35 395.08,-237.68 390.2,-222.42 381.22,-194.34 378.69,-160.4 378.11,-137.67"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="380.83,-137.59 377.97,-129.84 375.37,-137.68 380.83,-137.59"/>
+<text text-anchor="middle" x="405.2" y="-200.52" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge6" class="edge">
+<title>Cache&#45;&gt;Read</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M469.18,-266.18C485.42,-253.6 504.06,-239.14 519.16,-227.44"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="520.9,-229.54 525.4,-222.6 517.56,-225.22 520.9,-229.54"/>
+<text text-anchor="middle" x="516.7" y="-241.02" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge7" class="edge">
+<title>Read&#45;&gt;View</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M515.02,-185.22C487.2,-170.37 447.4,-149.14 417.89,-133.39"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="419.17,-130.98 411.01,-129.72 416.6,-135.8 419.17,-130.98"/>
+<text text-anchor="middle" x="513.7" y="-160.02" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Success </text>
+</g>
+
+<g id="edge8" class="edge">
+<title>Read&#45;&gt;Old</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M568.89,-185.22C581.65,-174.29 598.46,-159.91 613.78,-146.8"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="615.64,-148.8 619.79,-141.65 612.09,-144.65 615.64,-148.8"/>
+<text text-anchor="middle" x="625.7" y="-160.02" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Failure </text>
+</g>
+
+<g id="edge9" class="edge">
+<title>Old&#45;&gt;Warn</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M623.03,-80.76C609.95,-68.4 594.96,-54.24 582.69,-42.64"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="584.45,-40.55 576.91,-37.18 580.7,-44.52 584.45,-40.55"/>
+<text text-anchor="middle" x="621.2" y="-55.6" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge10" class="edge">
+<title>Old&#45;&gt;Empty</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M685.69,-80.76C698.91,-68.4 714.05,-54.24 726.45,-42.64"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="728.46,-44.5 732.29,-37.18 724.73,-40.51 728.46,-44.5"/>
+<text text-anchor="middle" x="727.7" y="-55.6" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="node1" class="node">
+<title>UI</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M240.2,-567.26C240.2,-567.26 96.2,-567.26 96.2,-567.26 90.2,-567.26 84.2,-561.26 84.2,-555.26 84.2,-555.26 84.2,-542.26 84.2,-542.26 84.2,-536.26 90.2,-530.26 96.2,-530.26 96.2,-530.26 240.2,-530.26 240.2,-530.26 246.2,-530.26 252.2,-536.26 252.2,-542.26 252.2,-542.26 252.2,-555.26 252.2,-555.26 252.2,-561.26 246.2,-567.26 240.2,-567.26"/>
+<text text-anchor="middle" x="168.2" y="-545.26" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">Selecting the project</text>
+</g>
+
+<g id="node2" class="node">
+<title>API</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M229.7,-499.26C229.7,-499.26 106.7,-499.26 106.7,-499.26 100.7,-499.26 94.7,-493.26 94.7,-487.26 94.7,-487.26 94.7,-474.26 94.7,-474.26 94.7,-468.26 100.7,-462.26 106.7,-462.26 106.7,-462.26 229.7,-462.26 229.7,-462.26 235.7,-462.26 241.7,-468.26 241.7,-474.26 241.7,-474.26 241.7,-487.26 241.7,-487.26 241.7,-493.26 235.7,-499.26 229.7,-499.26"/>
+<text text-anchor="middle" x="168.2" y="-477.26" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">POST /api/github</text>
+</g>
+
+<g id="node3" class="node">
+<title>Check</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="336.6,-401.05 252.4,-431.47 84,-431.47 -0.2,-401.05 84,-370.63 252.4,-370.63 336.6,-401.05"/>
+<text text-anchor="middle" x="168.2" y="-397.55" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Registered and unlocked?</text>
+</g>
+
+<g id="node4" class="node">
+<title>Off</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M184.7,-315.13C184.7,-315.13 97.7,-315.13 97.7,-315.13 91.7,-315.13 85.7,-309.13 85.7,-303.13 85.7,-303.13 85.7,-290.13 85.7,-290.13 85.7,-284.13 91.7,-278.13 97.7,-278.13 97.7,-278.13 184.7,-278.13 184.7,-278.13 190.7,-278.13 196.7,-284.13 196.7,-290.13 196.7,-290.13 196.7,-303.13 196.7,-303.13 196.7,-309.13 190.7,-315.13 184.7,-315.13"/>
+<text text-anchor="middle" x="141.2" y="-293.13" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Deactivated</text>
+</g>
+
+<g id="node5" class="node">
+<title>Cache</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="642.01,-296.63 536.6,-327.05 325.79,-327.05 220.39,-296.63 325.79,-266.21 536.6,-266.21 642.01,-296.63"/>
+<text text-anchor="middle" x="431.2" y="-293.13" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Response under 60 Seconds old?</text>
+</g>
+
+<g id="node6" class="node">
+<title>View</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M447.2,-129.71C447.2,-129.71 309.2,-129.71 309.2,-129.71 303.2,-129.71 297.2,-123.71 297.2,-117.71 297.2,-117.71 297.2,-104.71 297.2,-104.71 297.2,-98.71 303.2,-92.71 309.2,-92.71 309.2,-92.71 447.2,-92.71 447.2,-92.71 453.2,-92.71 459.2,-98.71 459.2,-104.71 459.2,-104.71 459.2,-117.71 459.2,-117.71 459.2,-123.71 453.2,-129.71 447.2,-129.71"/>
+<text text-anchor="middle" x="378.2" y="-107.71" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Data with UTC time</text>
+</g>
+
+<g id="node7" class="node">
+<title>Read</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M651.7,-222.42C651.7,-222.42 444.7,-222.42 444.7,-222.42 438.7,-222.42 432.7,-216.42 432.7,-210.42 432.7,-210.42 432.7,-197.42 432.7,-197.42 432.7,-191.42 438.7,-185.42 444.7,-185.42 444.7,-185.42 651.7,-185.42 651.7,-185.42 657.7,-185.42 663.7,-191.42 663.7,-197.42 663.7,-197.42 663.7,-210.42 663.7,-210.42 663.7,-216.42 657.7,-222.42 651.7,-222.42"/>
+<text text-anchor="middle" x="548.2" y="-200.42" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Fixed GraphQL query over gh</text>
+</g>
+
+<g id="node8" class="node">
+<title>Old</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="825.63,-111.21 739.91,-141.63 568.48,-141.63 482.77,-111.21 568.48,-80.79 739.91,-80.79 825.63,-111.21"/>
+<text text-anchor="middle" x="654.2" y="-107.71" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Previous search available?</text>
+</g>
+
+<g id="node9" class="node">
+<title>Warn</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M652.2,-37C652.2,-37 464.2,-37 464.2,-37 458.2,-37 452.2,-31 452.2,-25 452.2,-25 452.2,-12 452.2,-12 452.2,-6 458.2,0 464.2,0 464.2,0 652.2,0 652.2,0 658.2,0 664.2,-6 664.2,-12 664.2,-12 664.2,-25 664.2,-25 664.2,-31 658.2,-37 652.2,-37"/>
+<text text-anchor="middle" x="558.2" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Marking status as obsolete</text>
+</g>
+
+<g id="node10" class="node">
+<title>Empty</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M802.2,-37C802.2,-37 700.2,-37 700.2,-37 694.2,-37 688.2,-31 688.2,-25 688.2,-25 688.2,-12 688.2,-12 688.2,-6 694.2,0 700.2,0 700.2,0 802.2,0 802.2,0 808.2,0 814.2,-6 814.2,-12 814.2,-12 814.2,-25 814.2,-25 814.2,-31 808.2,-37 802.2,-37"/>
+<text text-anchor="middle" x="751.2" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Check access</text>
+</g>
+</g>
+</g></svg>

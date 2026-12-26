@@ -1,0 +1,43 @@
+# The project itself and neutral samples for checks and tutorials. Personal
+# projects are found after signing in with GitHub and stay in the local
+# profile. The underscore keeps the sample owner from matching a real account.
+softwarefactory:
+  repository: jonasermert/softwarefactory
+  type: warp-factory
+  name: softwarefactory
+  scope: Documentation, tools and factory configuration
+demobooks:
+  repository: sample_apps/demobooks
+  type: flutter-app
+  name: demobooks
+  scope: Preserve the existing application structure. Do not use production data, sign builds or publish releases.
+demobutton:
+  repository: sample_apps/demobutton
+  type: flutter-package
+  name: demo_button
+  test_example: true
+  required: [lib/demo_button.dart, example/pubspec.yaml, example/lib/main.dart]
+  scope: Preserve the public API. Run flutter pub get in the root and in example. Run flutter test in example after the package tests. Do not publish.
+demoexpenses:
+  repository: sample_apps/demoexpenses
+  type: flutter-app
+  name: demoexpenses
+  focused_tests: [test/finance_totals_test.dart, test/widget_test.dart, test/expensee_test.dart]
+  required: [lib/main.dart, test/expensee_test.dart, test/finance_totals_test.dart, test/widget_test.dart]
+  scope: Use ledger fakes in the Android app. Do not sign in to Firebase, use production data or sign builds. Before the full suite run flutter test test/finance_totals_test.dart test/widget_test.dart test/expensee_test.dart.
+demologs:
+  repository: sample_apps/demologs
+  type: flutter-app
+  name: demologs
+  scope: Preserve the existing application structure. Do not use production data, sign builds or publish releases.
+demomeals:
+  repository: sample_apps/demomeals
+  type: flutter-app
+  name: demo_meals
+  scope: Preserve the existing application structure. Do not use production data, sign builds or publish releases.
+demonested:
+  repository: sample_apps/demonested
+  type: flutter-app
+  name: demonested
+  directory: app
+  scope: Preserve the existing application structure. Do not use production data, sign builds or publish releases.

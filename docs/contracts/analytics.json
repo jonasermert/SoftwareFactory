@@ -1,0 +1,430 @@
+{
+  "now": "2026-01-01T12:00:00+00:00",
+  "inputs": [
+    [
+      {
+        "project": "softwarefactory",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "passed",
+        "recordedAt": "2026-01-01T01:00:00+02:00",
+        "steps": [
+          {
+            "status": "passed",
+            "seconds": 1
+          }
+        ],
+        "advice": "private"
+      },
+      {
+        "project": "softwarefactory",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "worker": "qa",
+        "source": "meter",
+        "currency": "EUR",
+        "costMicros": 0,
+        "busySeconds": 0,
+        "capacitySeconds": 10,
+        "notes": "private"
+      }
+    ],
+    [
+      {
+        "project": "softwarefactory",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "failed",
+        "recordedAt": "2026-01-01T13:00:00Z",
+        "steps": [
+          {
+            "status": "passed",
+            "seconds": 2
+          }
+        ],
+        "advice": "private"
+      },
+      {
+        "project": "softwarefactory",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "worker": "qa",
+        "source": "meter",
+        "currency": "USD",
+        "costMicros": 15,
+        "busySeconds": 15,
+        "capacitySeconds": 20,
+        "notes": "private"
+      }
+    ],
+    [
+      {
+        "project": "softwarefactory",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "passed",
+        "recordedAt": "2025-12-19T00:00:00Z",
+        "steps": [
+          {
+            "status": "passed",
+            "seconds": 3
+          }
+        ],
+        "advice": "private"
+      },
+      {
+        "project": "softwarefactory",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "worker": "qa",
+        "source": "meter",
+        "currency": "USD",
+        "costMicros": 30,
+        "busySeconds": 30,
+        "capacitySeconds": 30,
+        "notes": "private"
+      }
+    ],
+    [
+      {
+        "project": "softwarefactory",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "timeout",
+        "recordedAt": "2025-12-18T23:59:59Z",
+        "steps": [
+          {
+            "status": "passed",
+            "seconds": 4
+          }
+        ],
+        "advice": "private"
+      },
+      {
+        "project": "softwarefactory",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "worker": "qa",
+        "source": "meter",
+        "currency": "USD",
+        "costMicros": 45,
+        "busySeconds": 45,
+        "capacitySeconds": 40,
+        "notes": "private"
+      }
+    ],
+    [
+      {
+        "project": "demobutton",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "blocked",
+        "recordedAt": "2026-01-01T11:00:00Z",
+        "steps": [],
+        "advice": "private"
+      },
+      {
+        "project": "demobutton",
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "worker": "qa",
+        "source": "meter",
+        "currency": "USD",
+        "costMicros": 60,
+        "busySeconds": 60,
+        "capacitySeconds": 50,
+        "notes": "private"
+      }
+    ]
+  ],
+  "report": {
+    "unit": "day",
+    "project": null,
+    "asOf": "2026-01-01T12:00:00+00:00",
+    "total": {
+      "runs": 3,
+      "blocked": 1,
+      "cancelled": 0,
+      "failed": 0,
+      "passed": 2,
+      "repaired": 0,
+      "timeout": 0,
+      "timed": 2,
+      "costed": 3,
+      "EUR": 0,
+      "USD": 90,
+      "measured": 2,
+      "averageSeconds": 2.0,
+      "utilization": 75.0
+    },
+    "timeline": {
+      "2025-12-19": {
+        "runs": 1,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 1,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 1,
+        "costed": 1,
+        "EUR": null,
+        "USD": 30,
+        "measured": 1,
+        "averageSeconds": 3.0,
+        "utilization": 100.0
+      },
+      "2025-12-20": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-21": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-22": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-23": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-24": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-25": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-26": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-27": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-28": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-29": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-30": {
+        "runs": 0,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 0,
+        "EUR": null,
+        "USD": null,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "2025-12-31": {
+        "runs": 1,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 1,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 1,
+        "costed": 1,
+        "EUR": 0,
+        "USD": null,
+        "measured": 1,
+        "averageSeconds": 1.0,
+        "utilization": 0.0
+      },
+      "2026-01-01": {
+        "runs": 1,
+        "blocked": 1,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 1,
+        "EUR": null,
+        "USD": 60,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      }
+    },
+    "projects": {
+      "demobutton": {
+        "runs": 1,
+        "blocked": 1,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 0,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 0,
+        "costed": 1,
+        "EUR": null,
+        "USD": 60,
+        "measured": 0,
+        "averageSeconds": null,
+        "utilization": null
+      },
+      "softwarefactory": {
+        "runs": 2,
+        "blocked": 0,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 2,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 2,
+        "costed": 2,
+        "EUR": 0,
+        "USD": 30,
+        "measured": 2,
+        "averageSeconds": 2.0,
+        "utilization": 75.0
+      }
+    },
+    "workers": {
+      "qa": {
+        "runs": 3,
+        "blocked": 1,
+        "cancelled": 0,
+        "failed": 0,
+        "passed": 2,
+        "repaired": 0,
+        "timeout": 0,
+        "timed": 2,
+        "costed": 3,
+        "EUR": 0,
+        "USD": 90,
+        "measured": 2,
+        "averageSeconds": 2.0,
+        "utilization": 75.0
+      }
+    }
+  },
+  "csv": "unit,project,asOf,group,key,runs,blocked,cancelled,failed,passed,repaired,timeout,timed,costed,EURMicros,USDMicros,measured,averageSeconds,utilization\r\nday,,2026-01-01T12:00:00+00:00,total,all,3,1,0,0,2,0,0,2,3,0,90,2,2.0,75.0\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-19,1,0,0,0,1,0,0,1,1,,30,1,3.0,100.0\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-20,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-21,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-22,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-23,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-24,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-25,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-26,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-27,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-28,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-29,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-30,0,0,0,0,0,0,0,0,0,,,0,,\r\nday,,2026-01-01T12:00:00+00:00,timeline,2025-12-31,1,0,0,0,1,0,0,1,1,0,,1,1.0,0.0\r\nday,,2026-01-01T12:00:00+00:00,timeline,2026-01-01,1,1,0,0,0,0,0,0,1,,60,0,,\r\nday,,2026-01-01T12:00:00+00:00,projects,demobutton,1,1,0,0,0,0,0,0,1,,60,0,,\r\nday,,2026-01-01T12:00:00+00:00,projects,softwarefactory,2,0,0,0,2,0,0,2,2,0,30,2,2.0,75.0\r\nday,,2026-01-01T12:00:00+00:00,workers,qa,3,1,0,0,2,0,0,2,3,0,90,2,2.0,75.0\r\n"
+}

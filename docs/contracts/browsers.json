@@ -1,0 +1,44 @@
+{
+  "Public status": [
+    "UTC range, weighted totals, keyboard navigation and mobile selection",
+    "Incident filters retain ongoing outages across the range boundary"
+  ],
+  "Terminal": [
+    "Terminal scopes output and cancels an active command"
+  ],
+  "Dashboard": [
+    "Public status, no private requests, legacy link and offline handling",
+    "Admin navigation and CSV export",
+    "Mobile tasks, checklist, comments and archive",
+    "Viewer has no privileged controls",
+    "Stale edit refreshes the board without overwriting the newer revision",
+    "Release approval binds notes, checksum and exact repository tag",
+    "Admin can create a scoped user and change the display name",
+    "Stale advisory data blocks updates, fresh data allows a guarded preview",
+    "Filtered reports show project coverage delta and exported context"
+  ],
+  "Acceptance": [
+    "Project search scopes the overview and clears the filter",
+    "Import acceptance evidence, reject invalid replacements and recheck after reload",
+    "Setup distinguishes server and browser and only exports diagnostic codes",
+    "Missing Flutter only disables starts, keeps history and rechecks on refresh",
+    "Create, discontinue and check in isolation",
+    "Viewer does not see backups",
+    "Platform reports keep separate commits and leave emulated Pi open"
+  ],
+  "Planning": [
+    "GitHub issue preview, cancellation and reopening the same card",
+    "Viewer can read issues without importing",
+    "Dependencies block moves and archive until predecessors finish, including reopen",
+    "Sprint preview can be cancelled, then carries open work into a later sprint",
+    "Viewer cannot edit milestones or see plans of other projects",
+    "Personal board saves filters, reopens on startup and isolates profiles",
+    "Closed milestone view stays empty across sessions and account changes"
+  ],
+  "Orders": [
+    "Factory order validates changes, downloads JSON and keeps both revisions",
+    "Independent approval and review require a reason and commit evidence",
+    "Operations navigation, budgets and recovery on narrow screens",
+    "Evidence board shows all roadmap groups and no automatic release"
+  ]
+}

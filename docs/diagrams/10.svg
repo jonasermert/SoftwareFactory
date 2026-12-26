@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="716" height="648" viewBox="0 0 716 648" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">Roles and access rights</title><rect x="0" y="0" width="716" height="648" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">10</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">Roles and access rights</text><path d="M20 64 H696" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.444999999999993 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 529.88)">
+
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M94.71,-485.55C94.71,-478.76 94.71,-470.74 94.71,-462.79"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="97.44,-462.73 94.71,-454.93 91.98,-462.73 97.44,-462.73"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M86.98,-394.12C83.01,-379.06 78.22,-360.89 74.41,-346.44"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="77.03,-345.68 72.4,-338.84 71.75,-347.07 77.03,-345.68"/>
+<text text-anchor="middle" x="96.21" y="-368.86" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M149.66,-398.68C179.67,-385.14 217.2,-368.21 249.54,-353.61"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="250.8,-356.04 256.79,-350.35 248.56,-351.07 250.8,-356.04"/>
+<text text-anchor="middle" x="237.71" y="-368.86" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M301.54,-289.71C293.69,-276.82 285.45,-261.15 280.71,-245.84 269.48,-209.54 267.69,-165.24 267.87,-137.88"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="270.6,-137.8 267.98,-129.96 265.14,-137.72 270.6,-137.8"/>
+<text text-anchor="middle" x="293.21" y="-212.23" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge5" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M355.53,-289.7C369.35,-277.7 385.45,-263.73 399.84,-251.24"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="401.79,-253.16 405.89,-245.99 398.21,-249.04 401.79,-253.16"/>
+<text text-anchor="middle" x="403.71" y="-264.44" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge6" class="edge">
+<title>F&#45;&gt;E</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M390.71,-185.28C363.38,-168.91 329.92,-148.87 304.96,-133.92"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="306.25,-131.51 298.15,-129.84 303.44,-136.19 306.25,-131.51"/>
+<text text-anchor="middle" x="377.21" y="-160.02" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge7" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M444.59,-185.28C446.43,-174.14 448.57,-161.3 450.52,-149.52"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="453.26,-149.71 451.84,-141.56 447.87,-148.81 453.26,-149.71"/>
+<text text-anchor="middle" x="464.71" y="-160.02" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge8" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M426.84,-80.76C414.42,-68.51 400.21,-54.49 388.51,-42.96"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="390.12,-40.71 382.64,-37.18 386.28,-44.6 390.12,-40.71"/>
+<text text-anchor="middle" x="430.71" y="-55.6" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Read </text>
+</g>
+
+<g id="edge9" class="edge">
+<title>G&#45;&gt;I</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M486.58,-80.76C499,-68.51 513.22,-54.49 524.92,-42.96"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="527.15,-44.6 530.78,-37.18 523.31,-40.71 527.15,-44.6"/>
+<text text-anchor="middle" x="544.21" y="-55.6" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Edit card </text>
+</g>
+
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M162.71,-522.68C162.71,-522.68 26.71,-522.68 26.71,-522.68 20.71,-522.68 14.71,-516.68 14.71,-510.68 14.71,-510.68 14.71,-497.68 14.71,-497.68 14.71,-491.68 20.71,-485.68 26.71,-485.68 26.71,-485.68 162.71,-485.68 162.71,-485.68 168.71,-485.68 174.71,-491.68 174.71,-497.68 174.71,-497.68 174.71,-510.68 174.71,-510.68 174.71,-516.68 168.71,-522.68 162.71,-522.68"/>
+<text text-anchor="middle" x="94.71" y="-500.68" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">Dashboard request</text>
+</g>
+
+<g id="node2" class="node">
+<title>B</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="189.64,-424.47 142.18,-454.89 47.25,-454.89 -0.21,-424.47 47.25,-394.05 142.18,-394.05 189.64,-424.47"/>
+<text text-anchor="middle" x="94.71" y="-420.97" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Valid sitting?</text>
+</g>
+
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M114.21,-338.55C114.21,-338.55 21.21,-338.55 21.21,-338.55 15.21,-338.55 9.21,-332.55 9.21,-326.55 9.21,-326.55 9.21,-313.55 9.21,-313.55 9.21,-307.55 15.21,-301.55 21.21,-301.55 21.21,-301.55 114.21,-301.55 114.21,-301.55 120.21,-301.55 126.21,-307.55 126.21,-313.55 126.21,-313.55 126.21,-326.55 126.21,-326.55 126.21,-332.55 120.21,-338.55 114.21,-338.55"/>
+<text text-anchor="middle" x="67.71" y="-316.55" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">401 · Sign in</text>
+</g>
+
+<g id="node4" class="node">
+<title>D</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="493.14,-320.05 407.43,-350.47 236,-350.47 150.29,-320.05 236,-289.63 407.43,-289.63 493.14,-320.05"/>
+<text text-anchor="middle" x="321.71" y="-316.55" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">The role allows the action?</text>
+</g>
+
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M340.21,-129.71C340.21,-129.71 197.21,-129.71 197.21,-129.71 191.21,-129.71 185.21,-123.71 185.21,-117.71 185.21,-117.71 185.21,-104.71 185.21,-104.71 185.21,-98.71 191.21,-92.71 197.21,-92.71 197.21,-92.71 340.21,-92.71 340.21,-92.71 346.21,-92.71 352.21,-98.71 352.21,-104.71 352.21,-104.71 352.21,-117.71 352.21,-117.71 352.21,-123.71 346.21,-129.71 340.21,-129.71"/>
+<text text-anchor="middle" x="268.71" y="-107.71" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">403 · Access denied</text>
+</g>
+
+<g id="node6" class="node">
+<title>F</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="561.53,-215.63 500.62,-246.05 378.81,-246.05 317.9,-215.63 378.81,-185.21 500.62,-185.21 561.53,-215.63"/>
+<text text-anchor="middle" x="439.71" y="-212.13" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Project released?</text>
+</g>
+
+<g id="node7" class="node">
+<title>G</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="537.38,-111.21 497.05,-141.63 416.38,-141.63 376.05,-111.21 416.38,-80.79 497.05,-80.79 537.38,-111.21"/>
+<text text-anchor="middle" x="456.71" y="-107.71" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Operation</text>
+</g>
+
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M410.71,-37C410.71,-37 318.71,-37 318.71,-37 312.71,-37 306.71,-31 306.71,-25 306.71,-25 306.71,-12 306.71,-12 306.71,-6 312.71,0 318.71,0 318.71,0 410.71,0 410.71,0 416.71,0 422.71,-6 422.71,-12 422.71,-12 422.71,-25 422.71,-25 422.71,-31 416.71,-37 410.71,-37"/>
+<text text-anchor="middle" x="364.71" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Filtered data</text>
+</g>
+
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M638.71,-37C638.71,-37 458.71,-37 458.71,-37 452.71,-37 446.71,-31 446.71,-25 446.71,-25 446.71,-12 446.71,-12 446.71,-6 452.71,0 458.71,0 458.71,0 638.71,0 638.71,0 644.71,0 650.71,-6 650.71,-12 650.71,-12 650.71,-25 650.71,-25 650.71,-31 644.71,-37 638.71,-37"/>
+<text text-anchor="middle" x="548.71" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Save card and audit entry</text>
+</g>
+</g>
+</g></svg>

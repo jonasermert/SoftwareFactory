@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 864 564" role="img" aria-labelledby="title desc" font-family="Arial, Liberation Sans, sans-serif">
+<title id="title">Software Factory · Tasks · Wireframe</title>
+<desc id="desc">Project and sprint filters above a three-column task board.</desc>
+<rect x="1" y="1" width="862" height="562" rx="12" fill="#fafbfc" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="2" y="2" width="860" height="36" rx="10" fill="#f2f4f6" stroke="none" stroke-width="1.6"/>
+<rect x="352" y="14" width="66" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="438" y="10" width="26" height="17" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="473" y="10" width="35" height="17" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="49" y="52" width="22" height="22" rx="4" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="81" y="70" font-size="17" font-weight="700" fill="#15191f" text-anchor="start">SoftwareFactory</text>
+<rect x="322" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="374" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="426" y="59" width="39" height="9" rx="3" fill="#15191f" stroke="none" stroke-width="1.6"/>
+<rect x="426" y="76" width="39" height="4" rx="3" fill="#f5c451" stroke="none" stroke-width="1.6"/>
+<rect x="478" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="530" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="582" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="634" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="686" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<circle cx="759" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<circle cx="784" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<circle cx="809" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<rect x="2" y="87" width="860" height="2" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<text x="50" y="129" font-size="34" font-weight="700" fill="#15191f" text-anchor="start">Tasks</text>
+<rect x="633" y="103" width="182" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="724" y="125" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Approval center</text>
+<rect x="50" y="150" width="62" height="33" rx="6" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="81" y="172" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">All</text>
+<text x="129" y="173" font-size="18" font-weight="600" fill="#475363" text-anchor="start">Project filter</text>
+<rect x="266" y="162" width="94" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="370" y="162" width="76" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<text x="50" y="214" font-size="19" font-weight="600" fill="#15191f" text-anchor="start">Sprint planning</text>
+<rect x="219" y="201" width="125" height="14" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="362" y="191" width="196" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="460" y="213" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">New milestone</text>
+<rect x="50" y="241" width="222" height="34" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="63" y="264" font-size="16" font-weight="500" fill="#475363" text-anchor="start">Search cards</text>
+<rect x="283" y="241" width="125" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="345.5" y="263" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Priority</text>
+<rect x="427" y="252" width="63" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="501" y="252" width="61" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="572" y="252" width="54" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="645" y="241" width="169" height="33" rx="6" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="729.5" y="263" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">+ New task</text>
+<rect x="50" y="299" width="246" height="240" rx="9" fill="#f2f4f6" stroke="none" stroke-width="1.6"/>
+<text x="62" y="329" font-size="21" font-weight="600" fill="#15191f" text-anchor="start">Open</text>
+<rect x="58" y="344" width="230" height="88" rx="6" fill="#fff3d4" stroke="#15191f" stroke-width="1.6"/>
+<rect x="70" y="357" width="71" height="7" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="70" y="373" width="156" height="12" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="70" y="396" width="105" height="24" rx="4" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="122" y="413" font-size="14" font-weight="600" fill="#15191f" text-anchor="middle">Work order</text>
+<rect x="237" y="403" width="34" height="8" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="58" y="442" width="230" height="88" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="70" y="455" width="71" height="7" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="70" y="471" width="121" height="12" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="70" y="494" width="105" height="24" rx="4" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="122" y="511" font-size="14" font-weight="600" fill="#15191f" text-anchor="middle">Work order</text>
+<rect x="237" y="501" width="34" height="8" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="309" y="299" width="246" height="240" rx="9" fill="#f2f4f6" stroke="none" stroke-width="1.6"/>
+<text x="321" y="329" font-size="21" font-weight="600" fill="#15191f" text-anchor="start">In work</text>
+<rect x="317" y="344" width="230" height="88" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="329" y="357" width="71" height="7" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="329" y="373" width="142" height="12" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="329" y="396" width="105" height="24" rx="4" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="381" y="413" font-size="14" font-weight="600" fill="#15191f" text-anchor="middle">Work order</text>
+<rect x="496" y="403" width="34" height="8" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="317" y="442" width="230" height="88" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="329" y="455" width="71" height="7" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="329" y="471" width="107" height="12" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="329" y="494" width="105" height="24" rx="4" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="381" y="511" font-size="14" font-weight="600" fill="#15191f" text-anchor="middle">Work order</text>
+<rect x="496" y="501" width="34" height="8" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="568" y="299" width="246" height="240" rx="9" fill="#f2f4f6" stroke="none" stroke-width="1.6"/>
+<text x="580" y="329" font-size="21" font-weight="600" fill="#15191f" text-anchor="start">Done</text>
+<rect x="576" y="344" width="230" height="88" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="588" y="357" width="71" height="7" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="588" y="373" width="128" height="12" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="588" y="396" width="105" height="24" rx="4" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="640" y="413" font-size="14" font-weight="600" fill="#15191f" text-anchor="middle">Work order</text>
+<rect x="755" y="403" width="34" height="8" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="576" y="442" width="230" height="88" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="588" y="455" width="71" height="7" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="588" y="471" width="93" height="12" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="588" y="494" width="105" height="24" rx="4" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="640" y="511" font-size="14" font-weight="600" fill="#15191f" text-anchor="middle">Work order</text>
+<rect x="755" y="501" width="34" height="8" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+</svg>

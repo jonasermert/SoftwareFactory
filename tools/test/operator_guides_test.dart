@@ -1,0 +1,89 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:factory_server/factory_server.dart';
+import 'package:test/test.dart';
+
+import '../windows_acceptance.dart' show parseObserver;
+
+String guide(String name) => File('docs/$name.md').readAsStringSync();
+
+void main() {
+  test('the Windows guide observes the Dart installation on hardware', () {
+    const prefix = 'dart run tools/windows_acceptance.dart ';
+    final command = const LineSplitter()
+        .convert(guide('platform-acceptance'))
+        .singleWhere((line) => line.startsWith(prefix));
+    final flags = command.substring(prefix.length).split(' ');
+    expect(parseObserver(flags), (trial: true, mode: 'hardware'));
+  });
+
+  test(
+    'the guide generates the exact test path it tells users to run',
+    () async {
+      final doc = guide('feature-kit');
+      final term = RegExp(r'feature-kit ../notes "([^"]+)" --apply')
+          .firstMatch(doc)!
+          .group(1)!;
+      final path = RegExp(r'flutter test (test/\S+\.dart)')
+          .firstMatch(doc)!
+          .group(1)!;
+      final dir = await Directory.systemTemp.createTemp('feature-guide-');
+      addTearDown(() => dir.delete(recursive: true));
+      final manifest = File('${dir.path}/pubspec.yaml');
+      const original = 'name: notes\n';
+      await manifest.writeAsString(original);
+      final preview = await generateFeature(
+        dir,
+        term,
+        apply: false,
+        profile: 'feature',
+      );
+      expect(preview['pending'], contains(path));
+      expect(preview['written'], isEmpty);
+      final result = await generateFeature(
+        dir,
+        term,
+        apply: true,
+        profile: 'feature',
+      );
+      expect(result['written'], contains(path));
+      expect(File('${dir.path}/$path').existsSync(), isTrue);
+      expect(await manifest.readAsString(), original);
+      final repeat = await generateFeature(
+        dir,
+        term,
+        apply: false,
+        profile: 'feature',
+      );
+      for (final key in ['pending', 'written', 'conflicts']) {
+        expect(repeat[key], isEmpty, reason: key);
+      }
+    },
+  );
+
+  test('sample evidence keeps a missing platform open and cannot approve', () {
+    final source = guide('release-review')
+        .split('```json\n')[1]
+        .split('\n```')
+        .first;
+    final data = jsonDecode(source) as Map<String, dynamic>;
+    final result = auditCandidate(
+      data,
+      data['commit'],
+      DateTime.utc(2026, 12, 24),
+    );
+    final platforms = result['platforms'] as List;
+    expect(
+      platforms.singleWhere((row) => row['platform'] == 'windows')['blockers'],
+      contains('platform-missing'),
+    );
+    expect(
+      platforms.singleWhere((row) => row['platform'] == 'web')['blockers'],
+      containsAll(['test', 'rollback', 'risk-1-unresolved']),
+    );
+    expect(result['decision'], 'rework');
+    expect(result['evidenceComplete'], isFalse);
+    expect(result['release'], isNull);
+  });
+}

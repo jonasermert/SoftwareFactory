@@ -1,0 +1,26 @@
+name: software_factory
+publish_to: none
+environment:
+  sdk: ^3.13.0
+workspace:
+  - extensions/factory_reports
+  - apps/factory_dashboard
+  - apps/factory_windows
+  - packages/factory_browser
+  - packages/factory_core
+  - packages/factory_server
+  - packages/factory_quality
+  - packages/factory_cli
+dev_dependencies:
+  archive: ^4.8.0
+  factory_core: any
+  factory_browser: any
+  factory_server: any
+  args: ^2.7.0
+  web: ^1.1.2
+  path: ^1.9.1
+  crypto: ^3.0.6
+  ffi: ^2.1.4
+  win32: ^6.4.0
+  test: ^1.26.0
+  yaml: ^3.1.3

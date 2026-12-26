@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="578" viewBox="0 0 732 578" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">Target architecture</title><rect x="0" y="0" width="732" height="578" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">20</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">Target architecture</text><path d="M20 64 H712" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.30000000000001 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 460.07)">
+
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M481.26,-418.46C454.63,-409.59 420.49,-398.2 391.48,-388.53"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="392.1,-385.86 383.83,-385.99 390.37,-391.04 392.1,-385.86"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M526,-415.61C526,-409.02 526,-401.4 526,-394.23"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="528.73,-393.92 526,-386.12 523.27,-393.92 528.73,-393.92"/>
+</g>
+
+<g id="edge16" class="edge">
+<title>A&#45;&gt;J</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M564.51,-415.7C578.24,-408.01 593.02,-397.96 604,-385.88 632.08,-354.99 645,-343.12 645,-301.38 645,-301.38 645,-301.38 645,-232.38 645,-192.22 635.86,-180.89 613,-147.88 606.77,-138.88 598.47,-130.47 590.26,-123.31"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="591.76,-121 584.03,-118.08 588.25,-125.19 591.76,-121"/>
+</g>
+
+<g id="edge6" class="edge">
+<title>B&#45;&gt;G</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M329.63,-348.61C329.13,-342.02 328.54,-334.4 327.99,-327.23"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="330.68,-326.68 327.36,-319.12 325.24,-327.1 330.68,-326.68"/>
+</g>
+
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M526,-348.61C526,-342.02 526,-334.4 526,-327.23"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="528.73,-326.92 526,-319.12 523.27,-326.92 528.73,-326.92"/>
+</g>
+
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" stroke-dasharray="5,2" d="M527.91,-281.61C528.62,-275.02 529.44,-267.4 530.22,-260.23"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="532.97,-260.16 531.09,-252.12 527.54,-259.58 532.97,-260.16"/>
+</g>
+
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M527.53,-214.61C525.46,-207.88 523.06,-200.07 520.81,-192.77"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="523.36,-191.77 518.46,-185.12 518.14,-193.37 523.36,-191.77"/>
+</g>
+
+<g id="edge7" class="edge">
+<title>G&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M352.43,-281.81C365.61,-272.96 381.74,-261.98 396,-251.88 418.55,-235.89 423.61,-231.09 446,-214.88 457.49,-206.55 470.16,-197.53 481.37,-189.6"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="482.98,-191.8 487.78,-185.07 479.83,-187.34 482.98,-191.8"/>
+</g>
+
+<g id="edge8" class="edge">
+<title>G&#45;&gt;N</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M324.63,-281.61C324.13,-275.02 323.54,-267.4 322.99,-260.23"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="325.68,-259.68 322.36,-252.12 320.24,-260.1 325.68,-259.68"/>
+</g>
+
+<g id="edge10" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" stroke-dasharray="5,2" d="M278.62,-281.77C265.75,-274.56 253.35,-264.79 246,-251.88 237.86,-237.58 238.07,-229.28 246,-214.88 251.79,-204.35 261.01,-195.83 271.02,-189.08"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="272.54,-191.35 277.7,-184.89 269.64,-186.72 272.54,-191.35"/>
+</g>
+
+<g id="edge9" class="edge">
+<title>N&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M321,-214.61C321,-208.02 321,-200.4 321,-193.23"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="323.73,-192.92 321,-185.12 318.27,-192.92 323.73,-192.92"/>
+</g>
+
+<g id="edge11" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M312.88,-147.61C312.04,-141.02 311.8,-133.4 312.17,-126.23"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="314.92,-126.12 312.88,-118.12 309.48,-125.65 314.92,-126.12"/>
+</g>
+
+<g id="edge13" class="edge">
+<title>H&#45;&gt;L</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M264.45,-147.87C236.9,-139.34 203.66,-129.06 175.17,-120.24"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="175.91,-117.61 167.65,-117.91 174.3,-122.82 175.91,-117.61"/>
+</g>
+
+<g id="edge15" class="edge">
+<title>H&#45;&gt;J</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M385.09,-147.87C420.68,-138.15 464.65,-126.14 499.47,-116.63"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="500.41,-119.21 507.21,-114.52 498.97,-113.94 500.41,-119.21"/>
+</g>
+
+<g id="edge12" class="edge">
+<title>I&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M329.12,-118.12C329.96,-124.7 330.2,-132.32 329.83,-139.49"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="327.08,-139.61 329.12,-147.61 332.52,-140.08 327.08,-139.61"/>
+</g>
+
+<g id="edge14" class="edge">
+<title>L&#45;&gt;M</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M111,-80.59C111,-71.97 111,-61.45 111,-51.99"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="113.73,-51.82 111,-44.02 108.27,-51.82 113.73,-51.82"/>
+</g>
+
+<g id="edge17" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M559,-80.59C559,-74.05 559,-66.43 559,-59"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="561.73,-58.87 559,-51.07 556.27,-58.87 561.73,-58.87"/>
+</g>
+
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M558.5,-452.88C558.5,-452.88 493.5,-452.88 493.5,-452.88 487.5,-452.88 481.5,-446.88 481.5,-440.88 481.5,-440.88 481.5,-427.88 481.5,-427.88 481.5,-421.88 487.5,-415.88 493.5,-415.88 493.5,-415.88 558.5,-415.88 558.5,-415.88 564.5,-415.88 570.5,-421.88 570.5,-427.88 570.5,-427.88 570.5,-440.88 570.5,-440.88 570.5,-446.88 564.5,-452.88 558.5,-452.88"/>
+<text text-anchor="middle" x="526" y="-430.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">Dart CLI</text>
+</g>
+
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M414.5,-385.88C414.5,-385.88 247.5,-385.88 247.5,-385.88 241.5,-385.88 235.5,-379.88 235.5,-373.88 235.5,-373.88 235.5,-360.88 235.5,-360.88 235.5,-354.88 241.5,-348.88 247.5,-348.88 247.5,-348.88 414.5,-348.88 414.5,-348.88 420.5,-348.88 426.5,-354.88 426.5,-360.88 426.5,-360.88 426.5,-373.88 426.5,-373.88 426.5,-379.88 420.5,-385.88 414.5,-385.88"/>
+<text text-anchor="middle" x="331" y="-363.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Check local repositories</text>
+</g>
+
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M580,-385.88C580,-385.88 472,-385.88 472,-385.88 466,-385.88 460,-379.88 460,-373.88 460,-373.88 460,-360.88 460,-360.88 460,-354.88 466,-348.88 472,-348.88 472,-348.88 580,-348.88 580,-348.88 586,-348.88 592,-354.88 592,-360.88 592,-360.88 592,-373.88 592,-373.88 592,-379.88 586,-385.88 580,-385.88"/>
+<text text-anchor="middle" x="526" y="-363.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Campaign plan</text>
+</g>
+
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M595.5,-318.88C595.5,-318.88 456.5,-318.88 456.5,-318.88 450.5,-318.88 444.5,-312.88 444.5,-306.88 444.5,-306.88 444.5,-293.88 444.5,-293.88 444.5,-287.88 450.5,-281.88 456.5,-281.88 456.5,-281.88 595.5,-281.88 595.5,-281.88 601.5,-281.88 607.5,-287.88 607.5,-293.88 607.5,-293.88 607.5,-306.88 607.5,-306.88 607.5,-312.88 601.5,-318.88 595.5,-318.88"/>
+<text text-anchor="middle" x="526" y="-296.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Separate worktrees</text>
+</g>
+
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M596,-251.88C596,-251.88 470,-251.88 470,-251.88 464,-251.88 458,-245.88 458,-239.88 458,-239.88 458,-226.88 458,-226.88 458,-220.88 464,-214.88 470,-214.88 470,-214.88 596,-214.88 596,-214.88 602,-214.88 608,-220.88 608,-226.88 608,-226.88 608,-239.88 608,-239.88 608,-245.88 602,-251.88 596,-251.88"/>
+<text text-anchor="middle" x="533" y="-229.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">GitHub Draft&#45;PRs</text>
+</g>
+
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M589,-184.88C589,-184.88 437,-184.88 437,-184.88 431,-184.88 425,-178.88 425,-172.88 425,-172.88 425,-159.88 425,-159.88 425,-153.88 431,-147.88 437,-147.88 437,-147.88 589,-147.88 589,-147.88 595,-147.88 601,-153.88 601,-159.88 601,-159.88 601,-172.88 601,-172.88 601,-178.88 595,-184.88 589,-184.88"/>
+<text text-anchor="middle" x="513" y="-162.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Reading status check</text>
+</g>
+
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M376,-318.88C376,-318.88 276,-318.88 276,-318.88 270,-318.88 264,-312.88 264,-306.88 264,-306.88 264,-293.88 264,-293.88 264,-287.88 270,-281.88 276,-281.88 276,-281.88 376,-281.88 376,-281.88 382,-281.88 388,-287.88 388,-293.88 388,-293.88 388,-306.88 388,-306.88 388,-312.88 382,-318.88 376,-318.88"/>
+<text text-anchor="middle" x="326" y="-296.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">JSON reports</text>
+</g>
+
+<g id="node8" class="node">
+<title>N</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M372,-251.88C372,-251.88 270,-251.88 270,-251.88 264,-251.88 258,-245.88 258,-239.88 258,-239.88 258,-226.88 258,-226.88 258,-220.88 264,-214.88 270,-214.88 270,-214.88 372,-214.88 372,-214.88 378,-214.88 384,-220.88 384,-226.88 384,-226.88 384,-239.88 384,-239.88 384,-245.88 378,-251.88 372,-251.88"/>
+<text text-anchor="middle" x="321" y="-229.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Local analysis</text>
+</g>
+
+<g id="node9" class="node">
+<title>H</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M382,-184.88C382,-184.88 260,-184.88 260,-184.88 254,-184.88 248,-178.88 248,-172.88 248,-172.88 248,-159.88 248,-159.88 248,-153.88 254,-147.88 260,-147.88 260,-147.88 382,-147.88 382,-147.88 388,-147.88 394,-153.88 394,-159.88 394,-159.88 394,-172.88 394,-172.88 394,-178.88 388,-184.88 382,-184.88"/>
+<text text-anchor="middle" x="321" y="-162.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">API on Mac or Pi</text>
+</g>
+
+<g id="node10" class="node">
+<title>I</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M384,-117.88C384,-117.88 258,-117.88 258,-117.88 252,-117.88 246,-111.88 246,-105.88 246,-105.88 246,-92.88 246,-92.88 246,-86.88 252,-80.88 258,-80.88 258,-80.88 384,-80.88 384,-80.88 390,-80.88 396,-86.88 396,-92.88 396,-92.88 396,-105.88 396,-105.88 396,-111.88 390,-117.88 384,-117.88"/>
+<text text-anchor="middle" x="321" y="-95.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">React&#45;Dashboard</text>
+</g>
+
+<g id="node11" class="node">
+<title>L</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M210,-117.88C210,-117.88 12,-117.88 12,-117.88 6,-117.88 0,-111.88 0,-105.88 0,-105.88 0,-92.88 0,-92.88 0,-86.88 6,-80.88 12,-80.88 12,-80.88 210,-80.88 210,-80.88 216,-80.88 222,-86.88 222,-92.88 222,-92.88 222,-105.88 222,-105.88 222,-111.88 216,-117.88 210,-117.88"/>
+<text text-anchor="middle" x="111" y="-95.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Read GitHub data by project</text>
+</g>
+
+<g id="node12" class="node">
+<title>M</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M152.5,-43.94C152.5,-43.94 69.5,-43.94 69.5,-43.94 63.5,-43.94 57.5,-37.94 57.5,-31.94 57.5,-31.94 57.5,-18.94 57.5,-18.94 57.5,-12.94 63.5,-6.94 69.5,-6.94 69.5,-6.94 152.5,-6.94 152.5,-6.94 158.5,-6.94 164.5,-12.94 164.5,-18.94 164.5,-18.94 164.5,-31.94 164.5,-31.94 164.5,-37.94 158.5,-43.94 152.5,-43.94"/>
+<text text-anchor="middle" x="111" y="-21.94" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">GitHub CLI</text>
+</g>
+
+<g id="node13" class="node">
+<title>J</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M598.5,-117.88C598.5,-117.88 519.5,-117.88 519.5,-117.88 513.5,-117.88 507.5,-111.88 507.5,-105.88 507.5,-105.88 507.5,-92.88 507.5,-92.88 507.5,-86.88 513.5,-80.88 519.5,-80.88 519.5,-80.88 598.5,-80.88 598.5,-80.88 604.5,-80.88 610.5,-86.88 610.5,-92.88 610.5,-92.88 610.5,-105.88 610.5,-105.88 610.5,-111.88 604.5,-117.88 598.5,-117.88"/>
+<text text-anchor="middle" x="559" y="-95.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">TaskBoard</text>
+</g>
+
+<g id="node14" class="node">
+<title>K</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M667,-46.2C667,-48.74 618.59,-50.81 559,-50.81 499.41,-50.81 451,-48.74 451,-46.2 451,-46.2 451,-4.68 451,-4.68 451,-2.13 499.41,-0.06 559,-0.06 618.59,-0.06 667,-2.13 667,-4.68 667,-4.68 667,-46.2 667,-46.2"/>
+<path fill="none" stroke="#ff862e" stroke-width="1.35" d="M667,-46.2C667,-43.65 618.59,-41.59 559,-41.59 499.41,-41.59 451,-43.65 451,-46.2"/>
+<text text-anchor="middle" x="559" y="-21.94" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Cards and events in SQLite</text>
+</g>
+</g>
+</g></svg>

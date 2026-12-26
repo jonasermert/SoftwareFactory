@@ -1,0 +1,23 @@
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+    init: true
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - board:/data
+      - ./.factory/runs:/reports:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health',timeout=3)"]
+      interval: 10s
+      start_period: 5s
+      timeout: 5s
+      retries: 3
+volumes:
+  board:

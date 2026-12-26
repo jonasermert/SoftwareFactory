@@ -1,0 +1,9 @@
+description: Linux runner with Git and Python for factory tooling and tests.
+instanceShape:
+  vcpus: 4
+  memoryGb: 8
+platform:
+  os: linux
+  arch: x86_64
+  linux:
+    dockerImage: python:3.12-bookworm

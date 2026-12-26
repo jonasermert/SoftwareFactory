@@ -1,0 +1,46 @@
+name: Dart browser regression
+on:
+  pull_request:
+    paths:
+      - 'packages/factory_browser/**'
+      - 'docs/tools/layers.html'
+      - 'tools/*layers*'
+      - 'packages/factory_core/lib/layers.dart'
+      - '.github/workflows/dart-browser.yml'
+      - 'pubspec.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  # Disposable test profiles run without a GitHub account.
+  FACTORY_LOCAL_SIGN_IN: '1'
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Check browser contracts and fixtures without engine overrides
+        working-directory: packages/factory_browser
+        run: dart test -r expanded
+      - name: Verify the offline layer editor in Chromium
+        env:
+          FACTORY_PROBE_CHROMIUM: /usr/bin/google-chrome
+        run: dart run packages/factory_browser/bin/check_layer_editor.dart
+      - name: Install browser engines
+        working-directory: packages/factory_browser
+        run: dart run playwright install --with-deps firefox webkit
+      - name: Check visual changes, focus, origin restrictions and altered references
+        working-directory: packages/factory_browser
+        env:
+          FACTORY_PROBE_CHROMIUM: /usr/bin/google-chrome
+          FACTORY_PROBE_FIREFOX: bundled
+          FACTORY_PROBE_WEBKIT: bundled
+        run: dart test -r expanded test/probe_test.dart test/journey_test.dart

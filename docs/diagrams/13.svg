@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="552" viewBox="0 0 560 552" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">Task Board and CLI</title><rect x="0" y="0" width="560" height="552" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">13</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">Task Board and CLI</text><path d="M20 64 H540" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.30000000000001 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 434.5)">
+
+<g id="edge1" class="edge">
+<title>UI&#45;&gt;API</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M172,-390.11C172,-383.15 172,-375.03 172,-367.46"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="174.73,-367.33 172,-359.53 169.27,-367.33 174.73,-367.33"/>
+</g>
+
+<g id="edge3" class="edge">
+<title>API&#45;&gt;Board</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M192.63,-322.11C201.86,-314.2 212.84,-304.79 222.65,-296.38"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="224.43,-298.45 228.58,-291.3 220.88,-294.31 224.43,-298.45"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>CLI&#45;&gt;Board</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M305.37,-322.11C296.14,-314.2 285.16,-304.79 275.35,-296.38"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="277.12,-294.31 269.42,-291.3 273.57,-298.45 277.12,-294.31"/>
+</g>
+
+<g id="edge4" class="edge">
+<title>Board&#45;&gt;Check</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M249,-254.16C249,-247.38 249,-239.35 249,-231.4"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="251.73,-231.34 249,-223.54 246.27,-231.34 251.73,-231.34"/>
+</g>
+
+<g id="edge5" class="edge">
+<title>Check&#45;&gt;Tx</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M209.71,-162.63C192.93,-150.05 173.65,-135.6 158.03,-123.89"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="159.46,-121.55 151.58,-119.05 156.19,-125.92 159.46,-121.55"/>
+<text text-anchor="middle" x="204" y="-137.47" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> Yes </text>
+</g>
+
+<g id="edge7" class="edge">
+<title>Check&#45;&gt;Conflict</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M288.93,-162.63C306,-150.05 325.6,-135.6 341.47,-123.89"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="343.37,-125.88 348.03,-119.05 340.13,-121.49 343.37,-125.88"/>
+<text text-anchor="middle" x="337.5" y="-137.47" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="13.00" fill="#873700"> No </text>
+</g>
+
+<g id="edge6" class="edge">
+<title>Tx&#45;&gt;DB</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M128,-81.72C128,-74.91 128,-66.89 128,-59.11"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="130.73,-58.62 128,-50.82 125.27,-58.62 130.73,-58.62"/>
+</g>
+
+<g id="edge8" class="edge">
+<title>Conflict&#45;&gt;Read</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M372,-81.72C372,-72.83 372,-61.88 372,-52.08"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="374.73,-51.98 372,-44.18 369.27,-51.98 374.73,-51.98"/>
+</g>
+
+<g id="node1" class="node">
+<title>UI</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M220,-427.3C220,-427.3 124,-427.3 124,-427.3 118,-427.3 112,-421.3 112,-415.3 112,-415.3 112,-402.3 112,-402.3 112,-396.3 118,-390.3 124,-390.3 124,-390.3 220,-390.3 220,-390.3 226,-390.3 232,-396.3 232,-402.3 232,-402.3 232,-415.3 232,-415.3 232,-421.3 226,-427.3 220,-427.3"/>
+<text text-anchor="middle" x="172" y="-405.3" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">Flutter&#45;Editor</text>
+</g>
+
+<g id="node2" class="node">
+<title>API</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M230.5,-359.3C230.5,-359.3 113.5,-359.3 113.5,-359.3 107.5,-359.3 101.5,-353.3 101.5,-347.3 101.5,-347.3 101.5,-334.3 101.5,-334.3 101.5,-328.3 107.5,-322.3 113.5,-322.3 113.5,-322.3 230.5,-322.3 230.5,-322.3 236.5,-322.3 242.5,-328.3 242.5,-334.3 242.5,-334.3 242.5,-347.3 242.5,-347.3 242.5,-353.3 236.5,-359.3 230.5,-359.3"/>
+<text text-anchor="middle" x="172" y="-337.3" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">POST /api/tasks</text>
+</g>
+
+<g id="node3" class="node">
+<title>CLI</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M373,-359.3C373,-359.3 279,-359.3 279,-359.3 273,-359.3 267,-353.3 267,-347.3 267,-347.3 267,-334.3 267,-334.3 267,-328.3 273,-322.3 279,-322.3 279,-322.3 373,-322.3 373,-322.3 379,-322.3 385,-328.3 385,-334.3 385,-334.3 385,-347.3 385,-347.3 385,-353.3 379,-359.3 373,-359.3"/>
+<text text-anchor="middle" x="326" y="-337.3" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">factory tasks</text>
+</g>
+
+<g id="node4" class="node">
+<title>Board</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M288.5,-291.3C288.5,-291.3 209.5,-291.3 209.5,-291.3 203.5,-291.3 197.5,-285.3 197.5,-279.3 197.5,-279.3 197.5,-266.3 197.5,-266.3 197.5,-260.3 203.5,-254.3 209.5,-254.3 209.5,-254.3 288.5,-254.3 288.5,-254.3 294.5,-254.3 300.5,-260.3 300.5,-266.3 300.5,-266.3 300.5,-279.3 300.5,-279.3 300.5,-285.3 294.5,-291.3 288.5,-291.3"/>
+<text text-anchor="middle" x="249" y="-269.3" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">TaskBoard</text>
+</g>
+
+<g id="node5" class="node">
+<title>Check</title>
+<polygon fill="#362217" stroke="#ff862e" stroke-width="1.35" points="370.82,-193.09 309.91,-223.51 188.09,-223.51 127.18,-193.09 188.09,-162.66 309.91,-162.66 370.82,-193.09"/>
+<text text-anchor="middle" x="249" y="-189.59" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Revision current?</text>
+</g>
+
+<g id="node6" class="node">
+<title>Tx</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M244,-118.88C244,-118.88 12,-118.88 12,-118.88 6,-118.88 0,-112.88 0,-106.88 0,-106.88 0,-93.88 0,-93.88 0,-87.88 6,-81.88 12,-81.88 12,-81.88 244,-81.88 244,-81.88 250,-81.88 256,-87.88 256,-93.88 256,-93.88 256,-106.88 256,-106.88 256,-112.88 250,-118.88 244,-118.88"/>
+<text text-anchor="middle" x="128" y="-96.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Save the card and event together</text>
+</g>
+
+<g id="node7" class="node">
+<title>DB</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M167,-46.2C167,-48.74 149.52,-50.81 128,-50.81 106.48,-50.81 89,-48.74 89,-46.2 89,-46.2 89,-4.68 89,-4.68 89,-2.13 106.48,-0.06 128,-0.06 149.52,-0.06 167,-2.13 167,-4.68 167,-4.68 167,-46.2 167,-46.2"/>
+<path fill="none" stroke="#ff862e" stroke-width="1.35" d="M167,-46.2C167,-43.65 149.52,-41.59 128,-41.59 106.48,-41.59 89,-43.65 89,-46.2"/>
+<text text-anchor="middle" x="128" y="-21.94" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">SQLite</text>
+</g>
+
+<g id="node8" class="node">
+<title>Conflict</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M451.5,-118.88C451.5,-118.88 292.5,-118.88 292.5,-118.88 286.5,-118.88 280.5,-112.88 280.5,-106.88 280.5,-106.88 280.5,-93.88 280.5,-93.88 280.5,-87.88 286.5,-81.88 292.5,-81.88 292.5,-81.88 451.5,-81.88 451.5,-81.88 457.5,-81.88 463.5,-87.88 463.5,-93.88 463.5,-93.88 463.5,-106.88 463.5,-106.88 463.5,-112.88 457.5,-118.88 451.5,-118.88"/>
+<text text-anchor="middle" x="372" y="-96.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">HTTP 409 or CLI error</text>
+</g>
+
+<g id="node9" class="node">
+<title>Read</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M483,-43.94C483,-43.94 261,-43.94 261,-43.94 255,-43.94 249,-37.94 249,-31.94 249,-31.94 249,-18.94 249,-18.94 249,-12.94 255,-6.94 261,-6.94 261,-6.94 483,-6.94 483,-6.94 489,-6.94 495,-12.94 495,-18.94 495,-18.94 495,-31.94 495,-31.94 495,-37.94 489,-43.94 483,-43.94"/>
+<text text-anchor="middle" x="372" y="-21.94" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Read again and review changes</text>
+</g>
+</g>
+</g></svg>

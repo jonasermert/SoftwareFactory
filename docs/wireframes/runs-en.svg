@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 864 564" role="img" aria-labelledby="title desc" font-family="Arial, Liberation Sans, sans-serif">
+<title id="title">Software Factory · Runs · Wireframe</title>
+<desc id="desc">Search, status filter and failed runs with a coverage bar.</desc>
+<rect x="1" y="1" width="862" height="562" rx="12" fill="#fafbfc" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="2" y="2" width="860" height="36" rx="10" fill="#f2f4f6" stroke="none" stroke-width="1.6"/>
+<rect x="352" y="14" width="66" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="438" y="10" width="26" height="17" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="473" y="10" width="35" height="17" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="49" y="52" width="22" height="22" rx="4" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="81" y="70" font-size="17" font-weight="700" fill="#15191f" text-anchor="start">SoftwareFactory</text>
+<rect x="322" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="374" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="426" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="478" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="530" y="59" width="39" height="9" rx="3" fill="#15191f" stroke="none" stroke-width="1.6"/>
+<rect x="530" y="76" width="39" height="4" rx="3" fill="#f5c451" stroke="none" stroke-width="1.6"/>
+<rect x="582" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="634" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="686" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<circle cx="759" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<circle cx="784" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<circle cx="809" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<rect x="2" y="87" width="860" height="2" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<text x="50" y="129" font-size="34" font-weight="700" fill="#15191f" text-anchor="start">Runs</text>
+<rect x="50" y="150" width="62" height="33" rx="6" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="81" y="172" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">All</text>
+<text x="129" y="173" font-size="18" font-weight="600" fill="#475363" text-anchor="start">Project filter</text>
+<rect x="266" y="162" width="94" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="370" y="162" width="76" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="50" y="205" width="764" height="47" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<circle cx="75" cy="226" r="8" fill="none" stroke="#475363" stroke-width="2"/>
+<path d="M81 232L88 239" fill="none" stroke="#475363" stroke-width="2"/>
+<text x="101" y="235" font-size="19" font-weight="500" fill="#475363" text-anchor="start">Project or commit</text>
+<rect x="50" y="269" width="164" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="132" y="291" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">All results</text>
+<rect x="226" y="269" width="132" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="292" y="291" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Passed</text>
+<rect x="370" y="269" width="104" height="33" rx="6" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="422" y="291" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Error</text>
+<text x="50" y="335" font-size="17" font-weight="600" fill="#475363" text-anchor="start">2 of 18 runs</text>
+<rect x="50" y="350" width="764" height="130" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="69" y="380" font-size="21" font-weight="600" fill="#15191f" text-anchor="start">demobutton</text>
+<rect x="257" y="368" width="108" height="11" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<text x="69" y="409" font-size="17" font-weight="500" fill="#475363" text-anchor="start">Coverage · 73%</text>
+<rect x="69" y="421" width="717" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="69" y="421" width="523" height="10" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<path d="M643 415V437" fill="none" stroke="#475363" stroke-width="2"/>
+<text x="69" y="463" font-size="16" font-weight="600" fill="#15191f" text-anchor="start">Test steps</text>
+<path d="M774 451l7 7 7 -7" fill="none" stroke="#475363" stroke-width="2"/>
+<rect x="50" y="494" width="764" height="47" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="69" y="524" font-size="19" font-weight="600" fill="#15191f" text-anchor="start">softwarefactory</text>
+<rect x="257" y="512" width="108" height="11" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<path d="M774 513l7 7 7 -7" fill="none" stroke="#475363" stroke-width="2"/>
+</svg>

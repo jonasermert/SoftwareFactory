@@ -1,0 +1,200 @@
+{
+  "files": {
+    "pubspec.yaml": "name: demo\ndependencies:\n  a: ^1.0.0\n  local:\n    path: ../private_dir",
+    "pubspec.lock": "packages:\n  http:\n    version: '1.0.0'",
+    "lib/a.dart": "import 'b.dart';\nclass A {}",
+    "lib/b.dart": "import 'a.dart';",
+    "test/a_test.dart": "import 'package:demo/a.dart';",
+    "test/b_test.dart": "void main() {}",
+    "lib/app_en.arb": "{\"save\":\"Save\"}",
+    "lib/app_de.arb": "{}",
+    "android/app/src/main/AndroidManifest.xml": "<manifest/>",
+    "lib/routes.dart": "GoRoute(path: '/org/:id')\nGoRoute(path: '/org/create')\nIconButton()\nconst Color(0xff998877);\nconst MethodChannel('example');",
+    "openapi.json": "{\"paths\": {\"/a\": {\"get\": {}, \"parameters\": []}}, \"items\": [{\"type\": \"boolean\"}, {\"$ref\": \"#/items/0\"}, {\"$ref\": \"#/items/1\"}, {\"$ref\": \"#/items/3\"}, {\"$ref\": \"#/items/4/x\"}, {\"$ref\": \"https://example.invalid\"}]}"
+  },
+  "change": "import 'a.dart';\nfinal t=Text('secret');",
+  "result": {
+    "locked": [
+      {
+        "name": "http",
+        "version": "1.0.0",
+        "ecosystem": "dart"
+      }
+    ],
+    "package": "app/pubspec.yaml",
+    "name": "demo",
+    "skipped": [],
+    "files": 10,
+    "bytes": 511,
+    "changed": [
+      "lib/b.dart"
+    ],
+    "imports": [
+      {
+        "source": "lib/a.dart",
+        "target": "lib/b.dart",
+        "references": [
+          {
+            "kind": "import",
+            "line": 1
+          }
+        ],
+        "resolved": true
+      },
+      {
+        "source": "lib/b.dart",
+        "target": "lib/a.dart",
+        "references": [
+          {
+            "kind": "import",
+            "line": 1
+          }
+        ],
+        "resolved": true
+      },
+      {
+        "source": "test/a_test.dart",
+        "target": "lib/a.dart",
+        "references": [
+          {
+            "kind": "import",
+            "line": 1
+          }
+        ],
+        "resolved": true
+      }
+    ],
+    "unresolved": [],
+    "cycles": [
+      [
+        [
+          "lib/a.dart",
+          "lib/b.dart",
+          1
+        ],
+        [
+          "lib/b.dart",
+          "lib/a.dart",
+          1
+        ]
+      ]
+    ],
+    "routes": [
+      [
+        "lib/routes.dart",
+        1,
+        "/org/:id"
+      ],
+      [
+        "lib/routes.dart",
+        2,
+        "/org/create"
+      ]
+    ],
+    "collisions": [
+      [
+        "/org/create",
+        "/org/:id"
+      ]
+    ],
+    "channels": [
+      [
+        "lib/routes.dart",
+        5,
+        "Method",
+        "example"
+      ]
+    ],
+    "colors": [
+      [
+        "lib/routes.dart",
+        4
+      ]
+    ],
+    "checkLabels": [
+      [
+        "lib/routes.dart",
+        3
+      ]
+    ],
+    "literals": [
+      [
+        "lib/b.dart",
+        2
+      ]
+    ],
+    "translations": {
+      "lib/app_de.arb": {
+        "missing": [
+          "save"
+        ],
+        "inherited": [],
+        "extra": [],
+        "parameters": [],
+        "plural": []
+      }
+    },
+    "androidAdded": [],
+    "dependencies": {
+      "dependencies": {
+        "a": "^1.0.0",
+        "local": "custom"
+      },
+      "dev_dependencies": {},
+      "dependency_overrides": {}
+    },
+    "api": {
+      "routes": [
+        [
+          "/a",
+          "get"
+        ]
+      ],
+      "local": [
+        "#/items/0",
+        "#/items/1",
+        "#/items/3",
+        "#/items/4/x"
+      ],
+      "external": [
+        "https://example.invalid"
+      ],
+      "resolution": {
+        "#/items/0": "boolean",
+        "#/items/1": "boolean",
+        "#/items/3": "cycle",
+        "#/items/4/x": "missing"
+      }
+    },
+    "tests": [
+      "test/a_test.dart",
+      "test/b_test.dart"
+    ],
+    "affected": [
+      "test/a_test.dart"
+    ],
+    "suggested": [
+      "test/a_test.dart"
+    ],
+    "publicDocs": {
+      "lib/a.dart": [
+        [
+          2,
+          "A"
+        ]
+      ],
+      "lib/b.dart": [],
+      "lib/routes.dart": [
+        [
+          4,
+          "Color"
+        ],
+        [
+          5,
+          "MethodChannel"
+        ]
+      ]
+    },
+    "exportWarnings": []
+  }
+}

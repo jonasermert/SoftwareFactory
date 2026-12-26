@@ -1,0 +1,33 @@
+{
+  "app": {
+    "project": "demoexpenses",
+    "commit": "af1019d2ed103e34d8afdb0c556ec624f35b2a57",
+    "owner": null,
+    "dataset": "synthetic",
+    "fixture": "Ledger fakes",
+    "approval": null
+  },
+  "package": {
+    "project": "path",
+    "owner": null,
+    "dataset": "synthetic",
+    "fixture": "POSIX and Windows paths",
+    "approval": null
+  },
+  "monorepo": {
+    "project": "flutter-packages-url-launcher",
+    "commit": "5fa8b138eada4b567a562e75262a6a6b2cdcbc46",
+    "owner": null,
+    "dataset": "synthetic",
+    "fixture": "https://example.invalid",
+    "approval": null
+  },
+  "windows": {
+    "project": "demologs",
+    "commit": "ca369984a6f9f2201d9e287a99c4cdc6eb98b734",
+    "owner": null,
+    "dataset": "synthetic",
+    "fixture": "INFO start, ERROR demo",
+    "approval": null
+  }
+}

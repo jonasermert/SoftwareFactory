@@ -1,0 +1,78 @@
+# Lets the dashboard hand a work order to Claude Code. The agent sees only a
+# copy of the project. The key stays in the gateway, which counts the cost.
+x-job: &job
+  image: softwarefactory-agent:2.1.358
+  pull_policy: never
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 1024
+  mem_limit: 6g
+  # Every job ends its container. The next one starts empty.
+  restart: unless-stopped
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,size=1g,mode=1777
+    - /work:rw,nosuid,nodev,size=4g,uid=10001,gid=10001
+  environment:
+    ANTHROPIC_BASE_URL: http://agent-gateway:8080
+    HTTPS_PROXY: http://agent-gateway:8080
+    NO_PROXY: localhost,127.0.0.1,agent-gateway
+  healthcheck:
+    test: ["CMD", "test", "-S", "/job/run.sock"]
+    interval: 5s
+    timeout: 3s
+    retries: 12
+services:
+  dashboard:
+    environment:
+      FACTORY_AGENT: "1"
+    volumes:
+      - agent-job:/agent/job
+      - agent-check:/agent/check
+      - agent-control:/agent/control
+    depends_on:
+      agent-gateway:
+        condition: service_started
+  agent:
+    <<: *job
+    build:
+      context: .
+      dockerfile: infrastructure/agent/Dockerfile
+    networks: [agent]
+    volumes:
+      - agent-job:/job
+  # Tests of the change run apart from the agent that wrote it.
+  agent-check:
+    <<: *job
+    networks: [agent-check]
+    volumes:
+      - agent-check:/job
+  agent-gateway:
+    image: softwarefactory-agent:2.1.358
+    pull_policy: never
+    init: true
+    entrypoint: ["dart", "/opt/agent/gateway.dart"]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env}
+    networks: [agent, agent-check, agent-out]
+    volumes:
+      - agent-control:/control
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m,mode=1777
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    restart: unless-stopped
+networks:
+  # No route to the internet or to the other services.
+  agent:
+    internal: true
+  agent-check:
+    internal: true
+  agent-out:
+volumes:
+  agent-job:
+  agent-check:
+  agent-control:

@@ -1,0 +1,22 @@
+{
+  "demo": {
+    "id": "org.softwarefactory.cards.demo",
+    "endpoint": "https://demo.invalid/v1",
+    "flavor": "demo",
+    "scheme": "Demo",
+    "webBase": "/demo/",
+    "product": "CardsDemo",
+    "dataDir": "CardsDemo",
+    "icon": "android/app/src/demo/res/mipmap-xxxhdpi/ic_launcher.png"
+  },
+  "production": {
+    "id": "org.softwarefactory.cards.live",
+    "endpoint": "https://live.invalid/v1",
+    "flavor": "live",
+    "scheme": "Live",
+    "webBase": "/app/",
+    "product": "Cards",
+    "dataDir": "Cards",
+    "icon": "android/app/src/live/res/mipmap-xxxhdpi/ic_launcher.png"
+  }
+}

@@ -1,0 +1,7 @@
+# Byte-exact sources referenced by the knowledge notes on every checkout.
+/scripts/evidence.py text eol=lf
+/scripts/projects.py text eol=lf
+/scripts/repair.py text eol=lf
+/docs/pilots/demobutton.md text eol=lf
+/docs/pilots/demoexpenses.md text eol=lf
+/docs/tools/layers.html text eol=lf linguist-generated=true

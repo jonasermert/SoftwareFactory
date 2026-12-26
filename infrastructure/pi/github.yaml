@@ -1,0 +1,7 @@
+services:
+  dashboard:
+    environment:
+      FACTORY_GITHUB: ${FACTORY_N8N_PROJECT:-softwarefactory}
+      FACTORY_GITHUB_TOKEN_FILE: /run/factory/github-token
+    volumes:
+      - ./.pi/github-token:/run/factory/github-token:ro

@@ -1,0 +1,4234 @@
+[
+  [
+    101,
+    {
+      "tasks": [
+        {
+          "id": 5,
+          "state": "todo",
+          "archived": false,
+          "priority": "high",
+          "checklist": []
+        },
+        {
+          "id": 6,
+          "state": "todo",
+          "archived": false,
+          "priority": "high",
+          "checklist": [
+            {}
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 5,
+        "priority": "high"
+      }
+    ]
+  ],
+  [
+    102,
+    {
+      "tasks": [
+        {
+          "id": 0,
+          "dependsOn": [],
+          "state": "todo",
+          "archived": false
+        },
+        {
+          "id": 1,
+          "dependsOn": [
+            0
+          ],
+          "state": "todo",
+          "archived": false
+        },
+        {
+          "id": 2,
+          "dependsOn": [
+            0
+          ],
+          "state": "todo",
+          "archived": false
+        },
+        {
+          "id": 3,
+          "dependsOn": [
+            1,
+            2
+          ],
+          "state": "todo",
+          "archived": false
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "waiting": [
+          0
+        ]
+      },
+      {
+        "task": 2,
+        "waiting": [
+          0
+        ]
+      },
+      {
+        "task": 3,
+        "waiting": [
+          0,
+          1,
+          2
+        ]
+      }
+    ]
+  ],
+  [
+    103,
+    {
+      "tasks": [
+        {
+          "id": 0,
+          "dependsOn": [],
+          "state": "todo",
+          "archived": false
+        },
+        {
+          "id": 1,
+          "dependsOn": [
+            0
+          ],
+          "state": "todo",
+          "archived": false
+        },
+        {
+          "id": 2,
+          "dependsOn": [
+            1
+          ],
+          "state": "todo",
+          "archived": false
+        },
+        {
+          "id": 3,
+          "dependsOn": [],
+          "state": "todo",
+          "archived": false
+        },
+        {
+          "id": 4,
+          "dependsOn": [],
+          "state": "todo",
+          "archived": false
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  ],
+  [
+    104,
+    {
+      "tasks": [
+        {
+          "id": 1,
+          "state": "todo",
+          "archived": false,
+          "dependsOn": []
+        },
+        {
+          "id": 2,
+          "state": "todo",
+          "archived": false,
+          "dependsOn": [
+            1
+          ]
+        },
+        {
+          "id": 3,
+          "state": "todo",
+          "archived": false,
+          "dependsOn": [
+            1
+          ]
+        },
+        {
+          "id": 4,
+          "state": "done",
+          "archived": false,
+          "dependsOn": [
+            1
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "waiting": 2
+      }
+    ]
+  ],
+  [
+    105,
+    {
+      "tasks": [
+        {
+          "state": "todo",
+          "archived": false,
+          "due": "2026-03-01",
+          "priority": "high",
+          "id": 3
+        },
+        {
+          "state": "todo",
+          "archived": false,
+          "due": "2026-02-28",
+          "priority": "high",
+          "id": 3
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-03-01"
+    },
+    [
+      {
+        "priority": "high",
+        "tasks": [
+          {
+            "task": 3,
+            "days": 1
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    106,
+    {
+      "tasks": [
+        {
+          "agent": "qa",
+          "state": "doing",
+          "archived": false
+        },
+        {
+          "agent": "qa",
+          "state": "doing",
+          "archived": false
+        },
+        {
+          "agent": "qa",
+          "state": "done",
+          "archived": false
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "worker": "qa",
+        "count": 2
+      }
+    ]
+  ],
+  [
+    107,
+    {
+      "tasks": [
+        {
+          "milestone": 1,
+          "state": "todo",
+          "archived": false
+        },
+        {
+          "milestone": 1,
+          "state": "done",
+          "archived": false
+        },
+        {
+          "milestone": null,
+          "state": "todo",
+          "archived": false
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "sprint": 1,
+        "remaining": 1
+      },
+      {
+        "sprint": "Backlog",
+        "remaining": 1
+      }
+    ]
+  ],
+  [
+    108,
+    {
+      "tasks": [
+        {
+          "title": "ABC x",
+          "id": 0,
+          "archived": false
+        },
+        {
+          "title": "abc    X",
+          "id": 1,
+          "archived": false
+        },
+        {
+          "title": "abc x",
+          "id": 2,
+          "archived": true
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "cards": [
+          0,
+          1
+        ]
+      }
+    ]
+  ],
+  [
+    109,
+    {
+      "tasks": [
+        {
+          "id": 2,
+          "state": "done",
+          "checklist": [
+            {
+              "done": true
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "state": "done",
+          "checklist": [
+            {
+              "done": false
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 3,
+        "unchecked": [
+          1
+        ]
+      }
+    ]
+  ],
+  [
+    110,
+    {
+      "tasks": [
+        {
+          "id": 1,
+          "state": "todo",
+          "archived": false,
+          "checklist": [
+            {}
+          ],
+          "description": "ok",
+          "dependsOn": []
+        },
+        {
+          "id": 2,
+          "state": "todo",
+          "archived": false,
+          "checklist": [
+            {}
+          ],
+          "description": "",
+          "dependsOn": [
+            1
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "missing": [],
+        "waiting": [],
+        "ready": true
+      },
+      {
+        "task": 2,
+        "missing": [
+          "description"
+        ],
+        "waiting": [
+          1
+        ],
+        "ready": false
+      }
+    ]
+  ],
+  [
+    111,
+    {
+      "runs": [
+        {
+          "started": 2,
+          "created": 0
+        },
+        {
+          "started": 4,
+          "created": 0
+        },
+        {
+          "created": 0
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "count": 2,
+        "median": 3.0,
+        "p95": 4
+      }
+    ]
+  ],
+  [
+    112,
+    {
+      "runs": [
+        {
+          "id": "r",
+          "results": {
+            "a": {
+              "start": 1,
+              "end": 4
+            },
+            "b": {
+              "start": 1,
+              "end": 3
+            }
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "step": "a",
+        "run": "r",
+        "seconds": 3
+      },
+      {
+        "step": "b",
+        "run": "r",
+        "seconds": 2
+      }
+    ]
+  ],
+  [
+    113,
+    {
+      "runs": [
+        {
+          "ended": 86399,
+          "state": "passed"
+        },
+        {
+          "ended": 86400,
+          "state": "passed"
+        },
+        {}
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "day": "1970-01-01",
+        "state": "passed",
+        "count": 1
+      },
+      {
+        "day": "1970-01-02",
+        "state": "passed",
+        "count": 1
+      }
+    ]
+  ],
+  [
+    114,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "created": 1,
+          "state": "running"
+        },
+        {
+          "id": "b",
+          "created": 2,
+          "state": "blocked"
+        }
+      ],
+      "now": 20,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "b",
+        "seconds": 18,
+        "state": "blocked",
+        "reason": ""
+      }
+    ]
+  ],
+  [
+    115,
+    {
+      "runs": [
+        {
+          "task": 1,
+          "version": 1,
+          "parent": ""
+        },
+        {
+          "task": 1,
+          "version": 1,
+          "parent": "a"
+        },
+        {
+          "task": 1,
+          "version": 2,
+          "parent": ""
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "version": 1,
+        "initial": 1,
+        "retry": 1,
+        "percent": 50.0
+      },
+      {
+        "task": 1,
+        "version": 2,
+        "initial": 1,
+        "retry": 0,
+        "percent": 0.0
+      }
+    ]
+  ],
+  [
+    116,
+    {
+      "runs": [
+        {
+          "id": "one",
+          "state": "failed"
+        },
+        {
+          "id": "two",
+          "parent": "one",
+          "state": "running"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "failure": "one",
+        "retry": "two",
+        "state": "running"
+      }
+    ]
+  ],
+  [
+    117,
+    {
+      "runs": [
+        {
+          "state": "cancelled",
+          "results": {}
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "last": "Without confirmation",
+        "count": 1
+      }
+    ]
+  ],
+  [
+    118,
+    {
+      "runs": [
+        {
+          "id": "x",
+          "started": 5,
+          "ended": 2
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "invalid": "x"
+      }
+    ]
+  ],
+  [
+    119,
+    {
+      "runs": [
+        {
+          "started": 1,
+          "ended": 2
+        },
+        {
+          "started": 2,
+          "ended": 3
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "maximum": 1,
+        "first": 1
+      }
+    ]
+  ],
+  [
+    120,
+    {
+      "runs": [
+        {
+          "id": "ok",
+          "created": 0,
+          "started": 2
+        },
+        {
+          "id": "bad",
+          "created": 2,
+          "ended": 1
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "bad",
+        "timestamps": [
+          2,
+          1
+        ]
+      }
+    ]
+  ],
+  [
+    121,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 2,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "before-steps"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "workflow": "Web acceptance",
+        "run": 1,
+        "attempt": 1,
+        "before": 0
+      },
+      {
+        "workflow": "Web acceptance",
+        "run": 1,
+        "attempt": 2,
+        "before": 1
+      }
+    ]
+  ],
+  [
+    122,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "before-steps"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 2,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "step-failed"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": 1,
+        "attempt": 2,
+        "job": "browser (firefox)",
+        "first": null,
+        "cause": null
+      }
+    ]
+  ],
+  [
+    123,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 2,
+          "commit": "b",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "step-failed"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    123,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 2,
+          "commit": "b",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "step-failed"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 3,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "step-failed"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "commit": "a",
+        "run": 1,
+        "job": "browser (firefox)",
+        "attempts": [
+          [
+            1,
+            "passed"
+          ],
+          [
+            3,
+            "step-failed"
+          ]
+        ]
+      }
+    ]
+  ],
+  [
+    124,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 2,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "before-steps"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": 1,
+        "job": "browser (firefox)",
+        "first": "before-steps",
+        "last": "passed",
+        "recovered": true
+      }
+    ]
+  ],
+  [
+    125,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            },
+            {
+              "job": "browser (chromium)",
+              "state": "passed"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "commit": "a",
+        "open": [
+          "browser (webkit)"
+        ]
+      }
+    ]
+  ],
+  [
+    126,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "container (amd64)",
+              "state": "passed"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "commit": "a",
+        "open": [
+          "container (arm64)"
+        ]
+      }
+    ]
+  ],
+  [
+    127,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            },
+            {
+              "job": "publish",
+              "state": "skipped"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": 1,
+        "attempt": 1,
+        "builds": [
+          [
+            "browser (firefox)",
+            "passed"
+          ]
+        ]
+      }
+    ]
+  ],
+  [
+    128,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            }
+          ],
+          "partial": true
+        },
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 2,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": 1,
+        "attempt": 1,
+        "jobs": 1,
+        "partial": true
+      }
+    ]
+  ],
+  [
+    129,
+    {
+      "runs": [
+        {
+          "state": "passed",
+          "id": "local",
+          "head": "b"
+        }
+      ],
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "local": "local",
+        "commit": "b"
+      }
+    ]
+  ],
+  [
+    130,
+    {
+      "ci": [
+        {
+          "id": 1,
+          "workflow": "Web acceptance",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "passed"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "workflow": "Windows Desktop",
+          "attempt": 1,
+          "commit": "a",
+          "jobs": [
+            {
+              "job": "browser (firefox)",
+              "state": "before-steps"
+            }
+          ]
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "commit": "a",
+        "web": [
+          "passed"
+        ],
+        "windows": [
+          "before-steps"
+        ],
+        "open": true
+      }
+    ]
+  ],
+  [
+    131,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "cancelled"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "passed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "test": "ui",
+        "failures": 1,
+        "total": 2,
+        "percent": 50.0
+      }
+    ]
+  ],
+  [
+    132,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "two",
+          "result": "failed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "group": [
+          "ui",
+          "sha",
+          "linux",
+          "3"
+        ],
+        "count": 2
+      }
+    ]
+  ],
+  [
+    132,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "two",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "three",
+          "result": "failed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    133,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "mac",
+          "commit": "sha",
+          "run": "one",
+          "result": "passed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "group": [
+          "ui",
+          "sha",
+          "3"
+        ],
+        "passed": [
+          "mac"
+        ],
+        "failed": [
+          "linux"
+        ]
+      }
+    ]
+  ],
+  [
+    133,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "mac",
+          "commit": "sha",
+          "run": "one",
+          "result": "passed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "passed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    134,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "4",
+          "platform": "linux",
+          "commit": "b",
+          "run": "one",
+          "result": "passed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    134,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "4",
+          "platform": "linux",
+          "commit": "b",
+          "run": "one",
+          "result": "passed"
+        },
+        {
+          "test": "ui",
+          "sdk": "4",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "passed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "group": [
+          "ui",
+          "sha",
+          "linux"
+        ],
+        "passed": [
+          "4"
+        ],
+        "failed": [
+          "3"
+        ]
+      }
+    ]
+  ],
+  [
+    135,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "other",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "b",
+          "run": "one",
+          "result": "failed"
+        }
+      ],
+      "prs": [
+        {
+          "number": 1,
+          "base": {
+            "commit": "sha"
+          },
+          "head": {
+            "commit": "b"
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "pr": 1,
+        "platform": "linux",
+        "sdk": "3",
+        "added": [
+          "other"
+        ],
+        "removed": [
+          "ui"
+        ]
+      }
+    ]
+  ],
+  [
+    135,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "other",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "b",
+          "run": "one",
+          "result": "failed"
+        }
+      ],
+      "prs": [
+        {
+          "number": 1,
+          "base": {
+            "commit": "sha"
+          },
+          "head": {
+            "commit": "b"
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "pr": 1,
+        "platform": "linux",
+        "sdk": "3",
+        "added": [
+          "other"
+        ],
+        "removed": [
+          "ui"
+        ]
+      }
+    ]
+  ],
+  [
+    136,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "0",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "1",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "2",
+          "result": "failed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "group": [
+          "ui",
+          "sha",
+          "linux",
+          "3"
+        ],
+        "runs": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    ]
+  ],
+  [
+    136,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "0",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "1",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "2",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "4",
+          "result": "passed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    137,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "incomplete"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "one",
+        "missing": [
+          [
+            "ui",
+            "incomplete"
+          ]
+        ]
+      }
+    ]
+  ],
+  [
+    138,
+    {
+      "tests": [
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "api",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "one",
+          "result": "failed"
+        },
+        {
+          "test": "ui",
+          "sdk": "3",
+          "platform": "linux",
+          "commit": "sha",
+          "run": "two",
+          "result": "passed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "platform": "linux",
+        "sdk": "3",
+        "unstable": 1
+      }
+    ]
+  ],
+  [
+    139,
+    {
+      "prs": [
+        {
+          "number": 1,
+          "base": {
+            "environment": "a",
+            "coverage": null
+          },
+          "head": {
+            "environment": "a",
+            "coverage": 80
+          }
+        },
+        {
+          "number": 2,
+          "base": {
+            "environment": "a",
+            "coverage": 80
+          },
+          "head": {
+            "environment": "a",
+            "coverage": 75
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "pr": 2,
+        "loss": 5
+      }
+    ]
+  ],
+  [
+    140,
+    {
+      "prs": [
+        {
+          "head": {
+            "commit": "a",
+            "findings": [
+              "f"
+            ]
+          }
+        },
+        {
+          "head": {
+            "commit": "a",
+            "findings": [
+              "f"
+            ]
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    140,
+    {
+      "prs": [
+        {
+          "head": {
+            "commit": "a",
+            "findings": [
+              "f"
+            ]
+          }
+        },
+        {
+          "head": {
+            "commit": "a",
+            "findings": [
+              "f"
+            ]
+          }
+        },
+        {
+          "head": {
+            "commit": "b",
+            "findings": [
+              "f"
+            ]
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "finding": "f",
+        "commits": [
+          "a",
+          "b"
+        ]
+      }
+    ]
+  ],
+  [
+    141,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        }
+      ],
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "old",
+          "verdict": "approve"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "version": 2
+      }
+    ]
+  ],
+  [
+    142,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        }
+      ],
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "stop"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    142,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        }
+      ],
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "approve"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "version": 2
+      }
+    ]
+  ],
+  [
+    143,
+    {
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "approve"
+        },
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "review",
+          "sha": "new",
+          "verdict": "revise"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "version": 2,
+        "stage": "review",
+        "count": 1
+      }
+    ]
+  ],
+  [
+    144,
+    {
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "approve",
+          "created": "2026-01-01 10:00:00"
+        },
+        {
+          "task": 1,
+          "version": 3,
+          "stage": "review",
+          "sha": "new",
+          "verdict": "approve",
+          "created": "2026-01-01 10:10:00"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    144,
+    {
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "approve",
+          "created": "2026-01-01 10:00:00"
+        },
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "review",
+          "sha": "new",
+          "verdict": "approve",
+          "created": "2026-01-01 10:10:00"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "version": 2,
+        "seconds": 600.0
+      }
+    ]
+  ],
+  [
+    145,
+    {
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "approve",
+          "actor": "a"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "ref": "1/v2",
+        "stage": "spec",
+        "reason": "Author is missing"
+      }
+    ]
+  ],
+  [
+    145,
+    {
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "approve",
+          "actor": "a"
+        }
+      ],
+      "authors": {
+        "1/v2": "b"
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    146,
+    {
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "review",
+          "sha": "new",
+          "verdict": "approve",
+          "evidence": " "
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "version": 2
+      }
+    ]
+  ],
+  [
+    147,
+    {
+      "tasks": [
+        {
+          "id": 1,
+          "revision": 2
+        },
+        {
+          "id": 2,
+          "revision": 3
+        }
+      ],
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        },
+        {
+          "taskId": 2,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 2,
+        "exported": 2,
+        "current": 3
+      }
+    ]
+  ],
+  [
+    148,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        }
+      ],
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "approve",
+          "head": "sha"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    148,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        }
+      ],
+      "votes": [
+        {
+          "task": 1,
+          "version": 2,
+          "stage": "spec",
+          "sha": "new",
+          "verdict": "approve",
+          "head": "old"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "reviewed": "old",
+        "current": "sha"
+      }
+    ]
+  ],
+  [
+    149,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2,
+          "criteria": "a",
+          "limits": "b",
+          "scope": "c",
+          "tests": "d"
+        },
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2,
+          "criteria": "z",
+          "limits": "y",
+          "scope": "c",
+          "tests": "d"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "field": "criteria",
+        "changes": 1
+      },
+      {
+        "field": "limits",
+        "changes": 1
+      }
+    ]
+  ],
+  [
+    150,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        },
+        {
+          "taskId": 1,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        },
+        {
+          "taskId": 2,
+          "version": 2,
+          "sha256": "new",
+          "issue": "123",
+          "commit": "sha",
+          "taskRevision": 2
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "issue": "123",
+        "tasks": [
+          1,
+          2
+        ]
+      }
+    ]
+  ],
+  [
+    151,
+    {
+      "runs": [
+        {
+          "id": "j",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "",
+          "started": 0
+        }
+      ],
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        },
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": true
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "j",
+        "estimate": 5,
+        "actual": 8,
+        "delta": 3
+      }
+    ]
+  ],
+  [
+    152,
+    {
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        },
+        {
+          "run": "other",
+          "seconds": 8,
+          "cents": null,
+          "currency": "EUR",
+          "reserved": false
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "other",
+        "currency": "EUR"
+      }
+    ]
+  ],
+  [
+    153,
+    {
+      "runs": [
+        {
+          "id": "j",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "interrupted",
+          "parent": "",
+          "started": 0
+        }
+      ],
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": true
+        },
+        {
+          "run": "old",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": true
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "old",
+        "seconds": 8
+      }
+    ]
+  ],
+  [
+    154,
+    {
+      "runs": [
+        {
+          "id": "cancel",
+          "ended": 3
+        },
+        {
+          "id": "j",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "",
+          "started": 0,
+          "ended": 8
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "j",
+        "state": "passed"
+      }
+    ]
+  ],
+  [
+    155,
+    {
+      "runs": [
+        {
+          "id": "j",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "",
+          "started": 0
+        },
+        {
+          "id": "b",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "j",
+          "started": 0
+        },
+        {
+          "id": "c",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "b",
+          "started": 0
+        }
+      ],
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        },
+        {
+          "run": "b",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        },
+        {
+          "run": "c",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "initial": 8,
+        "retry": 16
+      }
+    ]
+  ],
+  [
+    156,
+    {
+      "runs": [
+        {
+          "id": "j",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "failed",
+          "parent": "",
+          "started": 0
+        }
+      ],
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 4,
+          "currency": "EUR",
+          "reserved": false
+        },
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 7,
+          "currency": "USD",
+          "reserved": false
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "currency": "EUR",
+        "state": "failed",
+        "cents": 4,
+        "unknown": 0,
+        "share": 1.0
+      },
+      {
+        "currency": "USD",
+        "state": "failed",
+        "cents": 7,
+        "unknown": 0,
+        "share": 1.0
+      }
+    ]
+  ],
+  [
+    157,
+    {
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        }
+      ],
+      "limits": {
+        "EUR": {
+          "seconds": 10,
+          "cents": 20,
+          "warning": 70
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "currency": "EUR",
+        "remaining": {
+          "seconds": -1,
+          "cents": 14
+        }
+      }
+    ]
+  ],
+  [
+    158,
+    {
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 0,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        }
+      ],
+      "limits": {
+        "EUR": {
+          "seconds": 32
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "currency": "EUR",
+        "n": 0,
+        "median": null,
+        "runs": null
+      }
+    ]
+  ],
+  [
+    158,
+    {
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 0,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        },
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        }
+      ],
+      "limits": {
+        "EUR": {
+          "seconds": 32
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "currency": "EUR",
+        "n": 1,
+        "median": 8,
+        "runs": 3
+      }
+    ]
+  ],
+  [
+    159,
+    {
+      "runs": [
+        {
+          "id": "j",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "",
+          "started": 0
+        },
+        {
+          "id": "two",
+          "task": 7,
+          "version": 2,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "",
+          "started": 0
+        }
+      ],
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        },
+        {
+          "run": "two",
+          "seconds": 8,
+          "cents": 3,
+          "currency": "EUR",
+          "reserved": true
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 7,
+        "version": 1,
+        "currency": "EUR",
+        "billed": 0,
+        "unknown": 0
+      },
+      {
+        "task": 7,
+        "version": 2,
+        "currency": "EUR",
+        "reserved": 3,
+        "unknown": 0
+      }
+    ]
+  ],
+  [
+    159,
+    {
+      "runs": [
+        {
+          "id": "j",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "",
+          "started": 0
+        },
+        {
+          "id": "two",
+          "task": 7,
+          "version": 2,
+          "checks": [
+            "commit"
+          ],
+          "state": "passed",
+          "parent": "",
+          "started": 0
+        }
+      ],
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": false
+        },
+        {
+          "run": "two",
+          "seconds": 8,
+          "cents": 3,
+          "currency": "EUR",
+          "reserved": true
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 7,
+        "version": 1,
+        "currency": "EUR",
+        "billed": 0,
+        "unknown": 0
+      },
+      {
+        "task": 7,
+        "version": 2,
+        "currency": "EUR",
+        "reserved": 3,
+        "unknown": 0
+      }
+    ]
+  ],
+  [
+    160,
+    {
+      "runs": [
+        {
+          "id": "j",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "waiting",
+          "parent": "",
+          "started": 0
+        },
+        {
+          "id": "y",
+          "task": 7,
+          "version": 1,
+          "checks": [
+            "commit"
+          ],
+          "state": "waiting",
+          "parent": "",
+          "started": 0
+        }
+      ],
+      "usage": [
+        {
+          "run": "j",
+          "seconds": 8,
+          "cents": 0,
+          "currency": "EUR",
+          "reserved": true
+        }
+      ],
+      "limits": {
+        "EUR": {
+          "seconds": 10
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "waiting": 1,
+        "required": 5,
+        "available": 2,
+        "overrun": 3
+      }
+    ]
+  ],
+  [
+    161,
+    {
+      "nodes": [
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        }
+      ],
+      "pairs": {
+        "a": "connected"
+      },
+      "now": 400,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "node": "a",
+        "age": 300,
+        "status": "stale"
+      }
+    ]
+  ],
+  [
+    162,
+    {
+      "nodes": [
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "paused",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        }
+      ],
+      "pairs": {
+        "a": "connected"
+      },
+      "now": 120,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "os": "Linux",
+        "arch": "arm64",
+        "free": 2
+      }
+    ]
+  ],
+  [
+    163,
+    {
+      "nodes": [
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        }
+      ],
+      "pairs": {
+        "a": "connected"
+      },
+      "now": 120,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "platform": [
+          "Linux",
+          "arm64"
+        ],
+        "only": "a"
+      }
+    ]
+  ],
+  [
+    164,
+    {
+      "nodes": [
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.46"
+          }
+        }
+      ],
+      "pairs": {
+        "a": "connected"
+      },
+      "now": 120,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "system": "Linux",
+        "sdk": "dart",
+        "version": "missing",
+        "count": 2
+      },
+      {
+        "system": "Linux",
+        "sdk": "flutter",
+        "version": "missing",
+        "count": 2
+      },
+      {
+        "system": "Linux",
+        "sdk": "git",
+        "version": "2.45",
+        "count": 1
+      },
+      {
+        "system": "Linux",
+        "sdk": "git",
+        "version": "2.46",
+        "count": 1
+      },
+      {
+        "system": "Linux",
+        "sdk": "python",
+        "version": "missing",
+        "count": 2
+      }
+    ]
+  ],
+  [
+    164,
+    {
+      "nodes": [
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        },
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.46"
+          }
+        }
+      ],
+      "pairs": {
+        "a": "connected"
+      },
+      "now": 120,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "system": "Linux",
+        "sdk": "dart",
+        "version": "missing",
+        "count": 2
+      },
+      {
+        "system": "Linux",
+        "sdk": "flutter",
+        "version": "missing",
+        "count": 2
+      },
+      {
+        "system": "Linux",
+        "sdk": "git",
+        "version": "2.45",
+        "count": 1
+      },
+      {
+        "system": "Linux",
+        "sdk": "git",
+        "version": "2.46",
+        "count": 1
+      },
+      {
+        "system": "Linux",
+        "sdk": "python",
+        "version": "missing",
+        "count": 2
+      }
+    ]
+  ],
+  [
+    165,
+    {
+      "runs": [
+        {
+          "id": "r",
+          "state": "waiting",
+          "checks": [
+            "tree",
+            "commit"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        },
+        {
+          "id": "b",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "commit"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        }
+      ],
+      "pairs": {
+        "a": "connected",
+        "b": "connected"
+      },
+      "now": 120,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "r",
+        "required": [
+          "tree",
+          "commit"
+        ]
+      }
+    ]
+  ],
+  [
+    166,
+    {
+      "runs": [
+        {
+          "node": "a",
+          "state": "interrupted"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "a",
+          "name": "A",
+          "os": "Linux",
+          "arch": "arm64",
+          "state": "active",
+          "seen": 100,
+          "verified": true,
+          "slots": 2,
+          "free": 2,
+          "actions": [
+            "tree"
+          ],
+          "sdks": {
+            "git": "2.45"
+          }
+        }
+      ],
+      "pairs": {
+        "a": "connected"
+      },
+      "now": 120,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "node": "a",
+        "declared": 2,
+        "expected": 1
+      }
+    ]
+  ],
+  [
+    167,
+    {
+      "runs": [
+        {
+          "id": "x",
+          "node": "a",
+          "state": "remote",
+          "until": 300,
+          "started": 100
+        }
+      ],
+      "now": 310,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "x",
+        "node": "a",
+        "seconds": -10,
+        "started": true,
+        "state": "remote"
+      }
+    ]
+  ],
+  [
+    167,
+    {
+      "runs": [
+        {
+          "id": "x",
+          "node": "a",
+          "state": "remote",
+          "until": 300,
+          "started": 100
+        }
+      ],
+      "now": 310,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "x",
+        "node": "a",
+        "seconds": -10,
+        "started": true,
+        "state": "remote"
+      }
+    ]
+  ],
+  [
+    168,
+    {
+      "runs": [
+        {
+          "id": "x",
+          "node": "a",
+          "state": "remote",
+          "until": 300
+        }
+      ],
+      "pairs": {
+        "a": "revoked"
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "x",
+        "node": "a",
+        "binding": "revoked"
+      }
+    ]
+  ],
+  [
+    169,
+    {
+      "runs": [
+        {
+          "id": "x",
+          "node": "a",
+          "state": "failed",
+          "until": 300,
+          "ended": 2
+        },
+        {
+          "ended": 2,
+          "state": "passed"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "x",
+        "node": "a",
+        "state": "failed"
+      }
+    ]
+  ],
+  [
+    170,
+    {
+      "runs": [
+        {
+          "id": "x",
+          "node": "a",
+          "state": "interrupted",
+          "until": 300
+        },
+        {
+          "id": "y",
+          "node": "a",
+          "state": "interrupted",
+          "until": 300,
+          "late": {
+            "report": {}
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "proof": "Unclear",
+        "runs": [
+          "x"
+        ],
+        "count": 1
+      },
+      {
+        "proof": "Result",
+        "runs": [
+          "y"
+        ],
+        "count": 1
+      }
+    ]
+  ],
+  [
+    171,
+    {
+      "files": {
+        "icons/dark/a.png": {},
+        "logo.png": {}
+      },
+      "spec": {
+        "name": "demo",
+        "flutter": {
+          "assets": [
+            "icons/",
+            "logo.png"
+          ]
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      "icons/"
+    ]
+  ],
+  [
+    172,
+    {
+      "files": {
+        "a": {}
+      },
+      "spec": {
+        "name": "demo",
+        "flutter": {
+          "fonts": [
+            {
+              "family": "A",
+              "fonts": [
+                {
+                  "asset": "a"
+                },
+                {
+                  "asset": "b"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "family": "A",
+        "missing": "b"
+      }
+    ]
+  ],
+  [
+    173,
+    {
+      "spec": {
+        "name": "demo",
+        "flutter": {
+          "fonts": [
+            {
+              "family": "A",
+              "fonts": [
+                {},
+                {
+                  "weight": 400
+                },
+                {
+                  "style": "italic"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "family": "A",
+        "weight": 400,
+        "style": "normal",
+        "entries": 2
+      }
+    ]
+  ],
+  [
+    174,
+    {
+      "files": {
+        "android/README": {},
+        "web/index.html": {}
+      },
+      "spec": {
+        "name": "demo",
+        "flutter": {}
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "platform": "android",
+        "entry": null
+      },
+      {
+        "platform": "ios",
+        "entry": null
+      },
+      {
+        "platform": "macos",
+        "entry": null
+      },
+      {
+        "platform": "web",
+        "entry": "web/index.html"
+      },
+      {
+        "platform": "linux",
+        "entry": null
+      },
+      {
+        "platform": "windows",
+        "entry": null
+      }
+    ]
+  ],
+  [
+    175,
+    {
+      "files": {
+        "test/mock.dart": {},
+        "test/foo_test.dart": {},
+        "example/test/a_test.dart": {}
+      },
+      "spec": {
+        "name": "demo",
+        "flutter": {}
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "kind": "test",
+        "tests": [
+          "test/foo_test.dart"
+        ]
+      },
+      {
+        "kind": "integration_test",
+        "tests": []
+      }
+    ]
+  ],
+  [
+    176,
+    {
+      "files": {
+        "example/pubspec.yaml": {}
+      },
+      "spec": {
+        "name": "demo",
+        "flutter": {}
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "package": "demo",
+        "missing": [
+          "entry",
+          "tests"
+        ]
+      }
+    ]
+  ],
+  [
+    177,
+    {
+      "spec": {
+        "name": "demo",
+        "flutter": {},
+        "dependencies": {
+          "foo": {
+            "path": "/private/path"
+          }
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "section": "dependencies",
+        "package": "foo"
+      }
+    ]
+  ],
+  [
+    177,
+    {
+      "spec": {
+        "name": "demo",
+        "flutter": {},
+        "dependencies": {
+          "foo": {
+            "path": "/private/path"
+          }
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "section": "dependencies",
+        "package": "foo"
+      }
+    ]
+  ],
+  [
+    178,
+    {
+      "files": {
+        "pubspec_overrides.yaml": {}
+      },
+      "spec": {
+        "name": "demo",
+        "flutter": {},
+        "dependency_overrides": {
+          "foo": "1.0.0"
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      "foo",
+      "pubspec_overrides.yaml"
+    ]
+  ],
+  [
+    179,
+    {
+      "spec": {
+        "name": "demo",
+        "flutter": {},
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "a": "any",
+          "b": null
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "section": "dependencies",
+        "package": "a"
+      },
+      {
+        "section": "dependencies",
+        "package": "b"
+      }
+    ]
+  ],
+  [
+    180,
+    {
+      "files": {
+        "lib/main.dart": {}
+      },
+      "spec": {
+        "name": "demo",
+        "flutter": {},
+        "version": "1.0.0+1",
+        "environment": {
+          "sdk": "^3.0.0"
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      "Checking publication protection"
+    ]
+  ],
+  [
+    181,
+    {
+      "files": {
+        "lib/A.dart": {},
+        "lib/a.dart": {},
+        "test/a.dart": {}
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      [
+        "lib/A.dart",
+        "lib/a.dart"
+      ]
+    ]
+  ],
+  [
+    182,
+    {
+      "files": {
+        "ü.txt": {},
+        "ü.txt": {}
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      [
+        "ü.txt",
+        "ü.txt"
+      ]
+    ]
+  ],
+  [
+    183,
+    {
+      "files": {
+        "CON.txt": {},
+        "Contacts.txt": {}
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "path": "CON.txt",
+        "segment": "CON.txt"
+      }
+    ]
+  ],
+  [
+    184,
+    {
+      "files": {
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": {},
+        "a/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy": {}
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "path": "a/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+        "length": 201,
+        "risk": true
+      },
+      {
+        "path": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "length": 200,
+        "risk": false
+      }
+    ]
+  ],
+  [
+    185,
+    {
+      "files": {
+        "android/.gradle/a": {},
+        "lib/build.dart": {}
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "folder": "android/.gradle",
+        "files": 1
+      }
+    ]
+  ],
+  [
+    186,
+    {
+      "files": {
+        "a": {
+          "size": 5242880
+        },
+        "b": {
+          "size": 5242881
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "path": "b",
+        "bytes": 5242881
+      }
+    ]
+  ],
+  [
+    187,
+    {
+      "files": {
+        "a/logo.png": {
+          "oid": "A",
+          "size": 50
+        },
+        "b/logo.png": {
+          "oid": "B",
+          "size": 50
+        },
+        "clone.png": {
+          "oid": "A",
+          "size": 50
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "paths": [
+          "a/logo.png",
+          "clone.png"
+        ],
+        "redundantBytes": 50
+      }
+    ]
+  ],
+  [
+    188,
+    {
+      "files": {
+        "link": {
+          "mode": "100644"
+        },
+        "real": {
+          "mode": "120000"
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      "real"
+    ]
+  ],
+  [
+    189,
+    {
+      "files": {
+        "plugin": {
+          "mode": "160000"
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "entries": [
+          "plugin"
+        ],
+        "manifest": false,
+        "status": "Not allocated"
+      }
+    ]
+  ],
+  [
+    190,
+    {
+      "files": {
+        "LICENSE": {
+          "size": 25
+        },
+        "a.dart": {
+          "size": 75
+        }
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "extension": ".dart",
+        "count": 1,
+        "bytes": 75,
+        "percent": 75.0
+      },
+      {
+        "extension": "Without ending",
+        "count": 1,
+        "bytes": 25,
+        "percent": 25.0
+      }
+    ]
+  ],
+  [
+    190,
+    {
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    191,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 1,
+          "commit": "not-a-sha"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "version": 1,
+        "invalid": true
+      }
+    ]
+  ],
+  [
+    192,
+    {
+      "orders": [
+        {
+          "taskId": 1,
+          "version": 1,
+          "sha256": "new",
+          "commit": "a"
+        }
+      ],
+      "votes": [
+        {
+          "task": 1,
+          "version": 1,
+          "sha": "old",
+          "stage": "spec"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "task": 1,
+        "version": 1,
+        "stage": "spec"
+      }
+    ]
+  ],
+  [
+    193,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": ""
+        }
+      ],
+      "orders": [
+        {
+          "taskId": 7,
+          "version": 1,
+          "commit": "abc",
+          "sha256": "old"
+        },
+        {
+          "taskId": 7,
+          "version": 2,
+          "commit": "abc",
+          "sha256": "new"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    193,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "another",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": ""
+        }
+      ],
+      "orders": [
+        {
+          "taskId": 7,
+          "version": 1,
+          "commit": "abc",
+          "sha256": "old"
+        },
+        {
+          "taskId": 7,
+          "version": 2,
+          "commit": "abc",
+          "sha256": "new"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "a",
+        "task": 7,
+        "version": 1
+      }
+    ]
+  ],
+  [
+    194,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": ""
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "a",
+        "missing": [
+          "tree"
+        ]
+      }
+    ]
+  ],
+  [
+    195,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": ""
+        },
+        {
+          "id": "b",
+          "task": 8,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": "a"
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "b",
+        "parent": "a"
+      }
+    ]
+  ],
+  [
+    196,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": "b"
+        },
+        {
+          "id": "b",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": "a"
+        },
+        {
+          "id": "c",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": ""
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      [
+        "a",
+        "b"
+      ]
+    ]
+  ],
+  [
+    197,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": "",
+          "profile": {
+            "git": "1",
+            "sha256": "02fc0db12f8223567b2dcf09eb8ebf9d0a1e0b6172e65ca9197bd3f2ff79b4f4"
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    197,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": "",
+          "profile": {
+            "git": "2",
+            "sha256": "02fc0db12f8223567b2dcf09eb8ebf9d0a1e0b6172e65ca9197bd3f2ff79b4f4"
+          }
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "a",
+        "issue": "Digest different"
+      }
+    ]
+  ],
+  [
+    198,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": "",
+          "node": "pi"
+        }
+      ],
+      "receipts": {
+        "a": "oops"
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "a",
+        "node": "pi"
+      }
+    ]
+  ],
+  [
+    198,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {},
+          "parent": "",
+          "node": "pi"
+        }
+      ],
+      "receipts": {
+        "a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    []
+  ],
+  [
+    199,
+    {
+      "runs": [
+        {
+          "id": "a",
+          "task": 7,
+          "version": 1,
+          "sha": "old",
+          "head": "abc",
+          "state": "passed",
+          "checks": [
+            "tree"
+          ],
+          "results": {
+            "tree": {
+              "start": 1,
+              "end": 1
+            },
+            "commit": {
+              "start": 3,
+              "end": 2
+            }
+          },
+          "parent": ""
+        }
+      ],
+      "now": 1798005998,
+      "today": "2026-12-23"
+    },
+    [
+      {
+        "run": "a",
+        "step": "commit"
+      }
+    ]
+  ],
+  [
+    200,
+    {
+      "project": "example"
+    },
+    [
+      {
+        "project": "example",
+        "missing": [],
+        "findings": {
+          "191": [],
+          "192": [],
+          "193": [],
+          "194": [],
+          "195": [],
+          "196": [],
+          "197": [],
+          "198": [],
+          "199": []
+        },
+        "sha256": "b33175eaaa71216c4a0272dea94516ca732e81d068a146e77585a9d45bdf06f9"
+      }
+    ]
+  ]
+]

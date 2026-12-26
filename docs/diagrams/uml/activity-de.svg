@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="578" viewBox="0 0 880 578" role="img" aria-labelledby="name" font-family="Arial, Liberation Sans, sans-serif">
+<title id="name">Aktivität · Paralleler SDK-Vergleich</title>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#526175" stroke-width="1.3"/></marker>
+<marker id="extension" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#1c2028"/></marker>
+</defs>
+<rect x="1" y="1" width="878" height="576" rx="12" fill="#ffffff" stroke="#cad2dc" stroke-width="1.7"/>
+<rect x="18" y="14" width="7" height="28" rx="3" fill="#ff862e" stroke="none" stroke-width="1.7"/>
+<text x="38" y="35" text-anchor="start" font-size="21" fill="#1c2028" font-weight="700">Paralleler SDK-Vergleich</text>
+<text x="697" y="34" text-anchor="middle" font-size="15" fill="#b64505" font-weight="700">UML  /  Aktivität</text>
+<path d="M1 57H879" stroke="#cad2dc" stroke-width="1" fill="none"/>
+<g transform="translate(0 58)">
+<circle cx="440" cy="19" r="9" fill="#1c2028" stroke="#1c2028" stroke-width="2"/>
+<path d="M440 28V47" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="253" y="47" width="374" height="54" rx="18" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="440" y="80" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Commit und SDK-Versionen prüfen</text>
+<path d="M440 101V123" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M440 123l20 15 -20 15 -20 -15Z" stroke="#b64505" stroke-width="2" fill="#fff2e4"/>
+<path d="M460 138H714V181" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="621" y="122" text-anchor="middle" font-size="16" fill="#b64505" font-weight="400">[Vorprüfung oder Abweichung]</text>
+<rect x="583" y="181" width="262" height="54" rx="18" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="714" y="214" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Bereitschaft melden</text>
+<path d="M714 235V268" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="714" cy="282" r="14" fill="#ffffff" stroke="#1c2028" stroke-width="2"/>
+<circle cx="714" cy="282" r="9" fill="#1c2028" stroke="#1c2028" stroke-width="2"/>
+<path d="M420 138H257V183" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="248" y="122" text-anchor="middle" font-size="16" fill="#00655f" font-weight="400">[bereit zum Start]</text>
+<rect x="55" y="183" width="404" height="54" rx="18" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="257" y="216" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Getrennte SDK-Installationen verlangen</text>
+<path d="M257 237V268" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="116" y="268" width="282" height="7" rx="0" fill="#1c2028" stroke="#1c2028" stroke-width="1.7"/>
+<path d="M144 275V309" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M370 275V309" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="37" y="309" width="212" height="54" rx="18" fill="#e5f7f3" stroke="#526175" stroke-width="1.7"/>
+<text x="143" y="342" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Referenz prüfen</text>
+<rect x="266" y="309" width="212" height="54" rx="18" fill="#e5f7f3" stroke="#526175" stroke-width="1.7"/>
+<text x="372" y="342" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Kandidat prüfen</text>
+<path d="M144 363V398" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M370 363V398" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="116" y="398" width="282" height="7" rx="0" fill="#1c2028" stroke="#1c2028" stroke-width="1.7"/>
+<path d="M257 405V439" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="89" y="439" width="336" height="54" rx="18" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="257" y="472" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">base und target zurückgeben</text>
+<path d="M425 466H540" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<circle cx="554" cy="466" r="14" fill="#ffffff" stroke="#1c2028" stroke-width="2"/>
+<circle cx="554" cy="466" r="9" fill="#1c2028" stroke="#1c2028" stroke-width="2"/>
+<text x="686" y="355" text-anchor="middle" font-size="19" fill="#00655f" font-weight="700">--parallel</text>
+<text x="686" y="383" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">Future.wait</text>
+</g></svg>

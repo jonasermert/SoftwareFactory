@@ -1,0 +1,1014 @@
+[
+  {
+    "args": [
+      "list"
+    ],
+    "status": 0,
+    "result": []
+  },
+  {
+    "args": [
+      "add",
+      "invalid",
+      "hello"
+    ],
+    "status": 2,
+    "result": null
+  },
+  {
+    "args": [
+      "add",
+      "softwarefactory",
+      "Backlog 👋",
+      "--label",
+      "feature",
+      "--item",
+      "test",
+      "--priority",
+      "high",
+      "--due",
+      "2026-01-01"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "high",
+      "due": "2026-01-01",
+      "description": "",
+      "category": "",
+      "labels": [
+        "feature"
+      ],
+      "agent": "",
+      "checklist": [
+        {
+          "title": "test",
+          "done": false
+        }
+      ],
+      "archived": false,
+      "parent": null,
+      "id": 1,
+      "project": "softwarefactory",
+      "title": "Backlog 👋",
+      "state": "todo",
+      "revision": 1,
+      "events": [
+        {
+          "id": 1,
+          "task": 1,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": false,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "add",
+      "softwarefactory",
+      "Second",
+      "--depends-on",
+      "1",
+      "--agent",
+      "qa"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [
+        1
+      ],
+      "priority": "normal",
+      "due": "",
+      "description": "",
+      "category": "",
+      "labels": [],
+      "agent": "qa",
+      "checklist": [],
+      "archived": false,
+      "parent": null,
+      "id": 2,
+      "project": "softwarefactory",
+      "title": "Second",
+      "state": "todo",
+      "revision": 1,
+      "events": [
+        {
+          "id": 2,
+          "task": 2,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [],
+      "blockers": [
+        1
+      ],
+      "blocked": true,
+      "archiveLocked": false,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "list",
+      "--blocked"
+    ],
+    "status": 0,
+    "result": [
+      {
+        "dependsOn": [
+          1
+        ],
+        "priority": "normal",
+        "due": "",
+        "description": "",
+        "category": "",
+        "labels": [],
+        "agent": "qa",
+        "checklist": [],
+        "archived": false,
+        "parent": null,
+        "id": 2,
+        "project": "softwarefactory",
+        "title": "Second",
+        "state": "todo",
+        "revision": 1,
+        "events": [
+          {
+            "id": 2,
+            "task": 2,
+            "kind": "created",
+            "message": "Task created"
+          }
+        ],
+        "successors": [],
+        "blockers": [
+          1
+        ],
+        "blocked": true,
+        "archiveLocked": false,
+        "milestone": null
+      }
+    ]
+  },
+  {
+    "args": [
+      "edit",
+      "2",
+      "--state",
+      "doing"
+    ],
+    "status": 1,
+    "result": null
+  },
+  {
+    "args": [
+      "edit",
+      "1",
+      "--depends-on",
+      "2"
+    ],
+    "status": 1,
+    "result": null
+  },
+  {
+    "args": [
+      "edit",
+      "1",
+      "--state",
+      "doing",
+      "--revision",
+      "1"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "high",
+      "due": "2026-01-01",
+      "description": "",
+      "category": "",
+      "labels": [
+        "feature"
+      ],
+      "agent": "",
+      "checklist": [
+        {
+          "title": "test",
+          "done": false
+        }
+      ],
+      "archived": false,
+      "parent": null,
+      "id": 1,
+      "project": "softwarefactory",
+      "title": "Backlog 👋",
+      "state": "doing",
+      "revision": 2,
+      "events": [
+        {
+          "id": 3,
+          "task": 1,
+          "kind": "moved",
+          "message": "todo → doing"
+        },
+        {
+          "id": 1,
+          "task": 1,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [
+        2
+      ],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": true,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "edit",
+      "1",
+      "--state",
+      "done",
+      "--revision",
+      "1"
+    ],
+    "status": 1,
+    "result": null
+  },
+  {
+    "args": [
+      "check",
+      "1",
+      "1"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "high",
+      "due": "2026-01-01",
+      "description": "",
+      "category": "",
+      "labels": [
+        "feature"
+      ],
+      "agent": "",
+      "checklist": [
+        {
+          "title": "test",
+          "done": true
+        }
+      ],
+      "archived": false,
+      "parent": null,
+      "id": 1,
+      "project": "softwarefactory",
+      "title": "Backlog 👋",
+      "state": "doing",
+      "revision": 3,
+      "events": [
+        {
+          "id": 4,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 3,
+          "task": 1,
+          "kind": "moved",
+          "message": "todo → doing"
+        },
+        {
+          "id": 1,
+          "task": 1,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [
+        2
+      ],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": true,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "check",
+      "1",
+      "1",
+      "--undo"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "high",
+      "due": "2026-01-01",
+      "description": "",
+      "category": "",
+      "labels": [
+        "feature"
+      ],
+      "agent": "",
+      "checklist": [
+        {
+          "title": "test",
+          "done": false
+        }
+      ],
+      "archived": false,
+      "parent": null,
+      "id": 1,
+      "project": "softwarefactory",
+      "title": "Backlog 👋",
+      "state": "doing",
+      "revision": 4,
+      "events": [
+        {
+          "id": 5,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 4,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 3,
+          "task": 1,
+          "kind": "moved",
+          "message": "todo → doing"
+        },
+        {
+          "id": 1,
+          "task": 1,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [
+        2
+      ],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": true,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "check",
+      "1",
+      "2"
+    ],
+    "status": 1,
+    "result": null
+  },
+  {
+    "args": [
+      "comment",
+      "1",
+      "Local QA"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "high",
+      "due": "2026-01-01",
+      "description": "",
+      "category": "",
+      "labels": [
+        "feature"
+      ],
+      "agent": "",
+      "checklist": [
+        {
+          "title": "test",
+          "done": false
+        }
+      ],
+      "archived": false,
+      "parent": null,
+      "id": 1,
+      "project": "softwarefactory",
+      "title": "Backlog 👋",
+      "state": "doing",
+      "revision": 5,
+      "events": [
+        {
+          "id": 6,
+          "task": 1,
+          "kind": "comment",
+          "message": "Local QA"
+        },
+        {
+          "id": 5,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 4,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 3,
+          "task": 1,
+          "kind": "moved",
+          "message": "todo → doing"
+        },
+        {
+          "id": 1,
+          "task": 1,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [
+        2
+      ],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": true,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "show",
+      "1"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "high",
+      "due": "2026-01-01",
+      "description": "",
+      "category": "",
+      "labels": [
+        "feature"
+      ],
+      "agent": "",
+      "checklist": [
+        {
+          "title": "test",
+          "done": false
+        }
+      ],
+      "archived": false,
+      "parent": null,
+      "id": 1,
+      "project": "softwarefactory",
+      "title": "Backlog 👋",
+      "state": "doing",
+      "revision": 5,
+      "events": [
+        {
+          "id": 6,
+          "task": 1,
+          "kind": "comment",
+          "message": "Local QA"
+        },
+        {
+          "id": 5,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 4,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 3,
+          "task": 1,
+          "kind": "moved",
+          "message": "todo → doing"
+        },
+        {
+          "id": 1,
+          "task": 1,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [
+        2
+      ],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": true,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "list",
+      "--label",
+      "feature",
+      "--priority",
+      "high",
+      "--search",
+      "backLOG"
+    ],
+    "status": 0,
+    "result": [
+      {
+        "dependsOn": [],
+        "priority": "high",
+        "due": "2026-01-01",
+        "description": "",
+        "category": "",
+        "labels": [
+          "feature"
+        ],
+        "agent": "",
+        "checklist": [
+          {
+            "title": "test",
+            "done": false
+          }
+        ],
+        "archived": false,
+        "parent": null,
+        "id": 1,
+        "project": "softwarefactory",
+        "title": "Backlog 👋",
+        "state": "doing",
+        "revision": 5,
+        "events": [
+          {
+            "id": 6,
+            "task": 1,
+            "kind": "comment",
+            "message": "Local QA"
+          },
+          {
+            "id": 5,
+            "task": 1,
+            "kind": "edited",
+            "message": "checklist"
+          },
+          {
+            "id": 4,
+            "task": 1,
+            "kind": "edited",
+            "message": "checklist"
+          },
+          {
+            "id": 3,
+            "task": 1,
+            "kind": "moved",
+            "message": "todo → doing"
+          },
+          {
+            "id": 1,
+            "task": 1,
+            "kind": "created",
+            "message": "Task created"
+          }
+        ],
+        "successors": [
+          2
+        ],
+        "blockers": [],
+        "blocked": false,
+        "archiveLocked": true,
+        "milestone": null
+      }
+    ]
+  },
+  {
+    "args": [
+      "plan",
+      "softwarefactory",
+      "Plan",
+      "2026-01-01",
+      "2026-01-12",
+      "--card",
+      "2"
+    ],
+    "status": 0,
+    "result": {
+      "id": 1,
+      "project": "softwarefactory",
+      "goal": "Plan",
+      "start": "2026-01-01",
+      "end": "2026-01-12",
+      "revision": 1,
+      "closed": false,
+      "cards": [
+        2
+      ],
+      "pending": [
+        2
+      ],
+      "total": 1,
+      "done": 0,
+      "blocked": 1,
+      "overdue": 0,
+      "archived": 0,
+      "token": "01b7378fe8a84a6c9bc3f1d6f9024811f4d1fe326746eef7ed0905f64c970b24"
+    }
+  },
+  {
+    "args": [
+      "milestones",
+      "softwarefactory"
+    ],
+    "status": 0,
+    "result": [
+      {
+        "id": 1,
+        "project": "softwarefactory",
+        "goal": "Plan",
+        "start": "2026-01-01",
+        "end": "2026-01-12",
+        "revision": 1,
+        "closed": false,
+        "cards": [
+          2
+        ],
+        "pending": [
+          2
+        ],
+        "total": 1,
+        "done": 0,
+        "blocked": 1,
+        "overdue": 0,
+        "archived": 0,
+        "token": "01b7378fe8a84a6c9bc3f1d6f9024811f4d1fe326746eef7ed0905f64c970b24"
+      }
+    ]
+  },
+  {
+    "args": [
+      "preview",
+      "1"
+    ],
+    "status": 0,
+    "result": {
+      "goal": "Plan",
+      "target": "Backlog",
+      "confirm": "9df98051b50f07ccc9e769429ecefa2addc254419ff0302c8651c07144e7d86a",
+      "cards": [
+        {
+          "id": 2,
+          "title": "Second",
+          "blocked": true
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "close",
+      "1",
+      "--confirm",
+      "invalid"
+    ],
+    "status": 1,
+    "result": null
+  },
+  {
+    "args": [
+      "close",
+      "1",
+      "--confirm",
+      "9df98051b50f07ccc9e769429ecefa2addc254419ff0302c8651c07144e7d86a"
+    ],
+    "status": 0,
+    "result": {
+      "id": 1,
+      "project": "softwarefactory",
+      "goal": "Plan",
+      "start": "2026-01-01",
+      "end": "2026-01-12",
+      "revision": 2,
+      "closed": true,
+      "cards": [],
+      "pending": [],
+      "total": 0,
+      "done": 0,
+      "blocked": 0,
+      "overdue": 0,
+      "archived": 0,
+      "token": "71e9cccb4ffd4bfecca6f283fbdd152bdd5f2d99316107ab9d9e98dd916d7645"
+    }
+  },
+  {
+    "args": [
+      "edit",
+      "2",
+      "--clear-dependencies"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "normal",
+      "due": "",
+      "description": "",
+      "category": "",
+      "labels": [],
+      "agent": "qa",
+      "checklist": [],
+      "archived": false,
+      "parent": null,
+      "id": 2,
+      "project": "softwarefactory",
+      "title": "Second",
+      "state": "todo",
+      "revision": 4,
+      "events": [
+        {
+          "id": 9,
+          "task": 2,
+          "kind": "edited",
+          "message": "dependsOn · Conditions removed"
+        },
+        {
+          "id": 8,
+          "task": 2,
+          "kind": "milestone",
+          "message": "Back to the backlog"
+        },
+        {
+          "id": 7,
+          "task": 2,
+          "kind": "milestone",
+          "message": "Milestone #1"
+        },
+        {
+          "id": 2,
+          "task": 2,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": false,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "archive",
+      "1"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "high",
+      "due": "2026-01-01",
+      "description": "",
+      "category": "",
+      "labels": [
+        "feature"
+      ],
+      "agent": "",
+      "checklist": [
+        {
+          "title": "test",
+          "done": false
+        }
+      ],
+      "archived": true,
+      "parent": null,
+      "id": 1,
+      "project": "softwarefactory",
+      "title": "Backlog 👋",
+      "state": "doing",
+      "revision": 6,
+      "events": [
+        {
+          "id": 10,
+          "task": 1,
+          "kind": "archived",
+          "message": "Archived"
+        },
+        {
+          "id": 6,
+          "task": 1,
+          "kind": "comment",
+          "message": "Local QA"
+        },
+        {
+          "id": 5,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 4,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 3,
+          "task": 1,
+          "kind": "moved",
+          "message": "todo → doing"
+        },
+        {
+          "id": 1,
+          "task": 1,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": false,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "list",
+      "--archived"
+    ],
+    "status": 0,
+    "result": [
+      {
+        "dependsOn": [],
+        "priority": "high",
+        "due": "2026-01-01",
+        "description": "",
+        "category": "",
+        "labels": [
+          "feature"
+        ],
+        "agent": "",
+        "checklist": [
+          {
+            "title": "test",
+            "done": false
+          }
+        ],
+        "archived": true,
+        "parent": null,
+        "id": 1,
+        "project": "softwarefactory",
+        "title": "Backlog 👋",
+        "state": "doing",
+        "revision": 6,
+        "events": [
+          {
+            "id": 10,
+            "task": 1,
+            "kind": "archived",
+            "message": "Archived"
+          },
+          {
+            "id": 6,
+            "task": 1,
+            "kind": "comment",
+            "message": "Local QA"
+          },
+          {
+            "id": 5,
+            "task": 1,
+            "kind": "edited",
+            "message": "checklist"
+          },
+          {
+            "id": 4,
+            "task": 1,
+            "kind": "edited",
+            "message": "checklist"
+          },
+          {
+            "id": 3,
+            "task": 1,
+            "kind": "moved",
+            "message": "todo → doing"
+          },
+          {
+            "id": 1,
+            "task": 1,
+            "kind": "created",
+            "message": "Task created"
+          }
+        ],
+        "successors": [],
+        "blockers": [],
+        "blocked": false,
+        "archiveLocked": false,
+        "milestone": null
+      }
+    ]
+  },
+  {
+    "args": [
+      "restore",
+      "1"
+    ],
+    "status": 0,
+    "result": {
+      "dependsOn": [],
+      "priority": "high",
+      "due": "2026-01-01",
+      "description": "",
+      "category": "",
+      "labels": [
+        "feature"
+      ],
+      "agent": "",
+      "checklist": [
+        {
+          "title": "test",
+          "done": false
+        }
+      ],
+      "archived": false,
+      "parent": null,
+      "id": 1,
+      "project": "softwarefactory",
+      "title": "Backlog 👋",
+      "state": "doing",
+      "revision": 7,
+      "events": [
+        {
+          "id": 11,
+          "task": 1,
+          "kind": "restored",
+          "message": "Restoration"
+        },
+        {
+          "id": 10,
+          "task": 1,
+          "kind": "archived",
+          "message": "Archived"
+        },
+        {
+          "id": 6,
+          "task": 1,
+          "kind": "comment",
+          "message": "Local QA"
+        },
+        {
+          "id": 5,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 4,
+          "task": 1,
+          "kind": "edited",
+          "message": "checklist"
+        },
+        {
+          "id": 3,
+          "task": 1,
+          "kind": "moved",
+          "message": "todo → doing"
+        },
+        {
+          "id": 1,
+          "task": 1,
+          "kind": "created",
+          "message": "Task created"
+        }
+      ],
+      "successors": [],
+      "blockers": [],
+      "blocked": false,
+      "archiveLocked": false,
+      "milestone": null
+    }
+  },
+  {
+    "args": [
+      "list",
+      "--backlog",
+      "--milestone",
+      "1"
+    ],
+    "status": 2,
+    "result": null
+  }
+]

@@ -1,0 +1,8 @@
+id: ledger
+project: demoexpenses
+kind: Solution
+status: verified
+title: Test amounts in cents without Firebase
+text: Use a fake Ledger in the form test. After correcting 1,234 to 1,23 the form must record exactly one transaction for 123 cents.
+source: docs/pilots/demoexpenses.md
+sha256: 4e5143eb0767d2c9798defed72d841d5868f2c16848002a69d24cfde35fde441

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="462" viewBox="0 0 880 462" role="img" aria-labelledby="name" font-family="Arial, Liberation Sans, sans-serif">
+<title id="name">Package · Workspace dependencies</title>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#526175" stroke-width="1.3"/></marker>
+<marker id="extension" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#1c2028"/></marker>
+</defs>
+<rect x="1" y="1" width="878" height="460" rx="12" fill="#ffffff" stroke="#cad2dc" stroke-width="1.7"/>
+<rect x="18" y="14" width="7" height="28" rx="3" fill="#ff862e" stroke="none" stroke-width="1.7"/>
+<text x="38" y="35" text-anchor="start" font-size="21" fill="#1c2028" font-weight="700">Workspace dependencies</text>
+<text x="697" y="34" text-anchor="middle" font-size="15" fill="#b64505" font-weight="700">UML  /  Package</text>
+<path d="M1 57H879" stroke="#cad2dc" stroke-width="1" fill="none"/>
+<g transform="translate(0 58)">
+<path d="M35 37v-14h68l14 14h136v52H35Z" stroke="#526175" stroke-width="2" fill="#f2f5f8"/>
+<path d="M35 37h218" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="144" y="69" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">factory_browser</text>
+<path d="M35 168v-14h68l14 14h136v52H35Z" stroke="#526175" stroke-width="2" fill="#f2f5f8"/>
+<path d="M35 168h218" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="144" y="200" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">factory_server</text>
+<path d="M330 168v-14h68l14 14h136v52H330Z" stroke="#526175" stroke-width="2" fill="#f2f5f8"/>
+<path d="M330 168h218" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="439" y="200" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">factory_quality</text>
+<path d="M625 168v-14h68l14 14h136v52H625Z" stroke="#526175" stroke-width="2" fill="#f2f5f8"/>
+<path d="M625 168h218" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="734" y="200" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">softwarefactory_cli</text>
+<path d="M35 299v-14h68l14 14h136v52H35Z" stroke="#526175" stroke-width="2" fill="#f2f5f8"/>
+<path d="M35 299h218" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="144" y="331" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">factory_reports</text>
+<path d="M330 299v-14h68l14 14h136v52H330Z" stroke="#526175" stroke-width="2" fill="#e5f7f3"/>
+<path d="M330 299h218" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="439" y="331" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">factory_core</text>
+<path d="M144 89V154" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M253 56H573V322H548" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M253 184H330" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M144 220V285" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M253 211L330 286" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M253 324H330" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M439 220V285" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M625 186H548" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M734 220V383H439V351" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+</g></svg>

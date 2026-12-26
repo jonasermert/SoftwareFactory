@@ -1,0 +1,95 @@
+name: Web acceptance
+'on':
+  pull_request:
+    paths:
+      - 'packages/factory_core/**'
+      - 'packages/factory_quality/**'
+      - 'tools/reference_browsers.dart'
+      - 'packages/factory_browser/**'
+      - 'docs/contracts/browsers.json'
+      - 'pubspec.lock'
+      - 'apps/factory_dashboard/**'
+      - 'packages/factory_server/**'
+      - 'tools/container_acceptance.dart'
+      - 'scripts/**'
+      - 'config/**'
+      - 'factory/**'
+      - 'infrastructure/Dockerfile*'
+      - 'VERSION'
+      - '.github/workflows/web-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Disposable test profiles run without a GitHub account.
+  FACTORY_LOCAL_SIGN_IN: '1'
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FACTORY_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Install the engine version used by Dart Playwright
+        working-directory: packages/factory_browser
+        run: dart run playwright install --with-deps "$FACTORY_BROWSER"
+      - name: Compile Flutter release assets
+        working-directory: apps/factory_dashboard
+        run: flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn
+      - name: Verify the selected Flutter engine against Shelf
+        run: dart run packages/factory_browser/bin/contracts.dart --flutter "$FACTORY_BROWSER"
+
+  container:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@v4
+        if: matrix.arch == 'arm64'
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - working-directory: apps/factory_dashboard
+        run: flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn
+      - if: matrix.arch == 'arm64'
+        run: dart run tools/container_acceptance.dart pi-arm64 --mode emulated --isolated
+      - if: matrix.arch == 'amd64'
+        run: dart run tools/container_acceptance.dart web-amd64 --mode vm --isolated
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platform-web-${{ matrix.arch }}
+          path: .factory/dart-platform/*.json
+          if-no-files-found: warn
+          retention-days: 14

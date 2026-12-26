@@ -1,0 +1,43 @@
+{
+  "trusted": {
+    "qa": "231249456c9e77e4f61e1155ba1d456df60727441a92967ef9fffe5de08a0212"
+  },
+  "signed": {
+    "valid": [
+      "{\"signer\": \"qa\", \"instructions\": \"Install\", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2099-01-01\", \"files\": [{\"store\": \"test\", \"locale\": \"de\", \"path\": \"app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "70377f3630d2862437aa080fdfca5ee9fbab63c23fd58f7c76e28a28673158679dc46e2cc1ffcfffcb59a27fee5463f01ded609f84858f4a7f75c0f5e5052a09"
+    ],
+    "expired": [
+      "{\"signer\": \"qa\", \"instructions\": \"Install\", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2020-01-01\", \"files\": [{\"store\": \"test\", \"locale\": \"de\", \"path\": \"app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "264dcb3322c6eacf0ad57186f16317e1b082f0d780c229a848771edf38149d21bcda058235b2fb53260bcb7cec4e51af6d60b8019ea5bff7985942bd3345af0f"
+    ],
+    "date": [
+      "{\"signer\": \"qa\", \"instructions\": \"Install\", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2098-02-31\", \"files\": [{\"store\": \"test\", \"locale\": \"de\", \"path\": \"app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "1a334dadd38093ee52e44f394f4330ff5fe452a06707ea5bb44b81fc42cdec13583632c20a7a9b8eaa794ecab341f1252bb52b26b97f07a28c3f377321375506"
+    ],
+    "collision": [
+      "{\"signer\": \"qa\", \"instructions\": \"Install\", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2099-01-01\", \"files\": [{\"store\": \"test\", \"locale\": \"de\", \"path\": \"app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}, {\"store\": \"test\", \"locale\": \"DE\", \"path\": \"app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "adbd06c627a1ff723b9d2b160077cfc54d619ae4f24af8e6356a69b4b5c2ea05837f95e2cbc641dbcffa0ba98773d61fcf1ea818ed6101c0dd24d22d62999500"
+    ],
+    "blocked": [
+      "{\"signer\": \"qa\", \"instructions\": \"Install\", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2099-01-01\", \"files\": [{\"store\": \"test\", \"locale\": \"de\", \"path\": \"signing.key\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "9814b6154d1a051455a91c61e4f031fd7d745309f9fc5085fbc87988de239954604455a7048c6f2a1472de19d5f8eebf5a83a1cb5242a5af3a24f62d4e619f08"
+    ],
+    "escape": [
+      "{\"signer\": \"qa\", \"instructions\": \"Install\", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2099-01-01\", \"files\": [{\"store\": \"test\", \"locale\": \"de\", \"path\": \"../app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "d318d70d0acdcd3b0b90212464948bb1ef9dda79eeb05556520822e8918c6998297bb69f2e9d2ecdee2ce34c0b04bfae4e0ca0c818d70b8815fb02de62ae340e"
+    ],
+    "invalidGroup": [
+      "{\"signer\": \"qa\", \"instructions\": \"Install\", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2099-01-01\", \"files\": [{\"store\": \"test\", \"locale\": \"../../de\", \"path\": \"app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "6027b6df696b0580cc9b9b5c28af7d6d53a43363178c32f6e2b675f229912fb89a693fcd90c0e8483966de86607c94899949f22bbf7f63e3e696f81fd9297c00"
+    ],
+    "empty": [
+      "{\"signer\": \"qa\", \"instructions\": \"   \", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2099-01-01\", \"files\": [{\"store\": \"test\", \"locale\": \"de\", \"path\": \"app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "db9ef46101bc40f47a2f4356f8737e6fb1b3835b4691f867c343a987783e2aef4e415acb8cc53d28ccdea5cdc63dc5d528ceb4343a021bae963ef65b24090805"
+    ],
+    "signer": [
+      "{\"signer\": \"other\", \"instructions\": \"Install\", \"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"expires\": \"2099-01-01\", \"files\": [{\"store\": \"test\", \"locale\": \"de\", \"path\": \"app.apk\", \"sha256\": \"af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf\"}]}",
+      "e433ec584ed087a1995d01482116c435cc1ce2a49ea0efdb9060dca53dc53f172e4d0ca4f1ea09d8cfb1c8b493b607808f19fa6cb9569d8bcd3495f487f4d50a"
+    ]
+  }
+}

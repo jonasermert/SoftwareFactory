@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="377" viewBox="0 0 880 377" role="img" aria-labelledby="name" font-family="Arial, Liberation Sans, sans-serif">
+<title id="name">Zeitverlauf · Sitzung ohne vorzeitigen Widerruf</title>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#526175" stroke-width="1.3"/></marker>
+<marker id="extension" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#1c2028"/></marker>
+</defs>
+<rect x="1" y="1" width="878" height="375" rx="12" fill="#ffffff" stroke="#cad2dc" stroke-width="1.7"/>
+<rect x="18" y="14" width="7" height="28" rx="3" fill="#ff862e" stroke="none" stroke-width="1.7"/>
+<text x="38" y="35" text-anchor="start" font-size="21" fill="#1c2028" font-weight="700">Sitzung ohne vorzeitigen Widerruf</text>
+<text x="697" y="34" text-anchor="middle" font-size="15" fill="#b64505" font-weight="700">UML  /  Zeitverlauf</text>
+<path d="M1 57H879" stroke="#cad2dc" stroke-width="1" fill="none"/>
+<g transform="translate(0 58)">
+<rect x="184" y="52" width="450" height="157" rx="0" fill="#e5f7f3" stroke="none" stroke-width="1.7"/>
+<rect x="634" y="52" width="214" height="157" rx="0" fill="#fff2e4" stroke="none" stroke-width="1.7"/>
+<path d="M184 52V229H850 M634 43V234" stroke="#475263" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M184 92H634V170H848" stroke="#00655f" stroke-width="4" fill="none"/>
+<text x="92" y="99" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Gültig</text>
+<text x="92" y="177" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Abgelaufen</text>
+<text x="409" y="37" text-anchor="middle" font-size="17" fill="#00655f" font-weight="700">now &lt; expires</text>
+<text x="739" y="37" text-anchor="middle" font-size="17" fill="#b64505" font-weight="700">now ≥ expires</text>
+<text x="409" y="143" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Board abrufen</text>
+<text x="409" y="170" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">Ablaufzeit bleibt gleich</text>
+<text x="739" y="94" text-anchor="middle" font-size="17" fill="#b64505" font-weight="700">HTTP 401</text>
+<text x="739" y="126" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">Erneut anmelden</text>
+<path d="M184 229H850" stroke="#526175" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M184 223v12" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="184" y="259" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">0 h</text>
+<path d="M409 223v12" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="409" y="259" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">4 h</text>
+<path d="M634 223v12" stroke="#526175" stroke-width="2" fill="none"/>
+<text x="634" y="259" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">8 h</text>
+<text x="184" y="291" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="400">Anmelden</text>
+<text x="634" y="291" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="400">Sitzung endet</text>
+</g></svg>

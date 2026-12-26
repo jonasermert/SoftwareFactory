@@ -1,0 +1,42 @@
+services:
+  dashboard:
+    environment:
+      FACTORY_WEB_TOOLS: "1"
+      FACTORY_FLUTTER_CONTAINER: ${COMPOSE_PROJECT_NAME}-flutter-1
+      PATH: /opt/flutter-remote/bin:/usr/local/bin:/usr/bin:/bin
+    volumes:
+      - flutter-socket:/flutter
+    depends_on:
+      flutter:
+        condition: service_healthy
+  flutter:
+    image: softwarefactory-flutter:3.50.4
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: infrastructure/flutter/Dockerfile
+    init: true
+    # Project code runs here. This service gets no board, keys or reports, and
+    # its network does not contain the other services.
+    networks: [flutter]
+    volumes:
+      - flutter-socket:/flutter
+      - projects:/projects
+      - pub-cache:/pub-cache
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=2g,mode=1777
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 1024
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "test", "-S", "/flutter/run.sock"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+networks:
+  flutter:
+volumes:
+  flutter-socket:
+  pub-cache:

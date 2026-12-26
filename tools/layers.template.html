@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'">
+<title>Layer rules · Software Factory</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(20px,5vw,68px);max-width:1060px;background:#111417;color:#f8f8f5;font:16px/1.6 system-ui}
+small{font:600 13px monospace;color:#ffab60;letter-spacing:2px}h1{font-size:clamp(28px,5vw,48px);margin:18px 0 0;letter-spacing:-.04em}p{color:#c3c8ce;max-width:68ch}section{overflow:auto;border:1px solid #44494d;border-radius:12px;margin:32px 0 18px}
+table{width:100%;border-collapse:collapse;font:15px monospace}td,th{padding:18px;border:1px solid #353c42;min-width:100px}th{background:#1d2226;text-align:left}td{text-align:center}td:has(:checked){background:#432d19}input[type=checkbox]{accent-color:#ff993d;width:23px;height:23px;cursor:pointer}
+footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button,input::file-selector-button{border:1px solid #52585c;background:#242a30;color:white;padding:11px 15px;border-radius:8px;cursor:pointer;font:600 14px system-ui}#save{background:#ff993d;color:#181000;border-color:#ff993d}output{color:#ffc786}code{color:#ffe0b9}input{max-width:100%}
+</style>
+<main>
+<small>SOFTWARE FACTORY / ARCHITECTURE</small>
+<h1>Layer rules</h1>
+<p>The row accesses the column. A tick also allows this direction via intermediate modules. Load a JSON file or change the example.</p>
+<input aria-label="Import rules" id="file" type="file" accept=".json">
+<section><table id="grid" aria-label="Allowed access"></table></section>
+<footer><button id="save">Save rules</button><button id="reset">Reset</button><output id="message" aria-live="polite"></output></footer>
+<p>Check the stored file in the repository.</p>
+<code>dart run tools/module_rules.dart rules.json --check</code>
+</main>
+<script>@SCRIPT@</script>
+</html>

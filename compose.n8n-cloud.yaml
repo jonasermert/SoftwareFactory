@@ -1,0 +1,19 @@
+services:
+  dashboard:
+    environment:
+      FACTORY_N8N_PROJECT: ${FACTORY_N8N_PROJECT:-}
+      FACTORY_N8N_SHA256: ${FACTORY_N8N_SHA256:-}
+      FACTORY_N8N_HOST: ${FACTORY_N8N_HOST:-}
+  tunnel:
+    image: ${CLOUDFLARED_IMAGE:-cloudflare/cloudflared:2026.12.2}
+    profiles: [cloudflare]
+    command: [tunnel, --no-autoupdate, run]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      dashboard:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

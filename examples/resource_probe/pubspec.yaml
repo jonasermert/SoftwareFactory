@@ -1,0 +1,5 @@
+name: factory_resource_probe
+description: Track explicitly registered test resources in a Dart suite.
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'

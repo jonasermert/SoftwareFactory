@@ -1,0 +1,15 @@
+name: factory_scroll_profile
+description: A small reproducible scrolling workload for a Flutter profile build.
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  material_ui: ^1.14.0
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  vm_service: ^15.3.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter

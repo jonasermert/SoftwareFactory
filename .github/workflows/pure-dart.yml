@@ -1,0 +1,229 @@
+name: Pure Dart migration
+on:
+  pull_request:
+    paths:
+      - 'packages/**'
+      - 'extensions/**'
+      - 'apps/factory_*/**'
+      - 'pubspec.*'
+      - 'scripts/windows.iss'
+      - 'infrastructure/Dockerfile.dart*'
+      - 'infrastructure/pi/**'
+      - 'config/**'
+      - 'factory/**'
+      - 'campaigns/**'
+      - 'compose.dart.yaml'
+      - 'tools/*distribution.dart'
+      - 'tools/docker_bundle.dart'
+      - 'tools/bundle_archive.dart'
+      - 'tools/pi_*.dart'
+      - 'tools/container_inputs.dart'
+      - 'tools/check_linux_transfer.dart'
+      - 'tools/container_acceptance.dart'
+      - 'tools/candidate.dart'
+      - 'tools/host.dart'
+      - 'tools/migration_audit.dart'
+      - 'tools/web_*.dart'
+      - 'tools/windows_*.dart'
+      - 'tools/test/**'
+      - 'tools/engine_loop.dart'
+      - 'tools/desktop_recovery.dart'
+      - 'tools/check_flutter_engine.dart'
+      - 'tools/check_flutter_schedule.dart'
+      - 'tools/check_dart_desktop.dart'
+      - 'tools/check_review_commands.dart'
+      - 'tools/verify_roadmap.dart'
+      - 'tools/*layers*'
+      - 'tools/mac_check.dart'
+      - 'start.sh'
+      - 'tools/start.dart'
+      - 'tools/*portable.dart'
+      - 'tools/check_quality.dart'
+      - 'tools/module_rules.dart'
+      - 'docs/tools/layers.html'
+      - 'tools/readme_diagrams.dart'
+      - 'docs/contracts/**'
+      - '.github/workflows/pure-dart.yml'
+  push:
+    branches: [feat/pure-dart-migration]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  # Disposable test profiles run without a GitHub account.
+  FACTORY_LOCAL_SIGN_IN: '1'
+jobs:
+  dart:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart analyze extensions packages tools/container_inputs.dart tools/check_linux_transfer.dart tools/docker_bundle.dart tools/start.dart tools/build_portable.dart tools/check_portable.dart tools/check_quality.dart tools/mac_check.dart tools/dart_distribution.dart tools/check_distribution.dart tools/container_acceptance.dart tools/candidate.dart tools/host.dart tools/web_acceptance.dart tools/migration_audit.dart tools/web_manifest.dart tools/web_smoke.dart tools/windows_archive.dart tools/windows_resources.dart tools/windows_stage.dart tools/windows_bundle.dart tools/windows_distribution.dart tools/windows_launcher.dart tools/windows_probe.dart tools/windows_acceptance.dart tools/windows_release.dart tools/test tools/engine_loop.dart tools/desktop_recovery.dart tools/check_flutter_engine.dart tools/check_flutter_schedule.dart tools/check_dart_desktop.dart tools/check_review_commands.dart tools/verify_roadmap.dart
+      - run: dart analyze tools/build_layers.dart tools/layers_web.dart tools/module_rules.dart tools/readme_diagrams.dart
+      - run: dart analyze tools/bundle_archive.dart tools/pi_backup.dart tools/pi_bundle.dart tools/pi_config.dart tools/pi_control.dart
+      - if: runner.os == 'Linux'
+        run: dart run tools/build_layers.dart --check
+      - if: runner.os == 'Linux'
+        run: dart run tools/migration_audit.dart
+      - run: dart test tools/test
+      - run: dart test
+        working-directory: packages/factory_core
+      - run: dart test
+        working-directory: packages/factory_cli
+      - run: dart test
+        working-directory: packages/factory_quality
+      - run: dart test
+        working-directory: extensions/factory_reports
+      - run: dart test
+        working-directory: packages/factory_server
+      - run: dart build cli -o ../../.factory/server
+        working-directory: packages/factory_server
+      - run: dart compile exe packages/factory_cli/bin/factory.dart -o .factory/factory.exe
+      - name: Check crash recovery and lost acknowledgements on loopback
+        env:
+          FACTORY_DART_BINARY: ${{ github.workspace }}/.factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: |
+          ./.factory/factory.exe doctor --dart-engine
+          ./.factory/factory.exe soak .factory/soak.jsonl --cycles 7 --mib 512 --ms 10000
+          ./.factory/factory.exe soak .factory/soak.jsonl --read --mib 512 --ms 10000
+      - name: Replay local report contracts through the compiled CLI and server
+        run: dart run tools/check_review_commands.dart .factory/factory.exe .factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
+      - run: dart run packages/factory_cli/bin/factory.dart projects list
+      - name: Test Flutter dashboard with native Dart pipes
+        working-directory: apps/factory_dashboard
+        env:
+          FACTORY_DART_BINARY: ${{ github.workspace }}/.factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: flutter test --no-pub
+      - name: Undo and redo a restore through the compiled desktop engine
+        env:
+          FACTORY_DART_BINARY: ${{ github.workspace }}/.factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: dart test -j1 -r expanded tools/test/desktop_recovery_test.dart --plain-name "compiled engine imports"
+      - name: Verify the backup and web snapshot after three desktop starts
+        run: dart run tools/engine_loop.dart --server .factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }} --cycles 3
+      - name: Run two isolated loopback listeners with the compiled engine
+        working-directory: packages/factory_server
+        env:
+          FACTORY_DART_BINARY: ${{ github.workspace }}/.factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: dart test -j1 test/serve_ephemeral_test.dart
+      - name: Run Flutter through the compiled Dart engine
+        run: dart run tools/check_flutter_engine.dart .factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }} --full
+      - name: Replay one Flutter schedule and reopen without an SDK
+        run: dart run tools/check_flutter_schedule.dart .factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
+      - run: dart analyze apps/factory_windows
+      - name: Test start and end of the Windows app
+        working-directory: apps/factory_windows
+        env:
+          FACTORY_DART_BINARY: ${{ github.workspace }}/.factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: flutter test --no-pub
+      - name: Build Flutter web with local renderer
+        if: runner.os == 'Linux'
+        working-directory: apps/factory_dashboard
+        run: flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn
+      - name: Verify two fresh browser profiles on the Flutter dashboard
+        if: runner.os == 'Linux'
+        env:
+          FACTORY_CHROMIUM: /usr/bin/google-chrome
+        run: dart run packages/factory_browser/bin/fresh_profile.dart
+      - name: Test native Linux x64 image
+        if: runner.os == 'Linux'
+        run: |
+          docker compose -f compose.dart.yaml config --quiet
+          dart run tools/container_acceptance.dart web-amd64 --mode vm
+          dart run tools/check_distribution.dart container amd64
+          dart run tools/docker_bundle.dart amd64
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os == 'Linux'
+        with:
+          name: dart-platform-web-amd64
+          path: .factory/dart-platform/*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Relocate and restart the native portable dashboard
+        if: runner.os != 'Windows'
+        run: |
+          sh start.sh --dart-engine --build-only --rebuild
+          dart tools/check_portable.dart
+      - name: Build Windows trial ZIP and installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --version=6.7.1 --yes --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          dart run tools/dart_distribution.dart windows
+      - name: Install, reinstall and remove Windows trial
+        if: runner.os == 'Windows'
+        env:
+          FACTORY_CI_ENVIRONMENT: ${{ runner.environment }}
+        run: dart run tools/check_distribution.dart windows
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os == 'Windows'
+        with:
+          name: dart-platform-windows-amd64
+          path: .factory/dart-platform/*.json
+          if-no-files-found: warn
+          retention-days: 14
+  build-arm64:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - working-directory: apps/factory_dashboard
+        run: flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn
+      - run: dart run tools/dart_distribution.dart container arm64
+      - run: dart run tools/docker_bundle.dart arm64
+      - name: Assemble the Pi stack from the prepared ARM64 inputs
+        run: |
+          dart run tools/pi_bundle.dart . "$RUNNER_TEMP/pi-arm64.zip"
+          cp "$RUNNER_TEMP/pi-arm64.zip" pi-arm64.zip
+      - run: dart compile exe tools/check_distribution.dart --target-arch=arm64 -o check-arm64
+      - run: docker save factory-migration:arm64 --output arm64.tar
+      - run: cp .factory/server-arm64/web-version.json web-arm64.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dart-arm64-test
+          retention-days: 1
+          path: |
+            arm64.tar
+            check-arm64
+            web-arm64.json
+            pi-arm64.zip
+  arm64:
+    needs: build-arm64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dart-arm64-test
+      - run: docker load --input arm64.tar
+      - run: chmod 755 check-arm64
+      - run: ./check-arm64 container arm64
+      - name: Check sign-in, conflicting writes and persistence on the ARM runner
+        run: ./check-arm64 restart-arm64 web-arm64.json
+      - name: Verify the relocated Pi package on the ARM runner
+        run: |
+          unzip -tq pi-arm64.zip
+          unzip -q pi-arm64.zip -d "$RUNNER_TEMP/portable"
+          cd "$RUNNER_TEMP/portable/pi-stack"
+          test -x pi
+          ./pi verify

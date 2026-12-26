@@ -1,0 +1,132 @@
+{
+  "api_compatibility": {
+    "request": {
+      "environment": "demo",
+      "previous": {
+        "paths": {},
+        "components": {
+          "schemas": {
+            "Note": {
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "nullable": true,
+                  "enum": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "current": {
+        "paths": {},
+        "components": {
+          "schemas": {
+            "Note": {
+              "required": [
+                "tag"
+              ],
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "enum": [
+                    "a"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "consumers": {
+        "Note.tag": [
+          "notes"
+        ]
+      },
+      "pages": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "deliveries": [
+        [
+          "a",
+          {
+            "v": 1
+          }
+        ],
+        [
+          "a",
+          {
+            "v": 1
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "environment": "demo",
+      "previous": {
+        "routes": [],
+        "local": [],
+        "external": [],
+        "resolution": {},
+        "digest": "e536c9b378b4c16fb0099d47fcf574f05761638a62ff63b9e82097430d4d04d1",
+        "incomplete": []
+      },
+      "current": {
+        "routes": [],
+        "local": [],
+        "external": [],
+        "resolution": {},
+        "digest": "7f2d04c6e7a8d6d5ef0d1f6e4520c1bde6f94a42123f09c1257389b926311586",
+        "incomplete": []
+      },
+      "changes": [
+        {
+          "field": "Note.tag",
+          "before": {
+            "required": false,
+            "nullable": true,
+            "types": [
+              "string"
+            ],
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          "after": {
+            "required": true,
+            "nullable": false,
+            "types": [
+              "string"
+            ],
+            "enum": [
+              "a"
+            ]
+          },
+          "removedValues": [
+            "b"
+          ],
+          "consumers": [
+            "notes"
+          ]
+        }
+      ],
+      "ids": [
+        1,
+        2,
+        3
+      ],
+      "uniqueDeliveries": 1
+    }
+  }
+}

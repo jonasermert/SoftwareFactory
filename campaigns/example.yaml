@@ -1,0 +1,11 @@
+id: layout-inspection
+contract: >
+  Layout frame visibility is limited to debug builds.
+  Existing calls and release builds must remain unchanged.
+changes:
+  - project: demobutton
+    scope: Test the public API and the behavior when displayed deactivated.
+    after: []
+  - project: demoexpenses
+    scope: After separate release of the dependency, check an optional preview in development mode.
+    after: [demobutton]

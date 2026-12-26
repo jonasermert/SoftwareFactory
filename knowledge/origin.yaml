@@ -1,0 +1,8 @@
+id: origin
+project: all
+kind: Convention
+status: verified
+title: Check Git target before write access
+text: Verify the fetch and push URLs of origin against the project registry. Matching the package name alone is insufficient.
+source: scripts/projects.py
+sha256: d59fb6f885b06debdaefdd62e466fb102d1c014e84e55328f9b4a346f3aa7ec9

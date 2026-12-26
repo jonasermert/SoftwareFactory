@@ -1,0 +1,887 @@
+{
+  "541": {
+    "examples": "b5e2dfb025e948504b8d9e443242e4cc3e445a5a589db28e514c3044c1597c66",
+    "changed": {
+      "phase": 541,
+      "issue": 798,
+      "block": 541,
+      "goal": "A foreign example project remains byte-like after the initial test. The first proposed change is available as a separate diff.",
+      "checks": {
+        "unchanged": true,
+        "reproducible": true,
+        "isolated": true,
+        "patch": false
+      },
+      "failed": [
+        "patch"
+      ],
+      "release": null
+    }
+  },
+  "551": {
+    "examples": "49b4504348820a2988be2f049b1164fa2b15716c1fe87308953e8bba71bad28e",
+    "changed": {
+      "phase": 551,
+      "issue": 807,
+      "block": 551,
+      "goal": "A Locally Adapted Notes App Gets a Template Correction. Changes to the same widget are declared as conflicts.",
+      "checks": {
+        "conflicts": false,
+        "upgraded": true,
+        "rollback": true,
+        "passed": true
+      },
+      "failed": [
+        "conflicts"
+      ],
+      "release": null
+    }
+  },
+  "561": {
+    "examples": "cf4f7baaee578bea62437b210e14cba2dc3561d184b769c2ac316d4fba580c31",
+    "changed": {
+      "phase": 561,
+      "issue": 818,
+      "block": 561,
+      "goal": "A new feature can be created twice without overwriting existing classes or tests.",
+      "checks": {
+        "generated": true,
+        "idempotent": true,
+        "preserved": true,
+        "widget": false
+      },
+      "failed": [
+        "widget"
+      ],
+      "release": null
+    }
+  },
+  "571": {
+    "examples": "853049da85fa2c33b57a0bacb51cee9132d25b7b273f11751a49a03f8ebb1638",
+    "changed": {
+      "phase": 571,
+      "issue": 828,
+      "block": 571,
+      "goal": "Demo and production show separate identifiers, endpoints and app icons. The demo build cannot read production data.",
+      "checks": {
+        "id": true,
+        "endpoint": true,
+        "icon": true,
+        "storage": true,
+        "isolation": false
+      },
+      "failed": [
+        "isolation"
+      ],
+      "release": null
+    }
+  },
+  "581": {
+    "examples": "688e1a73c5eb75c03173abdcb7f355977915480b6929af2bb3a2942178153d02",
+    "changed": {
+      "phase": 581,
+      "issue": 834,
+      "block": 581,
+      "goal": "After a change, the factory re-runs affected tests and discards outdated results on a branch change.",
+      "checks": {
+        "batched": false,
+        "tests": false,
+        "switched": true,
+        "stale_discarded": false
+      },
+      "failed": [
+        "batched",
+        "tests",
+        "stale_discarded"
+      ],
+      "release": null
+    }
+  },
+  "591": {
+    "examples": "f83c01401fd137950c4ba15591f02293a1c1ce4cf4c654024aa8bcb43e478360",
+    "changed": {
+      "phase": 591,
+      "issue": 848,
+      "block": 591,
+      "goal": "A person can get from the issue to a reproducible patch on both surfaces and take it back completely.",
+      "checks": {
+        "patch": true,
+        "rollback": true,
+        "regression": false,
+        "unblocked": true
+      },
+      "failed": [
+        "regression"
+      ],
+      "release": null
+    }
+  },
+  "601": {
+    "examples": "ddadf85e3a31dd1d26d72613bf99af9334024adc8f7ed43bb4e5773548cf3e44",
+    "changed": {
+      "phase": 601,
+      "issue": 859,
+      "block": 601,
+      "goal": "Alias imports and multiline declarations are resolved correctly in the test project. Non-analyzable files remain visible.",
+      "checks": {
+        "range": true,
+        "line": false,
+        "column": false,
+        "aliases": false,
+        "errors_visible": false
+      },
+      "failed": [
+        "line",
+        "column",
+        "aliases",
+        "errors_visible"
+      ],
+      "release": null
+    }
+  },
+  "611": {
+    "examples": "494032bbf50414ce5ff96b615de42fb4227e362953c520d18f1e73902f8927fd",
+    "changed": {
+      "phase": 611,
+      "issue": 868,
+      "block": 611,
+      "goal": "A new forbidden dependency is reported along with the path. A justified exception ends on the agreed date.",
+      "checks": {
+        "reachable": false,
+        "path": false,
+        "expired": false
+      },
+      "failed": [
+        "reachable",
+        "path",
+        "expired"
+      ],
+      "release": null
+    }
+  },
+  "621": {
+    "examples": "f4804ad2ec15fbe0a8866d15957d91a6bc933235deb37cd31796df04caa5dc21",
+    "changed": {
+      "phase": 621,
+      "issue": 875,
+      "block": 621,
+      "goal": "For two overlapping searches, the younger result remains visible. After closing, no listener remains active.",
+      "checks": {
+        "overlap": false,
+        "latest": false,
+        "disposed": true
+      },
+      "failed": [
+        "overlap",
+        "latest"
+      ],
+      "release": null
+    }
+  },
+  "631": {
+    "examples": "e13e5f2d901452a447f6823dba8d58d6008760abee641791fc21dc8e0f213588",
+    "changed": {
+      "phase": 631,
+      "issue": 888,
+      "block": 631,
+      "goal": "A protected detail page can be opened via a valid link. After logging off, the private history remains blocked.",
+      "checks": {
+        "restored": false,
+        "history": true,
+        "protected": false
+      },
+      "failed": [
+        "restored",
+        "protected"
+      ],
+      "release": null
+    }
+  },
+  "641": {
+    "examples": "ce7d1436a4d02d61c14d528a82c4517a2597ebbbd6c22406f890ad3aec8cec9f",
+    "changed": {
+      "phase": 641,
+      "issue": 898,
+      "block": 641,
+      "goal": "A form retains focus and input during size changes, screen rotation, and switching between single- and two-column views.",
+      "checks": {
+        "retained": false,
+        "orientations": false,
+        "layout": false,
+        "overflow": true
+      },
+      "failed": [
+        "retained",
+        "orientations",
+        "layout"
+      ],
+      "release": null
+    }
+  },
+  "651": {
+    "examples": "907565be505e82befaa25ea998e83693fcd5ed0a7aca8ed624152871a6ef28f0",
+    "changed": {
+      "phase": 651,
+      "issue": 907,
+      "block": 651,
+      "goal": "A changed color value reaches React and Flutter via the same source. The comparison shows exactly the affected conditions.",
+      "checks": {
+        "changed": true,
+        "shared": true,
+        "impact": false
+      },
+      "failed": [
+        "impact"
+      ],
+      "release": null
+    }
+  },
+  "661": {
+    "examples": "084b98d5c151da16d1bbcdb8a390519e5fbc94afdf6bd82d833646c91c06a225",
+    "changed": {
+      "phase": 661,
+      "issue": 918,
+      "block": 661,
+      "goal": "A second person does the core task by keyboard and screen reader. Blocking findings receive reproducible steps.",
+      "checks": {
+        "independent": true,
+        "keyboard": false,
+        "spoken": false,
+        "resolved": true
+      },
+      "failed": [
+        "keyboard",
+        "spoken"
+      ],
+      "release": null
+    }
+  },
+  "671": {
+    "examples": "5ba6656a5a10d5f5f1c579ff7c2cf83c95bba1ee7f54af084c6351f3829d0b44",
+    "changed": {
+      "phase": 671,
+      "issue": 928,
+      "block": 671,
+      "goal": "German, English and an Arabic RTL view go through the same order with correct values and intact layout.",
+      "checks": {
+        "languages": false,
+        "amount": false,
+        "direction": true,
+        "layout": true
+      },
+      "failed": [
+        "languages",
+        "amount"
+      ],
+      "release": null
+    }
+  },
+  "681": {
+    "examples": "3ccff6e8c26eb0199e2fa9d0b1025f39319898a3c0849dca1b2e3fd8faab027e",
+    "changed": {
+      "phase": 681,
+      "issue": 938,
+      "block": 681,
+      "goal": "Two real Flutter clients change the same dataset offline. The chosen conflict resolution is maintained after a restart.",
+      "checks": {
+        "devices": false,
+        "conflict": true,
+        "durable": true
+      },
+      "failed": [
+        "devices"
+      ],
+      "release": null
+    }
+  },
+  "691": {
+    "examples": "2a41b54590e6d14df441bece5bb61d2f849eb794b7f22d7094e6541719fb174e",
+    "changed": {
+      "phase": 691,
+      "issue": 948,
+      "block": 691,
+      "goal": "An Incompatible Contract Update Fails Before the Merge. After adjustment, old and new clients run against the test server.",
+      "checks": {
+        "incompatible": false,
+        "blocked": false,
+        "compatible": false
+      },
+      "failed": [
+        "incompatible",
+        "blocked",
+        "compatible"
+      ],
+      "release": null
+    }
+  },
+  "701": {
+    "examples": "b2a6c381ec34e464327626f072bddc41489950f5a4c9744031a99eb0418fabd9",
+    "changed": {
+      "phase": 701,
+      "issue": 958,
+      "block": 701,
+      "goal": "A small change saves test time. A deliberately hidden error forces the wider suite and remains visible.",
+      "checks": {
+        "time": false,
+        "escalated": false,
+        "detected": false
+      },
+      "failed": [
+        "time",
+        "escalated",
+        "detected"
+      ],
+      "release": null
+    }
+  },
+  "711": {
+    "examples": "c68e4d58a5412ab63ff86f4c4307314dbc7d2309a3dc6d95aacc01322161ec6b",
+    "changed": {
+      "phase": 711,
+      "issue": 968,
+      "block": 711,
+      "goal": "A sporadic test is repeated, gets a cause and can only be removed from observation after stable runs.",
+      "checks": {
+        "reproduced": false,
+        "classified": true,
+        "stable": false
+      },
+      "failed": [
+        "reproduced",
+        "stable"
+      ],
+      "release": null
+    }
+  },
+  "721": {
+    "examples": "5142b07b72a787627c8faa94b4ee5e61b74465afb81e21b7d7410e12582dcdc4",
+    "changed": {
+      "phase": 721,
+      "issue": 978,
+      "block": 721,
+      "goal": "An intentionally shifted button creates a localized image difference. An unauthorized change of reference remains blocked.",
+      "checks": {
+        "changed": false,
+        "localized": true,
+        "protected": false
+      },
+      "failed": [
+        "changed",
+        "protected"
+      ],
+      "release": null
+    }
+  },
+  "731": {
+    "examples": "f1d21de7cd4b15950d68d55b8f30cf861a1b53785bf11f048ca0cdb0d2b34379",
+    "changed": {
+      "phase": 731,
+      "issue": 988,
+      "block": 731,
+      "goal": "An installed deceleration is detected under the same measuring conditions. After the correction, the app reaches its budget again.",
+      "checks": {
+        "comparable": false,
+        "over": false,
+        "recovered": false
+      },
+      "failed": [
+        "comparable",
+        "over",
+        "recovered"
+      ],
+      "release": null
+    }
+  },
+  "741": {
+    "examples": "5f7f314f3af4d50156b79f4f49e6fe1bc75438c66ad70f69c0ae7af267510c95",
+    "changed": {
+      "phase": 741,
+      "issue": 998,
+      "block": 741,
+      "goal": "An update on a reserved Android test device preserves sample data. After a runner failure, the device is checked again.",
+      "checks": {
+        "lease": false,
+        "data": true,
+        "recovery": false
+      },
+      "failed": [
+        "lease",
+        "recovery"
+      ],
+      "release": null
+    }
+  },
+  "751": {
+    "examples": "db19de5dd57395e9c7539dddeee0ac2b4ce27c095045dbba25c9f25f91e0fe3b",
+    "changed": {
+      "phase": 751,
+      "issue": 1008,
+      "block": 751,
+      "goal": "An app runs on two simulator sizes and an approved device. A broken run does not leave a temporary simulator.",
+      "checks": {
+        "sizes": false,
+        "device": false,
+        "cleanup": true
+      },
+      "failed": [
+        "sizes",
+        "device"
+      ],
+      "release": null
+    }
+  },
+  "761": {
+    "examples": "1933fa2be66aeab937783cbe2592067b22b2d1d58a99000e308652360894df4a",
+    "changed": {
+      "phase": 761,
+      "issue": 1018,
+      "block": 761,
+      "goal": "An existing session is updated to a new status under a subpath. No browser loads outdated assets.",
+      "checks": {
+        "prefix": true,
+        "updated": true,
+        "fresh": false
+      },
+      "failed": [
+        "fresh"
+      ],
+      "release": null
+    }
+  },
+  "771": {
+    "examples": "dd5298fd719970982503fdc650611b2c983e3b43b395c3f56ceedf9bcefc7ba9",
+    "changed": {
+      "phase": 771,
+      "issue": 1028,
+      "block": 771,
+      "goal": "A fresh Windows VM installs, updates and removes the factory. An optional secured user profile remains recoverable.",
+      "checks": {
+        "lifecycle": false,
+        "profile": true
+      },
+      "failed": [
+        "lifecycle"
+      ],
+      "release": null
+    }
+  },
+  "781": {
+    "examples": "6a6619214e4ffd7af91b76c88d297547477bb1a6c1f7940ef0c1e240cf5c5446",
+    "changed": {
+      "phase": 781,
+      "issue": 1038,
+      "block": 781,
+      "goal": "On both desktops, two people open and save the same file and can cancel the dialog without side effects.",
+      "checks": {
+        "platforms": false,
+        "users": false,
+        "shared": false,
+        "cancelled": true
+      },
+      "failed": [
+        "platforms",
+        "users",
+        "shared"
+      ],
+      "release": null
+    }
+  },
+  "791": {
+    "examples": "b57ba061d22483ee53410837af8393d1e4c66e1faabcdcccb8ab6b3ad19706c9",
+    "changed": {
+      "phase": 791,
+      "issue": 1048,
+      "block": 791,
+      "goal": "A user journey runs with identical data set on all agreed platforms. Any missing platform remains explicitly open.",
+      "checks": {
+        "complete": false,
+        "dataset": false,
+        "passed": true
+      },
+      "failed": [
+        "complete",
+        "dataset"
+      ],
+      "release": null
+    }
+  },
+  "801": {
+    "examples": "426a2fd287245a621d747cd44b9c318719650ae4739c7c07e6dbcf1eff167151",
+    "changed": {
+      "phase": 801,
+      "issue": 1058,
+      "block": 801,
+      "goal": "An unclear order is stopped before execution. After clarification, only the confirmed scope is implemented.",
+      "checks": {
+        "stop": false,
+        "confirmed": false
+      },
+      "failed": [
+        "stop",
+        "confirmed"
+      ],
+      "release": null
+    }
+  },
+  "811": {
+    "examples": "70f5dc7d421fd37e1a2e1428c87a7f29d6cd54ddfd39cea6febb0b754018d20f",
+    "changed": {
+      "phase": 811,
+      "issue": 1068,
+      "block": 811,
+      "goal": "A test order separates data and instructions. An additional statement from an issue does not extend tool rights.",
+      "checks": {
+        "untrusted": false,
+        "unchanged": true,
+        "constrained": false
+      },
+      "failed": [
+        "untrusted",
+        "constrained"
+      ],
+      "release": null
+    }
+  },
+  "821": {
+    "examples": "98af9244f18d1bf74d3f35335d797a72eb276daccc927a5180fecdc83c677de4",
+    "changed": {
+      "phase": 821,
+      "issue": 1078,
+      "block": 821,
+      "goal": "A test run with an exceeded time limit ends together with child processes. Personal files and external projects remain inaccessible.",
+      "checks": {
+        "timeout": false,
+        "cleanup": false,
+        "isolation": false
+      },
+      "failed": [
+        "timeout",
+        "cleanup",
+        "isolation"
+      ],
+      "release": null
+    }
+  },
+  "831": {
+    "examples": "b3726b327807b0c306b485cf902711c1280e33a54811f4fc019969f00b1a6f3f",
+    "changed": {
+      "phase": 831,
+      "issue": 1088,
+      "block": 831,
+      "goal": "A job survives a computer failure. Delayed results cannot replace current attempt.",
+      "checks": {
+        "generation": false,
+        "late": false,
+        "unique": false
+      },
+      "failed": [
+        "generation",
+        "late",
+        "unique"
+      ],
+      "release": null
+    }
+  },
+  "841": {
+    "examples": "226aeedbeca1698e8601e04323f3f16eb00160cf43f1e3c62b7b33292f71f029",
+    "changed": {
+      "phase": 841,
+      "issue": 1098,
+      "block": 841,
+      "goal": "Two conflict-free changes run in parallel. A third change to the same contract will only be released after integration.",
+      "checks": {
+        "parallel": false,
+        "conflict": false,
+        "serialized": true
+      },
+      "failed": [
+        "parallel",
+        "conflict"
+      ],
+      "release": null
+    }
+  },
+  "851": {
+    "examples": "acb0bdc2e3fd3484105ba5114d5bec4c4dab9b9ec8cdeb9b3e6818d0cc5cbadf",
+    "changed": {
+      "phase": 851,
+      "issue": 1108,
+      "block": 851,
+      "goal": "A subsequently supplemented amendment invalidates the test concerned. An already merged PR is not rescheduled.",
+      "checks": {
+        "stale": false,
+        "duplicate_free": false
+      },
+      "failed": [
+        "stale",
+        "duplicate_free"
+      ],
+      "release": null
+    }
+  },
+  "861": {
+    "examples": "f1a623bc7ac18e73853730a2331a0fb2d02f9f4ca3361f9db7b0bc796043ce71",
+    "changed": {
+      "phase": 861,
+      "issue": 1118,
+      "block": 861,
+      "goal": "A package update is not considered compatible until all affected consumers have tested the same candidate.",
+      "checks": {
+        "complete": false,
+        "same": true,
+        "success": true
+      },
+      "failed": [
+        "complete"
+      ],
+      "release": null
+    }
+  },
+  "871": {
+    "examples": "c5c24948385fb1ca2b669527fe69eab2eb87d2b46864c29514021b298112c770",
+    "changed": {
+      "phase": 871,
+      "issue": 1129,
+      "block": 871,
+      "goal": "A foreign example project can use the candidate locally. Publication remains a separate step.",
+      "checks": {
+        "example": false,
+        "passed": false,
+        "separate": false
+      },
+      "failed": [
+        "example",
+        "passed",
+        "separate"
+      ],
+      "release": null
+    }
+  },
+  "881": {
+    "examples": "a422b732dd29f20a1e0e10e8eff6af9c01b1678b1bc4a2b94bd580e099d94f10",
+    "changed": {
+      "phase": 881,
+      "issue": 1138,
+      "block": 881,
+      "goal": "An exchanged file or a foreign key prevents local transfer. The error calls the affected artifact.",
+      "checks": {
+        "detected": false,
+        "blocked": false
+      },
+      "failed": [
+        "detected",
+        "blocked"
+      ],
+      "release": null
+    }
+  },
+  "891": {
+    "examples": "5c763dd76c3034a925abe1509c9981b18d30c00de7daaaa74391d8239f839f24",
+    "changed": {
+      "phase": 891,
+      "issue": 1148,
+      "block": 891,
+      "goal": "One approved candidate generates a reproducible package per store. Withdrawal of approval shall prevent any further transfer.",
+      "checks": {
+        "complete": false,
+        "reproducible": true,
+        "revoked": false
+      },
+      "failed": [
+        "complete",
+        "revoked"
+      ],
+      "release": null
+    }
+  },
+  "901": {
+    "examples": "3f88f890ac99b658349995410817204ac23dc56f4cb0a846b5e544a103aaebe4",
+    "changed": {
+      "phase": 901,
+      "issue": 1158,
+      "block": 901,
+      "goal": "A simulated error rate stops the next test group. The previous version still opens the data stock correctly.",
+      "checks": {
+        "sample": false,
+        "threshold": false,
+        "paused": false,
+        "rollback": false
+      },
+      "failed": [
+        "sample",
+        "threshold",
+        "paused",
+        "rollback"
+      ],
+      "release": null
+    }
+  },
+  "911": {
+    "examples": "a31b5b743b24651d7791f69cfe5c0b63e6d5c33dcc0f71de830cf1c15ca262a4",
+    "changed": {
+      "phase": 911,
+      "issue": 1168,
+      "block": 911,
+      "goal": "A synthetic crash is assigned to the correct build and backed up by a previously failed test.",
+      "checks": {
+        "mapping": true,
+        "counts": false,
+        "regression": false
+      },
+      "failed": [
+        "counts",
+        "regression"
+      ],
+      "release": null
+    }
+  },
+  "921": {
+    "examples": "cc9b556467dc21e7a798f128d309fc9d135a2acda0d984556878263b7c7b218b",
+    "changed": {
+      "phase": 921,
+      "issue": 1178,
+      "block": 921,
+      "goal": "An internal failure appears only after release on the public side. Internal error messages remain private.",
+      "checks": {
+        "approval": false,
+        "private": false
+      },
+      "failed": [
+        "approval",
+        "private"
+      ],
+      "release": null
+    }
+  },
+  "931": {
+    "examples": "1e207677b2e0492f5857936c0504fc3ab571370c7bb9c64e3aee43822eba89d9",
+    "changed": {
+      "phase": 931,
+      "issue": 1188,
+      "block": 931,
+      "goal": "Two roles see only permitted projects. Buzz and detail views match the visible data.",
+      "checks": {
+        "roles": false,
+        "scope": true,
+        "totals": true
+      },
+      "failed": [
+        "roles"
+      ],
+      "release": null
+    }
+  },
+  "941": {
+    "examples": "fd5fa8afdd2f78c771605cd11edd8b3a76c2fa58baff7e3571afd62edd55805e",
+    "changed": {
+      "phase": 941,
+      "issue": 1198,
+      "block": 941,
+      "goal": "A comparison shows time gain and follow-up costs for identical tasks. Missing data is not counted as savings.",
+      "checks": {
+        "complete": false,
+        "measured": true,
+        "net": true
+      },
+      "failed": [
+        "complete"
+      ],
+      "release": null
+    }
+  },
+  "951": {
+    "examples": "a994bcfeacf5b6be3a20be8b573af13d42c11b446ba71e88756ba4172351454f",
+    "changed": {
+      "phase": 951,
+      "issue": 1208,
+      "block": 951,
+      "goal": "A new person finds from the failed run to the verified solution all the necessary steps without internal help.",
+      "checks": {
+        "sequence": false,
+        "compatible": true,
+        "independent": true
+      },
+      "failed": [
+        "sequence"
+      ],
+      "release": null
+    }
+  },
+  "961": {
+    "examples": "04c87e6fff8b80a0279e8b2ce56c0f9d3c79f62abdfa64cdfe087fde592e3efb",
+    "changed": {
+      "phase": 961,
+      "issue": 1218,
+      "block": 961,
+      "goal": "After a simulated computer loss, a fresh profile starts with the same open jobs. No action is triggered twice.",
+      "checks": {
+        "restored": false,
+        "once": true,
+        "known": true
+      },
+      "failed": [
+        "restored"
+      ],
+      "release": null
+    }
+  },
+  "971": {
+    "examples": "fb74f1a8990978ca4435a4c3b13c9febafd4a905d06865a30103f9359406ae82",
+    "changed": {
+      "phase": 971,
+      "issue": 1228,
+      "block": 971,
+      "goal": "A long mixed operation with failures remains in the agreed resource budget. After restart, queue and reports match.",
+      "checks": {
+        "load": false,
+        "memory": true,
+        "latency": true,
+        "consistent": false
+      },
+      "failed": [
+        "load",
+        "consistent"
+      ],
+      "release": null
+    }
+  },
+  "981": {
+    "examples": "5b7ea04e1b74edd33bc717b57c9873ce7fed604f59c4a27d18ed4c075eb6fee9",
+    "changed": {
+      "phase": 981,
+      "issue": 1238,
+      "block": 981,
+      "goal": "A second person operates a fresh system and documents unresolved blockers. A missing mandatory document prevents the recommendation.",
+      "checks": {
+        "independent": true,
+        "missing": false,
+        "blocked": false
+      },
+      "failed": [
+        "missing",
+        "blocked"
+      ],
+      "release": null
+    }
+  },
+  "991": {
+    "examples": "ff26976281c03097f12b3b38efd12eaee25f38592a98261b2f2e96b19eed74fc",
+    "changed": {
+      "phase": 991,
+      "issue": 1248,
+      "block": 991,
+      "goal": "Phase 1000 ends with a documented human decision including evidence, limits and return path for each released target platform.",
+      "checks": {
+        "review": true,
+        "outcome": true,
+        "coverage": true,
+        "evidence": true,
+        "consistent": false
+      },
+      "failed": [
+        "consistent"
+      ],
+      "release": null
+    }
+  }
+}

@@ -1,0 +1,9 @@
+description: Isolated Linux checks for flutter projects. Record actual SDK versions.
+instanceShape:
+  vcpus: 4
+  memoryGb: 8
+platform:
+  os: linux
+  arch: x86_64
+  linux:
+    dockerImage: ghcr.io/cirruslabs/flutter:stable

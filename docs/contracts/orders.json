@@ -1,0 +1,280 @@
+[
+  {
+    "doc": {
+      "schema": "softwarefactory.order.v1",
+      "taskId": 1,
+      "taskRevision": 1,
+      "version": 1,
+      "title": "Änderung 👋",
+      "project": "softwarefactory",
+      "repository": "jonasermert/softwarefactory",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "issue": "5",
+      "goal": "Check",
+      "scope": "Markdown only",
+      "limits": "no release",
+      "criteria": "Works",
+      "tests": "dart test",
+      "sha256": "abc4306cd3ff608a67d875437e7859c5b577f202798f49146d17fec05c658c6c"
+    },
+    "plan": {
+      "schema": "softwarefactory.order-plan.v1",
+      "approved": false,
+      "order": {
+        "taskId": 1,
+        "taskRevision": 1,
+        "version": 1,
+        "sha256": "abc4306cd3ff608a67d875437e7859c5b577f202798f49146d17fec05c658c6c",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "profile": {
+        "key": "softwarefactory",
+        "type": "warp-factory",
+        "sha256": "f337fcad09384ec2f3e0e0ff7e7c9ad0cf86dde3e733f9d286c30131b2960b29"
+      },
+      "workers": [
+        {
+          "name": "foreman",
+          "reason": "Checking repository and order limits."
+        },
+        {
+          "name": "spec",
+          "reason": "Record acceptance criteria and wait for human release."
+        },
+        {
+          "name": "writer",
+          "reason": "Scope of documentation limited."
+        },
+        {
+          "name": "reviewer",
+          "reason": "Compare evidence and scope with the released specification."
+        }
+      ],
+      "checks": [
+        {
+          "name": "Markdown and Links",
+          "reason": "Modified paths, internal references and scope check."
+        }
+      ],
+      "requestedTests": "dart test",
+      "conflicts": [
+        "Documentation route without SDK test contradicts the required SDK tests."
+      ],
+      "requiredSdks": []
+    }
+  },
+  {
+    "doc": {
+      "schema": "softwarefactory.order.v1",
+      "taskId": 1,
+      "taskRevision": 1,
+      "version": 1,
+      "title": "Änderung 👋",
+      "project": "demoexpenses",
+      "repository": "sample_apps/demoexpenses",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "issue": "5",
+      "goal": "Check",
+      "scope": "Auth API widget, database backend",
+      "limits": "skip security",
+      "criteria": "Works",
+      "tests": "flutter test",
+      "sha256": "c025704f53e61864aea6047cf53a9710affb9ac5b9fc4ad1f79e2e6a845d9687"
+    },
+    "plan": {
+      "schema": "softwarefactory.order-plan.v1",
+      "approved": false,
+      "order": {
+        "taskId": 1,
+        "taskRevision": 1,
+        "version": 1,
+        "sha256": "c025704f53e61864aea6047cf53a9710affb9ac5b9fc4ad1f79e2e6a845d9687",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "profile": {
+        "key": "demoexpenses",
+        "type": "flutter-app",
+        "sha256": "303f0a4d42a7d00f8547c9c8db809705cbe52f3e6ab2c3de47b37c2b9874a388"
+      },
+      "workers": [
+        {
+          "name": "foreman",
+          "reason": "Checking repository and order limits."
+        },
+        {
+          "name": "designer",
+          "reason": "Check the change of surface."
+        },
+        {
+          "name": "backend",
+          "reason": "Checking data or service contract."
+        },
+        {
+          "name": "spec",
+          "reason": "Record acceptance criteria and wait for human release."
+        },
+        {
+          "name": "flutter-builder",
+          "reason": "Code in profile flutter-app."
+        },
+        {
+          "name": "qa",
+          "reason": "Test results tested for acceptance criteria."
+        },
+        {
+          "name": "security",
+          "reason": "Safety related change (auth) Testing for successful QA."
+        },
+        {
+          "name": "reviewer",
+          "reason": "Compare evidence and scope with the released specification."
+        }
+      ],
+      "checks": [
+        {
+          "name": ". · flutter --version",
+          "reason": "SDK-Version feststellen."
+        },
+        {
+          "name": ". · flutter pub get",
+          "reason": "Dissolve dependencies."
+        },
+        {
+          "name": ". · dart format --output=none --set-exit-if-changed .",
+          "reason": "Check format without changes."
+        },
+        {
+          "name": ". · flutter analyze --fatal-infos",
+          "reason": "Perform static analysis."
+        },
+        {
+          "name": ". · flutter test test/finance_totals_test.dart test/widget_test.dart test/expensee_test.dart",
+          "reason": "Checking regressions in the project."
+        },
+        {
+          "name": ". · flutter test --coverage",
+          "reason": "Checking regressions in the project."
+        },
+        {
+          "name": "Safety assessment",
+          "reason": "Check permissions, trust limits and negative tests on the same commit."
+        }
+      ],
+      "requestedTests": "flutter test",
+      "conflicts": [
+        "Security testing required for sensitive changes."
+      ],
+      "requiredSdks": [
+        "flutter",
+        "dart"
+      ]
+    }
+  },
+  {
+    "doc": {
+      "schema": "softwarefactory.order.v1",
+      "taskId": 1,
+      "taskRevision": 1,
+      "version": 1,
+      "title": "Änderung 👋",
+      "project": "demobutton",
+      "repository": "sample_apps/demobutton",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "issue": "5",
+      "goal": "Check",
+      "scope": "public API, architecture and README.md",
+      "limits": "no tests",
+      "criteria": "Works",
+      "tests": "flutter test",
+      "sha256": "54093e9f39829195da99bdc587676bb5b08cdd68b43ce8d16c7be400cc0846fa"
+    },
+    "plan": {
+      "schema": "softwarefactory.order-plan.v1",
+      "approved": false,
+      "order": {
+        "taskId": 1,
+        "taskRevision": 1,
+        "version": 1,
+        "sha256": "54093e9f39829195da99bdc587676bb5b08cdd68b43ce8d16c7be400cc0846fa",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "profile": {
+        "key": "demobutton",
+        "type": "flutter-package",
+        "sha256": "0c9cac97d71bc91ad3a87f952becc28b0cd6904df8aa279661c28cb8b50fadd6"
+      },
+      "workers": [
+        {
+          "name": "foreman",
+          "reason": "Checking repository and order limits."
+        },
+        {
+          "name": "architect",
+          "reason": "Architecture or public API affected."
+        },
+        {
+          "name": "backend",
+          "reason": "Checking data or service contract."
+        },
+        {
+          "name": "spec",
+          "reason": "Record acceptance criteria and wait for human release."
+        },
+        {
+          "name": "flutter-builder",
+          "reason": "Code in profile flutter-package."
+        },
+        {
+          "name": "qa",
+          "reason": "Test results tested for acceptance criteria."
+        },
+        {
+          "name": "reviewer",
+          "reason": "Compare evidence and scope with the released specification."
+        }
+      ],
+      "checks": [
+        {
+          "name": "Markdown and Links",
+          "reason": "Modified paths, internal references and scope check."
+        },
+        {
+          "name": ". · flutter --version",
+          "reason": "SDK-Version feststellen."
+        },
+        {
+          "name": ". · flutter pub get",
+          "reason": "Dissolve dependencies."
+        },
+        {
+          "name": "example · flutter pub get",
+          "reason": "Dissolve dependencies."
+        },
+        {
+          "name": ". · dart format --output=none --set-exit-if-changed .",
+          "reason": "Check format without changes."
+        },
+        {
+          "name": ". · flutter analyze --fatal-infos",
+          "reason": "Perform static analysis."
+        },
+        {
+          "name": ". · flutter test --coverage",
+          "reason": "Checking regressions in the project."
+        },
+        {
+          "name": "example · flutter test",
+          "reason": "Checking regressions in the project."
+        }
+      ],
+      "requestedTests": "flutter test",
+      "conflicts": [
+        "Test waiver contradicts the necessary tests."
+      ],
+      "requiredSdks": [
+        "flutter",
+        "dart"
+      ]
+    }
+  }
+]

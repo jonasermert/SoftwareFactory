@@ -1,0 +1,15 @@
+{
+  "roles": {"mobile": ["app"], "library": ["kit"], "lead": ["app", "kit"]},
+  "projects": {
+    "app": {"group": "apps", "owner": "Mia", "backup": "Ben", "reviews": [14]},
+    "kit": {"group": "packages", "owner": "Sam", "backup": "Sue", "reviews": [23]}
+  },
+  "capacity": {"android": [0], "web": [5]},
+  "builds": [{"projects": ["app", "kit"], "cents": 101}],
+  "queue": [
+    {"project": "app", "id": "a", "platform": "android", "duration": 12, "buffer": 3, "due": 20, "after": [], "state": "running"},
+    {"project": "app", "id": "b", "platform": "android", "duration": 10, "buffer": 0, "due": 22, "after": [], "state": "queued"},
+    {"project": "app", "id": "c", "platform": "web", "duration": 4, "buffer": 1, "due": 28, "after": ["a","b"], "state": "queued"},
+    {"project": "kit", "id": "d", "platform": "web", "duration": 9, "buffer": 2, "due": 25, "after": [], "state": "queued"}
+  ]
+}

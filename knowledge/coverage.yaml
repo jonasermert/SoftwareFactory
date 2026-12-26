@@ -1,0 +1,8 @@
+id: coverage
+project: softwarefactory
+kind: Error analysis
+status: verified
+title: Coverage and blank LCOV reports
+text: Require fresh LCOV data. Count each line once and apply the threshold before rounding. Check declared line counts within each record and compare the final bytes with the measured input.
+source: scripts/evidence.py
+sha256: 28f8062887d7caed31c66aebcf00ae0e011a76a69a1933c8c692b2b791f420fa

@@ -1,0 +1,165 @@
+{
+  "base": "c27ab56376df4fb9fa1d39d75ec1144f0397b211",
+  "pubLockSha256": "3d48547a5c221a969369e9a0e0ddd6fb171fcb67148ce45e6451fd62b6cf5c42",
+  "host": "linux_x64",
+  "provider": [
+    "packages/factory_core/lib/desktop_probe.dart",
+    "packages/factory_core/lib/src/process.dart"
+  ],
+  "consumers": [
+    "packages/factory_browser/lib/dart_contracts.dart",
+    "packages/factory_cli/lib/operator.dart",
+    "packages/factory_quality/test/factory_plan_test.dart",
+    "packages/factory_server/lib/src/checks.dart",
+    "tools/check_dart_desktop.dart",
+    "tools/check_linux_transfer.dart",
+    "tools/check_quality.dart",
+    "tools/verify_roadmap.dart"
+  ],
+  "workspaceDirectDependents": [
+    ".",
+    "extensions/factory_reports",
+    "packages/factory_browser",
+    "packages/factory_cli",
+    "packages/factory_quality",
+    "packages/factory_server"
+  ],
+  "api": [
+    {
+      "symbol": "checkoutEnvironment",
+      "status": "Removed",
+      "base": {
+        "path": "lib/src/process.dart",
+        "line": 160,
+        "signature": "Map<String, String> checkoutEnvironment(Map<String, String> source)"
+      },
+      "head": null
+    },
+    {
+      "symbol": "isolatedCheckoutEnvironment",
+      "status": "Complemented",
+      "base": null,
+      "head": {
+        "path": "lib/src/process.dart",
+        "line": 160,
+        "signature": "Map<String, String> isolatedCheckoutEnvironment(Map<String, String> source)"
+      }
+    }
+  ],
+  "results": [
+    {
+      "sdk": "Dart SDK version: 3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on \"linux_x64\"",
+      "baseline": {
+        "tree": "98fb35e796b8faaa881620db9f82c792a62bae8d",
+        "diagnostics": 0,
+        "factory_plan_test": 3,
+        "dart_contracts_test": 6,
+        "checks_test": 22
+      },
+      "unadapted": {
+        "tree": "e00e055fb436a35e0b401111b13e819b4b78000c",
+        "unresolvedCalls": [
+          "packages/factory_browser/lib/dart_contracts.dart",
+          "packages/factory_cli/lib/operator.dart",
+          "packages/factory_quality/test/factory_plan_test.dart",
+          "packages/factory_server/lib/src/checks.dart",
+          "tools/check_dart_desktop.dart",
+          "tools/check_linux_transfer.dart",
+          "tools/check_quality.dart",
+          "tools/verify_roadmap.dart"
+        ]
+      },
+      "adapted": {
+        "tree": "057dfd8bb3249fc2047d2aeeec468eea38df4b78",
+        "diagnostics": 0,
+        "factory_plan_test": 3,
+        "dart_contracts_test": 6,
+        "checks_test": 22
+      },
+      "rollback": {
+        "tree": "98fb35e796b8faaa881620db9f82c792a62bae8d",
+        "diagnostics": 0,
+        "factory_plan_test": 3,
+        "dart_contracts_test": 6,
+        "checks_test": 22
+      }
+    },
+    {
+      "sdk": "Dart SDK version: 3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on \"linux_x64\"",
+      "baseline": {
+        "tree": "98fb35e796b8faaa881620db9f82c792a62bae8d",
+        "diagnostics": 0,
+        "factory_plan_test": 3,
+        "dart_contracts_test": 6,
+        "checks_test": 22
+      },
+      "unadapted": {
+        "tree": "e00e055fb436a35e0b401111b13e819b4b78000c",
+        "unresolvedCalls": [
+          "packages/factory_browser/lib/dart_contracts.dart",
+          "packages/factory_cli/lib/operator.dart",
+          "packages/factory_quality/test/factory_plan_test.dart",
+          "packages/factory_server/lib/src/checks.dart",
+          "tools/check_dart_desktop.dart",
+          "tools/check_linux_transfer.dart",
+          "tools/check_quality.dart",
+          "tools/verify_roadmap.dart"
+        ]
+      },
+      "adapted": {
+        "tree": "057dfd8bb3249fc2047d2aeeec468eea38df4b78",
+        "diagnostics": 0,
+        "factory_plan_test": 3,
+        "dart_contracts_test": 6,
+        "checks_test": 22
+      },
+      "rollback": {
+        "tree": "98fb35e796b8faaa881620db9f82c792a62bae8d",
+        "diagnostics": 0,
+        "factory_plan_test": 3,
+        "dart_contracts_test": 6,
+        "checks_test": 22
+      }
+    }
+  ],
+  "apiReviewNotes": [
+    "lib/src/project_registry.dart:3 · Check declaration",
+    "lib/src/checkout.dart:6 · Check declaration",
+    "lib/src/checkout.dart:9 · Check declaration",
+    "lib/src/checkout.dart:49 · Check declaration",
+    "lib/src/checkout.dart:57 · Check declaration",
+    "lib/src/policy.dart:5 · Check declaration",
+    "lib/src/policy.dart:6 · Check declaration",
+    "lib/src/process.dart:15 · Check declaration",
+    "lib/src/process.dart:16 · Check declaration",
+    "lib/src/process.dart:30 · Check declaration",
+    "lib/src/process.dart:31 · Check declaration",
+    "lib/src/process.dart:32 · Check declaration",
+    "lib/src/process.dart:38 · Checking inline declarations",
+    "lib/src/process.dart:56 · Check declaration",
+    "lib/src/process.dart:58 · Check declaration",
+    "lib/src/process.dart:59 · Check declaration",
+    "lib/src/history.dart:6 · Check declaration",
+    "lib/src/history.dart:14 · Check declaration",
+    "lib/src/history.dart:26 · Checking inline declarations",
+    "lib/src/history.dart:187 · Check declaration",
+    "lib/src/github.dart:6 · Check declaration",
+    "lib/src/github.dart:23 · Check declaration",
+    "lib/src/github.dart:29 · Check declaration",
+    "lib/src/github.dart:214 · Check declaration",
+    "lib/src/github.dart:217 · Check declaration",
+    "lib/src/github.dart:218 · Check declaration",
+    "lib/src/github.dart:219 · Check declaration",
+    "lib/src/github.dart:220 · Check declaration",
+    "lib/src/github.dart:221 · Check declaration",
+    "lib/src/github.dart:224 · Check declaration",
+    "lib/src/github.dart:225 · Check declaration",
+    "lib/src/github.dart:226 · Check declaration",
+    "lib/src/github.dart:227 · Check declaration",
+    "lib/src/orders.dart:10 · Check declaration",
+    "lib/src/orders.dart:12 · Check declaration",
+    "lib/src/orders.dart:20 · Check declaration",
+    "lib/src/analytics.dart:7 · Check declaration",
+    "lib/src/closeout.dart:5 · Checking inline declarations"
+  ]
+}

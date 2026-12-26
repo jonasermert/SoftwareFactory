@@ -1,0 +1,232 @@
+{
+  "name": "SoftwareFactory — Morning mail",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "50 7 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "schedule",
+      "name": "Weekdays at 07:50",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "address",
+              "name": "address",
+              "value": "https://factory.example.com",
+              "type": "string"
+            },
+            {
+              "id": "sender",
+              "name": "sender",
+              "value": "factory@example.com",
+              "type": "string"
+            },
+            {
+              "id": "recipient",
+              "name": "recipient",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "jobs",
+              "name": "jobs",
+              "value": "[\"issues\", \"pulls\", \"agents\", \"quality\"]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "settings",
+      "name": "Your settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "jobs",
+        "include": "allOtherFields",
+        "options": {
+          "destinationFieldName": "job"
+        }
+      },
+      "id": "split",
+      "name": "One item per check",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        520,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.address }}/api/n8n/{{ $json.job }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 500
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "factory",
+      "name": "Ask Software Factory",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        80
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const names = {\n  issues: 'Issues missing from the board',\n  pulls: 'Pull requests awaiting approval',\n  agents: 'Tasks ready for a worker',\n  quality: 'Analysis and tests',\n};\nconst icons = { ok: '✅', review: '👀', blocked: '⛔' };\nconst results = $input.all().map((item) => item.json);\nconst lines = results.map(\n  (r) => `${icons[r.status] ?? '❓'} ${names[r.job] ?? r.job}: ${r.status}, ${r.count} open`,\n);\nconst open = results.filter((r) => r.status !== 'ok').length;\nreturn [{\n  json: {\n    subject: open ? `Software Factory: ${open} of ${results.length} checks need you` : 'Software Factory: all clear',\n    text: lines.join('\\n') + '\\n\\nDetails: open Projects → Automation in your dashboard.',\n  },\n}];\n"
+      },
+      "id": "summary",
+      "name": "Write summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Your settings').first().json.sender }}",
+        "toEmail": "={{ $('Your settings').first().json.recipient }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "mail",
+      "name": "Send mail",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1300,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Your settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your settings": {
+      "main": [
+        [
+          {
+            "node": "One item per check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per check": {
+      "main": [
+        [
+          {
+            "node": "Ask Software Factory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Software Factory": {
+      "main": [
+        [
+          {
+            "node": "Write summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write summary": {
+      "main": [
+        [
+          {
+            "node": "Send mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekdays at 07:50": {
+      "main": [
+        [
+          {
+            "node": "Your settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

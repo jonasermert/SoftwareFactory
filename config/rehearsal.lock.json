@@ -1,0 +1,34 @@
+{
+  "schema": "factory.reference-lock.v1",
+  "repositories": [
+    {
+      "repository": "sample_apps/demoexpenses",
+      "commit": "af1019d2ed103e34d8afdb0c556ec624f35b2a57",
+      "objects": {
+        "pubspec.yaml": "c33435f4ed85675d6579b710f147e292eb9face6",
+        "lib/main.dart": "04a855d95f8690b7f1f1046f027939d7a832b8e0"
+      }
+    },
+    {
+      "repository": "sample_apps/demologs",
+      "commit": "ca369984a6f9f2201d9e287a99c4cdc6eb98b734",
+      "objects": {
+        "pubspec.yaml": "36de24d821d3db8e981ec51fae63aac015672bc4",
+        "lib/main.dart": "40826dba579db73588be54fb0b9bd018b7cf5b02"
+      }
+    },
+    {
+      "repository": "flutter/packages",
+      "commit": "5fa8b138eada4b567a562e75262a6a6b2cdcbc46",
+      "objects": {
+        "packages/url_launcher/url_launcher_web/pubspec.yaml": "3cbf3d26f1a91465957d4e601968010fe1868040",
+        "packages/url_launcher/url_launcher_windows/pubspec.yaml": "a3f57e1682b165573e95f60c07e0e5e47c56ea37",
+        "packages/url_launcher/url_launcher_platform_interface/pubspec.yaml": "e7202cf4d8ea1c0dabed444292acfc4325ccb841"
+      }
+    }
+  ],
+  "archive": {
+    "name": "path-1.9.1.tar.gz",
+    "sha256": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5"
+  }
+}

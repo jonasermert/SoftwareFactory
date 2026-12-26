@@ -1,0 +1,359 @@
+reference	method	dart_suite	declaration	integration
+tests/test_analysis_exports.py	AnalysisExports.test_all_registered_exports_with_empty_input	extensions/factory_reports/test/reports_test.dart	phase $phase · empty project	-
+tests/test_analysis_exports.py	AnalysisExports.test_export_is_not_truncated_to_preview	packages/factory_server/test/orders_test.dart	analysis only truncates preview lines, preserving complete exports	-
+tests/test_analysis_exports.py	AnalysisExports.test_bad_record_does_not_hide_other_reports	packages/factory_server/test/orders_test.dart	invalid priority disables only the affected report export	-
+tests/test_analysis_exports.py	AnalysisExports.test_present_input_without_findings	packages/factory_server/test/orders_test.dart	completed tasks mean no findings despite a populated source	-
+tests/test_analytics.py	AnalyticsTests.test_utc_and_future	packages/factory_core/test/analytics_test.dart	UTC offsets, future records and calendar boundaries	-
+tests/test_analytics.py	AnalyticsTests.test_window	packages/factory_core/test/analytics_test.dart	UTC offsets, future records and calendar boundaries	-
+tests/test_analytics.py	AnalyticsTests.test_all_files_and_filters	packages/factory_core/test/analytics_test.dart	filters operate on all reports and respect project scope	-
+tests/test_analytics.py	AnalyticsTests.test_duration_coverage	packages/factory_core/test/analytics_test.dart	duration totals and means use millisecond ties to even	-
+tests/test_analytics.py	AnalyticsTests.test_currencies_and_weighting	packages/factory_core/test/analytics_test.dart	Python report and CRLF export match including nulls, zero costs and weighted utilization	-
+tests/test_analytics.py	AnalyticsTests.test_invalid_evidence	packages/factory_core/test/analytics_test.dart	partial durations and untrusted usage are excluded	-
+tests/test_analytics.py	AnalyticsTests.test_csv_privacy_and_null	packages/factory_core/test/analytics_test.dart	Python report and CRLF export match including nulls, zero costs and weighted utilization	-
+tests/test_arb_roundtrip.py	RoundTrip.test_examples	extensions/factory_reports/test/lab_test.dart	plural branches, ARB metadata, escaped controls and stale translations	-
+tests/test_arb_roundtrip.py	RoundTrip.test_stale_delivery	extensions/factory_reports/test/lab_test.dart	plural branches, ARB metadata, escaped controls and stale translations	-
+tests/test_backup_quota.py	Quota.test_protect_latest_verified_and_all_manual	packages/factory_server/test/storage_parity_test.dart	seven newer damaged daily copies cannot displace the last verified one	-
+tests/test_campaign.py	CampaignTests.test_graph	packages/factory_server/test/campaign_test.dart	wrong targets, cycles, predecessor order and report traversal	-
+tests/test_campaign.py	CampaignTests.test_worktree	packages/factory_server/test/campaign_test.dart	prepare a new worktree and refuse existing or in-tree targets	-
+tests/test_campaign.py	CampaignTests.test_evidence_and_reviews	packages/factory_server/test/campaign_test.dart	deny out-of-scope users, author and bot reviews and premature merges	-
+tests/test_campaign.py	CampaignTests.test_order_and_current_report	packages/factory_server/test/campaign_test.dart	replay Python contract across both specs, reviews, merges and proof expiry	-
+tests/test_campaign.py	CampaignTests.test_out_of_order_merge	packages/factory_server/test/campaign_test.dart	wrong targets, cycles, predecessor order and report traversal	-
+tests/test_consumer_pair.py	Consumers.test_two_apps_and_abort	packages/factory_server/test/consumer_pair_test.dart	$name preserves both checkouts on completion and cancellation	-
+tests/test_consumer_trial.py	Trial.test_isolation_and_interrupt	packages/factory_server/test/extensions_test.dart	consumer trials use isolated worktrees, pin both sides and bind migration tasks to successful evidence	-
+tests/test_daily_budget.py	Budget.test_limit_with_manual_and_damaged	packages/factory_server/test/storage_parity_test.dart	quota planning is read-only and ignores a newer corrupt copy	-
+tests/test_daily_budget.py	Budget.test_invalid_budget	packages/factory_server/test/storage_parity_test.dart	invalid budgets never delete files or prevent a corrected retry	-
+tests/test_dashboard.py	DashboardTests.test_github_boundary	packages/factory_server/test/http_test.dart	test_github_boundary	-
+tests/test_dashboard.py	DashboardTests.test_analytics_endpoint	packages/factory_server/test/http_test.dart	test_analytics_endpoint	-
+tests/test_dashboard.py	DashboardTests.test_login_required_and_logout	packages/factory_server/test/http_test.dart	test_login_required_and_logout	-
+tests/test_dashboard.py	DashboardTests.test_viewer_scope	packages/factory_server/test/http_test.dart	test_viewer_scope	-
+tests/test_dashboard.py	DashboardTests.test_roles_and_task_audit	packages/factory_server/test/http_test.dart	test_roles_and_task_audit	-
+tests/test_dashboard.py	DashboardTests.test_disable_and_sessions	packages/factory_server/test/http_test.dart	test_disable_and_sessions	-
+tests/test_dashboard.py	DashboardTests.test_profile_and_password	packages/factory_server/test/http_test.dart	test_profile_and_password	-
+tests/test_dashboard.py	DashboardTests.test_expiry_and_limit	packages/factory_server/test/http_test.dart	test_expiry_and_limit	-
+tests/test_dashboard.py	DashboardTests.test_bootstrap_and_session_binding	packages/factory_server/test/http_test.dart	test_bootstrap_and_session_binding	-
+tests/test_dashboard.py	DashboardTests.test_knowledge_scope	packages/factory_server/test/http_test.dart	test_knowledge_scope	-
+tests/test_dashboard.py	DashboardTests.test_pilot_visibility	packages/factory_server/test/http_test.dart	test_pilot_visibility	-
+tests/test_dashboard.py	DashboardTests.test_dashboard	packages/factory_server/test/http_test.dart	test_dashboard	-
+tests/test_dashboard.py	DashboardTests.test_persistent_and_stale	packages/factory_server/test/http_test.dart	test_persistent_and_stale	-
+tests/test_dashboard.py	DashboardTests.test_boundaries	packages/factory_server/test/http_test.dart	test_boundaries	-
+tests/test_dashboard.py	DashboardTests.test_report_redaction	packages/factory_server/test/http_test.dart	same-second run IDs, UTC, malformed steps, redaction and changing account scope	-
+tests/test_dashboard.py	DashboardTests.test_corrupt_step_and_timezone	packages/factory_server/test/http_test.dart	same-second run IDs, UTC, malformed steps, redaction and changing account scope	-
+tests/test_dashboard.py	DashboardTests.test_unchanged_response_and_board_change	packages/factory_browser/test/route_matrix_test.dart	compare HTTP roles and route inventory on isolated boards	-
+tests/test_dashboard.py	DashboardTests.test_report_arrival_replacement_and_removal	packages/factory_server/test/http_test.dart	report arrivals, same-size replacements and removals invalidate the private ETag	-
+tests/test_dashboard.py	DashboardTests.test_same_second_runs_have_distinct_ids	packages/factory_server/test/http_test.dart	same-second run IDs, UTC, malformed steps, redaction and changing account scope	-
+tests/test_dashboard.py	DashboardTests.test_cached_reads	packages/factory_server/test/http_test.dart	report cache serializes loads, recovers from interrupted loads and never returns mutable rows	-
+tests/test_dashboard.py	DashboardTests.test_compose	packages/factory_server/test/container_test.dart	test_root_compose and test_compose keep dashboard restrictions with a separate trial volume	-
+tests/test_dashboard_transport.py	TransportTests.test_conditional_round_trip	packages/factory_browser/test/flutter_transport_test.dart	live dashboard transport, conditional snapshots and concurrent writes	-
+tests/test_desktop.py	DesktopTest.test_setup_logout_and_persistence	packages/factory_server/test/desktop_pipe_test.dart	bootstrap, logout, restart and persistence	-
+tests/test_desktop.py	DesktopTest.test_restricted_user	packages/factory_server/test/desktop_pipe_test.dart	viewer cannot escape scope or access storage	-
+tests/test_desktop.py	DesktopTest.test_backup_restore_requires_admin_and_confirmation	packages/factory_server/test/desktop_pipe_test.dart	restore needs confirmation, drops sessions and supports undo	-
+tests/test_desktop.py	DesktopTest.test_import_uses_validated_rows_only	packages/factory_server/test/desktop_pipe_test.dart	reject malformed imports without partial replacement, then transfer a valid board	-
+tests/test_desktop.py	DesktopTest.test_protect_legacy_database	packages/factory_server/test/desktop_pipe_test.dart	legacy rows are upgraded once and retained on restart	-
+tests/test_desktop.py	DesktopTest.test_import_failure_after_delete_rolls_back	packages/factory_server/test/offline_recovery_test.dart	a late constraint violation rolls back deletes and releases the write lock	-
+tests/test_desktop.py	DesktopTest.test_retention_only_prunes_daily_snapshots	packages/factory_server/test/desktop_pipe_test.dart	retention trims daily backups without removing manual ones	-
+tests/test_desktop.py	DesktopTest.test_foreign_profile_is_untouched	packages/factory_server/test/board_test.dart	refuse a foreign profile without modifying or backing it up	-
+tests/test_desktop_checkouts.py	LocalCheckouts.test_discovery_branch_status_and_nested_target	packages/factory_server/test/desktop_checkouts_test.dart	bounded discovery, no external filters, detached dirty nested package	-
+tests/test_desktop_checkouts.py	LocalCheckouts.test_persistence_editor_and_unlink	packages/factory_server/test/desktop_checkouts_test.dart	retain mappings on refresh and refuse remote changes before opening	-
+tests/test_desktop_checkouts.py	LocalCheckouts.test_new_remote_rejected_on_every_open	packages/factory_server/test/desktop_checkouts_test.dart	retain mappings on refresh and refuse remote changes before opening	-
+tests/test_desktop_checkouts.py	LocalCheckouts.test_mismatch_and_missing_manifest	packages/factory_server/test/desktop_checkouts_test.dart	mismatched project and missing or wrong manifest cannot be linked	-
+tests/test_desktop_checkouts.py	LocalCheckouts.test_missing_folder_keeps_link	packages/factory_server/test/desktop_checkouts_test.dart	missing checkout retains its link and scan output belongs to the requesting session	-
+tests/test_desktop_checkouts.py	LocalCheckouts.test_editor_allowlist_and_separate_arguments	packages/factory_server/test/desktop_checkouts_test.dart	editor file and location come from the retained check, never the request	-
+tests/test_desktop_checkouts.py	LocalCheckouts.test_no_external_clean_command	packages/factory_server/test/desktop_checkouts_test.dart	bounded discovery, no external filters, detached dirty nested package	-
+tests/test_desktop_checkouts.py	LocalCheckouts.test_admin_only	packages/factory_server/test/desktop_checkouts_test.dart	only administrators on the desktop transport may scan	-
+tests/test_desktop_checks.py	FlutterChecks.test_worker_launch	packages/factory_server/test/flutter_host_test.dart	offline Flutter worker resolves a real package only in its isolated copy	tools/check_flutter_engine.dart
+tests/test_desktop_checks.py	FlutterChecks.test_coverage_requires_new_valid_evidence	packages/factory_server/test/checks_test.dart	test_coverage_requires_new_valid_evidence	-
+tests/test_desktop_checks.py	FlutterChecks.test_inconsistent_totals_never_enter_coverage_history	packages/factory_server/test/checks_test.dart	test_inconsistent_totals_never_enter_coverage_history	-
+tests/test_desktop_checks.py	FlutterChecks.test_coverage_distinguishes_report_from_process_failure	packages/factory_server/test/checks_test.dart	test_coverage_distinguishes_report_from_process_failure	-
+tests/test_desktop_checks.py	FlutterChecks.test_bench_series_requires_same_clean_checkout_and_unique_predecessor	packages/factory_server/test/checks_test.dart	test_bench_series_requires_same_clean_checkout_and_unique_predecessor	-
+tests/test_desktop_checks.py	FlutterChecks.test_real_bench	packages/factory_server/test/checks_test.dart	benchmark quotas and falling pass rate, durable warning after disable	tools/check_flutter_engine.dart
+tests/test_desktop_checks.py	FlutterChecks.test_scheduled_flutter_series	packages/factory_server/test/checks_test.dart	linked branch, early commit trigger, blocked changes and read-only viewer	tools/check_flutter_schedule.dart
+tests/test_desktop_checks.py	FlutterChecks.test_explicit_mode_and_verified_target	packages/factory_server/test/checks_test.dart	disallow unauthorized actors, origin drift, arbitrary modes and mismatched folders	-
+tests/test_desktop_checks.py	FlutterChecks.test_storage_and_isolation	packages/factory_server/test/checks_test.dart	test_storage_and_isolation	-
+tests/test_desktop_checks.py	FlutterChecks.test_second_project_uses_its_own_worktree	packages/factory_server/test/checks_test.dart	test_second_project_uses_its_own_worktree	-
+tests/test_desktop_checks.py	FlutterChecks.test_storage_error_preserves_result_for_this_project_only	packages/factory_server/test/checks_test.dart	test_storage_error_preserves_result_for_this_project_only	-
+tests/test_desktop_checks.py	FlutterChecks.test_console	packages/factory_server/test/checks_test.dart	test_console	-
+tests/test_desktop_checks.py	FlutterChecks.test_sdk_missing	packages/factory_server/test/setup_check_test.dart	desktop detects SDK recovery, version drift, changed CLI and cache without disclosing paths	-
+tests/test_desktop_checks.py	FlutterChecks.test_admin_only	packages/factory_server/test/checks_test.dart	test_admin_only	-
+tests/test_desktop_checks.py	FlutterChecks.test_real_flutter	tools/test/windows_acceptance_test.dart	staged Dart engine exercises the desktop protocol without writing a platform report	-
+tests/test_desktop_checks.py	FlutterChecks.test_scoped_repair_and_undo	packages/factory_server/test/checks_test.dart	repair proposal, rerun and undo are bound to actor, branch, checkout and content	-
+tests/test_desktop_checks.py	FlutterChecks.test_repair_runs_full_flutter_check	packages/factory_server/test/checks_test.dart	repair proposal, rerun and undo are bound to actor, branch, checkout and content	tools/check_flutter_engine.dart
+tests/test_desktop_checks.py	FlutterChecks.test_analysis_repair_preserves_crlf_and_unrelated_edits	packages/factory_server/test/checks_test.dart	lint repair preserves UTF-8 BOM, surrounding edits, CRLF and rejects replay	-
+tests/test_desktop_checks.py	FlutterChecks.test_quality_coverage_real_sdk	packages/factory_quality/test/live_reference_test.dart	compare the live reference and Dart on one disposable Git revision	-
+tests/test_desktop_updates.py	DesktopUpdates.test_numeric_order_and_stable	packages/factory_server/test/desktop_updates_test.dart	stable and numeric preview ordering	-
+tests/test_desktop_updates.py	DesktopUpdates.test_skip_missing_assets_drafts_and_foreign_tags	packages/factory_server/test/desktop_updates_test.dart	exclude drafts, malformed versions, wrong channel, partial assets and foreign tags	-
+tests/test_desktop_updates.py	DesktopUpdates.test_pagination_and_failure	packages/factory_server/test/desktop_updates_test.dart	incomplete pagination never advertises an older build	-
+tests/test_desktop_updates.py	DesktopUpdates.test_version_is_local_and_failure_is_scoped	packages/factory_server/test/desktop_updates_test.dart	version is local, remote result is scoped, jobs defer checks and roles are revalidated	-
+tests/test_desktop_updates.py	DesktopUpdates.test_no_access_without_admin	packages/factory_server/test/desktop_updates_test.dart	desktop updates require an authenticated administrator on every request	-
+tests/test_device_matrix_retry.py	MatrixRetry.test_disconnect	packages/factory_server/test/extensions_test.dart	device matrix retries only the disconnected screen after recheck	-
+tests/test_diagnostics.py	Diagnostics.test_multiple_failures_and_exact_name	packages/factory_quality/test/diagnostics_test.dart	multiple Windows failures retain exact rerun targets and source positions	-
+tests/test_diagnostics.py	Diagnostics.test_analysis_and_unknown	packages/factory_quality/test/diagnostics_test.dart	analyzer failures and unknown failures have no rerun target	-
+tests/test_diagnostics.py	Diagnostics.test_containment	packages/factory_quality/test/diagnostics_test.dart	reject escapes, non-test files, redacted names and symbolic links	-
+tests/test_diagnostics.py	Diagnostics.test_baseline_requires_older_matching_scope	packages/factory_quality/test/diagnostics_test.dart	diagnostic baseline compares the same directory, mode and target	-
+tests/test_docker_start.py	DockerStartTest.test_interactive_bootstrap_once	packages/factory_server/test/container_test.dart	test_interactive_bootstrap_once and mismatch rollback	-
+tests/test_docker_start.py	DockerStartTest.test_detached_does_not_create_default_password	packages/factory_server/test/container_test.dart	test_detached_does_not_create_default_password	-
+tests/test_docker_start.py	DockerStartTest.test_root_compose	packages/factory_server/test/container_test.dart	test_root_compose and test_compose keep dashboard restrictions with a separate trial volume	-
+tests/test_english_compatibility.py	EnglishCompatibility.test_existing_devices_match_new_screen_names	packages/factory_server/test/extensions_test.dart	legacy screen aliases normalize without overwriting existing device input	-
+tests/test_english_compatibility.py	EnglishCompatibility.test_public_incident_translates_legacy_values_without_modifying_source	packages/factory_server/test/http_test.dart	legacy bulletin field translation never modifies the stored German incident	-
+tests/test_english_compatibility.py	EnglishCompatibility.test_project_labels_map_to_registry_keys	packages/factory_server/test/extensions_test.dart	onboarding exports registry keys for every Dart and Flutter package and app	-
+tests/test_english_compatibility.py	EnglishCompatibility.test_windows_build_modes_are_flutter_identifiers	tools/test/windows_workflow_test.dart	Windows CMake modes keep the Flutter build identifiers in every locale	-
+tests/test_evidence.py	EvidenceTests.test_exact_threshold	packages/factory_quality/test/quality_test.dart	coverage thresholds use exact counts before display rounding	-
+tests/test_evidence.py	EvidenceTests.test_duplicate_records	packages/factory_quality/test/quality_test.dart	reject malformed or contradictory records before merging	-
+tests/test_evidence.py	EvidenceTests.test_invalid_report	packages/factory_quality/test/quality_test.dart	reject malformed or contradictory records before merging	-
+tests/test_evidence.py	EvidenceTests.test_stale	packages/factory_quality/test/quality_test.dart	missing fresh measurements block successful SDK exit	-
+tests/test_evidence.py	EvidenceTests.test_widget_suites	packages/factory_quality/test/quality_test.dart	deduplicate suites, require specific integration device	-
+tests/test_evidence.py	EvidenceTests.test_device_required	packages/factory_quality/test/quality_test.dart	deduplicate suites, require specific integration device	-
+tests/test_evidence.py	EvidenceTests.test_missing_suite	packages/factory_quality/test/quality_test.dart	deduplicate suites, require specific integration device	-
+tests/test_evidence.py	EvidenceTests.test_line_totals_are_local_to_each_record	packages/factory_quality/test/coverage_records_test.dart	validate each repeated source before merging line hits	-
+tests/test_evidence.py	EvidenceTests.test_invalid_line_totals	packages/factory_quality/test/coverage_records_test.dart	reject malformed, conflicting and misplaced totals	-
+tests/test_evidence.py	EvidenceTests.test_generated_line_counts_and_missing_miss	packages/factory_quality/test/coverage_records_test.dart	every hit count through twelve lines and omitted misses	-
+tests/test_extensions.py	ExtensionTests.test_examples	packages/factory_server/test/extensions_test.dart	$name exports every original case and checks its example	-
+tests/test_feature_keys.py	Keys.test_existing_translation	packages/factory_server/test/feature_kit_test.dart	custom localization path and other feature proposals both block writes	-
+tests/test_feature_keys.py	Keys.test_other_feature	packages/factory_server/test/feature_kit_test.dart	custom localization path and other feature proposals both block writes	-
+tests/test_feature_keys.py	Keys.test_repeat	packages/factory_server/test/feature_kit_test.dart	both generator layouts leave no changes after a committed repeat	-
+tests/test_feature_keys.py	Keys.test_external	packages/factory_server/test/feature_kit_test.dart	external and linked language paths rejected	-
+tests/test_feature_kit.py	Generator.test_preview_repeat_and_override	packages/factory_server/test/feature_kit_test.dart	identifier, preview, override and repeat follow the generator contract	-
+tests/test_feature_kit.py	Generator.test_conflict_blocks_every_file	packages/factory_server/test/feature_kit_test.dart	conflicting source blocks all writes	-
+tests/test_feature_kit.py	Generator.test_parent_file_blocks_every_output	packages/factory_server/test/feature_kit_test.dart	late parent collision cannot leave source or tests behind	-
+tests/test_feature_kit.py	Generator.test_module_wiring	packages/factory_server/test/feature_kit_test.dart	module templates match Python bytes for Riverpod, route and translation keys	-
+tests/test_final_decision.py	Decision.test_account_bound_approval	packages/factory_server/test/extensions_test.dart	bind independent reviews to author, signed scope, manuals and approved targets	-
+tests/test_final_decision.py	Decision.test_gaps_and_fallback	packages/factory_server/test/extensions_test.dart	missing platform, guides, stage and unresolved risks block release but permit rework	-
+tests/test_final_decision.py	Decision.test_replacement_invalidates_review	packages/factory_server/test/extensions_test.dart	changed evidence and disabled reviewer invalidate the prior decision	-
+tests/test_final_decision.py	Decision.test_duplicate_and_wrong_commit	packages/factory_server/test/extensions_test.dart	offline audit validates exact costs, reviewer, expiry, duplicates and date normalization	-
+tests/test_final_decision.py	Decision.test_full_scope	packages/factory_server/test/extensions_test.dart	reject invalid documents and require 822 checks by default	-
+tests/test_final_decision.py	Decision.test_expired_evidence_and_rejected_proposal	packages/factory_server/test/extensions_test.dart	expired records and negative reviews cannot authorize a candidate	-
+tests/test_first_run.py	FirstRunTests.test_seed_and_reopen	packages/factory_server/test/first_run_test.dart	fresh private board, first sign-in and no overwrite	-
+tests/test_first_run.py	FirstRunTests.test_unavailable_target_creates_no_profile	packages/factory_server/test/first_run_test.dart	unknown project leaves no folder and explicit selection survives restart	-
+tests/test_first_run.py	FirstRunTests.test_target_is_selected_explicitly	packages/factory_server/test/first_run_test.dart	unknown project leaves no folder and explicit selection survives restart	-
+tests/test_first_run.py	FirstRunTests.test_default_is_neutral	packages/factory_server/test/first_run_test.dart	fresh private board, first sign-in and no overwrite	-
+tests/test_first_run.py	FirstRunTests.test_empty_web_account	packages/factory_server/test/http_test.dart	first run follows only active todo tasks on the web	-
+tests/test_first_run.py	FirstRunTests.test_done_or_archived_and_existing_order	packages/factory_server/test/orders_test.dart	idempotent export, version diff and board-bound CLI verification	-
+tests/test_flutter_catalog.py	FlutterCatalogTest.test_examples	packages/factory_core/test/checkout_test.dart	inspects a nested Flutter app without running its code	-
+tests/test_flutter_catalog.py	FlutterCatalogTest.test_nested_plan	packages/factory_quality/test/quality_test.dart	fixed plan includes nested example, focus and final dry run	-
+tests/test_flutter_catalog.py	FlutterCatalogTest.test_nested_coverage	packages/factory_quality/test/quality_test.dart	changing coverage during example test invalidates evidence	-
+tests/test_flutter_catalog.py	FlutterCatalogTest.test_reject_linked_folder	packages/factory_core/test/checkout_test.dart	rejects traversal and linked package directories	-
+tests/test_github_catalog.py	CatalogTests.test_seed_ids	packages/factory_server/test/catalog_test.dart	fixed seed IDs, page through owner repositories, reject duplicates, forks and other owners	-
+tests/test_github_catalog.py	CatalogTests.test_pagination_owner_and_fork	packages/factory_server/test/catalog_test.dart	fixed seed IDs, page through owner repositories, reject duplicates, forks and other owners	-
+tests/test_github_catalog.py	CatalogTests.test_rename_reuse_and_disappearance	packages/factory_server/test/catalog_test.dart	rename, name reuse, missing repositories and signature cache	-
+tests/test_github_catalog.py	CatalogTests.test_pure_dart_and_package	packages/factory_server/test/catalog_test.dart	read Flutter package, ignore Dart-only manifests and incomplete trees	-
+tests/test_github_catalog.py	CatalogTests.test_device_interval_and_expiry	packages/factory_server/test/catalog_test.dart	device login validates issuer, client, polling deadlines, slowdown and expiry	-
+tests/test_github_catalog.py	CatalogTests.test_persist_and_keep_last_complete_catalog	packages/factory_server/test/catalog_test.dart	preserve last complete catalog after failed refresh, keep board data	-
+tests/test_github_catalog.py	CatalogTests.test_no_tokens_in_catalog_or_status	packages/factory_server/test/catalog_test.dart	session-bound polling and credentials never reach catalog or bridge	-
+tests/test_github_catalog.py	CatalogTests.test_catalog_requires_admin	packages/factory_server/test/catalog_test.dart	session-bound polling and credentials never reach catalog or bridge	-
+tests/test_github_catalog.py	CatalogTests.test_bad_cache_does_not_block_local_login	packages/factory_server/test/catalog_test.dart	damaged cache is backed up without preventing local login	-
+tests/test_github_catalog.py	CatalogTests.test_cancel_discards_finished_scan_before_publication	packages/factory_server/test/catalog_test.dart	cancel before publication discards completed results	-
+tests/test_github_catalog.py	CatalogTests.test_any_account_owns_only_its_own_repositories	packages/factory_server/test/github_sign_in_test.dart	anyone signs in and manages only their own Flutter projects	-
+tests/test_github_view.py	GithubTests.test_summary	packages/factory_core/test/github_test.dart	read-only summary, undetermined review, exact commit and single flight	-
+tests/test_github_view.py	GithubTests.test_disabled_and_unknown	packages/factory_core/test/github_test.dart	disabled projects never hit the provider	-
+tests/test_github_view.py	GithubTests.test_empty_repository	packages/factory_core/test/github_test.dart	empty repositories and verified renames	-
+tests/test_github_view.py	GithubTests.test_identity	packages/factory_core/test/github_test.dart	empty repositories and verified renames	-
+tests/test_github_view.py	GithubTests.test_partial_response	packages/factory_core/test/github_test.dart	partial responses, invalid names, hashes, numbers and oversized pages fail closed	-
+tests/test_github_view.py	GithubTests.test_cache_timeout_and_recovery	packages/factory_core/test/github_test.dart	timeout becomes stale and can recover after cache expiry	-
+tests/test_history.py	HistoryTests.test_limit_after_sort	packages/factory_core/test/history_test.dart	limit public runs after UTC ordering, retain the complete operator view	-
+tests/test_history.py	HistoryTests.test_filter_and_corruption	packages/factory_core/test/history_test.dart	ignore corrupt records instead of promoting them to latest run	-
+tests/test_history.py	HistoryTests.test_public_details	packages/factory_core/test/history_test.dart	local runs remain in operator history only and raw parameters are private	-
+tests/test_history.py	HistoryTests.test_invalid_measurements	packages/factory_core/test/history_test.dart	publish only valid measurements and allowlisted command fields	-
+tests/test_inbox_sessions.py	Inbox.test_isolation	packages/factory_server/test/orders_test.dart	personal inbox follows the current session, order and project grant	-
+tests/test_incident_privacy.py	IncidentPrivacy.test_explicit_publication	packages/factory_server/test/orders_test.dart	incident privacy keeps the last explicit publication through private updates and resolution	-
+tests/test_issue_links.py	IssueLinksTest.test_preview_confirmation_concurrency_and_rename	packages/factory_server/test/github_test.dart	confirmed preview, concurrent import, rename and local edits	-
+tests/test_issue_links.py	IssueLinksTest.test_missing_access_stale_and_replaced_repository	packages/factory_server/test/github_test.dart	revocation, project scope, viewer and stale repository	-
+tests/test_issue_links.py	IssueLinksTest.test_restore_with_and_without_links	packages/factory_server/test/github_test.dart	restore both pre-link and linked boards without duplicate imports	-
+tests/test_issue_links.py	IssueLinksTest.test_desktop_catalog_and_viewer_scope	packages/factory_server/test/github_test.dart	revocation, project scope, viewer and stale repository	-
+tests/test_issue_proofs.py	Evidence.test_all_host_criteria	packages/factory_server/test/extensions_test.dart	all 39 host criteria retain their checks and read-only viewer scope	-
+tests/test_issue_proofs.py	Evidence.test_binding_and_review	packages/factory_server/test/extensions_test.dart	acceptance preserves five versions and requires independent current account review	-
+tests/test_issue_proofs.py	Evidence.test_viewer	packages/factory_server/test/extensions_test.dart	all 39 host criteria retain their checks and read-only viewer scope	-
+tests/test_issue_proofs.py	Evidence.test_strict_measurements	extensions/factory_reports/test/trials_test.dart	reject duplicate fields, negative and non-finite numbers, boolean masquerading as int and unknown phases	-
+tests/test_cli_generate.py	Generation.test_once	packages/factory_server/test/terminal_test.dart	apply once after explicit approval, refusing overwrite or secrets	-
+tests/test_cli_generate.py	Generation.test_stale_and_conflict	packages/factory_server/test/terminal_test.dart	configuration and origin drift invalidate outstanding previews	-
+tests/test_cli_generate.py	Generation.test_policy	packages/factory_server/test/terminal_test.dart	catalog and arguments, trust and write gates	-
+tests/test_cli_quality.py	Quality.test_workspace_scope	packages/factory_quality/test/factory_plan_test.dart	self-check pins workspace, routing, knowledge, tooling, server and desktop without Python	-
+tests/test_project_terminal.py	TerminalTests.test_close_waits_for_receipt_after_process_exit	packages/factory_server/test/terminal_test.dart	closing the terminal drains completion receipts exactly once	-
+tests/test_project_terminal.py	TerminalTests.test_policy	packages/factory_server/test/terminal_test.dart	catalog and arguments, trust and write gates	-
+tests/test_project_terminal.py	TerminalTests.test_process	packages/factory_server/test/terminal_test.dart	version, output bound, exit codes, receipt and owner isolation	-
+tests/test_project_terminal.py	TerminalTests.test_contract_catalog_and_cli	packages/factory_server/test/terminal_test.dart	smoke runs the setup and generator through an isolated authenticated desktop session	-
+tests/test_project_terminal.py	TerminalTests.test_process_receipt_and_output_isolation	packages/factory_server/test/terminal_test.dart	partial stderr stays private during polling and in history	-
+tests/test_project_terminal.py	TerminalTests.test_http_desktop_and_local_contract	packages/factory_server/test/terminal_test.dart	HTTP CLI session ignores caller supplied cwd and executable	-
+tests/test_project_terminal.py	TerminalTests.test_version_observations_expire_on_binary_change	packages/factory_server/test/terminal_test.dart	readiness verifies the binary and origin separately without starting jobs	-
+tests/test_lab_browser_probe.py	Browser.test_change	packages/factory_browser/test/probe_test.dart	real $browser detects focus, visual drift, blocked origins and tampering	-
+tests/test_lab_browser_probe.py	Files.test_scoped	packages/factory_browser/test/probe_test.dart	only files in the local demo mount are served	-
+tests/test_lab_browser_probe.py	Files.test_pixels	packages/factory_browser/test/probe_test.dart	pixel bounds, ratio and monochrome mask match the original probe	-
+tests/test_lab_delivery.py	Delivery.test_signed_handoff	packages/factory_server/test/delivery_test.dart	OpenSSL 3 signed delivery, exact bytes and exclusive publication	-
+tests/test_lab_live.py	Live.test_pr	packages/factory_server/test/observations_test.dart	PR read fails closed on a different base repository	-
+tests/test_lab_live.py	Live.test_visibility	packages/factory_server/test/observations_test.dart	web GitHub reads must be enabled for the project	-
+tests/test_lab_priorities.py	PriorityTests.test_all_phases_and_deterministic_order	extensions/factory_reports/test/proofs_test.dart	phase priorities cover 208 to 500 independently of input order	-
+tests/test_lab_priorities.py	PriorityTests.test_returned_work_first_then_impact_and_freshness	extensions/factory_reports/test/proofs_test.dart	returned proof precedes risk, checkout drift, expiry and pending work	-
+tests/test_lab_priorities.py	PriorityTests.test_panel_exports_current_project_only_and_never_approves	packages/factory_server/test/extensions_test.dart	read-only proof priorities isolate project, expiry and checkout drift	-
+tests/test_lab_runner.py	Runner.test_build	packages/factory_server/test/lab_runner_test.dart	web build executes historical commit, preserves source and hashes raw output	-
+tests/test_lab_runner.py	Runner.test_failed_analysis	packages/factory_server/test/lab_runner_test.dart	explicit patch only affects the trial and stops after failed analysis	-
+tests/test_lab_runner.py	Runner.test_boundaries	packages/factory_server/test/lab_runner_test.dart	missing trust, unsafe arguments and committed outputs fail closed	-
+tests/test_lab_sync_drill.py	Sync.test_interruption_and_recovery	packages/factory_server/test/sync_drill_test.dart	lost receipt, profile restore and conflicting client match the offline fixture	-
+tests/test_lab_sync_drill.py	Sync.test_changed_payload	packages/factory_server/test/sync_drill_test.dart	token replay, changed payload, restart and independent clients	-
+tests/test_lab_sync_drill.py	Sync.test_concurrent_writes	packages/factory_server/test/sync_drill_test.dart	concurrent writers commit one revision and preserve one pending operation	-
+tests/test_local_flutter.py	LocalFlutter.test_preview_without_registry_or_git	packages/factory_cli/test/local_plan_test.dart	local Flutter app preview needs neither a registry nor Git, even with a version constraint	-
+tests/test_local_flutter.py	LocalFlutter.test_package_example	packages/factory_cli/test/local_plan_test.dart	package example uses its own directory even with a broken registry	-
+tests/test_local_flutter.py	LocalFlutter.test_invalid	packages/factory_cli/test/local_plan_test.dart	invalid member, manifest, policy and unknown registered checkout stay blocked	-
+tests/test_local_flutter.py	LocalFlutter.test_profile_not_name	packages/factory_cli/test/local_plan_test.dart	focused tests follow the profile and stay in the test tree	-
+tests/test_local_flutter.py	LocalFlutter.test_flutter_with_version_constraint	packages/factory_cli/test/local_plan_test.dart	local Flutter app preview needs neither a registry nor Git, even with a version constraint	-
+tests/test_local_flutter.py	LocalFlutter.test_windows_timeout	packages/factory_core/test/process_cleanup_test.dart	missing taskkill helper still reaps the child and preserves timeout	-
+tests/test_local_reference.py	LocalReference.test_unregistered_checkout	packages/factory_server/test/extensions_test.dart	plan and local mode check distinct ownership, approved data, git manifests and registered apps	-
+tests/test_monitoring.py	MonitoringTests.test_schedule_is_opt_in_serial_and_persistent	packages/factory_server/test/checks_test.dart	linked branch, early commit trigger, blocked changes and read-only viewer	-
+tests/test_monitoring.py	MonitoringTests.test_new_commit_runs_once_on_enabled_branch	packages/factory_server/test/checks_test.dart	linked branch, early commit trigger, blocked changes and read-only viewer	-
+tests/test_monitoring.py	MonitoringTests.test_changed_origin_and_disabled_tools_block_start	packages/factory_server/test/checks_test.dart	changed origin blocks a due plan even with commit watch off	-
+tests/test_monitoring.py	MonitoringTests.test_invalid_input_and_unauthenticated_access	packages/factory_server/test/checks_test.dart	invalid schedules and benchmark limits never persist	-
+tests/test_monitoring.py	MonitoringTests.test_package_summary	packages/factory_server/test/checks_test.dart	fresh coverage, package metadata filtering and benchmark replay protection	-
+tests/test_monitoring.py	MonitoringTests.test_admin_preview_and_notification_over_desktop_transport	packages/factory_server/test/checks_test.dart	desktop preview and serial benchmark share a worker with the timer	-
+tests/test_monitoring.py	MonitoringTests.test_package_command_records_structured_versions	packages/factory_server/test/checks_test.dart	structured outdated data is private and separate from quality results	-
+tests/test_monitoring.py	MonitoringTests.test_reports_without_checkout	packages/factory_server/test/checks_test.dart	imported history survives unlinking without exposing a checkout	-
+tests/test_monitoring.py	MonitoringTests.test_bench_serial_persistent_warning_and_archive	packages/factory_server/test/checks_test.dart	benchmark quotas and falling pass rate, durable warning after disable	-
+tests/test_monitoring.py	MonitoringTests.test_bench_rejects_bad_limits_and_blocks_dirty_or_changed_branch	packages/factory_server/test/checks_test.dart	benchmark rechecks cleanliness and branch at execution time	-
+tests/test_monitoring.py	MonitoringTests.test_bench_thresholds_and_regression_only_for_comparable_series	packages/factory_server/test/checks_test.dart	duration and regressions compare only matching benchmark branches	-
+tests/test_monitoring.py	MonitoringTests.test_bench_disable_during_series_stops_next_attempt	packages/factory_server/test/checks_test.dart	disabling an active series prevents further attempts and partial history	-
+tests/test_monitoring.py	MonitoringTests.test_bench_desktop_transport	packages/factory_server/test/project_overview_test.dart	test_web_benchmark_schedule_and_history	-
+tests/test_monitoring.py	MonitoringTests.test_bench_and_single_checks_share_worker_without_overwriting_plans	packages/factory_server/test/checks_test.dart	desktop preview and serial benchmark share a worker with the timer	-
+tests/test_parallel_matrix.py	Matrix.test_isolated	packages/factory_server/test/toolchain_test.dart	isolated parallel builds and manifest drift check before either command	-
+tests/test_parallel_web_sessions.py	ParallelSessions.test_isolated_logout	packages/factory_server/test/journey_fixture_test.dart	concurrent adapters have separate hosts, credentials and visit counts	-
+tests/test_phase36.py	Phase36.test_preview_apply_and_conflict	packages/factory_server/test/dependencies_test.dart	catalog, isolated preview, owner, stale lock, sync and duplicate confirmation	-
+tests/test_phase36.py	Phase36.test_failed_tests_do_not_change_lock	packages/factory_server/test/dependencies_test.dart	failing tests and altered sandbox lock refuse application	-
+tests/test_phase36.py	Phase36.test_permissions	packages/factory_server/test/dependencies_test.dart	authorization, command validation, override refusal and cancellation	-
+tests/test_phase36.py	Phase36.test_real_offline_upgrade	packages/factory_server/test/dependencies_test.dart	offline Flutter upgrade with two cached vm_service releases	-
+tests/test_phase36.py	Phase36.test_status_samples_recovery_and_gaps	packages/factory_server/test/orders_test.dart	availability excludes maintenance days, unknown minutes and non-overlapping runs	-
+tests/test_phase36.py	Phase36.test_public_status_omits_project_data	packages/factory_server/test/http_test.dart	service checks disclose only public bulletin fields and count each minute once	-
+tests/test_phase36.py	Phase36.test_versions_do_not_downgrade	packages/factory_server/test/security_test.dart	inclusive end, Pub build order, exact versions and unsupported ranges	-
+tests/test_phase36.py	Phase36.test_dashboard_transport_with_web_dependency_preview	packages/factory_server/test/web_dependency_test.dart	web dependency preview and cancellation leave the checkout untouched	-
+tests/test_phase_overview.py	PhaseOverview.test_scoped_report_and_commit_change	packages/factory_server/test/extensions_test.dart	read-only proof priorities isolate project, expiry and checkout drift	-
+tests/test_phase_overview.py	PhaseOverview.test_invalid_review	extensions/factory_reports/test/proofs_test.dart	evidence requires an independent current review of the original criteria	-
+tests/test_phase_review.py	Review.test_accounts_and_head	packages/factory_server/test/extensions_test.dart	proof history is independent of lab outputs and renews after checkout drift	-
+tests/test_phase_review.py	Review.test_reject_expire	packages/factory_server/test/extensions_test.dart	rejected proof returns to the top without authorizing a release	-
+tests/test_phase_review.py	Review.test_read_only	packages/factory_server/test/extensions_test.dart	read-only proof priorities isolate project, expiry and checkout drift	-
+tests/test_pilot_flow.py	PilotFlow.test_full_chain	packages/factory_server/test/campaign_test.dart	replay Python contract across both specs, reviews, merges and proof expiry	-
+tests/test_pilot_flow.py	PilotFlow.test_missing_approval_and_wrong_issue	packages/factory_server/test/campaign_test.dart	implementation needs an approved spec, matching issue and target	-
+tests/test_pilot_flow.py	PilotFlow.test_role_revision_and_audit	packages/factory_server/test/campaign_test.dart	revision and role protect the pilot decision and audit entry	-
+tests/test_pilot_flow.py	PilotFlow.test_review_and_report_binding	packages/factory_server/test/campaign_test.dart	new report bytes and commit drift invalidate pilot decisions	-
+tests/test_pilot_flow.py	PilotFlow.test_merge_before_decision	packages/factory_server/test/campaign_test.dart	deny out-of-scope users, author and bot reviews and premature merges	-
+tests/test_pilot_flow.py	PilotFlow.test_wrong_order	packages/factory_server/test/campaign_test.dart	replay Python contract across both specs, reviews, merges and proof expiry	-
+tests/test_pilot_flow.py	PilotFlow.test_unavailable_and_empty_reason	packages/factory_server/test/campaign_test.dart	blank reasons and unavailable targets never authorize a pilot	-
+tests/test_pilots.py	PilotTests.test_widget	packages/factory_quality/test/quality_test.dart	widget pilot runs example dependencies and tests without publishing	-
+tests/test_pilots.py	PilotTests.test_expenses	packages/factory_quality/test/quality_test.dart	expenses pilot plans three focused tests before full coverage	-
+tests/test_pilots.py	PilotTests.test_expenses_failure_skips_suite	packages/factory_quality/test/quality_test.dart	a failed expenses focus test skips the full coverage suite	-
+tests/test_pilots.py	PilotTests.test_quality_threshold	packages/factory_quality/test/quality_test.dart	fail on coverage below minimum even on exit zero	-
+tests/test_pilots.py	PilotTests.test_missing_coverage	packages/factory_quality/test/quality_test.dart	missing fresh measurements block successful SDK exit	-
+tests/test_pilots.py	PilotTests.test_repaired_checkout_is_not_accepted	packages/factory_quality/test/quality_test.dart	block changes to $change even after successful tests	-
+tests/test_pilots.py	PilotTests.test_package_coverage_survives_example_checks	packages/factory_quality/test/quality_test.dart	changing coverage during example test invalidates evidence	-
+tests/test_pilots.py	PilotTests.test_truncated_coverage_blocks_package_and_example	packages/factory_quality/test/quality_test.dart	reject malformed or contradictory records before merging	-
+tests/test_platform_acceptance.py	PlatformTests.test_split_commits_architectures_and_emulation	packages/factory_server/test/acceptance_test.dart	Python platform sequence, stale commits, VM, emulation, duplicate and failed rerun	-
+tests/test_platform_acceptance.py	PlatformTests.test_admin_only_strict_fields	packages/factory_server/test/acceptance_test.dart	scoped, atomic import and matrix separate hosted, hardware and local claims	-
+tests/test_platform_acceptance.py	PlatformTests.test_interrupted_run_and_cleanup	tools/test/container_acceptance_test.dart	interrupted startup removes the allocated container and volume and redacts failure details	-
+tests/test_platform_acceptance.py	PlatformTests.test_real_loopback_reopen_database	tools/test/container_acceptance_test.dart	real loopback authentication, asset hashes and task survive closing and reopening Drift	-
+tests/test_platform_acceptance.py	PlatformTests.test_engine_protocol_with_real_flutter	tools/test/windows_acceptance_test.dart	staged Dart engine exercises the desktop protocol without writing a platform report	-
+tests/test_portable_recovery.py	Recovery.test_isolation	packages/factory_server/test/extensions_test.dart	portable profile restores only permitted tables into a fresh verified target	-
+tests/test_portable_recovery.py	Recovery.test_counts	packages/factory_server/test/extensions_test.dart	portable profile restores only permitted tables into a fresh verified target	-
+tests/test_portable_recovery.py	Recovery.test_no_private_json	packages/factory_server/test/extensions_test.dart	portable profile restores only permitted tables into a fresh verified target	-
+tests/test_preview_privacy.py	PreviewPrivacy.test_preview_and_stream_match	packages/factory_server/test/terminal_privacy_test.dart	preview and fragmented stream hide the same credentials	-
+tests/test_preview_privacy.py	PreviewPrivacy.test_unterminated_header	packages/factory_server/test/terminal_privacy_test.dart	ANSI headers and unfinished keys stay masked through EOF	-
+tests/test_profile_transfer.py	Transfer.test_two_independent_installations	packages/factory_server/test/extensions_test.dart	portable profile restores only permitted tables into a fresh verified target	-
+tests/test_project_scan.py	Scan.test_committed_sources	packages/factory_server/test/extensions_test.dart	onboarding scans committed packages and rejects an obsolete assignment	-
+tests/test_project_scan.py	Scan.test_unknown_package	packages/factory_server/test/extensions_test.dart	onboarding scans committed packages and rejects an obsolete assignment	-
+tests/test_quality.py	QualityTests.test_plans	packages/factory_quality/test/quality_test.dart	compare legacy CLI fixtures including exit codes	-
+tests/test_quality.py	QualityTests.test_process	packages/factory_core/test/runtime_test.dart	streams stdout and stderr separately, preserves argv and exit	-
+tests/test_quality.py	QualityTests.test_status	packages/factory_quality/test/quality_test.dart	$status stops subsequent steps	-
+tests/test_quality_checkout.py	CheckoutEvidence.test_ignored_build_output	packages/factory_quality/test/quality_test.dart	fresh report and ignored build artifacts allowed	-
+tests/test_quality_checkout.py	CheckoutEvidence.test_new_source_blocks_even_with_full_coverage	packages/factory_quality/test/quality_test.dart	block changes to $change even after successful tests	-
+tests/test_quality_checkout.py	CheckoutEvidence.test_staged_change_hidden_by_restoring_worktree	packages/factory_quality/test/quality_test.dart	block changes to $change even after successful tests	-
+tests/test_quality_checkout.py	CheckoutEvidence.test_commit_changed_during_run	packages/factory_quality/test/quality_test.dart	block changes to $change even after successful tests	-
+tests/test_quality_checkout.py	CheckoutEvidence.test_tracked_edit	packages/factory_quality/test/quality_test.dart	block changes to $change even after successful tests	-
+tests/test_reference_check.py	ReferenceCheck.test_combined	packages/factory_server/test/extensions_test.dart	cross-host acceptance compares setup reports, terminal output contracts and distinct Flutter builds	-
+tests/test_reference_projects.py	ReferenceTests.test_complete_plan_and_explicit_approval	packages/factory_server/test/extensions_test.dart	plan and local mode check distinct ownership, approved data, git manifests and registered apps	-
+tests/test_reference_projects.py	ReferenceTests.test_duplicate_and_invalid_values	packages/factory_server/test/extensions_test.dart	plan and local mode check distinct ownership, approved data, git manifests and registered apps	-
+tests/test_reference_projects.py	ReferenceTests.test_registered_app_pin	packages/factory_server/test/extensions_test.dart	plan and local mode check distinct ownership, approved data, git manifests and registered apps	-
+tests/test_reference_projects.py	ReferenceTests.test_pin_dirty_tree_commit_drift_and_wrong_origin	packages/factory_server/test/extensions_test.dart	reference capture hides paths and owners, blocks changed pins and preserves previously written files	-
+tests/test_reference_run.py	HostTests.test_missing_sources_and_sdk	packages/factory_server/test/extensions_test.dart	reference capture hides paths and owners, blocks changed pins and preserves previously written files	-
+tests/test_reference_run.py	HostTests.test_two_hosts_and_owner_for_drift	packages/factory_server/test/extensions_test.dart	cross-host acceptance compares setup reports, terminal output contracts and distinct Flutter builds	-
+tests/test_reference_run.py	HostTests.test_invalid_baseline_and_wrong_pin	packages/factory_server/test/extensions_test.dart	reference capture hides paths and owners, blocks changed pins and preserves previously written files	-
+tests/test_reference_sources.py	SourceTests.test_hash_before_write_and_offline_reuse	packages/factory_server/test/reference_archive_test.dart	verify the published archive twice and reject a one-byte mutation on a copy	-
+tests/test_reference_sources.py	SourceTests.test_git_objects_and_both_consumers	packages/factory_server/test/extensions_test.dart	pinned Git objects validate shared interfaces, native Windows entry and size	-
+tests/test_release.py	ReleaseTests.test_version	packages/factory_quality/test/release_test.dart	conventional version increments and incompatible changes	-
+tests/test_release.py	ReleaseTests.test_report_binding	packages/factory_quality/test/release_test.dart	bind evidence to project, commit, mandatory ordered plan and exact counters	-
+tests/test_release.py	ReleaseTests.test_incomplete_plan	packages/factory_quality/test/release_test.dart	bind evidence to project, commit, mandatory ordered plan and exact counters	-
+tests/test_release.py	ReleaseTests.test_invalid_claims	packages/factory_quality/test/release_test.dart	bind evidence to project, commit, mandatory ordered plan and exact counters	-
+tests/test_release.py	ReleaseTests.test_invalid_step_data	packages/factory_quality/test/release_test.dart	bind evidence to project, commit, mandatory ordered plan and exact counters	-
+tests/test_release.py	ReleaseTests.test_bundle_and_manifest	packages/factory_quality/test/release_test.dart	replay legacy draft with applicable patch and protect the checkout	-
+tests/test_release_manager.py	Releases.test_version_plan_and_explicit_change	packages/factory_server/test/release_build_test.dart	merged tag to conventional change, explicit version update and dirty tree	-
+tests/test_release_manager.py	Releases.test_approval_session_hash_and_dirty_tree	packages/factory_server/test/release_build_test.dart	staged web output, session, checksum, record scope and HTTP download	-
+tests/test_release_manager.py	Releases.test_approval_publishes_once	packages/factory_server/test/release_build_test.dart	simulated publish verifies the draft, uploaded hash and immutable tag exactly once	-
+tests/test_release_manager.py	Releases.test_failure_and_roles	packages/factory_server/test/release_build_test.dart	failed checks and restricted roles block builds and publication	-
+tests/test_release_manager.py	Releases.test_real_web_build	packages/factory_server/test/release_build_test.dart	offline Flutter web release and proof verification	-
+tests/test_release_manager.py	Releases.test_existing_tag_and_wrong_remote_digest_block_publication	packages/factory_server/test/release_build_test.dart	existing tag, changed upload or wrong owner never creates a ref	-
+tests/test_release_manager.py	Releases.test_download_rejects_unscoped_records	packages/factory_server/test/release_build_test.dart	staged web output, session, checksum, record scope and HTTP download	-
+tests/test_release_manager.py	Releases.test_web_release_download_and_restricted_session	packages/factory_server/test/release_build_test.dart	staged web output, session, checksum, record scope and HTTP download	-
+tests/test_release_review.py	ReleaseReview.test_complete_is_not_a_release	packages/factory_server/test/release_review_test.dart	complete evidence reports the delta but grants no release	-
+tests/test_release_review.py	ReleaseReview.test_independent_review_and_unknown_cost	packages/factory_server/test/release_review_test.dart	reviewer identity and incomparable cost samples block approval	-
+tests/test_release_review.py	ReleaseReview.test_platform_specific_blockers	packages/factory_server/test/release_review_test.dart	missing Windows evidence and all web blockers remain separate	-
+tests/test_release_review.py	ReleaseReview.test_invalid_candidate_and_duplicates	packages/factory_server/test/release_review_test.dart	different revision and duplicate targets are invalid	-
+tests/test_rename_admin.py	RenameAdminTest.test_move_login_and_revoke_session	packages/factory_server/test/storage_parity_test.dart	moves saved views, revokes prior sessions and records one audit event	-
+tests/test_rename_admin.py	RenameAdminTest.test_invalid_moves_are_atomic	packages/factory_server/test/storage_parity_test.dart	rejected renames leave accounts, views and active session intact	-
+tests/test_repair.py	RepairTests.test_classification	packages/factory_quality/test/quality_test.dart	classify SDK failures and prefer timeout over format diagnosis	-
+tests/test_repair.py	RepairTests.test_repair_and_recheck	packages/factory_quality/test/quality_test.dart	verify the first successful format repair and preserve its diff	-
+tests/test_repair.py	RepairTests.test_no_progress	packages/factory_quality/test/quality_test.dart	format repair is bounded and generated files are excluded	-
+tests/test_repair.py	RepairTests.test_budget	packages/factory_quality/test/quality_test.dart	stop at the repair budget even when each attempt changes the diff	-
+tests/test_repair.py	RepairTests.test_rejects_symlink	packages/factory_quality/test/quality_test.dart	reject source symlinks and hardlinks before repair	-
+tests/test_repair.py	RepairTests.test_does_not_retry_tool_failure	packages/factory_quality/test/quality_test.dart	a formatter tool failure is preserved without retry or verification	-
+tests/test_retrieval.py	RetrievalTests.test_semantic_and_literal	packages/factory_server/test/retrieval_test.dart	read a Python v1 index and replay 12 legacy rankings	-
+tests/test_retrieval.py	RetrievalTests.test_long_lines_and_provenance	packages/factory_server/test/retrieval_test.dart	compact mode keeps every heading, source location and size limit	-
+tests/test_retrieval.py	RetrievalTests.test_exclude_worktree_links_and_generated	packages/factory_server/test/retrieval_test.dart	rebuild from committed blobs only and compare text, scores and anchors	-
+tests/test_retrieval.py	RetrievalTests.test_stale_rebuild_and_origin	packages/factory_server/test/retrieval_test.dart	missing, corrupt, stale and wrong origin never expose sources	-
+tests/test_retrieval.py	RetrievalTests.test_limits_and_scope	packages/factory_server/test/retrieval_test.dart	scope and bounds precede file access	-
+tests/test_retrieval.py	RetrievalTests.test_corrupt_index	packages/factory_server/test/retrieval_test.dart	missing, corrupt, stale and wrong origin never expose sources	-
+tests/test_review_thread_anchors.py	Threads.test_revision_and_decision	packages/factory_server/test/orders_test.dart	review anchor blocks approval, rejects stale tokens and keeps decision evidence	-
+tests/test_review_thread_anchors.py	Threads.test_moved_deleted_duplicated	packages/factory_server/test/orders_test.dart	review anchor blocks approval, rejects stale tokens and keeps decision evidence	-
+tests/test_review_thread_anchors.py	Threads.test_revoke	packages/factory_server/test/orders_test.dart	review assignments recheck enabled members and scope inbox state by account	-
+tests/test_scenario_replay.py	Replay.test_scaffold	extensions/factory_reports/test/lab_test.dart	product fixture needs approval and synthetic content before replay	-
+tests/test_scenario_replay.py	Replay.test_reset	extensions/factory_reports/test/lab_test.dart	product fixture needs approval and synthetic content before replay	-
+tests/test_schema_snapshot.py	Migration.test_index_invalidates_proof	extensions/factory_reports/test/schema_snapshot_test.dart	an added index invalidates a proof even at the same schema version	-
+tests/test_schema_snapshot.py	Migration.test_boundaries	extensions/factory_reports/test/schema_snapshot_test.dart	foreign keys, empty titles, maximum lengths and nulls match the seed	-
+tests/test_schema_snapshot.py	Migration.test_old_versions	extensions/factory_reports/test/schema_snapshot_test.dart	v1 and v2 copies upgrade to v3 without changing their sources	-
+tests/test_security_center.py	Matching.test_exact_and_ranges	packages/factory_server/test/security_test.dart	inclusive end, Pub build order, exact versions and unsupported ranges	-
+tests/test_security_center.py	Matching.test_transitive_and_other_sources	packages/factory_server/test/security_test.dart	Python advisory archive and public versus private package sources	-
+tests/test_security_center.py	Matching.test_security_gate	packages/factory_server/test/security_test.dart	upgrades cannot replace a finding with another or hide a prior source	-
+tests/test_security_center.py	LocalSecurity.test_cache_scope_and_alerts	packages/factory_server/test/security_test.dart	cache reuse, latest advisories, administrator scope, missing lock and expiry	-
+tests/test_security_center.py	LocalSecurity.test_offline_never_reports_clean	packages/factory_server/test/security_test.dart	unavailable feed is never treated as clean, wrong origins rejected	-
+tests/test_security_center.py	LocalSecurity.test_update_rechecked_before_apply	packages/factory_server/test/dependencies_test.dart	new advisory data invalidate a ready candidate before write	-
+tests/test_setup_check.py	SetupTest.test_minimal_server_runs_no_external_tools	packages/factory_server/test/setup_check_test.dart	minimal setup probes are private and non-admins cannot start a probe	-
+tests/test_setup_check.py	SetupTest.test_denied_before_any_probe	packages/factory_server/test/setup_check_test.dart	minimal setup probes are private and non-admins cannot start a probe	-
+tests/test_setup_check.py	SetupTest.test_read_only_profile_isolated_and_retry	packages/factory_server/test/setup_check_test.dart	a failed setup write is isolated and can be retried	-
+tests/test_setup_check.py	SetupTest.test_read_only_directory_on_disk	packages/factory_server/test/setup_check_test.dart	read-only profile reports a blocked write, then recovers on disk	-
+tests/test_setup_check.py	SetupTest.test_flutter_missing_and_restored	packages/factory_server/test/setup_check_test.dart	desktop detects SDK recovery, version drift, changed CLI and cache without disclosing paths	-
+tests/test_setup_check.py	SetupTest.test_github_access_file_not_read_or_exposed	packages/factory_server/test/setup_check_test.dart	GitHub credential preflight checks regular file and size without content access	-
+tests/test_setup_check.py	SetupTest.test_desktop_auth_and_specific_checks	packages/factory_server/test/desktop_pipe_test.dart	viewer cannot escape scope or access storage	-
+tests/test_setup_check.py	SetupTest.test_tools_do_not_leak_paths	packages/factory_server/test/setup_check_test.dart	desktop detects SDK recovery, version drift, changed CLI and cache without disclosing paths	-
+tests/test_snapshot_space.py	SnapshotSpace.test_failure_after_sidecar_and_retry	packages/factory_server/test/storage_parity_test.dart	failed manual backup preserves existing data and allows a verified retry	-
+tests/test_status_window.py	Window.test_budget_and_midnight	packages/factory_server/test/orders_test.dart	availability excludes maintenance days, unknown minutes and non-overlapping runs	-
+tests/test_status_window.py	Window.test_private_notes	packages/factory_server/test/orders_test.dart	incident privacy keeps the last explicit publication through private updates and resolution	-
+tests/test_terminal_output.py	Filtering.test_formats	packages/factory_server/test/terminal_test.dart	partial lines, ANSI, private keys, credentials and oversized records	-
+tests/test_terminal_output.py	Filtering.test_boundary_and_oversize	packages/factory_server/test/terminal_privacy_test.dart	the line limit is in bytes and split records remain private	-
+tests/test_terminal_output.py	ProcessPrivacy.test_poll_and_history	packages/factory_server/test/terminal_test.dart	partial stderr stays private during polling and in history	-
+tests/test_terminal_sessions.py	Sessions.test_account_disabled	packages/factory_server/test/terminal_test.dart	mutual exclusion, cancellation, revocation and receipt drain	-
+tests/test_terminal_sessions.py	Sessions.test_timeout	packages/factory_server/test/terminal_test.dart	session expiry cancels the job and drains its receipt before reuse	-
+tests/test_terminal_sessions.py	Sessions.test_revoke_one_running_session_then_logout	packages/factory_server/test/terminal_test.dart	mutual exclusion, cancellation, revocation and receipt drain	-
+tests/test_troubleshooting.py	Guides.test_platform	packages/factory_server/test/orders_test.dart	operator manual filters diagnostics, protects identities and reopens blocked handovers	-
+tests/test_troubleshooting.py	Guides.test_transport	packages/factory_server/test/orders_test.dart	operator manual filters diagnostics, protects identities and reopens blocked handovers	-
+tests/test_verify.py	VerificationTests.test_checks_open_by_default	packages/factory_server/test/verify_test.dart	pending until all evidence including the current pilot matches	-
+tests/test_verify.py	VerificationTests.test_stale_evidence	packages/factory_server/test/verify_test.dart	reject stale evidence and empty acceptance comments	-
+tests/test_verify.py	VerificationTests.test_wrong_commit	packages/factory_server/test/verify_test.dart	wrong commit, changed binary, duplicate checksum and unexpected files	-
+tests/test_verify.py	VerificationTests.test_modified_binary	packages/factory_server/test/verify_test.dart	wrong commit, changed binary, duplicate checksum and unexpected files	-
+tests/test_verify.py	VerificationTests.test_missing_resource_and_bad_path	packages/factory_server/test/verify_test.dart	reject path traversal, missing files, archive links and corrupt contents	-
+tests/test_verify.py	VerificationTests.test_duplicates	packages/factory_server/test/verify_test.dart	wrong commit, changed binary, duplicate checksum and unexpected files	-
+tests/test_verify.py	VerificationTests.test_symlink	packages/factory_server/test/verify_test.dart	regular file set cannot contain a linked binary	-
+tests/test_work_orders.py	OrderTest.test_revision_diff_cli_and_restore	packages/factory_server/test/orders_test.dart	test_revision_diff_cli_and_restore	-
+tests/test_work_orders.py	OrderTest.test_missing_fields_blockers_and_missing_checkout	packages/factory_server/test/orders_test.dart	test_missing_fields_blockers_and_missing_checkout	-
+tests/test_work_orders.py	OrderTest.test_changed_card_and_head	packages/factory_server/test/orders_test.dart	test_changed_card_and_head	-
+tests/test_work_orders.py	OrderTest.test_desktop_cli_link_and_flutter_manifest	packages/factory_server/test/orders_test.dart	test_desktop_cli_link_and_flutter_manifest	-
+tests/test_work_orders.py	OrderTest.test_source_and_permissions	packages/factory_server/test/orders_test.dart	test_source_and_permissions	-
+tests/test_work_orders.py	OrderTest.test_plan_matches_cli_and_keeps_saved_version	packages/factory_server/test/orders_test.dart	test_plan_matches_cli_and_keeps_saved_version	-
+tests/test_work_orders.py	OrderTest.test_four_routes_without_execution_or_target_changes	packages/factory_server/test/orders_test.dart	test_four_routes_without_execution_or_target_changes	-
+tests/test_work_orders.py	OrderTest.test_plan_conflicts	packages/factory_server/test/orders_test.dart	test_plan_conflicts	-
+tests/test_work_orders.py	OrderTest.test_two_accounts_evidence_audit_and_backup	packages/factory_server/test/orders_test.dart	test_two_accounts_evidence_audit_and_backup	-
+tests/test_work_orders.py	OrderTest.test_new_spec_changed_head_and_card_reject_old_tokens	packages/factory_server/test/orders_test.dart	test_new_spec_changed_head_and_card_reject_old_tokens	-
+tests/test_work_orders.py	OrderTest.test_concurrent_decisions	packages/factory_server/test/orders_test.dart	test_concurrent_decisions	-
+tests/test_work_orders.py	OrderTest.test_developer_cannot_decide	packages/factory_server/test/orders_test.dart	test_developer_cannot_decide	-
+tests/test_work_orders.py	OrderTest.test_no_project_no_order	packages/factory_server/test/orders_test.dart	test_no_project_no_order	-
+tests/test_work_orders.py	OrderTest.test_existing_pilot_decision_remains_readable_and_separate	packages/factory_server/test/orders_test.dart	test_existing_pilot_decision_remains_readable_and_separate	-
+tests/test_work_orders.py	OrderTest.test_renamed_author_and_self_review_are_denied	packages/factory_server/test/orders_test.dart	test_renamed_author_and_self_review_are_denied	-

@@ -1,0 +1,22 @@
+# Dart packages share one lock file. The Flutter SDK constrains many of them, so
+# minor and patch updates arrive together.
+version: 2
+updates:
+  - package-ecosystem: pub
+    directory: /
+    schedule: {interval: weekly, day: monday}
+    open-pull-requests-limit: 5
+    groups:
+      dart:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly, day: monday}
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories: [/infrastructure, /infrastructure/flutter]
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 3

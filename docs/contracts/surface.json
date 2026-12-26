@@ -1,0 +1,1176 @@
+{
+  "revision": "43bbea68f689c084c4547a7fd8ae6d959c6d1c49",
+  "pythonMainOrPortableImports": {
+    "apps/web/tests/server.py": [
+      "scripts"
+    ],
+    "infrastructure/portable/build.py": [],
+    "infrastructure/portable/start.py": [
+      "scripts"
+    ],
+    "scripts/acceptance/reference_check.py": [
+      "scripts"
+    ],
+    "scripts/acceptance/run.py": [
+      "scripts"
+    ],
+    "scripts/access.py": [
+      "scripts"
+    ],
+    "scripts/adb_profile.py": [
+      "scripts"
+    ],
+    "scripts/analytics.py": [
+      "scripts"
+    ],
+    "scripts/analyzer_diff.py": [],
+    "scripts/android_artifact.py": [
+      "scripts"
+    ],
+    "scripts/api_compatibility.py": [
+      "scripts"
+    ],
+    "scripts/apple_evidence.py": [
+      "scripts"
+    ],
+    "scripts/apple_probe.py": [],
+    "scripts/arb_review.py": [
+      "scripts"
+    ],
+    "scripts/archive_cache.py": [],
+    "scripts/artifact_proof.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/automation_costs.py": [],
+    "scripts/backup_quota.py": [
+      "scripts"
+    ],
+    "scripts/browser_journey.py": [
+      "playwright",
+      "scripts"
+    ],
+    "scripts/campaign.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/candidate.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/candidate_clones.py": [],
+    "scripts/check_layer_editor.py": [
+      "playwright"
+    ],
+    "scripts/check_windows_engine.py": [],
+    "scripts/check_windows_setup.py": [
+      "scripts"
+    ],
+    "scripts/component_status.py": [],
+    "scripts/crash_rehearsal.py": [
+      "scripts"
+    ],
+    "scripts/dashboard.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/desktop.py": [
+      "scripts"
+    ],
+    "scripts/desktop_bundle.py": [],
+    "scripts/desktop_checks.py": [
+      "scripts",
+      "win32job"
+    ],
+    "scripts/desktop_session.py": [
+      "scripts"
+    ],
+    "scripts/dev_cycle.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/device_reservations.py": [],
+    "scripts/docker_bundle.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/docker_start.py": [
+      "scripts"
+    ],
+    "scripts/emulator_test.py": [],
+    "scripts/engine_loop.py": [
+      "scripts"
+    ],
+    "scripts/environment_diff.py": [
+      "scripts"
+    ],
+    "scripts/error_groups.py": [],
+    "scripts/evidence_handoff.py": [
+      "scripts"
+    ],
+    "scripts/evidence_matrix.py": [
+      "scripts"
+    ],
+    "scripts/extensions/lab/__main__.py": [
+      "scripts"
+    ],
+    "scripts/extensions/lab/b291.py": [],
+    "scripts/extensions/lab/browser_probe.py": [
+      "PIL",
+      "playwright"
+    ],
+    "scripts/extensions/lab/delivery.py": [
+      "b391"
+    ],
+    "scripts/extensions/lab/runner.py": [
+      "b421"
+    ],
+    "scripts/extensions/lab/sync_drill.py": [
+      "b481"
+    ],
+    "scripts/extensions/p071.py": [
+      "common",
+      "scripts"
+    ],
+    "scripts/extensions/p074.py": [
+      "common",
+      "p073",
+      "scripts"
+    ],
+    "scripts/extensions/p075.py": [
+      "common"
+    ],
+    "scripts/extensions/p076.py": [
+      "common"
+    ],
+    "scripts/extensions/p077.py": [
+      "common",
+      "p076",
+      "scripts"
+    ],
+    "scripts/extensions/p078.py": [
+      "PIL",
+      "common",
+      "scripts"
+    ],
+    "scripts/extensions/p080.py": [
+      "common",
+      "scripts"
+    ],
+    "scripts/extensions/p081.py": [
+      "common",
+      "scripts"
+    ],
+    "scripts/extensions/p082.py": [
+      "common",
+      "scripts"
+    ],
+    "scripts/extensions/p083.py": [
+      "common",
+      "p081",
+      "scripts",
+      "yaml"
+    ],
+    "scripts/extensions/p084.py": [
+      "common",
+      "p083",
+      "scripts",
+      "yaml"
+    ],
+    "scripts/extensions/p089.py": [
+      "common",
+      "scripts"
+    ],
+    "scripts/extensions/p094.py": [
+      "common",
+      "scripts"
+    ],
+    "scripts/extensions/p095.py": [
+      "common",
+      "scripts"
+    ],
+    "scripts/extensions/p096.py": [
+      "common",
+      "p083",
+      "scripts",
+      "yaml"
+    ],
+    "scripts/extensions/p100.py": [
+      "common",
+      "scripts"
+    ],
+    "scripts/feature_kit.py": [
+      "yaml"
+    ],
+    "scripts/feature_patch.py": [
+      "scripts"
+    ],
+    "scripts/first_run.py": [
+      "scripts"
+    ],
+    "scripts/flutter_container.py": [],
+    "scripts/flutter_host.py": [],
+    "scripts/flutter_selection.py": [
+      "scripts"
+    ],
+    "scripts/frame_budgets.py": [],
+    "scripts/generate_dart_client.py": [
+      "scripts"
+    ],
+    "scripts/git_pages.py": [],
+    "scripts/github_review_state.py": [
+      "scripts"
+    ],
+    "scripts/github_view.py": [
+      "scripts"
+    ],
+    "scripts/golden_patch.py": [],
+    "scripts/golden_regions.py": [
+      "scripts"
+    ],
+    "scripts/history.py": [],
+    "scripts/intake.py": [
+      "scripts"
+    ],
+    "scripts/integration_waves.py": [],
+    "scripts/cli_contract.py": [
+      "scripts"
+    ],
+    "scripts/cli_smoke.py": [
+      "scripts"
+    ],
+    "scripts/journey_criteria.py": [],
+    "scripts/journey_parity.py": [],
+    "scripts/knowledge.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/layout_session.py": [],
+    "scripts/library_map.py": [],
+    "scripts/local_test_run.py": [],
+    "scripts/machines.py": [
+      "scripts"
+    ],
+    "scripts/module_rules.py": [],
+    "scripts/monorepo_workers.py": [
+      "scripts"
+    ],
+    "scripts/mutation_check.py": [
+      "scripts"
+    ],
+    "scripts/node_client.py": [
+      "scripts"
+    ],
+    "scripts/offline_journal.py": [
+      "scripts"
+    ],
+    "scripts/open_diagnostic.py": [
+      "scripts"
+    ],
+    "scripts/order_sizes.py": [
+      "scripts"
+    ],
+    "scripts/package_probes.py": [
+      "scripts"
+    ],
+    "scripts/patch_cost.py": [
+      "scripts"
+    ],
+    "scripts/phase_queue.py": [
+      "scripts"
+    ],
+    "scripts/pilot.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/platform_acceptance.py": [
+      "scripts"
+    ],
+    "scripts/platform_windows.py": [
+      "scripts"
+    ],
+    "scripts/policy.py": [
+      "yaml"
+    ],
+    "scripts/portfolio_plan.py": [],
+    "scripts/profile_drill.py": [
+      "scripts"
+    ],
+    "scripts/projects.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/quality.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/reference_projects.py": [
+      "scripts"
+    ],
+    "scripts/reference_run.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/reference_sources.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/rehearsal.py": [
+      "scripts"
+    ],
+    "scripts/release.py": [
+      "scripts",
+      "yaml"
+    ],
+    "scripts/release_review.py": [
+      "scripts"
+    ],
+    "scripts/repeat_flutter.py": [
+      "scripts"
+    ],
+    "scripts/reproduction.py": [
+      "scripts"
+    ],
+    "scripts/restore_board.py": [
+      "scripts"
+    ],
+    "scripts/retrieval.py": [
+      "scripts"
+    ],
+    "scripts/route_replay.py": [
+      "scripts"
+    ],
+    "scripts/schema_snapshot.py": [
+      "scripts"
+    ],
+    "scripts/semantics_review.py": [],
+    "scripts/soak.py": [
+      "scripts"
+    ],
+    "scripts/sqlite_reader_probe.py": [
+      "scripts"
+    ],
+    "scripts/stable_gate.py": [
+      "scripts"
+    ],
+    "scripts/staged_distribution.py": [],
+    "scripts/suite_stability.py": [],
+    "scripts/sync.py": [
+      "scripts"
+    ],
+    "scripts/sync_fixture.py": [],
+    "scripts/task_cli.py": [
+      "scripts"
+    ],
+    "scripts/template_history.py": [
+      "scripts"
+    ],
+    "scripts/template_trial.py": [],
+    "scripts/test_run_history.py": [],
+    "scripts/theme_tokens.py": [
+      "scripts"
+    ],
+    "scripts/toolchain.py": [
+      "yaml"
+    ],
+    "scripts/variant_build.py": [
+      "scripts"
+    ],
+    "scripts/variant_gate.py": [
+      "scripts"
+    ],
+    "scripts/verify.py": [
+      "scripts"
+    ],
+    "scripts/verify_closeout.py": [],
+    "scripts/verify_roadmap.py": [
+      "scripts"
+    ],
+    "scripts/web_acceptance.py": [
+      "scripts"
+    ],
+    "scripts/web_pair.py": [
+      "scripts"
+    ],
+    "scripts/web_rehearsal.py": [],
+    "scripts/web_smoke.py": [
+      "scripts"
+    ],
+    "scripts/windows_bundle.py": [
+      "scripts"
+    ],
+    "scripts/work_orders.py": [
+      "scripts"
+    ],
+    "scripts/worker_bundle.py": [
+      "scripts"
+    ],
+    "scripts/worker_scope.py": [],
+    "scripts/workspace_review.py": []
+  },
+  "nonStdlibImportRoots": [
+    "PIL",
+    "b391",
+    "b421",
+    "b481",
+    "b491",
+    "common",
+    "desktop_checkouts",
+    "lab",
+    "p071",
+    "p073",
+    "p074",
+    "p076",
+    "p077",
+    "p079",
+    "p080",
+    "p081",
+    "p083",
+    "p086",
+    "p089",
+    "p099",
+    "playwright",
+    "reports",
+    "review",
+    "route_source",
+    "scripts",
+    "stability",
+    "starter_build",
+    "starter_diff",
+    "starter_options",
+    "starter_routing",
+    "starters",
+    "troubleshooting",
+    "win32cred",
+    "win32job",
+    "yaml"
+  ],
+  "pythonDependencies": [
+    "PyYAML==6.0.3"
+  ],
+  "web": {
+    "name": "factory-web",
+    "version": "1.0.0",
+    "scripts": {
+      "test": "playwright test",
+      "build": "tsc --noEmit && vite build",
+      "test:all": "node tests/browsers.mjs"
+    },
+    "type": "module",
+    "dependencies": {
+      "lucide-react": "^1.94.0",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1",
+      "react-markdown": "^10.1.0"
+    },
+    "devDependencies": {
+      "@playwright/test": "^1.66.1",
+      "@tailwindcss/vite": "^4.3.5",
+      "@types/node": "^24.19.5",
+      "@types/react": "^19.3.4",
+      "@types/react-dom": "^19.3.0",
+      "prettier": "^3.10.3",
+      "tailwindcss": "^4.3.5",
+      "typescript": "^5.9.3",
+      "vite": "^7.3.8"
+    },
+    "private": true
+  },
+  "otherSources": [
+    "apps/web/playwright.config.ts",
+    "apps/web/src/Acceptance.tsx",
+    "apps/web/src/Account.tsx",
+    "apps/web/src/Approvals.tsx",
+    "apps/web/src/Backups.tsx",
+    "apps/web/src/Checks.tsx",
+    "apps/web/src/Dashboard.tsx",
+    "apps/web/src/HistoryStrip.tsx",
+    "apps/web/src/ProjectTerminal.tsx",
+    "apps/web/src/Maintenance.tsx",
+    "apps/web/src/Milestones.tsx",
+    "apps/web/src/Monitoring.tsx",
+    "apps/web/src/Operations.tsx",
+    "apps/web/src/Projects.tsx",
+    "apps/web/src/Reports.tsx",
+    "apps/web/src/SetupCheck.tsx",
+    "apps/web/src/Status.tsx",
+    "apps/web/src/Tasks.tsx",
+    "apps/web/src/WorkOrder.tsx",
+    "apps/web/src/api.ts",
+    "apps/web/src/baseline.ts",
+    "apps/web/src/main.tsx",
+    "apps/web/src/ui.tsx",
+    "apps/web/tests/browsers.mjs",
+    "apps/web/tests/dashboard.spec.ts",
+    "apps/web/tests/fresh-profile.mjs",
+    "apps/web/tests/status.spec.ts",
+    "apps/web/tests/terminal.spec.ts",
+    "apps/web/vite.config.ts",
+    "infrastructure/mac-check.sh",
+    "scripts/build-windows.ps1",
+    "scripts/check_quality.sh",
+    "scripts/package-windows.ps1",
+    "scripts/publish-windows.ps1",
+    "scripts/readme-diagrams.mjs",
+    "scripts/setup-labels.sh",
+    "start.sh",
+    "tests/layer_editor.test.cjs"
+  ],
+  "pub": {
+    "apps/factory_dashboard/pubspec.yaml": {
+      "environment": {
+        "sdk": "^3.13.0",
+        "flutter": ">=3.47.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "material_ui": "^1.14.0"
+      },
+      "dev_dependencies": {
+        "flutter_test": {
+          "sdk": "flutter"
+        },
+        "flutter_lints": "^6.0.0"
+      }
+    },
+    "apps/factory_windows/pubspec.yaml": {
+      "environment": {
+        "sdk": "^3.13.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "factory_dashboard": {
+          "path": "../factory_dashboard"
+        },
+        "win32": "^6.4.0",
+        "ffi": "^2.1.4",
+        "file_selector": "^1.0.3"
+      }
+    },
+    "examples/adaptive_form/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        }
+      },
+      "dev_dependencies": {
+        "flutter_test": {
+          "sdk": "flutter"
+        }
+      }
+    },
+    "examples/draft_restoration/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        }
+      },
+      "dev_dependencies": {
+        "flutter_test": {
+          "sdk": "flutter"
+        }
+      }
+    },
+    "examples/frame_capture/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "flutter_test": {
+          "sdk": "flutter"
+        }
+      }
+    },
+    "examples/http_contract/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        }
+      },
+      "dev_dependencies": {
+        "flutter_test": {
+          "sdk": "flutter"
+        }
+      }
+    },
+    "examples/resource_probe/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0"
+      }
+    },
+    "examples/riverpod_search/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "flutter_riverpod": "2.6.1"
+      },
+      "dev_dependencies": {
+        "flutter_test": {
+          "sdk": "flutter"
+        }
+      }
+    },
+    "examples/scroll_profile/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        }
+      },
+      "dev_dependencies": {
+        "flutter_test": {
+          "sdk": "flutter"
+        },
+        "integration_test": {
+          "sdk": "flutter"
+        }
+      }
+    },
+    "examples/widget_gallery/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0"
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        }
+      },
+      "dev_dependencies": {
+        "flutter_test": {
+          "sdk": "flutter"
+        }
+      }
+    },
+    "packages/factory_cli/pubspec.yaml": {
+      "environment": {
+        "sdk": ">=3.7.0 <4.0.0"
+      }
+    }
+  },
+  "flutterAndDartTests": [
+    "apps/factory_dashboard/test/acceptance_panel_test.dart",
+    "apps/factory_dashboard/test/account_test.dart",
+    "apps/factory_dashboard/test/activity_test.dart",
+    "apps/factory_dashboard/test/analytics_fixture.dart",
+    "apps/factory_dashboard/test/analytics_test.dart",
+    "apps/factory_dashboard/test/approvals_test.dart",
+    "apps/factory_dashboard/test/backup_panel_test.dart",
+    "apps/factory_dashboard/test/benchmark_center_test.dart",
+    "apps/factory_dashboard/test/board_test.dart",
+    "apps/factory_dashboard/test/board_views_test.dart",
+    "apps/factory_dashboard/test/checkouts_test.dart",
+    "apps/factory_dashboard/test/checks_test.dart",
+    "apps/factory_dashboard/test/desktop_test.dart",
+    "apps/factory_dashboard/test/diagnostics_test.dart",
+    "apps/factory_dashboard/test/factory_bench_test.dart",
+    "apps/factory_dashboard/test/github_sync_test.dart",
+    "apps/factory_dashboard/test/github_test.dart",
+    "apps/factory_dashboard/test/history_test.dart",
+    "apps/factory_dashboard/test/issue_links_test.dart",
+    "apps/factory_dashboard/test/project_terminal_test.dart",
+    "apps/factory_dashboard/test/knowledge_fixture.dart",
+    "apps/factory_dashboard/test/knowledge_test.dart",
+    "apps/factory_dashboard/test/milestones_test.dart",
+    "apps/factory_dashboard/test/monitoring_test.dart",
+    "apps/factory_dashboard/test/operations_test.dart",
+    "apps/factory_dashboard/test/phase32_test.dart",
+    "apps/factory_dashboard/test/phase36_test.dart",
+    "apps/factory_dashboard/test/pilot_fixture.dart",
+    "apps/factory_dashboard/test/pilots_test.dart",
+    "apps/factory_dashboard/test/platform_acceptance_test.dart",
+    "apps/factory_dashboard/test/preview_test.dart",
+    "apps/factory_dashboard/test/project_overview_test.dart",
+    "apps/factory_dashboard/test/project_picker_test.dart",
+    "apps/factory_dashboard/test/quality_dashboard_test.dart",
+    "apps/factory_dashboard/test/release_manager_test.dart",
+    "apps/factory_dashboard/test/security_center_test.dart",
+    "apps/factory_dashboard/test/setup_check_panel_test.dart",
+    "apps/factory_dashboard/test/storage_panel_test.dart",
+    "apps/factory_dashboard/test/task_dependencies_test.dart",
+    "apps/factory_dashboard/test/tasks_test.dart",
+    "apps/factory_dashboard/test/updates_test.dart",
+    "apps/factory_dashboard/test/window_settings_test.dart",
+    "apps/factory_dashboard/test/work_order_test.dart",
+    "examples/adaptive_form/test/form_test.dart",
+    "examples/draft_restoration/test/draft_test.dart",
+    "examples/frame_capture/test/capture_test.dart",
+    "examples/http_contract/test/notes_test.dart",
+    "examples/riverpod_search/test/search_test.dart",
+    "examples/scroll_profile/integration_test/scroll_test.dart",
+    "examples/scroll_profile/test_driver/integration_test.dart",
+    "examples/widget_gallery/test/gallery_test.dart",
+    "packages/factory_cli/test/smoke.dart"
+  ],
+  "pythonTestDefinitions": {
+    "tests/test_accessibility_locale.py": 20,
+    "tests/test_adb_profile.py": 1,
+    "tests/test_analysis_exports.py": 4,
+    "tests/test_analytics.py": 7,
+    "tests/test_analyzer_diff.py": 5,
+    "tests/test_android_artifact.py": 2,
+    "tests/test_api_compatibility.py": 4,
+    "tests/test_api_contract_lab.py": 10,
+    "tests/test_apple_evidence.py": 2,
+    "tests/test_apple_probe.py": 2,
+    "tests/test_arb_review.py": 5,
+    "tests/test_arb_roundtrip.py": 2,
+    "tests/test_archive_cache.py": 1,
+    "tests/test_automation_costs.py": 7,
+    "tests/test_backup_quota.py": 1,
+    "tests/test_backups.py": 3,
+    "tests/test_bidirectional_review.py": 1,
+    "tests/test_board_runner_disaster.py": 2,
+    "tests/test_board_views.py": 3,
+    "tests/test_browser_journey.py": 2,
+    "tests/test_campaign.py": 5,
+    "tests/test_candidate_clones.py": 2,
+    "tests/test_cases_401.py": 10,
+    "tests/test_cases_411.py": 10,
+    "tests/test_cases_421.py": 10,
+    "tests/test_cases_431.py": 10,
+    "tests/test_cases_441.py": 10,
+    "tests/test_cases_451.py": 10,
+    "tests/test_cases_461.py": 10,
+    "tests/test_cases_471.py": 10,
+    "tests/test_cases_481.py": 10,
+    "tests/test_cases_491.py": 10,
+    "tests/test_component_status.py": 4,
+    "tests/test_consumer_pair.py": 1,
+    "tests/test_consumer_trial.py": 1,
+    "tests/test_crash_rehearsal.py": 2,
+    "tests/test_daily_budget.py": 2,
+    "tests/test_dashboard.py": 21,
+    "tests/test_dashboard_transport.py": 1,
+    "tests/test_design_lab.py": 10,
+    "tests/test_desktop.py": 8,
+    "tests/test_desktop_baseline.py": 1,
+    "tests/test_desktop_bundle.py": 2,
+    "tests/test_desktop_checkouts.py": 8,
+    "tests/test_desktop_checks.py": 19,
+    "tests/test_desktop_defer.py": 1,
+    "tests/test_desktop_session.py": 2,
+    "tests/test_desktop_updates.py": 5,
+    "tests/test_dev_cycle.py": 3,
+    "tests/test_device_matrix_retry.py": 1,
+    "tests/test_device_reservations.py": 4,
+    "tests/test_diagnostics.py": 4,
+    "tests/test_docker_start.py": 3,
+    "tests/test_emulator_test.py": 1,
+    "tests/test_endurance.py": 3,
+    "tests/test_engine_loop.py": 2,
+    "tests/test_english_compatibility.py": 4,
+    "tests/test_error_groups.py": 4,
+    "tests/test_evidence.py": 10,
+    "tests/test_evidence_handoff.py": 1,
+    "tests/test_extensions.py": 1,
+    "tests/test_factory.py": 12,
+    "tests/test_feature_architecture.py": 10,
+    "tests/test_feature_keys.py": 4,
+    "tests/test_feature_kit.py": 4,
+    "tests/test_feature_patch.py": 1,
+    "tests/test_final_decision.py": 6,
+    "tests/test_first_run.py": 6,
+    "tests/test_flutter_catalog.py": 4,
+    "tests/test_flutter_container.py": 2,
+    "tests/test_flutter_host.py": 1,
+    "tests/test_flutter_selection.py": 5,
+    "tests/test_frame_budgets.py": 4,
+    "tests/test_generate_dart_client.py": 2,
+    "tests/test_ghcr.py": 3,
+    "tests/test_git_pages.py": 2,
+    "tests/test_github_catalog.py": 11,
+    "tests/test_github_review_state.py": 5,
+    "tests/test_github_view.py": 6,
+    "tests/test_golden_diagnostics.py": 3,
+    "tests/test_golden_regions.py": 4,
+    "tests/test_history.py": 4,
+    "tests/test_history_baseline.py": 1,
+    "tests/test_history_budgets.py": 5,
+    "tests/test_http_baseline.py": 1,
+    "tests/test_inbox_sessions.py": 1,
+    "tests/test_incident_privacy.py": 1,
+    "tests/test_intake.py": 2,
+    "tests/test_integration_waves.py": 5,
+    "tests/test_issue_links.py": 4,
+    "tests/test_issue_proofs.py": 4,
+    "tests/test_cli_generate.py": 3,
+    "tests/test_cli_quality.py": 1,
+    "tests/test_project_terminal.py": 6,
+    "tests/test_cli_transport.py": 2,
+    "tests/test_journey_criteria.py": 4,
+    "tests/test_journey_fixture.py": 1,
+    "tests/test_journey_parity.py": 5,
+    "tests/test_knowledge.py": 4,
+    "tests/test_lab_221.py": 10,
+    "tests/test_lab_231.py": 10,
+    "tests/test_lab_241.py": 10,
+    "tests/test_lab_251.py": 10,
+    "tests/test_lab_261.py": 10,
+    "tests/test_lab_271.py": 10,
+    "tests/test_lab_281.py": 10,
+    "tests/test_lab_291.py": 11,
+    "tests/test_lab_301.py": 20,
+    "tests/test_lab_311.py": 20,
+    "tests/test_lab_321.py": 10,
+    "tests/test_lab_331.py": 10,
+    "tests/test_lab_341.py": 10,
+    "tests/test_lab_351.py": 10,
+    "tests/test_lab_361.py": 10,
+    "tests/test_lab_371.py": 10,
+    "tests/test_lab_381.py": 10,
+    "tests/test_lab_391.py": 10,
+    "tests/test_lab_401.py": 10,
+    "tests/test_lab_411.py": 10,
+    "tests/test_lab_421.py": 11,
+    "tests/test_lab_431.py": 10,
+    "tests/test_lab_441.py": 11,
+    "tests/test_lab_451.py": 10,
+    "tests/test_lab_461.py": 10,
+    "tests/test_lab_471.py": 10,
+    "tests/test_lab_481.py": 11,
+    "tests/test_lab_491.py": 11,
+    "tests/test_lab_browser_probe.py": 3,
+    "tests/test_lab_delivery.py": 1,
+    "tests/test_lab_edges_321.py": 10,
+    "tests/test_lab_edges_331.py": 10,
+    "tests/test_lab_edges_341.py": 10,
+    "tests/test_lab_edges_351.py": 10,
+    "tests/test_lab_edges_361.py": 10,
+    "tests/test_lab_edges_371.py": 10,
+    "tests/test_lab_edges_381.py": 10,
+    "tests/test_lab_edges_391.py": 10,
+    "tests/test_lab_inputs.py": 2,
+    "tests/test_lab_live.py": 2,
+    "tests/test_lab_priorities.py": 3,
+    "tests/test_lab_runner.py": 3,
+    "tests/test_lab_sync_drill.py": 3,
+    "tests/test_lab_transport.py": 2,
+    "tests/test_layer_editor.py": 1,
+    "tests/test_layout_session.py": 5,
+    "tests/test_library_map.py": 6,
+    "tests/test_linux_budgets.py": 2,
+    "tests/test_local_flutter.py": 6,
+    "tests/test_local_reference.py": 1,
+    "tests/test_local_test_run.py": 2,
+    "tests/test_migration_lab.py": 10,
+    "tests/test_milestones.py": 5,
+    "tests/test_module_rules.py": 5,
+    "tests/test_monitoring.py": 14,
+    "tests/test_monorepo_workers.py": 1,
+    "tests/test_mutation_check.py": 1,
+    "tests/test_navigation_lab.py": 10,
+    "tests/test_offline_journal.py": 3,
+    "tests/test_offline_lab.py": 10,
+    "tests/test_offline_profiles.py": 3,
+    "tests/test_open_diagnostic.py": 1,
+    "tests/test_order_sizes.py": 2,
+    "tests/test_package_probes.py": 2,
+    "tests/test_parallel_matrix.py": 1,
+    "tests/test_parallel_web_sessions.py": 1,
+    "tests/test_patch_cost.py": 2,
+    "tests/test_phase36.py": 8,
+    "tests/test_phase52.py": 3,
+    "tests/test_phase53.py": 1,
+    "tests/test_phase54.py": 1,
+    "tests/test_phase55.py": 1,
+    "tests/test_phase56.py": 1,
+    "tests/test_phase57.py": 2,
+    "tests/test_phase58.py": 1,
+    "tests/test_phase59.py": 1,
+    "tests/test_phase60.py": 1,
+    "tests/test_phase61.py": 1,
+    "tests/test_phase62.py": 1,
+    "tests/test_phase63.py": 2,
+    "tests/test_phase64.py": 1,
+    "tests/test_phase65.py": 1,
+    "tests/test_phase66.py": 1,
+    "tests/test_phase67.py": 1,
+    "tests/test_phase68.py": 3,
+    "tests/test_phase69.py": 1,
+    "tests/test_phase70.py": 4,
+    "tests/test_phase_overview.py": 2,
+    "tests/test_phase_queue.py": 2,
+    "tests/test_phase_review.py": 3,
+    "tests/test_pilot_acceptance.py": 3,
+    "tests/test_pilot_flow.py": 7,
+    "tests/test_pilots.py": 8,
+    "tests/test_platform_acceptance.py": 5,
+    "tests/test_policy.py": 2,
+    "tests/test_portable.py": 3,
+    "tests/test_portable_recovery.py": 3,
+    "tests/test_portfolio_plan.py": 6,
+    "tests/test_preview_privacy.py": 2,
+    "tests/test_profile_drill.py": 2,
+    "tests/test_profile_transfer.py": 1,
+    "tests/test_project_overview.py": 16,
+    "tests/test_project_scan.py": 2,
+    "tests/test_projects.py": 3,
+    "tests/test_provider_graph.py": 1,
+    "tests/test_quality.py": 3,
+    "tests/test_quality_checkout.py": 5,
+    "tests/test_reference_check.py": 1,
+    "tests/test_reference_projects.py": 4,
+    "tests/test_reference_run.py": 3,
+    "tests/test_reference_sources.py": 2,
+    "tests/test_rehearsal.py": 4,
+    "tests/test_release.py": 6,
+    "tests/test_release_manager.py": 8,
+    "tests/test_release_review.py": 4,
+    "tests/test_rename_admin.py": 2,
+    "tests/test_repair.py": 6,
+    "tests/test_repeat_flutter.py": 1,
+    "tests/test_repeated_restore.py": 1,
+    "tests/test_retrieval.py": 6,
+    "tests/test_review_thread_anchors.py": 3,
+    "tests/test_roadmap_1000.py": 2,
+    "tests/test_rollout_instructions.py": 3,
+    "tests/test_route_replay.py": 5,
+    "tests/test_route_source.py": 2,
+    "tests/test_run_history_records.py": 1,
+    "tests/test_runner_journal.py": 4,
+    "tests/test_runner_reconnection.py": 2,
+    "tests/test_scenario_replay.py": 2,
+    "tests/test_schema_snapshot.py": 3,
+    "tests/test_security_center.py": 6,
+    "tests/test_semantics_review.py": 5,
+    "tests/test_setup_check.py": 8,
+    "tests/test_skills.py": 1,
+    "tests/test_snapshot_space.py": 1,
+    "tests/test_sqlite_reader_probe.py": 1,
+    "tests/test_staged_distribution.py": 5,
+    "tests/test_starter_build.py": 3,
+    "tests/test_starter_diff.py": 2,
+    "tests/test_starter_ids.py": 2,
+    "tests/test_starter_options.py": 2,
+    "tests/test_starter_provenance.py": 2,
+    "tests/test_starter_publish.py": 2,
+    "tests/test_starter_routing.py": 1,
+    "tests/test_starter_storage.py": 1,
+    "tests/test_starter_suite.py": 1,
+    "tests/test_starters.py": 2,
+    "tests/test_status_window.py": 2,
+    "tests/test_suite_stability.py": 5,
+    "tests/test_sync_fixture.py": 2,
+    "tests/test_task_dependencies.py": 6,
+    "tests/test_tasks.py": 7,
+    "tests/test_template_history.py": 3,
+    "tests/test_template_trial.py": 3,
+    "tests/test_terminal_output.py": 3,
+    "tests/test_terminal_readiness.py": 1,
+    "tests/test_terminal_receipts.py": 1,
+    "tests/test_terminal_sessions.py": 3,
+    "tests/test_theme_tokens.py": 5,
+    "tests/test_toolchain.py": 3,
+    "tests/test_toolchain_origins.py": 1,
+    "tests/test_trials_architecture.py": 2,
+    "tests/test_trials_delivery.py": 2,
+    "tests/test_trials_development.py": 2,
+    "tests/test_trials_operations.py": 2,
+    "tests/test_trials_quality.py": 2,
+    "tests/test_troubleshooting.py": 2,
+    "tests/test_variant_build.py": 2,
+    "tests/test_variant_gate.py": 3,
+    "tests/test_verify.py": 7,
+    "tests/test_verify_closeout.py": 3,
+    "tests/test_web_acceptance.py": 7,
+    "tests/test_web_pair.py": 1,
+    "tests/test_web_rehearsal.py": 2,
+    "tests/test_windows_bundle.py": 1,
+    "tests/test_windows_publish.py": 2,
+    "tests/test_work_orders.py": 15,
+    "tests/test_worker_bundle.py": 1,
+    "tests/test_worker_checkpoint.py": 2,
+    "tests/test_worker_scope.py": 5,
+    "tests/test_workspace_review.py": 1
+  },
+  "sqlDeclarations": {
+    "scripts/access.py": [
+      "CREATE TABLE IF NOT EXISTS accounts( name TEXT PRIMARY KEY, display TEXT NOT NULL, role TEXT NOT NULL, projects TEXT NOT NULL, enabled INTEGER NOT NULL, salt BLOB NOT NULL, verifier BLOB NOT NULL); CREATE TABLE IF NOT EXISTS sessions( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, hash TEXT UNIQUE, created INTEGER NOT NULL, expires INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS audit( id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, actor TEXT, action TEXT, target TEXT); CREATE TABLE IF NOT EXISTS failures(name TEXT, stamp INTEGER);"
+    ],
+    "scripts/benchmark.py": [
+      "CREATE TABLE IF NOT EXISTS bench_plans( project TEXT PRIMARY KEY, directory TEXT, branch TEXT, minutes INTEGER, mode TEXT, count INTEGER, minimum INTEGER, maximum INTEGER, due INTEGER, issue TEXT, revision TEXT)",
+      "CREATE TABLE IF NOT EXISTS bench_history( id TEXT PRIMARY KEY, project TEXT, directory TEXT, branch TEXT, head TEXT, mode TEXT, count INTEGER, passed INTEGER, seconds REAL, started TEXT, minimum INTEGER, maximum INTEGER, warning TEXT)",
+      "CREATE INDEX IF NOT EXISTS bench_project ON bench_history(project, started)"
+    ],
+    "scripts/board_views.py": [
+      "CREATE TABLE IF NOT EXISTS board_views( id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL REFERENCES accounts(name), name TEXT NOT NULL COLLATE NOCASE, filters TEXT NOT NULL, revision INTEGER NOT NULL, startup INTEGER NOT NULL CHECK(startup IN (0,1)), UNIQUE(owner,name))",
+      "CREATE UNIQUE INDEX IF NOT EXISTS one_startup ON board_views(owner) WHERE startup=1"
+    ],
+    "scripts/desktop_checks.py": [
+      "CREATE TABLE IF NOT EXISTS checks ( id TEXT PRIMARY KEY, project TEXT NOT NULL, summary TEXT NOT NULL, output TEXT NOT NULL)"
+    ],
+    "scripts/extensions/lab/b271.py": [
+      "CREATE TABLE version(n INTEGER); INSERT INTO version VALUES(1); CREATE TABLE notes(id INTEGER PRIMARY KEY,title TEXT);",
+      "PRAGMA foreign_keys=ON; CREATE TABLE owners(id INTEGER PRIMARY KEY);CREATE TABLE notes(id INTEGER PRIMARY KEY,owner INTEGER REFERENCES owners(id),title TEXT CHECK(length(title)<=64));",
+      "ALTER TABLE notes ADD COLUMN synced INTEGER DEFAULT 0",
+      "CREATE INDEX notes_title ON notes(title)",
+      "ALTER TABLE notes ADD COLUMN synced INTEGER DEFAULT 0",
+      "CREATE INDEX notes_title ON notes(title)"
+    ],
+    "scripts/extensions/lab/sync_drill.py": [
+      "CREATE TABLE IF NOT EXISTS notes(id TEXT PRIMARY KEY, rev INTEGER, body TEXT); CREATE TABLE IF NOT EXISTS queue(seq INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS receipts(token TEXT PRIMARY KEY, payload TEXT, result TEXT);"
+    ],
+    "scripts/extensions/p094.py": [
+      "CREATE TABLE days(day TEXT,component TEXT,passed INTEGER,total INTEGER,last INTEGER,PRIMARY KEY(day,component))",
+      "CREATE TABLE incidents(component TEXT,started INTEGER,ended INTEGER,PRIMARY KEY(component,started))"
+    ],
+    "scripts/issue_links.py": [
+      "CREATE TABLE IF NOT EXISTS issue_links( task INTEGER PRIMARY KEY REFERENCES tasks(id), repository_id INTEGER NOT NULL, number INTEGER NOT NULL, repository TEXT NOT NULL, fetched TEXT NOT NULL, UNIQUE(repository_id, number))"
+    ],
+    "scripts/knowledge.py": [
+      "CREATE VIRTUAL TABLE docs USING fts5(id UNINDEXED,title,body,kind)"
+    ],
+    "scripts/milestones.py": [
+      "CREATE TABLE IF NOT EXISTS milestones( id INTEGER PRIMARY KEY, project TEXT NOT NULL, goal TEXT NOT NULL, start TEXT NOT NULL, end TEXT NOT NULL, revision INTEGER NOT NULL, closed INTEGER NOT NULL CHECK(closed IN (0,1)))",
+      "CREATE TABLE IF NOT EXISTS milestone_tasks( task INTEGER PRIMARY KEY REFERENCES tasks(id), milestone INTEGER NOT NULL REFERENCES milestones(id))"
+    ],
+    "scripts/monitoring.py": [
+      "CREATE TABLE IF NOT EXISTS plans( project TEXT PRIMARY KEY, directory TEXT, branch TEXT, minutes INTEGER, mode TEXT, watch INTEGER, head TEXT, due INTEGER, issue TEXT, revision INTEGER)"
+    ],
+    "scripts/offline_journal.py": [
+      "CREATE TABLE IF NOT EXISTS factory_events( account TEXT NOT NULL, operation TEXT NOT NULL, payload TEXT NOT NULL, status TEXT NOT NULL, result TEXT, decision TEXT, receipt TEXT, PRIMARY KEY(account,operation))"
+    ],
+    "scripts/ops_core.py": [
+      "CREATE TABLE IF NOT EXISTS operations( project TEXT, kind TEXT, id TEXT, body TEXT NOT NULL, PRIMARY KEY(project,kind,id))"
+    ],
+    "scripts/pilot.py": [
+      "CREATE TABLE IF NOT EXISTS pilot_state(id INTEGER PRIMARY KEY, payload TEXT)",
+      "CREATE TABLE IF NOT EXISTS pilot_decisions( id INTEGER PRIMARY KEY, binding TEXT, verdict TEXT, actor TEXT, reason TEXT, stamp INTEGER)"
+    ],
+    "scripts/platform_report.py": [
+      "CREATE TABLE IF NOT EXISTS evidence (body TEXT PRIMARY KEY, stamp TEXT NOT NULL)"
+    ],
+    "scripts/recovery.py": [
+      "CREATE TABLE IF NOT EXISTS pending(id TEXT PRIMARY KEY,body TEXT)"
+    ],
+    "scripts/repairs.py": [
+      "CREATE TABLE IF NOT EXISTS repairs( id TEXT PRIMARY KEY, project TEXT, directory TEXT, branch TEXT, sha TEXT, file TEXT, line INTEGER, original TEXT, applied TEXT, mode TEXT)"
+    ],
+    "scripts/runner_journal.py": [
+      "CREATE TABLE IF NOT EXISTS jobs( id TEXT PRIMARY KEY, project TEXT NOT NULL, capability TEXT NOT NULL, generation INTEGER DEFAULT 0, owner TEXT, expires INTEGER, progress TEXT, complete INTEGER DEFAULT 0)",
+      "CREATE TABLE IF NOT EXISTS dispatch(job TEXT, project TEXT, generation INTEGER, owner TEXT)",
+      "CREATE TABLE IF NOT EXISTS rejected(job TEXT,generation INTEGER,digest TEXT)",
+      "CREATE TABLE IF NOT EXISTS artifacts(job TEXT PRIMARY KEY, generation INTEGER, digest TEXT, data BLOB)"
+    ],
+    "scripts/service_status.py": [
+      "CREATE TABLE IF NOT EXISTS days( day TEXT, component TEXT, passed INTEGER, total INTEGER, last INTEGER, PRIMARY KEY(day,component))",
+      "CREATE TABLE IF NOT EXISTS incidents( component TEXT, started INTEGER, ended INTEGER, PRIMARY KEY(component,started))"
+    ],
+    "scripts/sqlite_reader_probe.py": [
+      "ALTER TABLE",
+      "ALTER TABLE",
+      "CREATE INDEX"
+    ],
+    "scripts/sync_fixture.py": [
+      "CREATE TABLE IF NOT EXISTS feed(seq INTEGER PRIMARY KEY,id TEXT UNIQUE,k TEXT,v INTEGER)"
+    ],
+    "scripts/tasks.py": [
+      "CREATE TABLE IF NOT EXISTS tasks( id INTEGER PRIMARY KEY, project TEXT NOT NULL, title TEXT NOT NULL, state TEXT DEFAULT 'todo' CHECK(state IN ('todo','doing','done')))",
+      "ALTER TABLE tasks ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
+      "ALTER TABLE tasks ADD COLUMN details TEXT NOT NULL DEFAULT '{}'",
+      "CREATE TABLE task_events( id INTEGER PRIMARY KEY, task INTEGER NOT NULL REFERENCES tasks(id), kind TEXT NOT NULL, message TEXT NOT NULL, created TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))",
+      "CREATE INDEX events_by_task ON task_events(task,id)"
+    ],
+    "scripts/test_run_history.py": [
+      "CREATE TABLE IF NOT EXISTS samples( id INTEGER PRIMARY KEY,project TEXT,revision TEXT,environment TEXT,run TEXT,body TEXT, UNIQUE(project,run))"
+    ],
+    "scripts/work_orders.py": [
+      "CREATE TABLE IF NOT EXISTS work_orders( task INTEGER NOT NULL REFERENCES tasks(id), version INTEGER NOT NULL, document TEXT NOT NULL, PRIMARY KEY(task,version))",
+      "CREATE TABLE IF NOT EXISTS order_decisions( task INTEGER NOT NULL, version INTEGER NOT NULL, stage TEXT NOT NULL, sha TEXT NOT NULL, head TEXT NOT NULL, actor TEXT NOT NULL, verdict TEXT NOT NULL, reason TEXT NOT NULL, evidence TEXT NOT NULL, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(task,version,stage), FOREIGN KEY(task,version) REFERENCES work_orders(task,version))"
+    ],
+    "scripts/worker_checkpoint.py": [
+      "CREATE TABLE IF NOT EXISTS checkpoints( job TEXT, revision INTEGER, actor TEXT, action TEXT, payload TEXT, PRIMARY KEY(job,revision))"
+    ],
+    "tests/test_desktop.py": [
+      "ALTER TABLE accounts RENAME TO original; CREATE TABLE accounts AS SELECT * FROM original; INSERT INTO accounts SELECT * FROM original;",
+      "CREATE TABLE tasks(id INTEGER PRIMARY KEY, project TEXT, title TEXT, state TEXT)",
+      "CREATE TABLE unrelated(id INTEGER PRIMARY KEY)"
+    ],
+    "tests/test_lab_481.py": [
+      "create table jobs(id integer)"
+    ],
+    "tests/test_migration_lab.py": [
+      "ALTER TABLE notes ADD COLUMN incompatible TEXT"
+    ],
+    "tests/test_order_sizes.py": [
+      "CREATE TABLE work_orders(task INTEGER, version INTEGER, document TEXT)"
+    ],
+    "tests/test_phase67.py": [
+      "CREATE TABLE audit(actor,action,target)"
+    ],
+    "tests/test_portable_recovery.py": [
+      "CREATE TABLE board_views(name TEXT); INSERT INTO board_views VALUES('private');CREATE TABLE accounts(secret TEXT); INSERT INTO accounts VALUES('secret');"
+    ],
+    "tests/test_profile_drill.py": [
+      "DROP TABLE task_events; ALTER TABLE tasks DROP COLUMN details;ALTER TABLE tasks DROP COLUMN revision; PRAGMA user_version=0;"
+    ],
+    "tests/test_schema_snapshot.py": [
+      "CREATE TABLE notes(title TEXT UNIQUE); INSERT INTO notes VALUES('private row');",
+      "CREATE INDEX extra ON notes(title)",
+      "ALTER TABLE notes ADD COLUMN synced INTEGER DEFAULT 0; UPDATE version SET n=2;"
+    ],
+    "tests/test_snapshot_space.py": [
+      "CREATE TABLE events(id INTEGER)"
+    ],
+    "tests/test_sqlite_reader_probe.py": [
+      "CREATE TABLE notes(title TEXT); INSERT INTO notes VALUES('private'); PRAGMA user_version=1;"
+    ],
+    "tests/test_tasks.py": [
+      "CREATE TABLE tasks(id INTEGER PRIMARY KEY, project TEXT, title TEXT, state TEXT DEFAULT 'todo')"
+    ],
+    "tests/test_terminal_receipts.py": [
+      "CREATE TABLE audit(id INTEGER PRIMARY KEY, actor,action,target,created)"
+    ]
+  },
+  "get": [
+    "/api/health",
+    "/api/status",
+    "/api/snapshot",
+    "/api/release-build/{id}",
+    "/status",
+    "/{asset}"
+  ],
+  "post": [
+    "/api/node",
+    "/api/tasks",
+    "/api/github",
+    "/api/analytics",
+    "/api/login",
+    "/api/account",
+    "/api/knowledge",
+    "/api/pilots",
+    "/api/overview",
+    "/api/checks",
+    "/api/monitor"
+  ],
+  "desktopAdditional": [
+    "setup",
+    "storage",
+    "catalog",
+    "updates",
+    "checkouts",
+    "checks"
+  ]
+}

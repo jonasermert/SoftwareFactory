@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="407" viewBox="0 0 880 407" role="img" aria-labelledby="name" font-family="Arial, Liberation Sans, sans-serif">
+<title id="name">Profil · Zwei Arten von Automatisierungsanfragen</title>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#526175" stroke-width="1.3"/></marker>
+<marker id="extension" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#1c2028"/></marker>
+</defs>
+<rect x="1" y="1" width="878" height="405" rx="12" fill="#ffffff" stroke="#cad2dc" stroke-width="1.7"/>
+<rect x="18" y="14" width="7" height="28" rx="3" fill="#ff862e" stroke="none" stroke-width="1.7"/>
+<text x="38" y="35" text-anchor="start" font-size="21" fill="#1c2028" font-weight="700">Zwei Arten von Automatisierungsanfragen</text>
+<text x="697" y="34" text-anchor="middle" font-size="15" fill="#b64505" font-weight="700">UML  /  Profil</text>
+<path d="M1 57H879" stroke="#cad2dc" stroke-width="1" fill="none"/>
+<g transform="translate(0 58)">
+<rect x="28" y="18" width="824" height="305" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<text x="50" y="49" text-anchor="start" font-size="17" fill="#1c2028" font-weight="700">«profile» SoftwareFactory</text>
+<rect x="300" y="65" width="280" height="54" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<text x="440" y="98" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">«metaclass» Operation</text>
+<rect x="63" y="183" width="330" height="116" rx="0" fill="#e5f7f3" stroke="#526175" stroke-width="1.7"/>
+<text x="228" y="210" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">«stereotype» HealthProbe</text>
+<path d="M63 223h330" stroke="#cad2dc" stroke-width="2" fill="none"/>
+<text x="228" y="249" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="400">method : String = GET</text>
+<text x="228" y="279" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">{ path = /api/health }</text>
+<rect x="487" y="183" width="330" height="116" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="652" y="210" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">«stereotype» ProjectJob</text>
+<path d="M487 223h330" stroke="#cad2dc" stroke-width="2" fill="none"/>
+<text x="652" y="249" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="400">method : String = POST</text>
+<text x="652" y="279" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">{ path = /api/n8n/{job} }</text>
+<path d="M228 183V147H364V119" stroke="#1c2028" stroke-width="2" fill="none" marker-end="url(#extension)"/>
+<path d="M652 183V147H516V119" stroke="#1c2028" stroke-width="2" fill="none" marker-end="url(#extension)"/>
+</g></svg>

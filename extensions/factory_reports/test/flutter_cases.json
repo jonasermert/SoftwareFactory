@@ -1,0 +1,350 @@
+{
+  "theme_tokens": {
+    "request": {
+      "brand": {
+        "ink": "#131313",
+        "paper": "#ffffff",
+        "orange": "#ff862e",
+        "rust": "#993400"
+      },
+      "spacing": {
+        "gap": 8
+      },
+      "radii": {
+        "card": 12
+      },
+      "fonts": {
+        "body": [
+          16,
+          400
+        ]
+      },
+      "modes": {
+        "light": {
+          "text": "ink",
+          "background": "paper",
+          "accent": "orange",
+          "focus": "rust"
+        },
+        "dark": {
+          "text": "paper",
+          "background": "ink",
+          "accent": "orange",
+          "focus": "orange"
+        }
+      },
+      "states": {
+        "button": {
+          "normal": "accent",
+          "focused": "focus"
+        }
+      },
+      "changed": [
+        "accent"
+      ],
+      "uses": {
+        "button": [
+          "accent"
+        ],
+        "form": [
+          "button"
+        ]
+      }
+    },
+    "expected": {
+      "revision": "5831728340f4f807bfc766a4c9a71d69b5e54d2928a765ce01bf684805bb77d7",
+      "dart": "import 'package:flutter/material.dart';\n\n@immutable\nclass AppTokens extends ThemeExtension<AppTokens> {\n  const AppTokens(this.focus, this.spacing, this.radii);\n  final Color focus;\n  final Map<String,double> spacing;\n  final Map<String,double> radii;\n\n  @override\n  AppTokens copyWith({Color? focus, Map<String,double>? spacing, Map<String,double>? radii}) =>\n      AppTokens(focus ?? this.focus, spacing ?? this.spacing, radii ?? this.radii);\n\n  @override\n  AppTokens lerp(covariant AppTokens? other, double t) {\n    if (other == null) return this;\n    final target = t < 0.5 ? this : other;\n    return AppTokens(Color.lerp(focus, other.focus, t)!, target.spacing, target.radii);\n  }\n}\n\nThemeData lightTheme() => ThemeData(\n  colorScheme: ColorScheme.fromSeed(\n    brightness: Brightness.light, seedColor: Color(0xffff862e),\n    primary: Color(0xffff862e), surface: Color(0xffffffff), onSurface: Color(0xff131313),\n  ),\n  textTheme: const TextTheme(bodyMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w400)),\n  extensions: const [AppTokens(Color(0xff993400), {\"gap\": 8}, {\"card\": 12})],\n);\n\nThemeData darkTheme() => ThemeData(\n  colorScheme: ColorScheme.fromSeed(\n    brightness: Brightness.dark, seedColor: Color(0xffff862e),\n    primary: Color(0xffff862e), surface: Color(0xff131313), onSurface: Color(0xffffffff),\n  ),\n  textTheme: const TextTheme(bodyMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w400)),\n  extensions: const [AppTokens(Color(0xffff862e), {\"gap\": 8}, {\"card\": 12})],\n);\n",
+      "css": {
+        "light": "@theme {\n  --spacing-gap: 8px;\n  --radius-card: 12px;\n  --text-body: 16px;\n  --font-weight-body: 400;\n  --color-text: #131313;\n  --color-background: #ffffff;\n  --color-accent: #ff862e;\n  --color-focus: #993400;\n}",
+        "dark": "@theme {\n  --spacing-gap: 8px;\n  --radius-card: 12px;\n  --text-body: 16px;\n  --font-weight-body: 400;\n  --color-text: #ffffff;\n  --color-background: #131313;\n  --color-accent: #ff862e;\n  --color-focus: #ff862e;\n}"
+      },
+      "contrast": {
+        "light": {
+          "text": 18.58,
+          "focus": 7.38
+        },
+        "dark": {
+          "text": 18.58,
+          "focus": 7.7
+        }
+      },
+      "blocked": [],
+      "states": {
+        "button": {
+          "normal": "accent",
+          "focused": "focus"
+        }
+      },
+      "impacted": [
+        "button",
+        "form"
+      ]
+    }
+  },
+  "semantics_review": {
+    "request": {
+      "pages": [
+        {
+          "route": "/edit",
+          "nodes": [
+            {
+              "id": "a",
+              "role": "password",
+              "actions": [
+                "edit"
+              ]
+            },
+            {
+              "id": "b",
+              "role": "button",
+              "label": "Save",
+              "actions": [
+                "tap"
+              ]
+            }
+          ],
+          "expected": [
+            "a",
+            "b"
+          ],
+          "actual": [
+            "a",
+            "b"
+          ],
+          "dialogs": [
+            {
+              "opener": "b",
+              "inside": [
+                "ok"
+              ],
+              "during": [
+                "ok"
+              ],
+              "after": "b"
+            }
+          ],
+          "motion": {
+            "normal": "ready",
+            "reduced": "ready",
+            "animated": false
+          }
+        }
+      ]
+    },
+    "expected": {
+      "pages": [
+        {
+          "route": "/edit",
+          "nodes": [
+            {
+              "id": 0,
+              "role": "password",
+              "actions": [
+                "edit"
+              ],
+              "enabled": false
+            },
+            {
+              "id": 1,
+              "role": "button",
+              "actions": [
+                "tap"
+              ],
+              "enabled": false
+            }
+          ],
+          "actual": [
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "duplicates": []
+        }
+      ],
+      "tasks": []
+    }
+  },
+  "frame_budgets": {
+    "request": {
+      "limits": {
+        "interactive": 450,
+        "slow": 0
+      },
+      "runs": [
+        {
+          "commit": "a",
+          "device": "phone",
+          "mode": "cold",
+          "scenario": "home",
+          "firstMs": 350,
+          "interactiveMs": 500,
+          "frames": [
+            [
+              8,
+              10
+            ],
+            [
+              14,
+              9
+            ]
+          ],
+          "memory": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "cache": [
+            1,
+            2,
+            3
+          ],
+          "hz": 60
+        },
+        {
+          "commit": "b",
+          "device": "phone",
+          "mode": "cold",
+          "scenario": "home",
+          "firstMs": 350,
+          "interactiveMs": 400,
+          "frames": [
+            [
+              8,
+              10
+            ],
+            [
+              14,
+              9
+            ]
+          ],
+          "memory": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "cache": [
+            1,
+            2,
+            3
+          ],
+          "hz": 60
+        }
+      ]
+    },
+    "expected": [
+      {
+        "device": "phone",
+        "scenario": "home",
+        "mode": "cold",
+        "hz": 60,
+        "commit": "a",
+        "count": 1,
+        "metrics": {
+          "first": {
+            "median": 350,
+            "deviation": 0.0
+          },
+          "interactive": {
+            "median": 500,
+            "deviation": 0.0
+          },
+          "wait": {
+            "median": 150,
+            "deviation": 0.0
+          },
+          "ui": {
+            "median": 14,
+            "deviation": 0.0
+          },
+          "raster": {
+            "median": 10,
+            "deviation": 0.0
+          },
+          "slow": {
+            "median": 0,
+            "deviation": 0.0
+          },
+          "growth": {
+            "median": 1,
+            "deviation": 0.0
+          },
+          "cache": {
+            "median": 3,
+            "deviation": 0.0
+          }
+        },
+        "over": [
+          "interactive"
+        ],
+        "previous": null,
+        "recovered": []
+      },
+      {
+        "device": "phone",
+        "scenario": "home",
+        "mode": "cold",
+        "hz": 60,
+        "commit": "b",
+        "count": 1,
+        "metrics": {
+          "first": {
+            "median": 350,
+            "deviation": 0.0
+          },
+          "interactive": {
+            "median": 400,
+            "deviation": 0.0
+          },
+          "wait": {
+            "median": 50,
+            "deviation": 0.0
+          },
+          "ui": {
+            "median": 14,
+            "deviation": 0.0
+          },
+          "raster": {
+            "median": 10,
+            "deviation": 0.0
+          },
+          "slow": {
+            "median": 0,
+            "deviation": 0.0
+          },
+          "growth": {
+            "median": 1,
+            "deviation": 0.0
+          },
+          "cache": {
+            "median": 3,
+            "deviation": 0.0
+          }
+        },
+        "over": [],
+        "previous": "a",
+        "recovered": [
+          "interactive"
+        ]
+      }
+    ]
+  }
+}

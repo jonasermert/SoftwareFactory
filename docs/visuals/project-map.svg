@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="title desc">
+<title id="title">Software Factory · Project structure</title><desc id="desc">283 versioned files in eleven main folders and in the root directory. Stand a6de15c.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="0.9"><stop stop-color="#202023"/><stop offset=".58" stop-color="#19191b"/><stop offset="1" stop-color="#101011"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ff862e" stop-opacity=".21"/><stop offset="1" stop-color="#ff862e" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" opacity=".085"/></pattern>
+</defs>
+<rect width="1500" height="900" rx="30" fill="url(#bg)"/>
+<rect width="1500" height="900" rx="30" fill="url(#grid)"/>
+<g font-family="Geist, Arial, Liberation Sans, sans-serif" fill="#f5f5f6">
+<defs>
+<linearGradient id="face" x2=".18" y2="1"><stop stop-color="#ffcfac"/><stop offset="1" stop-color="#ff862e"/></linearGradient>
+<radialGradient id="orb" cx=".46" cy=".41" r=".61"><stop stop-color="#3a2419" stop-opacity=".38"/><stop offset=".65" stop-color="#ba511c" stop-opacity=".33"/><stop offset=".83" stop-color="#f67e28" stop-opacity=".47"/><stop offset="1" stop-color="#ffcfac" stop-opacity=".89"/></radialGradient>
+<linearGradient id="edge" x2=".26" y2="1"><stop stop-color="#ffcfac"/><stop offset=".56" stop-color="#e26f24"/><stop offset="1" stop-color="#ffab70"/></linearGradient>
+</defs>
+<ellipse cx="1040" cy="410" rx="580" ry="480" fill="url(#halo)"/>
+<rect x="26" y="26" width="451" height="849" rx="24" fill="#252527" stroke="#313134" stroke-width="1.5"/>
+<rect x="53" y="57" width="62" height="62" rx="16" fill="#ff862e"/>
+<path d="M-23 21v-23l15 -10v12l15 -10v12l9 -21h6l2 40z M-14 11h2 M-3 11h2 M8 11h2" transform="translate(84 87) scale(.83)" fill="none" stroke="#19191b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="134" y="81" font-size="28" fill="#f5f5f6" font-weight="700" text-anchor="start">Software Factory</text><text x="134" y="113" font-size="20" fill="#ff862e" font-weight="600" text-anchor="start">283 Files  ·  4,53 MB</text>
+<g font-size="15" font-weight="600" letter-spacing="1.4" fill="#bbbbc3"><text x="54" y="170">BEREICH</text><text x="320" y="170" text-anchor="end">DATEIEN</text><text x="448" y="170" text-anchor="end">LEVELS</text></g>
+<path d="M53 186h397 M53 804h397" stroke="#525257"/>
+<g transform="translate(71 212) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="220" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">apps</text><text x="319" y="220" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">83</text><text x="448" y="220" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">791,4 kB</text><g transform="translate(956 429)"><circle r="223.21" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -42.4099) scale(0.6526608187134503)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+<path d="M-21 -10h42v29h-42z M-21 -1h42 M-14 -6h1 M-7 -6h1" transform="translate(0 10)" fill="none" stroke="#88411d" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><text x="0" y="75.8914" font-size="32" fill="#ffe3cf" font-weight="700" text-anchor="middle">apps</text><text x="0" y="118.30130000000001" font-size="22" fill="#ffab70" font-weight="600" text-anchor="middle">83 Files</text></g>
+<g transform="translate(71 262) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="270" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">docs</text><text x="319" y="270" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">45</text><text x="448" y="270" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">3,03 MB</text><g transform="translate(1290 204)"><circle r="164.35" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -31.226499999999998) scale(0.4805555555555555)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+<path d="M-14 -16h19l10 10v28h-29z M-5 -2h8 M-5 6h12 M-5 14h12" transform="translate(0 10)" fill="none" stroke="#88411d" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><text x="0" y="55.879000000000005" font-size="27" fill="#ffe3cf" font-weight="700" text-anchor="middle">docs</text><text x="0" y="87.1055" font-size="22" fill="#ffab70" font-weight="600" text-anchor="middle">45 Files</text></g>
+<g transform="translate(71 312) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="320" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">factory</text><text x="319" y="320" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">43</text><text x="448" y="320" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">80,9 kB</text><g transform="translate(675 720)"><circle r="160.66" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -30.5254) scale(0.469766081871345)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+<path d="M-23 21v-23l15 -10v12l15 -10v12l9 -21h6l2 40z M-14 11h2 M-3 11h2 M8 11h2" transform="translate(0 10)" fill="none" stroke="#88411d" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><text x="0" y="54.6244" font-size="27" fill="#ffe3cf" font-weight="700" text-anchor="middle">factory</text><text x="0" y="85.1498" font-size="22" fill="#ffab70" font-weight="600" text-anchor="middle">43 Files</text></g>
+<g transform="translate(71 362) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="370" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">scripts</text><text x="319" y="370" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">41</text><text x="448" y="370" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">247,0 kB</text><g transform="translate(1297 666)"><circle r="156.88" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -29.807199999999998) scale(0.45871345029239763)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+<path d="M-10 -10l-13 13 13 13 M10 -10l13 13 -13 13 M4 -15l-8 35" transform="translate(0 10)" fill="none" stroke="#88411d" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><text x="0" y="53.339200000000005" font-size="27" fill="#ffe3cf" font-weight="700" text-anchor="middle">scripts</text><text x="0" y="83.1464" font-size="22" fill="#ffab70" font-weight="600" text-anchor="middle">41 Files</text></g>
+<g transform="translate(71 412) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="420" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">tests</text><text x="319" y="420" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">34</text><text x="448" y="420" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">158,5 kB</text><g transform="translate(654 176)"><circle r="142.86" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -27.143400000000003) scale(0.4177192982456141)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+<path d="M-18 2l12 12 23 -24" transform="translate(0 10)" fill="none" stroke="#88411d" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><text x="0" y="48.57240000000001" font-size="26" fill="#ffe3cf" font-weight="700" text-anchor="middle">tests</text><text x="0" y="75.71580000000002" font-size="22" fill="#ffab70" font-weight="600" text-anchor="middle">34 Files</text></g>
+<g transform="translate(71 462) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="470" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">Master files</text><text x="319" y="470" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">10</text><text x="448" y="470" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">145,7 kB</text><g transform="translate(936 107)"><circle r="77.48" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -17.0456) scale(0.36547169811320757)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="0" y="29.442400000000003" font-size="16" fill="#ffe3cf" font-weight="600" text-anchor="middle">Master files</text></g>
+<g transform="translate(71 512) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="520" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">infrastructure</text><text x="319" y="520" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">8</text><text x="448" y="520" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">23,4 kB</text><g transform="translate(586 420)"><circle r="69.30" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -15.245999999999999) scale(0.3268867924528302)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="0" y="26.334" font-size="16" fill="#ffe3cf" font-weight="600" text-anchor="middle">infrastructure</text></g>
+<g transform="translate(71 562) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="570" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">packages</text><text x="319" y="570" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">6</text><text x="448" y="570" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">23,7 kB</text><g transform="translate(1081 802)"><circle r="60.01" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -13.2022) scale(0.28306603773584904)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="0" y="22.8038" font-size="15" fill="#ffe3cf" font-weight="600" text-anchor="middle">packages</text></g>
+<g transform="translate(71 612) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="620" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">knowledge</text><text x="319" y="620" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">5</text><text x="448" y="620" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">1,7 kB</text><g transform="translate(910 793)"><circle r="54.78" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><g transform="translate(0 -12.0516) scale(0.25839622641509435)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="0" y="20.8164" font-size="15" fill="#ffe3cf" font-weight="600" text-anchor="middle">knowledge</text></g>
+<g transform="translate(71 662) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="670" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">config</text><text x="319" y="670" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">3</text><text x="448" y="670" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">16,5 kB</text><g transform="translate(1434 440)"><circle r="42.44" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><text x="0" y="6" font-size="15" fill="#ffcfac" font-weight="700" text-anchor="middle">config</text></g>
+<g transform="translate(71 712) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="720" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">.github</text><text x="319" y="720" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">3</text><text x="448" y="720" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">9,3 kB</text><g transform="translate(1081 85)"><circle r="42.44" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><text x="0" y="6" font-size="15" fill="#ffcfac" font-weight="700" text-anchor="middle">.github</text></g>
+<g transform="translate(71 762) scale(0.204)">
+<path fill="#d56220" d="M-70 42v-86q0-9 10-9h32q7 0 11 5l8 7q3 3 10 3h59q10 0 10 10v70q0 10-10 10h-120q-10 0-10-10Z"/>
+<rect x="-64" y="-33" width="128" height="66" rx="6" fill="#ffe3cf"/>
+<rect x="-70" y="-26" width="140" height="78" rx="10" fill="url(#face)" stroke="#ffab70" stroke-width="1.3"/>
+</g><text x="100" y="770" font-size="21" fill="#f5f5f6" font-weight="600" text-anchor="start">campaigns</text><text x="319" y="770" font-size="21" fill="#ffab70" font-weight="700" text-anchor="end">2</text><text x="448" y="770" font-size="20" fill="#dbdbe0" font-weight="500" text-anchor="end">1,2 kB</text><g transform="translate(677 500)"><circle r="34.65" fill="url(#orb)" stroke="url(#edge)" stroke-width="2"/><text x="0" y="6" font-size="11" fill="#ffcfac" font-weight="700" text-anchor="middle">campaigns</text></g><text x="53" y="846" font-size="18" fill="#d3d4db" font-weight="500" text-anchor="start">Circular area by number of files</text>
+</g></svg>

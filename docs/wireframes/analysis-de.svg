@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 864 564" role="img" aria-labelledby="title desc" font-family="Arial, Liberation Sans, sans-serif">
+<title id="title">Software Factory · Analyse · Wireframe</title>
+<desc id="desc">Zeitauswahl, Export, vier Kennzahlen und ein Diagramm für 14 Tage.</desc>
+<rect x="1" y="1" width="862" height="562" rx="12" fill="#fafbfc" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="2" y="2" width="860" height="36" rx="10" fill="#f2f4f6" stroke="none" stroke-width="1.6"/>
+<rect x="352" y="14" width="66" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="438" y="10" width="26" height="17" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="473" y="10" width="35" height="17" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="49" y="52" width="22" height="22" rx="4" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="81" y="70" font-size="17" font-weight="700" fill="#15191f" text-anchor="start">SoftwareFactory</text>
+<rect x="322" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="374" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="426" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="478" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="530" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="582" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<rect x="634" y="59" width="39" height="9" rx="3" fill="#15191f" stroke="none" stroke-width="1.6"/>
+<rect x="634" y="76" width="39" height="4" rx="3" fill="#f5c451" stroke="none" stroke-width="1.6"/>
+<rect x="686" y="59" width="39" height="9" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+<circle cx="759" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<circle cx="784" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<circle cx="809" cy="63" r="7" stroke="#475363" stroke-width="1.6" fill="none"/>
+<rect x="2" y="87" width="860" height="2" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<text x="50" y="129" font-size="34" font-weight="700" fill="#15191f" text-anchor="start">Analyse</text>
+<rect x="50" y="150" width="62" height="33" rx="6" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="81" y="172" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Alle</text>
+<text x="129" y="173" font-size="18" font-weight="600" fill="#475363" text-anchor="start">Projektfilter</text>
+<rect x="266" y="162" width="94" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="370" y="162" width="76" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="50" y="201" width="105" height="33" rx="6" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="102.5" y="223" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Tage</text>
+<rect x="165" y="201" width="105" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="217.5" y="223" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Wochen</text>
+<rect x="280" y="201" width="105" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="332.5" y="223" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Monate</text>
+<text x="50" y="270" font-size="17" font-weight="600" fill="#475363" text-anchor="start">Berichtsstand</text>
+<rect x="190" y="258" width="108" height="10" rx="3" fill="#e2e7ec" stroke="none" stroke-width="1.6"/>
+<rect x="330" y="247" width="90" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="375" y="269" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">CSV</text>
+<rect x="432" y="247" width="90" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="477" y="269" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">JSON</text>
+<rect x="50" y="301" width="182" height="75" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="64" y="328" font-size="17" font-weight="600" fill="#15191f" text-anchor="start">Läufe</text>
+<rect x="64" y="341" width="82" height="16" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="244" y="301" width="182" height="75" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="258" y="328" font-size="17" font-weight="600" fill="#15191f" text-anchor="start">Dauer</text>
+<rect x="258" y="341" width="89" height="16" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="438" y="301" width="182" height="75" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="452" y="328" font-size="17" font-weight="600" fill="#15191f" text-anchor="start">Kosten</text>
+<rect x="452" y="341" width="96" height="16" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="632" y="301" width="182" height="75" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="646" y="328" font-size="17" font-weight="600" fill="#15191f" text-anchor="start">Auslastung</text>
+<rect x="646" y="341" width="103" height="16" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="50" y="392" width="764" height="152" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<rect x="63" y="404" width="120" height="33" rx="6" fill="#f5c451" stroke="#15191f" stroke-width="1.6"/>
+<text x="123" y="426" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Ergebnisse</text>
+<rect x="196" y="404" width="95" height="33" rx="6" fill="#ffffff" stroke="#a6afbb" stroke-width="1.6"/>
+<text x="243.5" y="426" font-size="16" font-weight="600" fill="#15191f" text-anchor="middle">Dauer</text>
+<rect x="67" y="499" width="40" height="20" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="119" y="479" width="40" height="40" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="119" y="479" width="40" height="10" rx="3" fill="#f5c451" stroke="none" stroke-width="1.6"/>
+<rect x="171" y="484" width="40" height="35" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="223" y="469" width="40" height="50" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="223" y="469" width="40" height="10" rx="3" fill="#f5c451" stroke="none" stroke-width="1.6"/>
+<rect x="275" y="494" width="40" height="25" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="327" y="459" width="40" height="60" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="379" y="479" width="40" height="40" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="379" y="479" width="40" height="10" rx="3" fill="#f5c451" stroke="none" stroke-width="1.6"/>
+<rect x="431" y="489" width="40" height="30" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="483" y="474" width="40" height="45" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="535" y="454" width="40" height="65" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="535" y="454" width="40" height="10" rx="3" fill="#f5c451" stroke="none" stroke-width="1.6"/>
+<rect x="587" y="484" width="40" height="35" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="639" y="464" width="40" height="55" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="691" y="449" width="40" height="70" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="691" y="449" width="40" height="10" rx="3" fill="#f5c451" stroke="none" stroke-width="1.6"/>
+<rect x="743" y="489" width="40" height="30" rx="3" fill="#475363" stroke="none" stroke-width="1.6"/>
+<rect x="65" y="521" width="733" height="2" rx="3" fill="#a6afbb" stroke="none" stroke-width="1.6"/>
+</svg>

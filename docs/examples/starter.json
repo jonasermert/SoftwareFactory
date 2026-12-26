@@ -1,0 +1,20 @@
+{
+  "name": "Flutter Basis",
+  "version": "1.0.0",
+  "source": "Local example",
+  "license": "MIT",
+  "platforms": [
+    "android",
+    "ios",
+    "web",
+    "windows"
+  ],
+  "features": [
+    "offline",
+    "routing"
+  ],
+  "files": {
+    "README.md": "# {{package}}\n\nOrganization · {{organization}}\n",
+    "lib/main.dart": "import 'package:flutter/material.dart';\n\nvoid main() => runApp(const MaterialApp(home: Scaffold(body: Center(child: Text('{{package}}')))));\n"
+  }
+}

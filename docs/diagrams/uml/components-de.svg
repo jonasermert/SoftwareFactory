@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="453" viewBox="0 0 880 453" role="img" aria-labelledby="name" font-family="Arial, Liberation Sans, sans-serif">
+<title id="name">Komponente · Wie Clients die Dienste erreichen</title>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#526175" stroke-width="1.3"/></marker>
+<marker id="extension" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#1c2028"/></marker>
+</defs>
+<rect x="1" y="1" width="878" height="451" rx="12" fill="#ffffff" stroke="#cad2dc" stroke-width="1.7"/>
+<rect x="18" y="14" width="7" height="28" rx="3" fill="#ff862e" stroke="none" stroke-width="1.7"/>
+<text x="38" y="35" text-anchor="start" font-size="21" fill="#1c2028" font-weight="700">Wie Clients die Dienste erreichen</text>
+<text x="697" y="34" text-anchor="middle" font-size="15" fill="#b64505" font-weight="700">UML  /  Komponente</text>
+<path d="M1 57H879" stroke="#cad2dc" stroke-width="1" fill="none"/>
+<g transform="translate(0 58)">
+<rect x="32" y="22" width="236" height="66" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<rect x="235" y="32" width="22" height="28" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<rect x="230" y="37" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="230" y="48" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="139" y="62" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Flutter Web</text>
+<rect x="322" y="22" width="236" height="66" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<rect x="525" y="32" width="22" height="28" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<rect x="520" y="37" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="520" y="48" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="429" y="62" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">n8n</text>
+<rect x="612" y="22" width="236" height="66" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<rect x="815" y="32" width="22" height="28" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<rect x="810" y="37" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="810" y="48" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="719" y="62" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Flutter Windows</text>
+<rect x="32" y="163" width="526" height="66" rx="0" fill="#e5f7f3" stroke="#526175" stroke-width="1.7"/>
+<rect x="525" y="173" width="22" height="28" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<rect x="520" y="178" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="520" y="189" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="284" y="203" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Shelf · Dashboard.handler</text>
+<rect x="612" y="163" width="236" height="66" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="815" y="173" width="22" height="28" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<rect x="810" y="178" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="810" y="189" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="719" y="203" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">DesktopSession</text>
+<path d="M150 88V163" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M440 88V163" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M730 88V163" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="50" y="110" width="200" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<rect x="340" y="110" width="200" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<rect x="630" y="110" width="200" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<text x="150" y="129" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">HTTP · /api</text>
+<text x="440" y="129" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">POST · /api/n8n/*</text>
+<text x="730" y="129" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">Private JSON-Pipe</text>
+<path d="M612 196H558" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="32" y="304" width="236" height="66" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<rect x="235" y="314" width="22" height="28" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<rect x="230" y="319" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="230" y="330" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="139" y="344" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Drift / SQLite</text>
+<rect x="322" y="304" width="236" height="66" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<rect x="525" y="314" width="22" height="28" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<rect x="520" y="319" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="520" y="330" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="429" y="344" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">factory_quality</text>
+<rect x="612" y="304" width="236" height="66" rx="0" fill="#f2f5f8" stroke="#526175" stroke-width="1.7"/>
+<rect x="815" y="314" width="22" height="28" rx="0" fill="#ffffff" stroke="#526175" stroke-width="1.7"/>
+<rect x="810" y="319" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<rect x="810" y="330" width="11" height="6" rx="0" fill="#fff2e4" stroke="#526175" stroke-width="1.7"/>
+<text x="719" y="344" text-anchor="middle" font-size="17" fill="#1c2028" font-weight="700">Dart CLI</text>
+<path d="M150 229V304" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M440 229V304" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M612 337H558" stroke="#526175" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="70" y="253" width="160" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<rect x="360" y="253" width="160" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<text x="150" y="272" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">BoardStore</text>
+<text x="440" y="272" text-anchor="middle" font-size="17" fill="#475263" font-weight="400">Prüfungen</text>
+</g></svg>

@@ -1,0 +1,27 @@
+name: Quality risk
+description: Setting an observable behavior and its counter-test
+title: "[QA] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. Do not enter access data, personal data or complete logs.
+  - type: textarea
+    id: risk
+    attributes:
+      label: Who would be affected by which error?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criterion
+      placeholder: Given ... When ... Then ... Which boundary case changes the decision?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and negative control
+      placeholder: Test level, independent expected result, intentional deviation, stopping criterion and open technical question
+    validations:
+      required: true

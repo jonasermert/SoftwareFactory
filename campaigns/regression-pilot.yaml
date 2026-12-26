@@ -1,0 +1,22 @@
+id: regression-pilot
+contract: >
+  Two independent regression tests without production changes.
+  Verify the package first, then the app.
+  No new package dependencies, publication or automatic merge.
+changes:
+  - project: demobutton
+    base: master
+    issue: 3
+    pr: 4
+    spec: 6f644c7dcfcc06fee6b022be543937e49461c564
+    report: demobutton.json
+    scope: When reducing maxDepth must not remain an outdated framework.
+    after: []
+  - project: demoexpenses
+    base: main
+    issue: 4
+    pr: 5
+    spec: d8db4ffe0e835083b690315fc3697d6a90d252f2
+    report: demoexpenses.json
+    scope: After the correction of 1,234 on 1,23 Exactly one booking about 123 Cent nachweisen.
+    after: [demobutton]

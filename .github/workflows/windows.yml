@@ -1,0 +1,105 @@
+name: Windows Desktop
+'on':
+  workflow_dispatch:
+    inputs:
+      publish_windows_rc11:
+        description: "Publish Windows RC 11 after successful checks on main"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [docs/releases/windows-v2.0.0-rc.11.md]
+  pull_request:
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'apps/factory_windows/**'
+      - 'apps/factory_dashboard/**'
+      - 'scripts/**'
+      - 'tools/windows_*.dart'
+      - 'tools/dart_distribution.dart'
+      - 'tools/check_distribution.dart'
+      - 'pubspec.*'
+      - 'packages/**'
+      - 'tools/check_dart_desktop.dart'
+      - 'config/**'
+      - "docs/releases/windows-*.md"
+permissions:
+  contents: read
+env:
+  # Disposable test profiles run without a GitHub account.
+  FACTORY_LOCAL_SIGN_IN: '1'
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run tools/check_dart_desktop.dart --full
+      - working-directory: packages/factory_server
+        run: dart test test/desktop_updates_test.dart test/desktop_checkouts_test.dart test/catalog_test.dart test/checks_test.dart
+      - name: Install missing packaging tools
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --version=6.7.1 --yes --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - run: dart run tools/dart_distribution.dart windows
+      - name: Check setup, reinstall and removal on a fresh runner
+        env:
+          FACTORY_CI_ENVIRONMENT: ${{ runner.environment }}
+        run: dart run tools/check_distribution.dart windows
+      - run: dart run tools/windows_stage.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platform-windows-amd64
+          path: .factory/dart-platform/*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoftwareFactory-Windows-x64
+          path: |
+            .factory/dart-windows/release/SoftwareFactory-Windows-x64.zip
+            .factory/dart-windows/release/SoftwareFactory-Setup-x64.exe
+            .factory/dart-windows/release/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: portable
+    if: >-
+      github.repository == 'jonasermert/softwarefactory' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && inputs.publish_windows_rc11
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    concurrency: windows-rc11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/releases
+            apps/factory_windows
+            tools
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SoftwareFactory-Windows-x64
+          path: dist
+      - name: Verify and publish Windows prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: dart tools/windows_release.dart publish-hosted

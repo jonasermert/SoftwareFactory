@@ -1,0 +1,11 @@
+name: factory_frame_capture
+description: Deterministic capture helpers for local Flutter widget tests.
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  material_ui: ^1.14.0
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter

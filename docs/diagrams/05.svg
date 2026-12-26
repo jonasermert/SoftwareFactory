@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1181" height="497" viewBox="0 0 1181 497" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">Dart CLI</title><rect x="0" y="0" width="1181" height="497" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">05</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">Dart CLI</text><path d="M20 64 H1161" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.049999999999955 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 379.2)">
+
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M339.85,-339.66C307.78,-330.44 263.96,-317.83 227.42,-307.32"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="227.99,-304.65 219.74,-305.11 226.48,-309.89 227.99,-304.65"/>
+</g>
+
+<g id="edge2" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M378.88,-334.93C368.32,-304.29 342.86,-240.58 302.5,-201 291.68,-190.39 278.01,-181.62 264.54,-174.62"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="265.73,-172.16 257.53,-171.12 263.29,-177.05 265.73,-172.16"/>
+</g>
+
+<g id="edge3" class="edge">
+<title>A&#45;&gt;D</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M404.72,-334.74C413.27,-327.23 423.35,-318.38 432.45,-310.39"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="434.5,-312.21 438.56,-305.02 430.9,-308.11 434.5,-312.21"/>
+</g>
+
+<g id="edge10" class="edge">
+<title>A&#45;&gt;J</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M429.21,-343.53C476.49,-334.05 552.5,-318.8 613.29,-306.6"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="613.89,-309.26 621,-305.05 612.82,-303.91 613.89,-309.26"/>
+</g>
+
+<g id="edge4" class="edge">
+<title>B&#45;&gt;E</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M154.95,-267.74C153.6,-261 152.04,-253.2 150.58,-245.89"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="153.25,-245.35 149.05,-238.24 147.9,-246.42 153.25,-245.35"/>
+</g>
+
+<g id="edge6" class="edge">
+<title>C&#45;&gt;F</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M210.5,-133.74C210.5,-127.15 210.5,-119.53 210.5,-112.36"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="213.23,-112.04 210.5,-104.24 207.77,-112.04 213.23,-112.04"/>
+</g>
+
+<g id="edge9" class="edge">
+<title>D&#45;&gt;I</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M463.15,-267.74C464.91,-261 466.95,-253.2 468.86,-245.89"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="471.53,-246.48 470.86,-238.24 466.25,-245.1 471.53,-246.48"/>
+</g>
+
+<g id="edge5" class="edge">
+<title>E&#45;&gt;C</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M163.26,-200.74C170.57,-193.43 179.14,-184.86 186.96,-177.04"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="189.17,-178.69 192.76,-171.24 185.31,-174.83 189.17,-178.69"/>
+</g>
+
+<g id="edge7" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M185.36,-66.74C174.42,-59.01 161.48,-49.87 149.92,-41.7"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="151.24,-39.29 143.29,-37.02 148.09,-43.75 151.24,-39.29"/>
+</g>
+
+<g id="edge8" class="edge">
+<title>F&#45;&gt;H</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M235.64,-66.74C246.58,-59.01 259.52,-49.87 271.08,-41.7"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="272.91,-43.75 277.71,-37.02 269.76,-39.29 272.91,-43.75"/>
+</g>
+
+<g id="edge11" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M711.23,-267.74C712.25,-261.15 713.42,-253.53 714.52,-246.36"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="717.28,-246.36 715.77,-238.24 711.89,-245.53 717.28,-246.36"/>
+</g>
+
+<g id="edge12" class="edge">
+<title>K&#45;&gt;L</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M651.71,-201C618.77,-192.36 578.93,-181.92 545,-173.03"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="545.64,-170.37 537.4,-171.04 544.26,-175.65 545.64,-170.37"/>
+</g>
+
+<g id="edge13" class="edge">
+<title>K&#45;&gt;M</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M718.5,-200.74C718.5,-194.15 718.5,-186.53 718.5,-179.36"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="721.23,-179.04 718.5,-171.24 715.77,-179.04 721.23,-179.04"/>
+</g>
+
+<g id="edge14" class="edge">
+<title>K&#45;&gt;N</title>
+<path fill="none" stroke="#ff862e" stroke-width="1.9" d="M792.29,-201C828.84,-192.32 873.08,-181.83 910.67,-172.91"/>
+<polygon fill="#ff862e" stroke="#ff862e" stroke-width="1.9" points="911.62,-175.49 918.58,-171.04 910.36,-170.18 911.62,-175.49"/>
+</g>
+
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ff862e" stroke="#ff862e" stroke-width="1.35" d="M417,-372C417,-372 352,-372 352,-372 346,-372 340,-366 340,-360 340,-360 340,-347 340,-347 340,-341 346,-335 352,-335 352,-335 417,-335 417,-335 423,-335 429,-341 429,-347 429,-347 429,-360 429,-360 429,-366 423,-372 417,-372"/>
+<text text-anchor="middle" x="384.5" y="-350" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#101011">Dart CLI</text>
+</g>
+
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M266.5,-305C266.5,-305 50.5,-305 50.5,-305 44.5,-305 38.5,-299 38.5,-293 38.5,-293 38.5,-280 38.5,-280 38.5,-274 44.5,-268 50.5,-268 50.5,-268 266.5,-268 266.5,-268 272.5,-268 278.5,-274 278.5,-280 278.5,-280 278.5,-293 278.5,-293 278.5,-299 272.5,-305 266.5,-305"/>
+<text text-anchor="middle" x="158.5" y="-283" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Registered and local checkouts</text>
+</g>
+
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M272.5,-171C272.5,-171 148.5,-171 148.5,-171 142.5,-171 136.5,-165 136.5,-159 136.5,-159 136.5,-146 136.5,-146 136.5,-140 142.5,-134 148.5,-134 148.5,-134 272.5,-134 272.5,-134 278.5,-134 284.5,-140 284.5,-146 284.5,-146 284.5,-159 284.5,-159 284.5,-165 278.5,-171 272.5,-171"/>
+<text text-anchor="middle" x="210.5" y="-149" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Test plan and run</text>
+</g>
+
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M523.5,-305C523.5,-305 393.5,-305 393.5,-305 387.5,-305 381.5,-299 381.5,-293 381.5,-293 381.5,-280 381.5,-280 381.5,-274 387.5,-268 393.5,-268 393.5,-268 523.5,-268 523.5,-268 529.5,-268 535.5,-274 535.5,-280 535.5,-280 535.5,-293 535.5,-293 535.5,-299 529.5,-305 523.5,-305"/>
+<text text-anchor="middle" x="458.5" y="-283" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Project knowledge</text>
+</g>
+
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M279,-238C279,-238 12,-238 12,-238 6,-238 0,-232 0,-226 0,-226 0,-213 0,-213 0,-207 6,-201 12,-201 12,-201 279,-201 279,-201 285,-201 291,-207 291,-213 291,-213 291,-226 291,-226 291,-232 285,-238 279,-238"/>
+<text text-anchor="middle" x="145.5" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Check Git origin and package manifest</text>
+</g>
+
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M298.5,-104C298.5,-104 122.5,-104 122.5,-104 116.5,-104 110.5,-98 110.5,-92 110.5,-92 110.5,-79 110.5,-79 110.5,-73 116.5,-67 122.5,-67 122.5,-67 298.5,-67 298.5,-67 304.5,-67 310.5,-73 310.5,-79 310.5,-79 310.5,-92 310.5,-92 310.5,-98 304.5,-104 298.5,-104"/>
+<text text-anchor="middle" x="210.5" y="-82" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Report with Commit&#45;SHA</text>
+</g>
+
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M206.5,-37C206.5,-37 30.5,-37 30.5,-37 24.5,-37 18.5,-31 18.5,-25 18.5,-25 18.5,-12 18.5,-12 18.5,-6 24.5,0 30.5,0 30.5,0 206.5,0 206.5,0 212.5,0 218.5,-6 218.5,-12 218.5,-12 218.5,-25 218.5,-25 218.5,-31 212.5,-37 206.5,-37"/>
+<text text-anchor="middle" x="118.5" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Run history and analytics</text>
+</g>
+
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M350,-37C350,-37 255,-37 255,-37 249,-37 243,-31 243,-25 243,-25 243,-12 243,-12 243,-6 249,0 255,0 255,0 350,0 350,0 356,0 362,-6 362,-12 362,-12 362,-25 362,-25 362,-31 356,-37 350,-37"/>
+<text text-anchor="middle" x="302.5" y="-15" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Draft release</text>
+</g>
+
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M574.5,-238C574.5,-238 376.5,-238 376.5,-238 370.5,-238 364.5,-232 364.5,-226 364.5,-226 364.5,-213 364.5,-213 364.5,-207 370.5,-201 376.5,-201 376.5,-201 574.5,-201 574.5,-201 580.5,-201 586.5,-207 586.5,-213 586.5,-213 586.5,-226 586.5,-226 586.5,-232 580.5,-238 574.5,-238"/>
+<text text-anchor="middle" x="475.5" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Sources for the specification</text>
+</g>
+
+<g id="node10" class="node">
+<title>J</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M835,-305C835,-305 582,-305 582,-305 576,-305 570,-299 570,-293 570,-293 570,-280 570,-280 570,-274 576,-268 582,-268 582,-268 835,-268 835,-268 841,-268 847,-274 847,-280 847,-280 847,-293 847,-293 847,-299 841,-305 835,-305"/>
+<text text-anchor="middle" x="708.5" y="-283" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Shelf server and desktop commands</text>
+</g>
+
+<g id="node11" class="node">
+<title>K</title>
+<path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M814,-238C814,-238 623,-238 623,-238 617,-238 611,-232 611,-226 611,-226 611,-213 611,-213 611,-207 617,-201 623,-201 623,-201 814,-201 814,-201 820,-201 826,-207 826,-213 826,-213 826,-226 826,-226 826,-232 820,-238 814,-238"/>
+<text text-anchor="middle" x="718.5" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Session and project access</text>
+</g>
+
+<g id="node12" class="node">
+<title>L</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M556,-171C556,-171 385,-171 385,-171 379,-171 373,-165 373,-159 373,-159 373,-146 373,-146 373,-140 379,-134 385,-134 385,-134 556,-134 556,-134 562,-134 568,-140 568,-146 568,-146 568,-159 568,-159 568,-165 562,-171 556,-171"/>
+<text text-anchor="middle" x="470.5" y="-149" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Drift board and recovery</text>
+</g>
+
+<g id="node13" class="node">
+<title>M</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M832.5,-171C832.5,-171 604.5,-171 604.5,-171 598.5,-171 592.5,-165 592.5,-159 592.5,-159 592.5,-146 592.5,-146 592.5,-140 598.5,-134 604.5,-134 604.5,-134 832.5,-134 832.5,-134 838.5,-134 844.5,-140 844.5,-146 844.5,-146 844.5,-159 844.5,-159 844.5,-165 838.5,-171 832.5,-171"/>
+<text text-anchor="middle" x="718.5" y="-149" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Flutter checks and release builds</text>
+</g>
+
+<g id="node14" class="node">
+<title>N</title>
+<path fill="#19191b" stroke="#ff862e" stroke-width="1.35" d="M1104.5,-171C1104.5,-171 880.5,-171 880.5,-171 874.5,-171 868.5,-165 868.5,-159 868.5,-159 868.5,-146 868.5,-146 868.5,-140 874.5,-134 880.5,-134 880.5,-134 1104.5,-134 1104.5,-134 1110.5,-134 1116.5,-140 1116.5,-146 1116.5,-146 1116.5,-159 1116.5,-159 1116.5,-165 1110.5,-171 1104.5,-171"/>
+<text text-anchor="middle" x="992.5" y="-149" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Approved jobs and paired nodes</text>
+</g>
+</g>
+</g></svg>

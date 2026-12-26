@@ -1,0 +1,80 @@
+{"criterion": "Treat a missing layer as optional and a prohibited access as a breach.", "issue": 425, "phase": 221, "result": {"forbidden": [["domain", "data"]], "rules": {"domain": [], "ui": ["domain"]}}}
+{"criterion": "Bringing together relative and package imports of the same file.", "issue": 426, "phase": 222, "result": [{"references": [{"kind": "import", "line": 1}, {"kind": "export", "line": 2}], "resolved": true, "source": "lib/a.dart", "target": "lib/b.dart"}, {"references": [{"kind": "part", "line": 1}], "resolved": false, "source": "lib/b.dart", "target": "lib/c.dart"}]}
+{"criterion": "Differentiate two overlapping cycles and an acyclic graph.", "issue": 427, "phase": 223, "result": [[["a", "b", 1], ["b", "a", 2]], [["b", "c", 3], ["c", "b", 4]]]}
+{"criterion": "Accept an import through the public library and mark the direct import.", "issue": 428, "phase": 224, "result": ["notes/src/store.dart"]}
+{"criterion": "Detect an unintended BuildContext dependency in a domain interface.", "issue": 429, "phase": 225, "result": [{"line": 1, "path": "domain/cart.dart"}]}
+{"criterion": "Running the same tests against fake and local sample adapters.", "issue": 430, "phase": 226, "result": {"adapter": "class Adapter implements NotesRepository { Adapter(this.read); final Future<List<String>> Function() read; @override Future<List<String>> load() => read(); }", "contract": "for (final repo in [Fake(), Adapter(() async => <String>[])]) { test(repo.runtimeType.toString(), () async => expect(await repo.load(), isEmpty)); }", "fake": "class Fake implements NotesRepository { @override Future<List<String>> load() async => []; }", "interface": "abstract interface class NotesRepository { Future<List<String>> load(); }", "preview": "cli generate feature notes --dry-run"}}
+{"criterion": "Ignore a late response after a recent call.", "issue": 431, "phase": 227, "result": {"dart": "enum LoadState { idle, loading, content, empty, error }", "ignored": [1], "state": "content"}}
+{"criterion": "Differentiate a registered dispose function from a missing cleanup.", "issue": 432, "phase": 228, "result": ["b"]}
+{"criterion": "Mark a renamed source file as an outdated reference.", "issue": 433, "phase": 229, "result": {"alternatives": ["direct"], "choice": "Repository", "paths": ["old.dart"], "reason": "offline", "replaceWhen": "API v2", "stale": ["old.dart"]}}
+{"criterion": "An old and a new rule violation must receive different reviews.", "issue": 434, "phase": 230, "result": {"existing": ["legacy"], "fixed": [], "new": ["new"]}}
+{"criterion": "Map a ShellRoute with two branches and a dialogue.", "issue": 435, "phase": 231, "result": [{"navigator": "root", "parameters": [], "path": "/"}, {"navigator": "root", "parameters": [], "path": "/a"}, {"navigator": "overlay", "parameters": [], "path": "/b"}]}
+{"criterion": "The paths /orders/new and /orders/:id in both orders.", "issue": 436, "phase": 232, "result": [["/orders/new", "/orders/:id"]]}
+{"criterion": "Cover coded spaces, missing IDs and invalid numbers.", "issue": 437, "phase": 233, "result": {"id": 9, "name": "A B"}}
+{"criterion": "Report an endless loop between login and homepage with path sequence.", "issue": 438, "phase": 234, "result": {"loop": true, "path": ["login", "home", "login"]}}
+{"criterion": "After a dialogue, first leave the dialogue and then leave the detail page.", "issue": 439, "phase": 235, "result": {"expected": ["detail", "home"], "match": true}}
+{"criterion": "Localize a different packet identifier without changing a domain.", "issue": 440, "phase": 236, "result": []}
+{"criterion": "Report excluded paths and a missing app identifier.", "issue": 441, "phase": 237, "result": "excluded"}
+{"criterion": "Reload a detail route and continue as a missing static file 404 erkennen.", "issue": 442, "phase": 238, "result": ["/404.js"]}
+{"criterion": "A now-distant resource leads to a safe retreat.", "issue": 443, "phase": 239, "result": "home"}
+{"criterion": "Show a route on the web only checked under Android still as open.", "issue": 444, "phase": 240, "result": [["/", "web"]]}
+{"criterion": "Unknown References and Cyclical Token Aliase Reject.", "issue": 445, "phase": 241, "result": {"colors": {"accent": "#ff862e", "focus": "#ff862e"}, "spacing": [4, 8]}}
+{"criterion": "A changed accent updates only affected theme values.", "issue": 446, "phase": 242, "result": "ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Color(0xffff862e)), useMaterial3: true)"}
+{"criterion": "Compare Orange, Background and Focus Color between Dart and CSS.", "issue": 447, "phase": 243, "result": "@theme {\n  --color-accent: #ff862e;\n  --color-focus: #ff862e;\n}"}
+{"criterion": "Differentiate an individual brand value from an unwanted copy.", "issue": 448, "phase": 244, "result": [["lib/a.dart", 1]]}
+{"criterion": "Separately represent two components of the same name from different packages.", "issue": 449, "phase": 245, "result": {"a/Button": ["dark"], "b/Button": ["light"]}}
+{"criterion": "A missing error state is marked in the catalog.", "issue": 450, "phase": 246, "result": {"table": ["error"]}}
+{"criterion": "Documenting change before and after a defined breakpoint.", "issue": 451, "phase": 247, "result": [1, 2]}
+{"criterion": "Both modes must deliver the same achievable end state.", "issue": 452, "phase": 248, "result": {"same": true, "stepsSaved": 1}}
+{"criterion": "Only propose widgets with changed dependency for recalculation.", "issue": 453, "phase": 249, "result": ["button", "card"]}
+{"criterion": "Mark an app with local theme override separately for checking.", "issue": 454, "phase": 250, "result": {"app": ["accent"]}}
+{"criterion": "A password field must not leave any entered values in the report.", "issue": 455, "phase": 251, "result": [{"actions": ["focus"], "enabled": true, "role": "password"}]}
+{"criterion": "Compare two delete buttons without element reference and the corrected variant.", "issue": 456, "phase": 252, "result": [["cart", "delete"]]}
+{"criterion": "Recognizing a focus trap in a modal dialogue.", "issue": 457, "phase": 253, "result": {"order": ["a", "b"], "reached": false, "trap": true}}
+{"criterion": "An invisible focus marking as a finding.", "issue": 458, "phase": 254, "result": 0}
+{"criterion": "Calculate a semi-transparent indication on light and dark backgrounds.", "issue": 460, "phase": 255, "result": 3.98}
+{"criterion": "Check a small icon with and without an enlarged hit area.", "issue": 459, "phase": 256, "result": ["icon"]}
+{"criterion": "Recognize a truncated error message under high scale.", "issue": 461, "phase": 257, "result": [{"missing": 20, "node": "error", "scale": 2}]}
+{"criterion": "Save a skipped announcement as an open deviation.", "issue": 462, "phase": 258, "result": ["action"]}
+{"criterion": "Not to evaluate a simulator run as real device acceptance.", "issue": 463, "phase": 259, "result": [["ios", "rotor"]]}
+{"criterion": "Summarize several findings of the same cause without a double card.", "issue": 464, "phase": 260, "result": [["focus", {"blocking": true, "targets": ["web", "android"]}], ["label", {"blocking": false, "targets": ["web"]}]]}
+{"criterion": "Capture a monorepo with different source languages.", "issue": 465, "phase": 261, "result": {"app": "lib/l10n/app_en.arb", "lib": "lib/l10n/strings_de.arb"}}
+{"criterion": "Report intentionally inherited regional translations separately.", "issue": 466, "phase": 262, "result": {"extra": ["c"], "inherited": ["b"], "missing": []}}
+{"criterion": "Report a number-to-text changed wildcard.", "issue": 467, "phase": 263, "result": ["@count.n"]}
+{"criterion": "Mark a missing other branch with key and language.", "issue": 468, "phase": 264, "result": ["n"]}
+{"criterion": "Recognizing a label and ignoring an internal test key.", "issue": 469, "phase": 265, "result": [[1, "Hello"]]}
+{"criterion": "Doubled text length must not change parameters and escapes.", "issue": 470, "phase": 266, "result": {"@hi": {}, "hi": "[HHeelllloo {user}]"}}
+{"criterion": "Recognize a fixed left back arrow in an RTL view.", "issue": 471, "phase": 267, "result": ["back"]}
+{"criterion": "Cover summer time changes and different decimal separators.", "issue": 472, "phase": 268, "result": ["2024-03-31T03:30:00+02:00", "1.234,50"]}
+{"criterion": "Withhold an outdated translation with changed source text.", "issue": 473, "phase": 269, "result": {"accepted": {"no": "Nein"}, "hold": ["ok"]}}
+{"criterion": "Mark a language with full strings and open layout test separately.", "issue": 474, "phase": 270, "result": {"de": ["layout"], "en": ["formats", "layout", "review", "strings"]}}
+{"criterion": "Differentiate two separate databases and an in-memory adapter.", "issue": 475, "phase": 271, "result": {"cart": {"location": "cart.db", "persistent": true, "type": "sqlite"}, "prefs": {"location": "", "persistent": false, "type": "memory"}}}
+{"criterion": "An added index changes the schema comparison in a comprehensible way.", "issue": 476, "phase": 272, "result": {"added": ["index title"], "removed": []}}
+{"criterion": "Recognize a missing intermediate version and a double transition.", "issue": 477, "phase": 273, "result": [[1, 2, 2], [2, 3, 0]]}
+{"criterion": "Receive foreign keys and insert limit values in a targeted manner.", "issue": 478, "phase": 274, "result": {"ids": [0, 1], "rows": [[0, 0], [1, 0], [2, 0], [3, 1], [4, 0]]}}
+{"criterion": "Check direct version jump and step-by-step path to the same final structure.", "issue": 479, "phase": 275, "result": {"rows": 3, "same": true}}
+{"criterion": "A second start does not lead to a duplicate data set.", "issue": 480, "phase": 276, "result": [1, 4, "ok"]}
+{"criterion": "Differentiate an intentionally removed value and an unexpected reduction.", "issue": 481, "phase": 277, "result": ["name"]}
+{"criterion": "Reject Incompatible Backup Early and Leave Source Unchanged.", "issue": 482, "phase": 278, "result": [3, 1]}
+{"criterion": "An invalid old setting receives the intended standard.", "issue": 483, "phase": 279, "result": {"dark": false}}
+{"criterion": "An amended scheme devalues the old migration proof.", "issue": 484, "phase": 280, "result": ["ios"]}
+{"criterion": "Repeat the same profile twice with solid seed.", "issue": 485, "phase": 281, "result": [4, 1, null, 11, 29]}
+{"criterion": "An empty cache shows an understandable state and not an endless spinner.", "issue": 486, "phase": 282, "result": "offline-empty"}
+{"criterion": "Recover two changes in flight mode after restart.", "issue": 487, "phase": 283, "result": [["b", "next"]]}
+{"criterion": "A lost acknowledgement of receipt may not generate a second booking.", "issue": 488, "phase": 284, "result": {"duplicates": 1, "total": 9}}
+{"criterion": "Parallel changes to the same field require a decision.", "issue": 489, "phase": 285, "result": ["a"]}
+{"criterion": "Take over non-overlapping fields and block competing deletions.", "issue": 490, "phase": 286, "result": {"blocked": ["c"], "merged": {"a": 2, "b": 2}}}
+{"criterion": "After retry-after, do not send a premature request.", "issue": 491, "phase": 287, "result": [10, 12, 16]}
+{"criterion": "After the time window has expired, the old status remains visibly marked.", "issue": 492, "phase": 288, "result": {"age": 70, "source": "db", "stale": true}}
+{"criterion": "After logging out, another account cannot perform any third-party action.", "issue": 494, "phase": 289, "result": ["mine"]}
+{"criterion": "Local and remote final statuses agree after one-time resolution.", "issue": 495, "phase": 290, "result": {"pending": [], "server": ["1"]}}
+{"criterion": "Handle cyclic references in a limited way and refrain from external retrieval.", "issue": 498, "phase": 291, "result": {"external": [], "local": ["#/components/schemas/Node"], "resolution": {"#/components/schemas/Node": "cycle"}, "routes": [["/notes", "get"]]}}
+{"criterion": "Evaluate Optional Field and Distant Success Status Differently.", "issue": 500, "phase": 292, "result": {"removed": [200], "required": ["title"]}}
+{"criterion": "Testing Missing Optional Values and Unknown Enum Values.", "issue": 499, "phase": 293, "result": {"missing": [], "unknown": ["kind"]}}
+{"criterion": "After the test, no open listener remains behind.", "issue": 501, "phase": 294, "result": [[200, []], [404, null]]}
+{"criterion": "Only the second call of a route receives the simulated disturbance.", "issue": 503, "phase": 295, "result": [200, 200, 503]}
+{"criterion": "An overlapping page does not create duplicate list entries.", "issue": 505, "phase": 296, "result": [1, 2, 3]}
+{"criterion": "A slow first search does not overwrite the current result.", "issue": 507, "phase": 297, "result": ["B"]}
+{"criterion": "Unchanged specification creates the same cleaned diff.", "issue": 509, "phase": 298, "result": {"changed": ["a"], "input": "bfc3dc8ddbe7f0f35552257726328314036f10d92e42a3a69d8c732dfc844336"}}
+{"criterion": "Block an old client based on the affected operation.", "issue": 511, "phase": 299, "result": {"v1": [], "v2": ["save"]}}
+{"criterion": "Remove success, repetition and technical errors with the same test database.", "issue": 513, "phase": 300, "result": ["retry", "success", "error"]}
