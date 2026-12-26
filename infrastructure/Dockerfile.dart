@@ -19,7 +19,7 @@ COPY .factory/server-${TARGETARCH}/inputs-${TARGETARCH}.sha256 /inputs.sha256
 RUN test -z "$(find . ! -type d ! -type f -print -quit)" \
     && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum > /actual.sha256 \
     && test "$(sha256sum < /actual.sha256)" = "$(sha256sum < /inputs.sha256)"
-FROM dart:3.14.4 AS runtime
+FROM dart:3.15.0-235.1.beta AS runtime
 FROM debian:bookworm-slim
 # Connecting and cloning projects needs Git. Flutter is left out on purpose.
 # compose.flutter.yaml adds it as a separate container and puts this forwarder
