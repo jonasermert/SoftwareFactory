@@ -20,3 +20,8 @@ updates:
     directories: [/infrastructure, /infrastructure/flutter]
     schedule: {interval: monthly}
     open-pull-requests-limit: 3
+    ignore:
+      # This image must match the Dart version of the pinned Flutter SDK, which
+      # compiles the server. Dependabot also offers beta versions here. Update
+      # it by hand together with Flutter.
+      - dependency-name: dart
