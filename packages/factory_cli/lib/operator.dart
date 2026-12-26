@@ -5,7 +5,7 @@ import 'package:factory_core/factory_core.dart';
 import 'package:factory_quality/factory_quality.dart';
 import 'package:args/args.dart';
 
-const factoryVersion = '2.0.0-rc.14';
+const factoryVersion = '2.0.0-rc.15';
 
 const help = '''
 Software Factory · local operator

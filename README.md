@@ -123,14 +123,13 @@ flowchart LR
 
 ## Quick start
 
-Use a trusted checkout on Linux or macOS with Git, Flutter 3.50.4 and Dart 3.14.4 on your path. Run commands from the repository root after cloning. The first dependency resolution and SDK setup may need network access. Replace `YOUR_CLIENT_ID` with the public client ID of your [GitHub App](#github-sign-in).
+Use a trusted checkout on Linux or macOS with Git, Flutter 3.50.4 and Dart 3.14.4 on your path. Run commands from the repository root after cloning. The first dependency resolution and SDK setup may need network access. Signing in needs no preparation. To use your own [GitHub App](#github-sign-in), set `FACTORY_GITHUB_CLIENT_ID` before the last command.
 
 ```sh
 git clone https://github.com/jonasermert/SoftwareFactory.git
 cd SoftwareFactory
 flutter pub get --enforce-lockfile
 dart run packages/factory_cli/bin/factory.dart doctor
-export FACTORY_GITHUB_CLIENT_ID="YOUR_CLIENT_ID"
 sh start.sh --offline --state "$HOME/.softwarefactory-dart-trial"
 ```
 
@@ -281,7 +280,7 @@ flowchart TD
 
 The `container` command in the [build tool](tools/dart_distribution.dart) prepares the server and builds the [Docker image](infrastructure/Dockerfile.dart). [compose.dart.yaml](compose.dart.yaml) uses that local image. Keep the same Git revision throughout the build.
 
-Start in a clean Linux checkout with Docker Compose v2 and Buildx. Free port 8765 first. Set `arm64` on ARM64. Then open the dashboard and [sign in with GitHub](#github-sign-in). Add the [client ID override](docs/github-login.md#docker-compose) to the `up` command.
+Start in a clean Linux checkout with Docker Compose v2 and Buildx. Free port 8765 first. Set `arm64` on ARM64. Then open the dashboard and [sign in with GitHub](#github-sign-in). To use your own GitHub App, add the [client ID override](docs/github-login.md#docker-compose) to the `up` command.
 
 ```sh
 export FACTORY_ARCH=amd64
@@ -833,8 +832,8 @@ Everyone signs in with their own GitHub account and manages its own Flutter proj
 
 *Plays automatically · 2:36 · sample data. [Open with player controls and sound](docs/videos/github-login-en.mp4), 2 MB. [Deutsche Fassung](docs/videos/github-login-de.mp4)*
 
-1. **Provide a GitHub App once** · Enable **Device Flow** and grant read-only access to Metadata, Contents, Issues and Pull requests. A client secret is not needed. This repository does not include a client ID yet, so sign-in needs your own.
-2. **Set the client ID** · Export `FACTORY_GITHUB_CLIENT_ID` before starting the server. The ID is public. For Docker Compose, use the [override file](docs/github-login.md#docker-compose).
+1. **GitHub App included** · Software Factory signs in with the public app [Software Factory for Flutter](https://github.com/apps/software-factory-for-flutter). It has read-only access to Metadata, Contents, Issues and Pull requests. You do not need to create anything.
+2. **Use your own app (optional)** · Create a GitHub App with **Device Flow** and the same permissions. Export its public client ID as `FACTORY_GITHUB_CLIENT_ID` before starting the server. A client secret is not needed. For Docker Compose, use the [override file](docs/github-login.md#docker-compose).
 3. **Sign in** · Choose **Sign in with GitHub**, open GitHub from the dashboard and enter the displayed code. Your Flutter projects are loaded in the background. **Projects → GitHub-Sync** shows the progress.
 
 ```mermaid
@@ -1125,7 +1124,7 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
 
 | Symptom | What to do |
 | --- | --- |
-| Sign-in reports a problem with the GitHub client ID | Set `FACTORY_GITHUB_CLIENT_ID` in the terminal that starts the server and enable **Device Flow** in the [GitHub App](#github-sign-in). Then restart the server. |
+| Sign-in reports a problem with the GitHub client ID | If you set `FACTORY_GITHUB_CLIENT_ID`, check the value and enable **Device Flow** in your [GitHub App](#github-sign-in), or remove the variable to use the included app. Then restart the server. Versions before rc.15 need your own client ID. |
 | This profile already has a local account | [Link the account](docs/github-login.md#existing-profiles) once in the terminal. |
 | A repository is missing after sign-in | Open **Projects → GitHub-Sync** and repeat the scan. Check that your account owns the Flutter repository or can write to it in your organization, and that it is not a fork. For private repositories, install the GitHub App and select them. |
 | The app asks me to sign in again | [Sessions expire after eight hours](#session-lifetime) and end when the server restarts. Copy unsaved edits before signing in again. |
@@ -1261,14 +1260,13 @@ flowchart LR
 
 ## Schnellstart
 
-Für Linux und macOS brauchst du ein vertrauenswürdiges Repository sowie Git, Flutter 3.50.4 und Dart 3.14.4 im Suchpfad. Führe die Befehle nach dem Klonen im Stammverzeichnis aus. Beim ersten Einrichten von SDK und Paketen kann ein Internetzugang nötig sein. Ersetze `DEINE_CLIENT_ID` durch die öffentliche Client-ID deiner [GitHub App](#anmeldung-mit-github).
+Für Linux und macOS brauchst du ein vertrauenswürdiges Repository sowie Git, Flutter 3.50.4 und Dart 3.14.4 im Suchpfad. Führe die Befehle nach dem Klonen im Stammverzeichnis aus. Beim ersten Einrichten von SDK und Paketen kann ein Internetzugang nötig sein. Für die Anmeldung musst du nichts vorbereiten. Möchtest du eine eigene [GitHub App](#anmeldung-mit-github) verwenden, setze `FACTORY_GITHUB_CLIENT_ID` vor dem letzten Befehl.
 
 ```sh
 git clone https://github.com/jonasermert/SoftwareFactory.git
 cd SoftwareFactory
 flutter pub get --enforce-lockfile
 dart run packages/factory_cli/bin/factory.dart doctor
-export FACTORY_GITHUB_CLIENT_ID="DEINE_CLIENT_ID"
 sh start.sh --offline --state "$HOME/.softwarefactory-dart-trial"
 ```
 
@@ -1419,7 +1417,7 @@ flowchart TD
 
 Der Befehl `container` im [Build-Skript](tools/dart_distribution.dart) bereitet den Server vor und baut das [Docker-Image](infrastructure/Dockerfile.dart). [compose.dart.yaml](compose.dart.yaml) verwendet dieses lokale Image. Bleibe für alle Schritte beim selben Git-Stand.
 
-Starte mit einem sauberen Git-Arbeitsverzeichnis, Docker Compose v2 und Buildx. Port 8765 muss frei sein. Verwende auf ARM64 den Wert `arm64`. Öffne danach das Dashboard und [melde dich mit GitHub an](#anmeldung-mit-github). Ergänze den Befehl `up` um die [Zusatzdatei mit der Client-ID](docs/github-login.md#docker-compose).
+Starte mit einem sauberen Git-Arbeitsverzeichnis, Docker Compose v2 und Buildx. Port 8765 muss frei sein. Verwende auf ARM64 den Wert `arm64`. Öffne danach das Dashboard und [melde dich mit GitHub an](#anmeldung-mit-github). Für eine eigene GitHub App ergänzt du den Befehl `up` um die [Zusatzdatei mit der Client-ID](docs/github-login.md#docker-compose).
 
 ```sh
 export FACTORY_ARCH=amd64
@@ -1971,8 +1969,8 @@ Alle melden sich mit ihrem eigenen GitHub-Konto an und verwalten ihre eigenen Fl
 
 *Läuft automatisch · 2:36 · Beispieldaten. [Mit Steuerung und Ton öffnen](docs/videos/github-login-de.mp4), 2 MB. [English version](docs/videos/github-login-en.mp4)*
 
-1. **GitHub App einmalig bereitstellen** · Aktiviere **Device Flow** und erlaube nur Lesezugriff auf Metadata, Contents, Issues und Pull requests. Ein Client-Secret ist nicht nötig. Dieses Repository enthält noch keine Client-ID, deshalb brauchst du für die Anmeldung eine eigene.
-2. **Client-ID setzen** · Setze `FACTORY_GITHUB_CLIENT_ID` vor dem Serverstart. Die ID ist öffentlich. Für Docker Compose gibt es eine [Zusatzdatei](docs/github-login.md#docker-compose).
+1. **GitHub App ist enthalten** · Software Factory meldet dich über die öffentliche App [Software Factory for Flutter](https://github.com/apps/software-factory-for-flutter) an. Sie darf Metadata, Contents, Issues und Pull requests nur lesen. Du musst nichts anlegen.
+2. **Eigene App verwenden (optional)** · Lege eine GitHub App mit **Device Flow** und denselben Rechten an. Setze ihre öffentliche Client-ID vor dem Serverstart als `FACTORY_GITHUB_CLIENT_ID`. Ein Client-Secret ist nicht nötig. Für Docker Compose gibt es eine [Zusatzdatei](docs/github-login.md#docker-compose).
 3. **Anmelden** · Wähle **Mit GitHub anmelden**, öffne GitHub über das Dashboard und gib den angezeigten Code ein. Deine Flutter-Projekte werden im Hintergrund geladen. Den Fortschritt siehst du unter **Projekte → GitHub-Sync**.
 
 ```mermaid
@@ -2263,7 +2261,7 @@ Die Antwort `{"status":"ok"}` bestätigt, dass die API erreichbar ist. Bleibt di
 
 | Symptom | So gehst du vor |
 | --- | --- |
-| Die Anmeldung meldet ein Problem mit der GitHub-Client-ID | Setze `FACTORY_GITHUB_CLIENT_ID` in dem Terminal, in dem du den Server startest, und aktiviere **Device Flow** in der [GitHub App](#anmeldung-mit-github). Starte danach den Server neu. |
+| Die Anmeldung meldet ein Problem mit der GitHub-Client-ID | Falls du `FACTORY_GITHUB_CLIENT_ID` gesetzt hast, prüfe den Wert und aktiviere **Device Flow** in deiner [GitHub App](#anmeldung-mit-github). Oder entferne die Variable, dann gilt die enthaltene App. Starte danach den Server neu. Versionen vor rc.15 brauchen eine eigene Client-ID. |
 | Dieses Profil hat bereits ein lokales Konto | [Verknüpfe das Konto](docs/github-login.md#existing-profiles) einmalig im Terminal. |
 | Nach der Anmeldung fehlt ein Repository | Öffne **Projekte → GitHub-Sync** und wiederhole die Suche. Das Flutter-Repository muss deinem Konto gehören und darf kein Fork sein. Für private Repositories installierst du die GitHub App und wählst sie aus. |
 | Die Anmeldung erscheint erneut | [Sitzungen enden nach acht Stunden](#sitzungsdauer) und bei einem Neustart des Servers. Kopiere ungespeicherte Eingaben vor der erneuten Anmeldung. |

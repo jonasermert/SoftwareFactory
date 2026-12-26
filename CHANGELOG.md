@@ -2,6 +2,8 @@
 
 ## Unreleased · Pure Dart migration
 
+- [2.0.0-rc.15 for Docker](docs/releases/2.0.0-rc.15.md) includes the GitHub App for signing in. You no longer create your own app or set a client ID. `FACTORY_GITHUB_CLIENT_ID` still selects another app.
+
 - [2.0.0-rc.14 for Docker](docs/releases/2.0.0-rc.14.md) updates the time zone data. The build uses newer GitHub Actions, and the React reference builds with Node 26. The Dart image is updated by hand together with Flutter.
 
 - [2.0.0-rc.13 for Docker](docs/releases/2.0.0-rc.13.md) is the first release in this repository.

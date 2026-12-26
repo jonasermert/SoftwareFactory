@@ -43,13 +43,13 @@ Schalte in den Windows-Einstellungen den **Entwicklermodus** ein. Flutter brauch
 
 ### GitHub-Anmeldung vorbereiten
 
-Im Programm ist noch keine GitHub-App hinterlegt. Ohne sie scheitert jede Anmeldung in der App. Lege die App einmal an, wie unter [GitHub sign-in](github-login.md#provide-the-github-app-once) beschrieben, und trage ihre **Client ID** im Testkonto ein. Die Client ID ist nicht geheim. Gib nie ein Client Secret ein.
+Ab Version 2.0.0-rc.15 ist eine GitHub-App hinterlegt, und du musst hier nichts tun. Nur für eine eigene App oder eine ältere Version legst du eine an, wie unter [GitHub sign-in](github-login.md#provide-the-github-app-once) beschrieben, und trägst ihre **Client ID** im Testkonto ein. Die Client ID ist nicht geheim. Gib nie ein Client Secret ein.
 
 ```powershell
 [Environment]::SetEnvironmentVariable('FACTORY_GITHUB_CLIENT_ID', 'DEINE_CLIENT_ID', 'User')
 ```
 
-Schließe danach PowerShell und öffne es neu.
+Hast du den Wert gesetzt, schließe danach PowerShell und öffne es neu.
 
 ### Umgebung notieren
 
@@ -299,10 +299,10 @@ Der zweite Block prüft Speicher, Antwortzeit und die Wiederherstellung nach ein
 
 ## Teil 10: Vergleich mit der Web-Ansicht
 
-Der Test verweigert die Arbeit, solange Factory-Einstellungen gesetzt sind. Die erste Zeile entfernt die Client ID nur für dieses Fenster.
+Der Test verweigert die Arbeit, solange Factory-Einstellungen gesetzt sind. Die erste Zeile entfernt eine eigene Client ID nur für dieses Fenster.
 
 ```powershell
-Remove-Item Env:FACTORY_GITHUB_CLIENT_ID
+Remove-Item Env:FACTORY_GITHUB_CLIENT_ID -ErrorAction SilentlyContinue
 Set-Location "$HOME\factory\apps\web"
 npm ci
 npm run build

@@ -56,8 +56,7 @@ void main() {
           throwsStateError,
         );
     }
-    expect(flow['on']['release']['types'], ['published']);
-    expect(flow['on'].containsKey('pull_request'), isFalse);
+    expect(flow['on'].keys, ['workflow_dispatch']);
     expect(flow['permissions'], {'contents': 'read'});
     expect(job['permissions'], {'contents': 'read', 'packages': 'write'});
     final steps = job['steps'] as List;

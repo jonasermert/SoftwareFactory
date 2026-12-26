@@ -6,15 +6,17 @@ The device flow needs neither a client secret nor a callback URL. Each person en
 
 Watch the video (2:36, no narration): [English](videos/github-login-en.mp4) · [Deutsch](videos/github-login-de.mp4)
 
+Sign-in works right after the start. Software Factory includes the client ID of the public GitHub App [Software Factory for Flutter](https://github.com/apps/software-factory-for-flutter), which can only read. GitHub shows its name and publisher when you enter the code.
+
 ## Provide the GitHub App once
 
-The publisher of Software Factory creates one GitHub App for all users:
+You only need this section for a fork or if you prefer your own app. Versions before 2.0.0-rc.15 also need it, because they contain no client ID.
 
 1. Open **Settings → Developer settings → GitHub Apps** and create an app. Allow installation on **any account**, enable **Device Flow** and disable the webhook.
 2. Grant read-only repository permissions: **Metadata**, **Contents**, **Issues** and **Pull requests**.
-3. Enter the public client ID as `publicGithubClient` in `packages/factory_server/lib/desktop_provider.dart`. It is not a secret and ships with every build.
+3. Set its public client ID as `FACTORY_GITHUB_CLIENT_ID` before starting the server. It is not a secret and replaces the included one.
 
-`FACTORY_GITHUB_CLIENT_ID` overrides the built-in value, for example for a fork or a test app. Without either value, sign-in reports a missing client ID.
+To ship a fork with your own app, change `publicGithubClient` in `packages/factory_server/lib/desktop_provider.dart`.
 
 ### Docker Compose
 
@@ -33,11 +35,11 @@ Pass both files when starting the service:
 docker compose -f compose.dart.yaml -f github-client.yaml up -d --wait
 ```
 
-The Raspberry Pi bundle uses fixed templates. Set `publicGithubClient` before building it.
+The Raspberry Pi bundle uses fixed templates. To use your own app there, change `publicGithubClient` before building it.
 
 ### Private repositories
 
-People who want to see private repositories install the GitHub App on their account and select the repositories.
+People who want to see private repositories [install the GitHub App](https://github.com/apps/software-factory-for-flutter) on their account and select the repositories.
 
 ### Organizations
 

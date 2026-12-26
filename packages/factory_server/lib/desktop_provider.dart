@@ -11,7 +11,7 @@ import 'package:win32/win32.dart' as win;
 
 /// Public client ID of the GitHub App that every installation signs in with.
 /// It is not a secret. FACTORY_GITHUB_CLIENT_ID overrides it.
-const publicGithubClient = '';
+const publicGithubClient = 'Iv23liMpf94ltLDbjXM3';
 final githubLogin = RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9_-]{0,38}$');
 const deviceUrl = 'https://github.com/login/device';
 
