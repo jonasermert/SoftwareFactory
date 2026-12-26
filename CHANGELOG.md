@@ -2,7 +2,9 @@
 
 ## Unreleased · Pure Dart migration
 
-- Prepare [2.0.0-rc.13 for Docker](docs/releases/2.0.0-rc.13.md). It is not published yet.
+- [2.0.0-rc.14 for Docker](docs/releases/2.0.0-rc.14.md) updates the time zone data. The build uses newer GitHub Actions, and the React reference builds with Node 26. The Dart image is updated by hand together with Flutter.
+
+- [2.0.0-rc.13 for Docker](docs/releases/2.0.0-rc.13.md) is the first release in this repository.
 
 - Let Claude Code carry out a work order with [agent runs](docs/agent-runs.md). The agent works in a closed container without access to the board, your keys or the internet. It is off by default, needs your own Anthropic API key and stops at a cost limit. The result is a branch that you check.
 
