@@ -33,7 +33,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: subosito/flutter-action@v2
@@ -57,14 +57,14 @@ jobs:
           FACTORY_CI_ENVIRONMENT: ${{ runner.environment }}
         run: dart run tools/check_distribution.dart windows
       - run: dart run tools/windows_stage.dart
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: platform-windows-amd64
           path: .factory/dart-platform/*.json
           if-no-files-found: warn
           retention-days: 14
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: SoftwareFactory-Windows-x64
           path: |
@@ -85,7 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: windows-rc11
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -95,7 +95,7 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: 3.14.4
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: SoftwareFactory-Windows-x64
           path: dist

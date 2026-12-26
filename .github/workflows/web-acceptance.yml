@@ -40,7 +40,7 @@ jobs:
     env:
       FACTORY_BROWSER: ${{ matrix.browser }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: subosito/flutter-action@v2
@@ -67,7 +67,7 @@ jobs:
     env:
       ARCH: ${{ matrix.arch }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: docker/setup-qemu-action@v4
@@ -86,7 +86,7 @@ jobs:
         run: dart run tools/container_acceptance.dart pi-arm64 --mode emulated --isolated
       - if: matrix.arch == 'amd64'
         run: dart run tools/container_acceptance.dart web-amd64 --mode vm --isolated
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: platform-web-${{ matrix.arch }}
