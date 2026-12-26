@@ -10,7 +10,7 @@ dependencies:
   path: ^1.9.1
   unorm_dart: ^0.3.4
   xml: ^6.6.1
-  timezone: ^0.10.1
+  timezone: ^0.11.2
   archive: ^4.8.0
   crypto: ^3.0.6
   cryptography: ^2.7.0
