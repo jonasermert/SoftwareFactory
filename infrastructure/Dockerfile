@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 ARG WEB_SOURCE=compiled
-FROM --platform=$BUILDPLATFORM node:24-bookworm-slim AS compiled
+FROM --platform=$BUILDPLATFORM node:26-bookworm-slim AS compiled
 WORKDIR /ui/apps/web
 COPY apps/web/package*.json ./
 RUN npm ci --no-audit --no-fund
