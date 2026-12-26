@@ -79,7 +79,7 @@ void main() {
       final jobs = workflow['jobs'];
       final build = jobs['build-arm64']['steps'] as List;
       final upload = build.singleWhere(
-        (step) => step['uses'] == 'actions/upload-artifact@v4',
+        (step) => step['uses'] == 'actions/upload-artifact@v7',
       );
       final artifact = upload['with'];
       expect(
