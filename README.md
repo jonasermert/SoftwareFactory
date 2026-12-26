@@ -17,6 +17,7 @@
 
 1. **Get started**
    - [Quick start](#quick-start)
+   - [Ready-made Docker package](#ready-made-docker-package)
    - [Sign in with GitHub](#github-sign-in)
    - [Language and theme](#language-and-theme)
    - [Review walkthrough](#review-walkthrough)
@@ -123,6 +124,8 @@ flowchart LR
 
 ## Quick start
 
+Do you have Docker and only want to try it? Use the [ready-made package](#ready-made-docker-package). To build from source, follow these steps.
+
 Use a trusted checkout on Linux or macOS with Git, Flutter 3.50.4 and Dart 3.14.4 on your path. Run commands from the repository root after cloning. The first dependency resolution and SDK setup may need network access. Signing in needs no preparation. To use your own [GitHub App](#github-sign-in), set `FACTORY_GITHUB_CLIENT_ID` before the last command.
 
 ```sh
@@ -139,6 +142,23 @@ sh start.sh --offline --state "$HOME/.softwarefactory-dart-trial"
 4. Follow [**Set up Software Factory**](docs/setup-check.md#setup-guide) on the start page. It leads from your first project to the first check. Select **Connect project** and choose a folder on this computer. The factory recognizes your Flutter projects by their Git origin. If a project is only on GitHub, use [**Clone project**](docs/project-overview.md#clone-a-project). To run checks from the dashboard, [restart with `FACTORY_WEB_TOOLS=1`](docs/project-overview.md#allow-flutter-checks).
 
 The launcher reuses a build for the same commit. Add `--rebuild` after editing sources. Here `--offline` skips the pilot refresh. The explicit state directory isolates trial data. Without `--state`, check `FACTORY_STATE` before starting.
+
+### Ready-made Docker package
+
+You need Docker with Compose v2 and a GitHub account, but no Flutter or Dart. Port 8765 must be free.
+
+1. Open the [releases](https://github.com/jonasermert/SoftwareFactory/releases) and download the ZIP of the newest version. Choose **arm64** for Apple silicon and ARM64 Linux or **amd64** for Intel and AMD computers. Compare its checksum with `SHA256SUMS.txt`.
+2. Extract it and open a terminal in the `softwarefactory` folder.
+3. Build and start:
+
+   ```sh
+   docker compose build dashboard
+   docker compose up -d --wait
+   ```
+
+4. Open [the dashboard](http://127.0.0.1:8765) and [sign in with GitHub](#github-sign-in).
+
+`docker compose down` stops the factory and keeps your data. These versions are release candidates. There is no Windows installer for the current version yet.
 
 ### Language and theme
 
@@ -298,9 +318,10 @@ The image contains Git but no Flutter. To run `flutter analyze` and `flutter tes
 
 **Other ways to get the image**
 
+- **Download a package** · The [ready-made package](#ready-made-docker-package) contains the compiled server and the web app. You need no Flutter.
 - **Build with Compose** · Replace `container` with `prepare-container` and run `docker compose build dashboard`. Both the [root configuration](compose.yaml) and the [infrastructure variant](infrastructure/compose.yaml) include the build step.
 - **Transfer a ZIP to another Linux machine** · After `prepare-container`, run `dart run tools/docker_bundle.dart "$FACTORY_ARCH"` to create the [transfer package](infrastructure/README.md#dart-compose-zip). Docker builds the image on the destination host.
-- **Use a published image** · Use [compose.ghcr.yaml](compose.ghcr.yaml) with a [verified Dart tag](infrastructure/README.md#github-container-registry) when available. This variant omits the local reports mount.
+- **Use a published image** · Use [compose.ghcr.yaml](compose.ghcr.yaml) with a [verified Dart tag](infrastructure/README.md#github-container-registry) when available. No complete image has been published yet, so this does not work at the moment. This variant omits the local reports mount.
 
 ### Compose networking and ports
 
@@ -1068,11 +1089,11 @@ Use **Runs** to filter recent runs by project, commit prefix and status. Coverag
 
 **Do I need Docker, Python or n8n?**
 
-The [local web app](#quick-start) builds with Git, Flutter and Dart. Choose [Docker Compose](#docker-compose) for a containerized service. Python is only needed for the reference engine. Add [n8n](#n8n-automation) if you want scheduled workflows.
+The [local web app](#quick-start) builds with Git, Flutter and Dart. With Docker, the [ready-made package](#ready-made-docker-package) needs none of them. Choose [Docker Compose](#docker-compose) for a containerized service you build yourself. Python is only needed for the reference engine. Add [n8n](#n8n-automation) if you want scheduled workflows.
 
 **How do I sign in for the first time?**
 
-Set the [client ID](#github-sign-in), open the dashboard and choose **Sign in with GitHub**. The [video](docs/videos/github-login-en.mp4) shows each step. The first person on an empty profile becomes its administrator. Link an existing password account [in the terminal](docs/github-login.md#existing-profiles) first.
+[No preparation is needed](#github-sign-in). Open the dashboard and choose **Sign in with GitHub**. The [video](docs/videos/github-login-en.mp4) shows each step. The first person on an empty profile becomes its administrator. Link an existing password account [in the terminal](docs/github-login.md#existing-profiles) first.
 
 **Can I run offline?**
 
@@ -1154,6 +1175,7 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
 
 1. **Erste Schritte**
    - [Schnellstart](#schnellstart)
+   - [Fertiges Docker-Paket](#fertiges-docker-paket)
    - [Mit GitHub anmelden](#anmeldung-mit-github)
    - [Sprache und Design](#sprache-und-design)
    - [Erster Auftrag](#erster-auftrag)
@@ -1260,6 +1282,8 @@ flowchart LR
 
 ## Schnellstart
 
+Hast du Docker und möchtest die Software Factory nur ausprobieren? Dann nimm das [fertige Paket](#fertiges-docker-paket). Mit den folgenden Schritten baust du sie aus dem Quellcode.
+
 Für Linux und macOS brauchst du ein vertrauenswürdiges Repository sowie Git, Flutter 3.50.4 und Dart 3.14.4 im Suchpfad. Führe die Befehle nach dem Klonen im Stammverzeichnis aus. Beim ersten Einrichten von SDK und Paketen kann ein Internetzugang nötig sein. Für die Anmeldung musst du nichts vorbereiten. Möchtest du eine eigene [GitHub App](#anmeldung-mit-github) verwenden, setze `FACTORY_GITHUB_CLIENT_ID` vor dem letzten Befehl.
 
 ```sh
@@ -1276,6 +1300,23 @@ sh start.sh --offline --state "$HOME/.softwarefactory-dart-trial"
 4. Folge [**Software Factory einrichten**](docs/setup-check.md#setup-guide) auf der Startseite. Die Hilfe führt vom ersten Projekt bis zur ersten Prüfung. Wähle **Projekt verbinden** und dann einen Ordner auf diesem Rechner. Die Factory erkennt deine Flutter-Projekte am Git-Origin. Liegt ein Projekt bisher nur auf GitHub, nutze [**Projekt klonen**](docs/project-overview.md#clone-a-project). Um Prüfungen aus dem Dashboard zu starten, [starte mit `FACTORY_WEB_TOOLS=1` neu](docs/project-overview.md#allow-flutter-checks).
 
 Für denselben Commit verwendet der Starter den vorhandenen Build. Ergänze nach lokalen Änderungen `--rebuild`. Hier überspringt `--offline` die Aktualisierung der Pilotprojekte. Das angegebene Verzeichnis trennt Testdaten vom regulären Betrieb. Prüfe vor dem Start ohne `--state` die Variable `FACTORY_STATE`.
+
+### Fertiges Docker-Paket
+
+Du brauchst Docker mit Compose v2 und ein GitHub-Konto, aber weder Flutter noch Dart. Port 8765 muss frei sein.
+
+1. Öffne die [Releases](https://github.com/jonasermert/SoftwareFactory/releases) und lade das ZIP der neuesten Version herunter. Nimm **arm64** für Macs mit Apple-Chip und ARM64-Linux oder **amd64** für Rechner mit Intel oder AMD. Vergleiche die Prüfsumme mit `SHA256SUMS.txt`.
+2. Entpacke es und öffne ein Terminal im Ordner `softwarefactory`.
+3. Baue und starte den Dienst:
+
+   ```sh
+   docker compose build dashboard
+   docker compose up -d --wait
+   ```
+
+4. Öffne [das Dashboard](http://127.0.0.1:8765) und [melde dich mit GitHub an](#anmeldung-mit-github).
+
+`docker compose down` beendet die Factory und behält deine Daten. Diese Versionen sind Vorabversionen. Einen Windows-Installer für die aktuelle Version gibt es noch nicht.
 
 ### Sprache und Design
 
@@ -1435,9 +1476,10 @@ Das Image enthält Git, aber kein Flutter. Möchtest du `flutter analyze` und `f
 
 **Weitere Wege zum Image**
 
+- **Paket herunterladen** · Das [fertige Paket](#fertiges-docker-paket) enthält den kompilierten Server und die Web-App. Du brauchst dafür kein Flutter.
 - **Lokal mit Compose bauen** · Ersetze `container` durch `prepare-container` und führe `docker compose build dashboard` aus. Die [Standarddatei](compose.yaml) und die [Variante unter infrastructure](infrastructure/compose.yaml) enthalten den Build-Schritt.
 - **ZIP für einen anderen Linux-Rechner** · Nach `prepare-container` erstellt `dart run tools/docker_bundle.dart "$FACTORY_ARCH"` das [Übertragungspaket](infrastructure/README.md#dart-compose-zip). Docker baut das Image auf dem Zielrechner.
-- **Veröffentlichtes Image** · Verwende [compose.ghcr.yaml](compose.ghcr.yaml) mit einem [geprüften Dart-Tag](infrastructure/README.md#github-container-registry), sobald dieser verfügbar ist. Diese Variante bindet keinen lokalen Berichtsordner ein.
+- **Veröffentlichtes Image** · Verwende [compose.ghcr.yaml](compose.ghcr.yaml) mit einem [geprüften Dart-Tag](infrastructure/README.md#github-container-registry), sobald dieser verfügbar ist. Bisher ist kein vollständiges Image veröffentlicht, deshalb funktioniert dieser Weg noch nicht. Diese Variante bindet keinen lokalen Berichtsordner ein.
 
 ### Compose-Netzwerk und Ports
 
@@ -2205,11 +2247,11 @@ Filtere unter **Läufe** nach Projekt, Commit-Anfang und Status. Die Änderung d
 
 **Brauche ich Docker, Python oder n8n?**
 
-Für die [lokale Web-App](#schnellstart) reichen Git, Flutter und Dart. Mit [Docker Compose](#docker-compose-unter-linux) kannst du den Dienst in einem Container betreiben. Python brauchst du nur für die Referenz-Engine. Mit [n8n](#automatisierung-mit-n8n) kannst du Abläufe zeitgesteuert ausführen.
+Für die [lokale Web-App](#schnellstart) reichen Git, Flutter und Dart. Mit Docker und dem [fertigen Paket](#fertiges-docker-paket) brauchst du nichts davon. Mit [Docker Compose](#docker-compose-unter-linux) kannst du den Dienst in einem Container betreiben. Python brauchst du nur für die Referenz-Engine. Mit [n8n](#automatisierung-mit-n8n) kannst du Abläufe zeitgesteuert ausführen.
 
 **Wie melde ich mich zum ersten Mal an?**
 
-Setze die [Client-ID](#anmeldung-mit-github), öffne das Dashboard und wähle **Mit GitHub anmelden**. Das [Video](docs/videos/github-login-de.mp4) zeigt alle Schritte. Wer sich auf einem leeren Profil zuerst anmeldet, wird dort Administrator. Ein vorhandenes Passwort-Konto verknüpfst du vorher [im Terminal](docs/github-login.md#existing-profiles).
+Du musst [nichts vorbereiten](#anmeldung-mit-github). Öffne das Dashboard und wähle **Mit GitHub anmelden**. Das [Video](docs/videos/github-login-de.mp4) zeigt alle Schritte. Wer sich auf einem leeren Profil zuerst anmeldet, wird dort Administrator. Ein vorhandenes Passwort-Konto verknüpfst du vorher [im Terminal](docs/github-login.md#existing-profiles).
 
 **Kann ich offline arbeiten?**
 
