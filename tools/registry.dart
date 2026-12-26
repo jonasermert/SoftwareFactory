@@ -82,7 +82,10 @@ Future<void> publish(
         '--raw',
       ]),
     );
-    if (manifest['config']?['digest'] != entry.value) {
+    final config = manifest['config']?['digest'];
+    // Docker's containerd store uses the manifest digest as the image ID. The
+    // older store uses the config digest. An index has no config of its own.
+    if (config == null || (digest != entry.value && config != entry.value)) {
       throw StateError('Uploaded image differs from tested image');
     }
     digests[entry.key] = digest;

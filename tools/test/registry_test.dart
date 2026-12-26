@@ -96,17 +96,28 @@ void main() {
       'health',
     ]);
   });
-  for (final failure in ['revision', 'platform', 'digest', 'index', 'none']) {
-    test('promotion with $failure discrepancy', () async {
+  for (final (store, failure) in [
+    for (final store in ['classic', 'containerd'])
+      for (final failure in [
+        'revision',
+        'platform',
+        'digest',
+        'nested',
+        'index',
+        'none',
+      ])
+        (store, failure),
+  ]) {
+    test('promotion from $store store with $failure discrepancy', () async {
       final calls = <List<String>>[];
       final ids = {
         'amd64': 'sha256:${'1' * 64}',
         'arm64': 'sha256:${'2' * 64}',
       };
-      final digests = {
-        'amd64': 'sha256:${'3' * 64}',
-        'arm64': 'sha256:${'4' * 64}',
-      };
+      // The containerd store names an image by its manifest digest.
+      final digests = store == 'containerd' && failure != 'digest'
+          ? ids
+          : {'amd64': 'sha256:${'3' * 64}', 'arm64': 'sha256:${'4' * 64}'};
       Future<String> docker(List<String> args) async {
         calls.add(args);
         if (args[0] == 'image') {
@@ -132,8 +143,13 @@ void main() {
             final arch = architectures.singleWhere(
               (a) => args[3].endsWith(digests[a]!),
             );
+            if (failure == 'nested') return jsonEncode({'manifests': []});
             return jsonEncode({
-              'config': {'digest': failure == 'digest' ? 'wrong' : ids[arch]},
+              'config': {
+                'digest': failure == 'digest' || store == 'containerd'
+                    ? 'sha256:${'5' * 64}'
+                    : ids[arch],
+              },
             });
           }
           return jsonEncode({
