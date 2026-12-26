@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: subosito/flutter-action@v2
@@ -43,7 +43,7 @@ jobs:
         run: dart run tools/web_acceptance.dart --out "$RUNNER_TEMP/web-acceptance.json"
       - name: Keep the seven check outcomes including failures
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dart-web-acceptance
           path: ${{ runner.temp }}/web-acceptance.json
