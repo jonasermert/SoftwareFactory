@@ -321,7 +321,7 @@ The image contains Git but no Flutter. To run `flutter analyze` and `flutter tes
 - **Download a package** · The [ready-made package](#ready-made-docker-package) contains the compiled server and the web app. You need no Flutter.
 - **Build with Compose** · Replace `container` with `prepare-container` and run `docker compose build dashboard`. Both the [root configuration](compose.yaml) and the [infrastructure variant](infrastructure/compose.yaml) include the build step.
 - **Transfer a ZIP to another Linux machine** · After `prepare-container`, run `dart run tools/docker_bundle.dart "$FACTORY_ARCH"` to create the [transfer package](infrastructure/README.md#dart-compose-zip). Docker builds the image on the destination host.
-- **Use a published image** · Use [compose.ghcr.yaml](compose.ghcr.yaml) with a [verified Dart tag](infrastructure/README.md#github-container-registry) when available. No complete image has been published yet, so this does not work at the moment. This variant omits the local reports mount.
+- **Use a published image** · Use [compose.ghcr.yaml](compose.ghcr.yaml) with a [verified Dart tag](infrastructure/README.md#github-container-registry) or the default `latest`. Start it from a checkout with `docker compose -f compose.ghcr.yaml up -d --wait`. The image supports AMD64 and ARM64 and needs neither a build nor a sign-in to GitHub's registry. This variant omits the local reports mount.
 
 ### Compose networking and ports
 
@@ -1479,7 +1479,7 @@ Das Image enthält Git, aber kein Flutter. Möchtest du `flutter analyze` und `f
 - **Paket herunterladen** · Das [fertige Paket](#fertiges-docker-paket) enthält den kompilierten Server und die Web-App. Du brauchst dafür kein Flutter.
 - **Lokal mit Compose bauen** · Ersetze `container` durch `prepare-container` und führe `docker compose build dashboard` aus. Die [Standarddatei](compose.yaml) und die [Variante unter infrastructure](infrastructure/compose.yaml) enthalten den Build-Schritt.
 - **ZIP für einen anderen Linux-Rechner** · Nach `prepare-container` erstellt `dart run tools/docker_bundle.dart "$FACTORY_ARCH"` das [Übertragungspaket](infrastructure/README.md#dart-compose-zip). Docker baut das Image auf dem Zielrechner.
-- **Veröffentlichtes Image** · Verwende [compose.ghcr.yaml](compose.ghcr.yaml) mit einem [geprüften Dart-Tag](infrastructure/README.md#github-container-registry), sobald dieser verfügbar ist. Bisher ist kein vollständiges Image veröffentlicht, deshalb funktioniert dieser Weg noch nicht. Diese Variante bindet keinen lokalen Berichtsordner ein.
+- **Veröffentlichtes Image** · Verwende [compose.ghcr.yaml](compose.ghcr.yaml) mit einem [geprüften Dart-Tag](infrastructure/README.md#github-container-registry) oder mit der Vorgabe `latest`. Starte es im geklonten Repository mit `docker compose -f compose.ghcr.yaml up -d --wait`. Das Image läuft auf AMD64 und ARM64. Du musst nichts bauen und dich nicht bei der GitHub-Registry anmelden. Diese Variante bindet keinen lokalen Berichtsordner ein.
 
 ### Compose-Netzwerk und Ports
 

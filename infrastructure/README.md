@@ -50,9 +50,9 @@ The archive excludes operator data, reports, checkouts, private keys and source 
 
 ### Native images and version selection
 
-The workflow builds Flutter web with local resources, then builds and starts the Dart server for Linux AMD64 and ARM64. Each smoke test uses temporary storage and checks authenticated boundaries, the health command and the web assets. The workflow runs only when it is started by hand. Started on main, it can publish the two tested image IDs. A release does not start it. The Dart publisher checks their commit labels, architectures, uploaded configuration digests and revision index before assigning `latest`.
+The workflow builds Flutter web with local resources, then builds and starts the Dart server for Linux AMD64 and ARM64. Each smoke test uses temporary storage and checks authenticated boundaries, the health command and the web assets. The workflow runs only when it is started by hand. Started on main, it can publish the two tested image IDs. A release does not start it. The Dart publisher checks their commit labels, architectures, uploaded digests and revision index before assigning `latest`.
 
-Use a verified Dart tag from the package registry. For example, set `FACTORY_TAG` to `sha-` followed by the full commit hash of a published Dart build. Earlier Python images do not implement the native entry point. Until a Dart image has been published, use the local build above. These instructions do not announce a release.
+Use a verified Dart tag from the package registry. For example, set `FACTORY_TAG` to `sha-` followed by the full commit hash of a published Dart build. `latest` is the build that was published last. Images do not carry a version tag. Earlier Python images do not implement the native entry point.
 
 ```sh
 docker compose -f compose.ghcr.yaml config --quiet
