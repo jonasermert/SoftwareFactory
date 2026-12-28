@@ -57,7 +57,9 @@ void main() {
     final root = Directory(temporary.resolveSymbolicLinksSync());
     addTearDown(() => root.delete(recursive: true));
     final first = await Directory('${root.path}/first').create();
-    final candidate = await Directory('${root.path}/candidate').create();
+    final candidate = await Directory(
+      '${root.path}${Platform.pathSeparator}candidate',
+    ).create();
     final preference = File('${root.path}/profile.txt')
       ..writeAsStringSync(first.path);
     final script = File('${root.path}/fixture.dart')
@@ -169,8 +171,11 @@ Future<void> main(List<String> args) async {
       final temp = await Directory.systemTemp.createTemp('profile-order-');
       final root = Directory(temp.resolveSymbolicLinksSync());
       final first = await Directory('${root.path}/first').create();
-      final pending = await Directory('${root.path}/pending').create();
-      final last = await Directory('${root.path}/last').create();
+      final pending = await Directory(
+        '${root.path}${Platform.pathSeparator}pending',
+      ).create();
+      final last = await Directory('${root.path}${Platform.pathSeparator}last')
+          .create();
       final preference = File('${root.path}/profile.txt');
       final gate = Completer<void>();
       final waiting = Completer<void>();

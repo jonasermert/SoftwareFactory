@@ -258,7 +258,8 @@ void main() {
             hasLength(1),
           );
           final pref = File('${temp.path}/preference.txt');
-          final profile = '${temp.path}/profile';
+          final profile =
+              '${temp.resolveSymbolicLinksSync()}${Platform.pathSeparator}profile';
           await Directory(profile).create();
           await runtime.switchFolder(profile, pref);
           expect(pref.readAsStringSync(), profile);

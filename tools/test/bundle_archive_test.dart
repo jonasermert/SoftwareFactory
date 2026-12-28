@@ -48,7 +48,7 @@ void main() {
         name: sha256.convert(utf8.encode(text)),
         second: sha256.convert([]),
       });
-      expect(zip.parent.listSync().single.path, zip.path);
+      expect(zip.parent.listSync().single.uri, zip.absolute.uri);
     },
   );
 

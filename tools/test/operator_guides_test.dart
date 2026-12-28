@@ -6,7 +6,9 @@ import 'package:test/test.dart';
 
 import '../windows_acceptance.dart' show parseObserver;
 
-String guide(String name) => File('docs/$name.md').readAsStringSync();
+// Windows checkouts may use CRLF.
+String guide(String name) =>
+    File('docs/$name.md').readAsStringSync().replaceAll('\r\n', '\n');
 
 void main() {
   test('the Windows guide observes the Dart installation on hardware', () {

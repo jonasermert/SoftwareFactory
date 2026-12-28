@@ -5,3 +5,6 @@
 /docs/pilots/demobutton.md text eol=lf
 /docs/pilots/demoexpenses.md text eol=lf
 /docs/tools/layers.html text eol=lf linguist-generated=true
+
+# Shell scripts must stay runnable from Windows checkouts too.
+*.sh text eol=lf

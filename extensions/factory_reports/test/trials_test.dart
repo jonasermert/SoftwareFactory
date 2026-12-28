@@ -9,7 +9,9 @@ void main() {
   test(
     'the screen reader rehearsal cannot certify self-review or missed speech',
     () {
-      final guide = File('../../docs/issue-proofs.md').readAsStringSync();
+      final guide = File('../../docs/issue-proofs.md')
+          .readAsStringSync()
+          .replaceAll('\r\n', '\n');
       final fixture = guide.split('```json\n')[1].split('\n```').first;
       final result = evaluateTrial(665, fixture);
       expect(result['issue'], 922);

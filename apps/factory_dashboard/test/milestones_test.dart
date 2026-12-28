@@ -1,4 +1,7 @@
+import 'dart:ui' show SemanticsRole;
+
 import 'package:factory_dashboard/tasks.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -122,7 +125,11 @@ void main() {
     final warning = find.text('Check period');
     expect(
       t.getSemantics(warning),
-      matchesSemantics(label: 'Check period', isLiveRegion: true),
+      matchesSemantics(
+        label: 'Check period',
+        role: kIsWeb ? SemanticsRole.alert : SemanticsRole.none,
+        isLiveRegion: !kIsWeb,
+      ),
     );
     expect(writes, isEmpty);
     await t.enterText(fields.at(2), '2028-02-29');
