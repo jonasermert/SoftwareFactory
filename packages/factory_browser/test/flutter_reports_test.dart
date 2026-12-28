@@ -98,8 +98,9 @@ void main() {
             page.waitForDownload(),
             button(label).click(),
           ).wait;
-          expect(file.suggestedFilename(), name);
+          // WebKit reports the name only once the download has finished.
           expect(await file.failure(), isNull);
+          expect(file.suggestedFilename(), name);
           return File((await file.path())!).readAsString();
         }
 

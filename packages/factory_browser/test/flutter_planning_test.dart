@@ -1494,8 +1494,9 @@ Future<Map> _orderHistory(Page page, String origin, Map first) async {
   ).wait;
   expect(reply.request().postDataJSON()['preview'], next['sha256']);
   expect((await reply.json())['document'], next);
-  expect(file.suggestedFilename(), 'factory-order-1-v2.json');
+  // WebKit reports the name only once the download has finished.
   expect(await file.failure(), isNull);
+  expect(file.suggestedFilename(), 'factory-order-1-v2.json');
   expect(jsonDecode(await File((await file.path())!).readAsString()), next);
   await open(next);
   var selected = 'Design process';
