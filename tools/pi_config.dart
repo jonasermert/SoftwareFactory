@@ -71,7 +71,7 @@ void directory(String path, {bool private = false}) {
 
 void permissions(String path, String mode) {
   require(
-    Process.runSync('chmod', [mode, '--', path]).exitCode == 0,
+    Process.runSync('chmod', ['--', mode, path]).exitCode == 0,
     'Dateirechte konnten nicht gesetzt werden.',
   );
 }

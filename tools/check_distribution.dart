@@ -61,11 +61,16 @@ Future<void> checkWindows({bool trial = true}) async {
     }
 
     Future<void> uninstall() async {
-      await run(
-        p.join(app.path, 'unins000.exe'),
-        flags,
-        timeout: const Duration(minutes: 2),
-      );
+      final remover = File(p.join(app.path, 'unins000.exe'));
+      await run(remover.path, flags, timeout: const Duration(minutes: 2));
+      // The uninstaller deletes itself shortly after it exits. Installing
+      // earlier would leave the new installation without its uninstaller.
+      final deadline = Stopwatch()..start();
+      while (remover.existsSync()) {
+        if (deadline.elapsed > const Duration(seconds: 30))
+          throw StateError('Uninstaller was not removed');
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
       if (exe.existsSync() ||
           link.existsSync() ||
           installedDisplayVersion(trial) != null)
