@@ -256,8 +256,10 @@ Future<void> _desktopTasks(Page page, String origin) async {
   Future<void> onlyOurCards(Page tab) async {
     await _button(tab, 'Tasks').click();
     await _button(tab, 'Reset').click();
-    await tab.getByRole('textbox', name: 'Search cards').click();
-    await tab.locator('input[aria-label="Search cards"]:focus').fill(prefix);
+    // The board can move focus while filtering, as in the mobile journey.
+    final search = tab.getByRole('textbox', name: 'Search cards', exact: true);
+    await search.click();
+    await fillEditor(prefix, search.fill, search.inputValue);
     await _button(
       tab,
       'Web test',

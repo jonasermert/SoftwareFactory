@@ -15,13 +15,25 @@ final class BrowserUnavailable implements Exception {
 }
 
 final class BrowserContractFailure extends FormatException {
-  BrowserContractFailure(Set<String> remaining)
-    : unverified = List.unmodifiable(remaining),
-      super('Incomplete or unstable browser contracts');
+  BrowserContractFailure(
+    Set<String> remaining, [
+    Iterable<String> stopped = const [],
+  ]) : unverified = List.unmodifiable(remaining),
+       places = List.unmodifiable(stopped),
+       super('Incomplete or unstable browser contracts');
 
   /// Only titles from the expected set. Browser output can contain fixture data.
   final List<String> unverified;
+
+  /// Source positions of failed steps. Messages stay out because they can
+  /// contain typed values.
+  final List<String> places;
 }
+
+final _sourcePlace = RegExp(
+  r'^((?:test/|package:factory_browser/)[\w/]+\.dart \d+:\d+)\s',
+  multiLine: true,
+);
 
 /// Identify launcher failures without copying browser output into evidence.
 String? missingBrowserReason(String log) {
@@ -58,6 +70,7 @@ int checkNamedEvents(Set<String> names, Iterable<String> lines) {
   final started = <int, String>{};
   final ids = <int>{};
   final completed = <String>{};
+  final places = <String>{};
   var done = false;
   var stable = true;
   for (final line in lines) {
@@ -98,6 +111,11 @@ int checkNamedEvents(Set<String> names, Iterable<String> lines) {
         }
       case 'error':
         stable = false;
+        if (event['stackTrace'] case final String trace) {
+          places.addAll(
+            _sourcePlace.allMatches(trace).take(3).map((m) => m.group(1)!),
+          );
+        }
       case 'done':
         if (event['success'] != true) stable = false;
         done = true;
@@ -108,7 +126,7 @@ int checkNamedEvents(Set<String> names, Iterable<String> lines) {
       names.isEmpty ||
       remaining.isNotEmpty ||
       started.isNotEmpty) {
-    throw BrowserContractFailure(remaining);
+    throw BrowserContractFailure(remaining, places);
   }
   return names.length;
 }

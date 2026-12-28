@@ -916,11 +916,12 @@ Future<void> _terminalScope(Page page, String origin) async {
   await button('Terminal').click();
   await text('Start-up ready').waitFor();
   await page.getByRole('textbox', name: 'CLI command').click();
-  await page
-      .locator(
-        'input[aria-label="CLI command"]:focus,textarea[aria-label="CLI command"]:focus',
-      )
-      .waitFor(state: WaitForSelectorState.attached);
+  // The browser attaches an empty editor before Flutter fills in the command.
+  await expectLocator(
+    page.locator(
+      'input[aria-label="CLI command"]:focus,textarea[aria-label="CLI command"]:focus',
+    ),
+  ).toHaveValue('cli info');
   await page.keyboard.press('Enter');
   await text(output).waitFor();
   await button('Cancel').click();

@@ -96,7 +96,13 @@ void main() {
     final run = [
       events[4],
       {...events[5], 'result': 'error'},
-      {'type': 'error', 'error': 'private response body'},
+      {
+        'type': 'error',
+        'error': 'private response body',
+        'stackTrace':
+            'package:playwright/src/page.dart 1:2  wait\n'
+            'test/flutter_board_test.dart 27:26  private value\n',
+      },
       ...events.take(4),
       {...events.last, 'success': false},
     ];
@@ -106,6 +112,9 @@ void main() {
         isA<BrowserContractFailure>()
             .having((error) => error.unverified, 'unverified', [
               'Reference dashboard Login viewer',
+            ])
+            .having((error) => error.places, 'places', [
+              'test/flutter_board_test.dart 27:26',
             ])
             .having(
               (error) => error.toString(),

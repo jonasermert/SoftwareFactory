@@ -117,8 +117,7 @@ Future<Map<String, dynamic>> freshProfile(
               }
               await page.getByRole('button', name: 'Open dashboard').click();
               await page
-                  .locator('[aria-label*="Set up Software Factory"]')
-                  .first
+                  .getByRole('heading', name: 'Set up Software Factory')
                   .waitFor();
               if (checkAdmin && width == 1360) {
                 await _analyticsDownloads(page);

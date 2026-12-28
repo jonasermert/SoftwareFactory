@@ -1,6 +1,7 @@
 /// Flutter can replace the focused input's initial editing state after focus.
-/// Wait for a stable value before navigating to the next field. Only restore
-/// a cleared value. Never submit the form or include credentials in failures.
+/// Let that initial value settle first, then wait for a stable value before
+/// navigating to the next field. Only write again when Flutter cleared the
+/// field or put its initial value back. Never submit the form or include credentials in failures.
 Future<void> fillEditor(
   String value,
   Future<void> Function(String) fill,
@@ -8,13 +9,20 @@ Future<void> fillEditor(
   Duration interval = const Duration(milliseconds: 60),
 }) async {
   if (value.isEmpty) throw ArgumentError('Expected non-empty input');
+  var initial = await read();
+  for (var same = 0, reads = 0; same < 2 && reads < 20; reads++) {
+    await Future<void>.delayed(interval);
+    final next = await read();
+    same = next == initial ? same + 1 : 0;
+    initial = next;
+  }
   for (var attempt = 0; attempt < 3; attempt++) {
     await fill(value);
     var stable = 0;
     while (stable < 3) {
       await Future<void>.delayed(interval);
       final actual = await read();
-      if (actual.isEmpty) break;
+      if (actual != value && (actual.isEmpty || actual == initial)) break;
       if (actual != value) {
         throw StateError('Unexpected Flutter editor content');
       }

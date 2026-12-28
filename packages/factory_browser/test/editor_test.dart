@@ -4,10 +4,31 @@ import 'package:test/test.dart';
 void main() {
   test('restore only if Flutter resets the controlled field', () async {
     final writes = <String>[];
-    final reads = ['input', '', 'input', 'input', 'input'];
+    final reads = ['', '', '', 'input', '', 'input', 'input', 'input'];
     await fillEditor(
       'input',
       (v) async => writes.add(v),
+      () async => reads.removeAt(0),
+      interval: Duration.zero,
+    );
+    expect(reads, isEmpty);
+    expect(writes, ['input', 'input']);
+  });
+
+  test('wait for the seeded value and write over a late reset', () async {
+    final writes = <String>[];
+    final reads = [
+      ...['', 'saved', 'saved', 'saved'],
+      'saved',
+      ...['input', 'input', 'input'],
+    ];
+    await fillEditor(
+      'input',
+      (v) async {
+        // Nothing is typed before the saved value has settled.
+        expect(reads.length, lessThanOrEqualTo(4));
+        writes.add(v);
+      },
       () async => reads.removeAt(0),
       interval: Duration.zero,
     );
@@ -27,7 +48,7 @@ void main() {
         (v) async {
           writes++;
         },
-        () async => response,
+        () async => writes == 0 && label == 'different value' ? '' : response,
         interval: Duration.zero,
       );
       if (label == 'stable') {

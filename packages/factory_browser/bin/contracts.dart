@@ -61,6 +61,9 @@ Future<void> main(List<String> args) async {
       for (final name in error.unverified) {
         stderr.writeln('Unverified · $name');
       }
+      for (final place in error.places) {
+        stderr.writeln('Stopped at · $place');
+      }
       exitCode = 1;
     } catch (error) {
       stderr.writeln('$engine failed (${error.runtimeType})');
