@@ -148,7 +148,11 @@ void main() {
   late Directory root;
   late RowData plan;
   setUp(() {
-    root = Directory.systemTemp.createTempSync('rehearsal-');
+    root = Directory(
+      Directory.systemTemp
+          .createTempSync('rehearsal-')
+          .resolveSymbolicLinksSync(),
+    );
     addTearDown(() => root.deleteSync(recursive: true));
     for (final name in ['old', 'new', 'live'])
       File(p.join(root.path, '$name.apk')).writeAsStringSync(name);

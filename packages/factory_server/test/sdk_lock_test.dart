@@ -6,7 +6,11 @@ import 'package:test/test.dart';
 
 void main() {
   test('workspace members report the shared lock and independent projects keep their own', () async {
-    final root = await Directory.systemTemp.createTemp('sdk-lock-');
+    final root = Directory(
+      Directory.systemTemp
+          .createTempSync('sdk-lock-')
+          .resolveSymbolicLinksSync(),
+    );
     addTearDown(() => root.delete(recursive: true));
     final package = Directory(p.join(root.path, 'packages', 'core'))
       ..createSync(recursive: true);

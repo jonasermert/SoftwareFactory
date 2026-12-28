@@ -57,15 +57,10 @@ void main() {
       'git@github.com:sample_apps/demonested.git',
     ]);
     await git(['add', 'app']);
-    await git([
-      '-c',
-      'user.name=Test',
-      '-c',
-      'user.email=test@example.com',
-      'commit',
-      '-qm',
-      'init',
-    ]);
+    // Runners have no global identity, and later tests commit as well.
+    await git(['config', 'user.name', 'Test']);
+    await git(['config', 'user.email', 'test@example.com']);
+    await git(['commit', '-qm', 'init']);
     app = await Dashboard.open(Directory('../..'), state, desktopMode: true);
     addTearDown(app.close);
     opened = [];
