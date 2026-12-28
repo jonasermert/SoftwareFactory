@@ -538,7 +538,8 @@ void main() {
       final config = File(p.join(base.path, 'links.json'))
         ..writeAsStringSync(jsonEncode({key: root.path}));
       await openWeb(config: config);
-      addTearDown(web.close);
+      // Close whichever instance is open. Windows keeps its files locked.
+      addTearDown(() => web.close());
       for (final action in ['browse', 'scan', 'link', 'unlink', 'refresh']) {
         await expectLater(
           send(action, {'key': key, 'path': base.path}),
