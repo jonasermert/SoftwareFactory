@@ -27,11 +27,7 @@ List<String> registryTags(Map<String, String> env, String version) {
       ref != 'main') {
     throw const FormatException('Expected main or a published release');
   }
-  return [
-    '$image:sha-$sha',
-    '$image:latest',
-    if (released) '$image:$version',
-  ];
+  return ['$image:sha-$sha', '$image:latest', if (released) '$image:$version'];
 }
 
 typedef Docker = Future<String> Function(List<String> args);
