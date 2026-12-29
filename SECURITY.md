@@ -16,7 +16,7 @@ This is a small project without guaranteed response times. Please allow time for
 
 ### Supported versions
 
-Only the latest release receives fixes. All current versions are release candidates.
+Only the latest release receives fixes. Versions with `-rc` in their name are release candidates and get no fixes of their own.
 
 ### What matters most
 
@@ -46,7 +46,7 @@ Das Projekt ist klein und kann keine Antwortzeiten zusagen. Bitte warte mit der 
 
 ### Unterstützte Versionen
 
-Nur die neueste Version erhält Korrekturen. Alle bisherigen Versionen sind Vorabversionen.
+Nur die neueste Version erhält Korrekturen. Versionen mit `-rc` im Namen sind Vorabversionen und bekommen keine eigenen Korrekturen.
 
 ### Besonders wichtig
 

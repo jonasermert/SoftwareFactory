@@ -38,6 +38,31 @@ void main() {
       );
     }
   });
+  test('manual run on the release tag adds the version', () {
+    final tag = {
+      ...env,
+      'GITHUB_EVENT_NAME': 'workflow_dispatch',
+      'GITHUB_REF_TYPE': 'tag',
+    };
+    expect(registryTags(tag, version), [
+      '$image:sha-$sha',
+      '$image:latest',
+      '$image:$version',
+    ]);
+    for (final change in [
+      {'GITHUB_REF_NAME': 'v0.0.1'},
+      {'GITHUB_REF_NAME': 'main'},
+      // A branch may carry the same name as the tag.
+      {'GITHUB_REF_TYPE': 'branch'},
+      {'GITHUB_EVENT_NAME': 'push'},
+    ]) {
+      expect(
+        () => registryTags({...tag, ...change}, version),
+        throwsFormatException,
+      );
+    }
+    expect(job['if'], contains("startsWith(github.ref, 'refs/tags/v')"));
+  });
   test('manual bootstrap is scoped to main and pushes never upload', () async {
     for (final event in ['push', 'workflow_dispatch']) {
       final main = {

@@ -1,6 +1,14 @@
 # Change course
 
-## Unreleased · Pure Dart migration
+## 2.0.0 · Docker
+
+- [2.0.0 for Docker](docs/releases/2.0.0.md) is the first stable release. It contains the features of 2.0.0-rc.15. The notes list what has not been tested with real services.
+
+- Published images can carry a version tag. Start the image workflow on the release tag, then select the version with `FACTORY_TAG`.
+
+- The Raspberry Pi tools now also set private file permissions when they run on macOS. The browser checks, the Windows packaging check and the ARM64 image build run in GitHub Actions again.
+
+## 2.0.0-rc.12 to 2.0.0-rc.15 · Pure Dart migration
 
 - Watch the updated sign-in video in [English](docs/videos/github-login-en.mp4) or [German](docs/videos/github-login-de.mp4). It starts the published Docker image and no longer asks you to create a GitHub App.
 

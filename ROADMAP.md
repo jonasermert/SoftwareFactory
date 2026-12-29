@@ -53,7 +53,7 @@ Phase 202 Provides joint transport. Thereafter, it may be possible 203 until 206
 
 ## Existing development plan
 
-Version numbers are targets. The phases 52–70 Complementary to the [Operations](docs/operations.md). Pilot acceptance and personal stable decision are open. The schedule begins with the acceptance of the already developed profiles. It does not contain publication dates.
+Version numbers are targets. The phases 52–70 Complementary to the [Operations](docs/operations.md). [2.0.0](docs/releases/2.0.0.md) is the first stable release and covers Docker. Pilot acceptance, native Windows acceptance and tests on a physical Raspberry Pi are still open. The schedule begins with the acceptance of the already developed profiles. It does not contain publication dates.
 
 | Phase | Target | Result and acceptance criterion | Revision |
 |---|---|---|---|

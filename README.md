@@ -158,7 +158,7 @@ You need Docker with Compose v2 and a GitHub account, but no Flutter or Dart. Po
 
 4. Open [the dashboard](http://127.0.0.1:8765) and [sign in with GitHub](#github-sign-in).
 
-`docker compose down` stops the factory and keeps your data. These versions are release candidates. There is no Windows installer for the current version yet.
+`docker compose down` stops the factory and keeps your data. Versions with `-rc` in their name are release candidates. There is no Windows installer for the current version yet. The [release notes](docs/releases/2.0.0.md) list what has only been tested with simulated services.
 
 ### Language and theme
 
@@ -1318,7 +1318,7 @@ Du brauchst Docker mit Compose v2 und ein GitHub-Konto, aber weder Flutter noch 
 
 4. Öffne [das Dashboard](http://127.0.0.1:8765) und [melde dich mit GitHub an](#anmeldung-mit-github).
 
-`docker compose down` beendet die Factory und behält deine Daten. Diese Versionen sind Vorabversionen. Einen Windows-Installer für die aktuelle Version gibt es noch nicht.
+`docker compose down` beendet die Factory und behält deine Daten. Versionen mit `-rc` im Namen sind Vorabversionen. Einen Windows-Installer für die aktuelle Version gibt es noch nicht. Was bisher nur mit simulierten Diensten getestet ist, steht in den [Release Notes](docs/releases/2.0.0.md) (Englisch).
 
 ### Sprache und Design
 

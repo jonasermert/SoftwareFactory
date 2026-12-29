@@ -9,12 +9,16 @@ List<String> registryTags(Map<String, String> env, String version) {
   final sha = env['GITHUB_SHA'] ?? '';
   final event = env['GITHUB_EVENT_NAME'];
   final ref = env['GITHUB_REF_NAME'];
+  // A manual run on the release tag publishes the version as well.
+  final released =
+      event == 'release' ||
+      (event == 'workflow_dispatch' && env['GITHUB_REF_TYPE'] == 'tag');
   if (env['GITHUB_REPOSITORY']?.toLowerCase() !=
           'jonasermert/softwarefactory' ||
       !RegExp(r'^[a-f0-9]{40}$').hasMatch(sha)) {
     throw const FormatException('Unexpected repository or commit');
   }
-  if (event == 'release') {
+  if (released) {
     if (!RegExp(r'^\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?$').hasMatch(version) ||
         (ref != 'v$version' && ref != version)) {
       throw const FormatException('Release does not match VERSION');
@@ -26,7 +30,7 @@ List<String> registryTags(Map<String, String> env, String version) {
   return [
     '$image:sha-$sha',
     '$image:latest',
-    if (event == 'release') '$image:$version',
+    if (released) '$image:$version',
   ];
 }
 
