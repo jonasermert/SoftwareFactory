@@ -42,7 +42,6 @@ void main() {
       flow['on']['workflow_dispatch']['inputs']['publish_windows_rc11']['default'],
       isFalse,
     );
-    expect(File(flow['on']['push']['paths'].first).existsSync(), isTrue);
   });
 
   test('native payload is staged after reinstall and removal', () {

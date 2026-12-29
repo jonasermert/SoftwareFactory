@@ -1,5 +1,7 @@
 name: Dart web acceptance report
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'tools/web_acceptance.dart'

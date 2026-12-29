@@ -1,5 +1,7 @@
 name: Dart browser regression
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'packages/factory_browser/**'

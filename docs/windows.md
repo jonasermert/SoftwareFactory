@@ -246,7 +246,7 @@ The trial writes the portable ZIP, installer and checksums to `.factory/dart-win
 
 The compatibility build requires Python 3.12 x64 for PyInstaller. The PowerShell entry points forward to Dart. Run `./scripts/build-windows.ps1 -Reference` for the portable ZIP or `./scripts/package-windows.ps1 -Reference` for the full installer from the exact ZIP contents. The latter runs the window check and writes `SHA256SUMS.txt` alongside both binaries in `.factory/windows-build`. The unpacked app includes its engine. Publication remains an explicit, separate command.
 
-The [Workflow](../.github/workflows/windows.yml) runs on matching pull requests, on changes to the RC-11-Release note on main and manually over **Run workflow**. It uploads Setup, ZIP and checksums as an action artifact. For Windows RC 11 In addition, the above-described publication procedure applies.
+The [Workflow](../.github/workflows/windows.yml) runs on matching pull requests, on every push to main and manually over **Run workflow**. It uploads Setup, ZIP and checksums as an action artifact. For Windows RC 11 In addition, the above-described publication procedure applies.
 
 ## English
 

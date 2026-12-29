@@ -1,5 +1,7 @@
 name: Web acceptance
 'on':
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'packages/factory_core/**'

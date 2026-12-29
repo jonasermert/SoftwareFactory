@@ -45,7 +45,7 @@ on:
       - 'docs/contracts/**'
       - '.github/workflows/pure-dart.yml'
   push:
-    branches: [feat/pure-dart-migration]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

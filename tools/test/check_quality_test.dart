@@ -36,6 +36,24 @@ void main() {
     },
   );
 
+  test('every check runs on each push to main', () {
+    for (final name in [
+      'dart-browser',
+      'dart-web-report',
+      'pure-dart',
+      'quality',
+      'web-acceptance',
+      'windows',
+    ]) {
+      final flow = loadYaml(
+        File('.github/workflows/$name.yml').readAsStringSync(),
+      );
+      expect(flow['on']['push'], {
+        'branches': ['main'],
+      }, reason: name);
+    }
+  });
+
   test('default web and quality jobs use the Flutter app and Dart checks', () {
     Map jobs(String name) => loadYaml(
       File('.github/workflows/$name.yml').readAsStringSync(),

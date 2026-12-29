@@ -8,7 +8,6 @@ name: Windows Desktop
         default: false
   push:
     branches: [main]
-    paths: [docs/releases/windows-v2.0.0-rc.11.md]
   pull_request:
     paths:
       - '.github/workflows/windows.yml'
