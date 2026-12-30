@@ -26,7 +26,15 @@ import 'package:image/image.dart' as img;
 import 'package:mime/mime.dart';
 import 'package:path/path.dart' as p;
 import 'package:plist_parser/plist_parser.dart';
-import 'package:pointycastle/export.dart' show Scrypt, ScryptParameters;
+import 'package:pointycastle/export.dart'
+    show
+        AEADParameters,
+        AESEngine,
+        GCMBlockCipher,
+        InvalidCipherTextException,
+        KeyParameter,
+        Scrypt,
+        ScryptParameters;
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as shelfIo;
 import 'package:shelf_static/shelf_static.dart';
@@ -85,6 +93,7 @@ part 'src/editor.dart';
 part 'src/desktop_checkouts.dart';
 part 'src/project_clone.dart';
 part 'src/agent_runs.dart';
+part 'src/anthropic_connection.dart';
 part 'src/monitor.dart';
 part 'src/campaign.dart';
 part 'src/pilot.dart';

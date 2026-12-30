@@ -1549,8 +1549,6 @@ const germanMessages = <String, String>{
       "Das Projektlimit in US-Dollar ist ausgeschöpft.",
   "The agent containers do not answer. Check them with docker compose ps.":
       "Die Agenten-Container antworten nicht. Prüfe sie mit docker compose ps.",
-  "The gateway has no API key. Set ANTHROPIC_API_KEY.":
-      "Dem Gateway fehlt der API-Schlüssel. Setze ANTHROPIC_API_KEY.",
   "Claude Code ended with an error. The output below shows the reason.":
       "Claude Code endete mit einem Fehler. Die Ausgabe unten nennt den Grund.",
   "The container stopped before it was finished.":
@@ -1590,4 +1588,50 @@ const germanMessages = <String, String>{
   "Cost limit in US dollars": "Kostenlimit in US-Dollar",
   "Start agent": "Agent starten",
   "The agent gets a copy of the project at the commit of this order. What it reads goes to Anthropic. The run may cost up to {0} US dollars. Your files and GitHub stay unchanged.": "Der Agent bekommt eine Kopie des Projekts zum Commit dieses Auftrags. Was er liest, geht an Anthropic. Der Lauf darf bis zu {0} US-Dollar kosten. Deine Dateien und GitHub bleiben unverändert.",
+  "The server has no API key. Set ANTHROPIC_API_KEY or connect your own key in your profile.": "Der Server hat keinen API-Schlüssel. Setze ANTHROPIC_API_KEY oder verbinde deinen eigenen Schlüssel im Profil.",
+  "Your Anthropic key is missing. Connect it again in your profile.":
+      "Dein Anthropic-Schlüssel fehlt. Verbinde ihn im Profil neu.",
+  "The gateway is too old for personal keys. Rebuild the agent image.": "Das Gateway ist zu alt für persönliche Schlüssel. Baue das Agenten-Image neu.",
+  "Your own Anthropic key pays for this run.":
+      "Diesen Lauf bezahlt dein eigener Anthropic-Schlüssel.",
+  "The Anthropic key of this server pays for this run, not yours.": "Diesen Lauf bezahlt der Anthropic-Schlüssel dieses Servers, nicht deiner.",
+  "Paid with the personal key of {0}":
+      "Bezahlt mit dem persönlichen Schlüssel von {0}",
+  "Paid with the key of this server":
+      "Bezahlt mit dem Schlüssel dieses Servers",
+  "No Anthropic key yet. Connect yours under My account → Profile.": "Noch kein Anthropic-Schlüssel. Verbinde deinen unter Mein Konto → Profil.",
+  "Your own Anthropic key pays.": "Dein eigener Anthropic-Schlüssel bezahlt.",
+  "The Anthropic key of this server pays.":
+      "Der Anthropic-Schlüssel dieses Servers bezahlt.",
+  "Who pays?": "Wer bezahlt?",
+  "My key": "Mein Schlüssel",
+  "Server key": "Schlüssel des Servers",
+  "This is not an Anthropic API key. It starts with sk-ant-. Admin keys do not work.": "Das ist kein Anthropic-API-Schlüssel. Er beginnt mit sk-ant-. Admin-Schlüssel funktionieren nicht.",
+  "Anthropic does not accept this key.":
+      "Anthropic akzeptiert diesen Schlüssel nicht.",
+  "Anthropic reports a billing problem for this key.":
+      "Anthropic meldet für diesen Schlüssel ein Abrechnungsproblem.",
+  "This key may not use the Anthropic API.":
+      "Dieser Schlüssel darf die Anthropic-API nicht nutzen.",
+  "This key has no access to the model of the agent runs.":
+      "Dieser Schlüssel hat keinen Zugriff auf das Modell der Agentenläufe.",
+  "Anthropic could not check the key. Nothing was saved. Try again.": "Anthropic konnte den Schlüssel nicht prüfen. Es wurde nichts gespeichert. Versuche es erneut.",
+  "The key could not be saved.": "Der Schlüssel ließ sich nicht speichern.",
+  "The connection is not available.": "Die Verbindung ist nicht verfügbar.",
+  "Disconnect Anthropic?": "Anthropic trennen?",
+  "Disconnect": "Trennen",
+  "The key is deleted here and your running agent stops. The key itself stays valid until you delete it at Anthropic.": "Der Schlüssel wird hier gelöscht und dein laufender Agent hält an. Der Schlüssel selbst bleibt gültig, bis du ihn bei Anthropic löschst.",
+  "Anthropic API": "Anthropic-API",
+  "Connected since {0}": "Verbunden seit {0}",
+  "Not connected": "Nicht verbunden",
+  "The saved key can no longer be read. Connect it again.":
+      "Der gespeicherte Schlüssel ist nicht mehr lesbar. Verbinde ihn neu.",
+  "Optional. With your own key, Anthropic bills the agent runs you start to you. Nobody else can start a run with it.": "Freiwillig. Mit deinem eigenen Schlüssel rechnet Anthropic die von dir gestarteten Agentenläufe mit dir ab. Niemand sonst kann damit einen Lauf starten.",
+  "Agent runs are off. The guide \"Agent runs\" shows how to switch them on.": "Agentenläufe sind aus. Die Anleitung „Agent runs“ zeigt, wie du sie einschaltest.",
+  "Connect Anthropic": "Anthropic verbinden",
+  "Create a separate key with a spending limit for Software Factory. The server asks Anthropic whether the key works, without a model request, and saves it encrypted. It is never shown again.": "Lege für die Software Factory einen eigenen Schlüssel mit Ausgabenlimit an. Der Server fragt bei Anthropic ohne Modellanfrage nach, ob er funktioniert, und speichert ihn verschlüsselt. Er wird nie wieder angezeigt.",
+  "Whoever runs this server could technically still read it. Only connect a key if you trust them.": "Wer diesen Server betreibt, könnte ihn technisch trotzdem auslesen. Verbinde nur dann einen Schlüssel, wenn du dieser Person vertraust.",
+  "Open keys at Anthropic ↗": "Schlüssel bei Anthropic öffnen ↗",
+  "API key": "API-Schlüssel",
+  "Check and connect": "Prüfen und verbinden",
 };

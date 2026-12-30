@@ -44,7 +44,10 @@ String redactConsole(String raw) => raw
       ),
       (m) => '${m[1]}***',
     )
-    .replaceAll(RegExp(r'(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]+'), '***');
+    .replaceAll(
+      RegExp(r'(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]+|sk-ant-[a-zA-Z0-9_-]+'),
+      '***',
+    );
 
 List<Json> versionChanges(String text) {
   final data = jsonDecode(text);

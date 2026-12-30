@@ -39,7 +39,11 @@ const _errors = {
   'budget': 'The project limit in US dollars is exhausted.',
   'offline':
       'The agent containers do not answer. Check them with docker compose ps.',
-  'key': 'The gateway has no API key. Set ANTHROPIC_API_KEY.',
+  'key': 'The server has no API key. Set ANTHROPIC_API_KEY or connect your own key in your profile.',
+  'connection':
+      'Your Anthropic key is missing. Connect it again in your profile.',
+  'gateway':
+      'The gateway is too old for personal keys. Rebuild the agent image.',
   'agent':
       'Claude Code ended with an error. The output below shows the reason.',
   'worker': 'The container stopped before it was finished.',
@@ -78,6 +82,15 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
   String? error;
   bool busy = false;
 
+  /// Whose key pays: 'own' or 'server'. Null until someone chooses.
+  String? chosen;
+
+  List<String> get sources => [
+    for (final name in ['own', 'server'])
+      if (state?['keys']?[name] == true) name,
+  ];
+  String? get source => sources.contains(chosen) ? chosen : sources.firstOrNull;
+
   List<_Row> get runs => (state?['runs'] as List? ?? []).cast<_Row>();
 
   @override
@@ -101,6 +114,8 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
         result['busy'] is! bool ||
         result['model'] is! String ||
         result['attempts'] is! int ||
+        result['keys'] is! _Row ||
+        result['keys'].values.any((value) => value is! bool) ||
         rows is! List ||
         rows.any(
           (row) =>
@@ -110,6 +125,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
               row['task'] != widget.order['taskId'] ||
               row['version'] is! int ||
               !_status.containsKey(row['status']) ||
+              !const [null, 'own', 'server'].contains(row['key']) ||
               row['spent'] is! num ||
               row['limit'] is! int ||
               row['attempt'] is! int ||
@@ -189,13 +205,19 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
       setState(() => error = _errors['limit']);
       return;
     }
+    final payer = source;
+    if (payer == null) return;
     final amount = (cents / 100).toStringAsFixed(2);
     if (await _confirm(
           context.tr('Start the agent?'),
           context.tr(
-            'The agent gets a copy of the project at the commit of this order. What it reads goes to Anthropic. The run may cost up to {0} US dollars. Your files and GitHub stay unchanged.',
-            [amount],
-          ),
+                'The agent gets a copy of the project at the commit of this order. What it reads goes to Anthropic. The run may cost up to {0} US dollars. Your files and GitHub stay unchanged.',
+                [amount],
+              ) +
+              '\n\n' +
+              context.tr(
+                payer == 'own' ? 'Your own Anthropic key pays for this run.' : 'The Anthropic key of this server pays for this run, not yours.',
+              ),
           context.tr('Start for up to \${0}', [amount]),
         ) &&
         mounted) {
@@ -203,6 +225,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
         'version': widget.order['version'],
         'sha256': widget.order['sha256'],
         'cents': cents,
+        'key': payer,
       });
     }
   }
@@ -243,6 +266,15 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
             ((run['limit'] as int) / 100).toStringAsFixed(2),
           ]),
         ),
+        if (run['key'] != null)
+          Text(
+            context.tr(
+              run['key'] == 'own'
+                  ? 'Paid with the personal key of {0}'
+                  : 'Paid with the key of this server',
+              [run['by']],
+            ),
+          ),
         if (run['error'] != null)
           Text(
             context.tr(_errors[run['error']] ?? 'Run failed'),
@@ -299,7 +331,11 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
     );
     final title = Text(
       'v${run['version']} · ${context.tr(_status[run['status']]!)}',
-      style: geist(14, weight: 600, color: passed ? context.colors.green : null),
+      style: geist(
+        14,
+        weight: 600,
+        color: passed ? context.colors.green : null,
+      ),
     );
     return latest
         ? Column(
@@ -325,10 +361,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Divider(height: 28),
-        Text(
-          context.tr('Let an agent do it'),
-          style: geist(16, weight: 650),
-        ),
+        Text(context.tr('Let an agent do it'), style: geist(16, weight: 650)),
         if (error != null)
           liveMessage(
             context.tr(error!),
@@ -347,6 +380,38 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
               'Claude Code works in a closed container on a copy. You get a tested branch.',
             ),
           ),
+          if (sources.isEmpty)
+            Text(
+              context.tr(
+                'No Anthropic key yet. Connect yours under My account → Profile.',
+              ),
+            )
+          else if (sources.length == 1)
+            Text(
+              context.tr(
+                source == 'own'
+                    ? 'Your own Anthropic key pays.'
+                    : 'The Anthropic key of this server pays.',
+              ),
+            )
+          else
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(context.tr('Who pays?')),
+                for (final name in sources)
+                  ChoiceChip(
+                    label: Text(
+                      context.tr(name == 'own' ? 'My key' : 'Server key'),
+                    ),
+                    selected: source == name,
+                    onSelected: running
+                        ? null
+                        : (_) => setState(() => chosen = name),
+                  ),
+              ],
+            ),
           Wrap(
             spacing: 12,
             runSpacing: 8,
@@ -371,7 +436,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
                 ),
               ),
               FilledButton(
-                onPressed: busy || running ? null : start,
+                onPressed: busy || running || source == null ? null : start,
                 child: Text(context.tr('Start agent')),
               ),
             ],
