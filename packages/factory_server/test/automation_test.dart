@@ -747,7 +747,7 @@ void main() {
         .whereType<File>()
         .where((f) => f.path.endsWith('.json'))
         .toList();
-    expect(files, hasLength(4));
+    expect(files, hasLength(5));
     const jobs = {
       'issues',
       'pulls',
