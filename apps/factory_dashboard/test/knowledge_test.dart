@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:factory_dashboard/handbook.dart';
 import 'package:factory_dashboard/knowledge.dart';
+import 'package:factory_dashboard/release_links.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,7 +16,7 @@ void main() {
     WidgetTester t,
     Future<String> Function(dynamic) load,
   ) async {
-    await t.binding.setSurfaceSize(const Size(320, 1300));
+    await t.binding.setSurfaceSize(const Size(320, 2200));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(
       MaterialApp(
@@ -230,5 +232,67 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('disabled'), findsOneWidget);
     expect(find.text('scripts/evidence.py'), findsNothing);
+  });
+  for (final (name, projects, response) in [
+    ('without projects', const <String>[], ''),
+    (
+      'with source search disabled',
+      const ['softwarefactory'],
+      '{"status":"disabled","hits":[]}',
+    ),
+    ('when the server fails', const ['softwarefactory'], 'offline'),
+  ]) {
+    testWidgets('guides are readable and searchable $name', (t) async {
+      await t.binding.setSurfaceSize(const Size(320, 2200));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final opened = <String>[];
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: KnowledgePanel(
+                projects: [
+                  for (final key in projects) {'key': key},
+                ],
+                initial: null,
+                request: (_, _) async => response,
+                open: opened.add,
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byType(ExpansionTile), findsNWidgets(guides.length));
+      await t.enterText(find.byType(TextField), 'volume docker');
+      await t.pumpAndSettle();
+      expect(find.byType(ExpansionTile), findsOneWidget);
+      await t.tap(find.text('Connect or clone a project'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('docker compose down -v'), findsOneWidget);
+      await t.tap(find.text('Full guide on GitHub'));
+      expect(opened.single, endsWith('/docs/project-overview.md'));
+      await t.enterText(find.byType(TextField), 'unmatched');
+      await t.pumpAndSettle();
+      expect(find.byType(ExpansionTile), findsNothing);
+      expect(find.text('No matching guides.'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  }
+  test('guides are complete in both languages and link inside the docs', () {
+    for (final language in ['en', 'de']) {
+      final titles = guides.map((g) => guideText(g, language).title).toSet();
+      expect(titles, hasLength(guides.length));
+      expect(findGuides(' ', language), guides);
+      expect(findGuides('?!', language), isEmpty);
+    }
+    for (final guide in guides) {
+      expect(guide.de.body, hasLength(guide.en.body.length));
+      expect(allowedGithubLink(guideLink(guide)), isTrue);
+    }
+    expect(findGuides('SCHLÜSSEL n8n', 'de').single.doc, 'n8n');
+    expect(findGuides('Schlüssel', 'en'), isEmpty);
+    // A title match comes before guides that only mention the word.
+    expect(findGuides('Repository', 'de').first.de.title, contains('fehlt'));
   });
 }

@@ -4,6 +4,7 @@ import 'package:factory_core/knowledge_export.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'design.dart';
+import 'handbook.dart';
 import 'project_picker.dart';
 import 'release_links.dart';
 import 'stub.dart';
@@ -25,11 +26,13 @@ class KnowledgePanel extends StatefulWidget {
     required this.initial,
     required this.request,
     this.save = download,
+    this.open = openGithub,
   });
   final List<_Map> projects;
   final String? initial;
   final Future<String> Function(String, String) request;
   final void Function(String, String) save;
+  final void Function(String) open;
   @override
   State<KnowledgePanel> createState() => _KnowledgeState();
 }
@@ -118,7 +121,7 @@ class _KnowledgeState extends State<KnowledgePanel> {
     final head = meta?['head'];
     final reason = switch (status) {
       'disabled' => context.tr(
-        "Knowledge search is disabled for this project. Check FACTORY_KNOWLEDGE on the server.",
+        "Source search is disabled for this project. It is optional and is enabled with FACTORY_KNOWLEDGE on the server. The guides work without it.",
       ),
       'missing' => context.tr(
         "No index is available. Run factory knowledge index {0} on the server.",
@@ -133,9 +136,66 @@ class _KnowledgeState extends State<KnowledgePanel> {
       ),
       _ => null,
     };
+    final language = Localizations.localeOf(context).languageCode;
+    final found = findGuides(input.text, language);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            SizedBox(
+              width: 430,
+              child: TextField(
+                controller: input,
+                maxLength: 240,
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) => search(),
+                decoration: InputDecoration(
+                  prefixIcon: Icon(Icons.search),
+                  hintText: context.tr(
+                    project != null && reason == null
+                        ? "Search guides and project sources"
+                        : "Search guides",
+                  ),
+                  counterText: '',
+                ),
+              ),
+            ),
+            if (project != null && reason == null)
+              for (final entry in {
+                'hybrid': 'Hybrid',
+                'literal': 'Word search',
+              }.entries)
+                ChoiceChip(
+                  label: Text(context.tr(entry.value)),
+                  selected: mode == entry.key,
+                  onSelected: (_) {
+                    mode = entry.key;
+                    search();
+                  },
+                ),
+            FilledButton(
+              onPressed: loading ? null : search,
+              child: Text(context.tr("Search")),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        _heading(context.tr("Guides")),
+        const SizedBox(height: 10),
+        if (found.isEmpty)
+          liveMessage(
+            context.tr("No matching guides."),
+            style: geist(15, color: context.colors.muted),
+          )
+        else
+          _GuideList(guides: found, language: language, open: widget.open),
+        const SizedBox(height: 28),
+        _heading(context.tr("Project sources")),
+        const SizedBox(height: 10),
         if (project == null) Text(context.tr("No released projects.")),
         ProjectPicker(
           projects: widget.projects,
@@ -204,50 +264,15 @@ class _KnowledgeState extends State<KnowledgePanel> {
               ),
             ),
           ),
-          if (meta == null)
+          if (meta == null) ...[
+            const SizedBox(height: 10),
             OutlinedButton(
               onPressed: search,
               child: Text(context.tr("Check again")),
             ),
+          ],
         ],
         if (project != null && reason == null) ...[
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 12,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              SizedBox(
-                width: 430,
-                child: TextField(
-                  controller: input,
-                  maxLength: 240,
-                  onSubmitted: (_) => search(),
-                  decoration: InputDecoration(
-                    prefixIcon: Icon(Icons.search),
-                    hintText: context.tr("Search documentation and code"),
-                    counterText: '',
-                  ),
-                ),
-              ),
-              for (final entry in {
-                'hybrid': 'Hybrid',
-                'literal': 'Word search',
-              }.entries)
-                ChoiceChip(
-                  label: Text(context.tr(entry.value)),
-                  selected: mode == entry.key,
-                  onSelected: (_) {
-                    mode = entry.key;
-                    search();
-                  },
-                ),
-              FilledButton(
-                onPressed: loading ? null : search,
-                child: Text(context.tr("Search")),
-              ),
-            ],
-          ),
           const SizedBox(height: 16),
           if (!loading && submitted.isEmpty && hits.isEmpty)
             Text(
@@ -349,6 +374,71 @@ class _KnowledgeState extends State<KnowledgePanel> {
               ),
           ],
         ],
+      ],
+    );
+  }
+}
+
+Widget _heading(String text) =>
+    Semantics(header: true, child: Text(text, style: geist(19, weight: 650)));
+
+class _GuideList extends StatelessWidget {
+  const _GuideList({
+    required this.guides,
+    required this.language,
+    required this.open,
+  });
+  final List<Guide> guides;
+  final String language;
+  final void Function(String) open;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: context.colors.panel,
+    shape: RoundedRectangleBorder(
+      borderRadius: smallRadius,
+      side: BorderSide(color: context.colors.line),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: Column(
+      children: [
+        for (final (i, guide) in guides.indexed) ...[
+          if (i > 0) Divider(height: 1, color: context.colors.line),
+          _tile(context, guide),
+        ],
+      ],
+    ),
+  );
+
+  Widget _tile(BuildContext context, Guide guide) {
+    final text = guideText(guide, language);
+    return ExpansionTile(
+      // The English title identifies a guide in both languages.
+      key: ValueKey('guide-${guide.en.title}'),
+      shape: const Border(),
+      collapsedShape: const Border(),
+      title: Text(text.title, style: geist(16, weight: 600)),
+      subtitle: Text(
+        context.tr(guide.topic),
+        style: geist(13, color: context.colors.muted),
+      ),
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      expandedAlignment: Alignment.centerLeft,
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final paragraph in text.body)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: copyableText(paragraph, style: geist(15, height: 1.5)),
+            ),
+          ),
+        OutlinedButton.icon(
+          onPressed: () => open(guideLink(guide)),
+          icon: const Icon(Icons.open_in_new, size: 18),
+          label: Text(context.tr("Full guide on GitHub")),
+        ),
       ],
     );
   }

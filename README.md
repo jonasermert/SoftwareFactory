@@ -197,7 +197,7 @@ Try a small change such as “Keep the selected project after refresh”.
 | Runs | Trace checks, failures and repair attempts to a revision. |
 | GitHub | Review repository activity, issues and pull requests for enabled projects. |
 | Analysis | Compare trends across 14 days, 12 weeks or 12 months in UTC. |
-| Knowledge | Search indexed project material and inspect its source. |
+| Knowledge | Read and search short guides, even without a project. Search indexed project material and inspect its source. |
 
 The bell shows recent events. Select a 5, 15 or 30 second refresh interval and inspect up to 50 recent items. See the [handbook](docs/handbook.md) for workflows and [project overview](docs/project-overview.md) for repository details. [All guides](docs/README.md) are listed by topic.
 
@@ -1357,7 +1357,7 @@ Probiere eine kleine Änderung aus, etwa „Das ausgewählte Projekt nach dem Ak
 | Läufe | Prüfungen, Fehler und Reparaturversuche bis zum Commit zurückverfolgen. |
 | GitHub | Aktivitäten, Issues und Pull Requests freigeschalteter Projekte prüfen. |
 | Analyse | Trends über 14 Tage, 12 Wochen oder 12 Monate in UTC vergleichen. |
-| Wissen | Indizierte Projektinhalte durchsuchen und die Quelle öffnen. |
+| Wissen | Kurze Anleitungen lesen und durchsuchen, auch ohne Projekt. Indizierte Projektinhalte durchsuchen und die Quelle öffnen. |
 
 Die Glocke zeigt aktuelle Ereignisse. Wähle ein Intervall von 5, 15 oder 30 Sekunden und prüfe bis zu 50 aktuelle Einträge. Das [Handbuch](docs/handbook.md) erklärt die Abläufe, die [Projektübersicht](docs/project-overview.md) die Details zum Repository. [Alle Anleitungen](docs/README.md) findest du nach Themen sortiert.
 

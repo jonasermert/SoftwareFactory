@@ -1,5 +1,9 @@
 # Change course
 
+## Unreleased
+
+- **Knowledge** always shows short guides in English and German. They need no project, index or server setting, and one search field covers the guides and the project sources.
+
 ## 2.0.0 · Docker
 
 - [2.0.0 for Docker](docs/releases/2.0.0.md) is the first stable release. It contains the features of 2.0.0-rc.15. The notes list what has not been tested with real services.
