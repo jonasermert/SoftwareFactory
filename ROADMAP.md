@@ -5,7 +5,7 @@ This page shows what is planned after [2.0.0](docs/releases/2.0.0.md). The steps
 | Step | Goal | Done when |
 |---|---|---|
 | 2.1 · Remove the old version | Remove the Python and React version. | The repository no longer contains or needs the old code, and existing boards can still be [taken over](docs/pure-dart-migration.md#take-over-an-old-board). |
-| 2.2 · Local model for the agent | Find out whether [agent runs](docs/agent-runs.md) can work with a model on your own computer. This step only evaluates it. | A short report shows with examples what works, what does not and whether it is worth building. |
+| 2.2 · Local model for the agent | Try the [local model](docs/agent-runs.md#use-a-local-model) in the Docker containers and with a graphics chip. The first report covers six runs without either. | A small order from a real project leads to a tested branch in the Docker installation. |
 
 ## Not planned for now
 

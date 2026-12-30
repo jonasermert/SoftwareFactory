@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [Agent runs](docs/agent-runs.md#use-a-local-model) can use a local model, for example with Ollama. Such a run needs no API key, costs nothing and sends nothing to Anthropic. It only suits small orders. The guide shows what a test with real models achieved. Rebuild the agent image when you update.
+- An agent run no longer hangs after Claude Code gives up on a slow answer. This also affected runs with an Anthropic key.
 - **Breaking** · The earlier Python and React version is removed. `--reference`, `-Reference`, `compose.reference.yaml` and the `.pyz` file no longer exist. Boards and backups from that version can still be [taken over](docs/pure-dart-migration.md#take-over-an-old-board). To run the old version itself, use the source of 2.0.0.
 - `factory release prepare softwarefactory` now stops with an error. It only accepted reports of the Python checks, and a self-check of the factory cannot approve its own release. Releases of other projects work as before.
 - Let a [local AI model draft work from new GitHub issues](docs/n8n-local-model.md). The n8n example runs with Ollama on your own computer, needs no API key and leaves every decision to you.

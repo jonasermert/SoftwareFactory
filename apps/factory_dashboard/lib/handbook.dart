@@ -143,16 +143,16 @@ const guides = <Guide>[
       title: 'Let an agent carry out an order',
       body: [
         'Claude Code can carry out a saved work order in a closed container. You get a tested branch that you check yourself. It never merges.',
-        'This is off by default. It needs the Docker installation with the additional agent file, an Anthropic API key and an administrator account. Connect your own key under My account → Profile or use the key of the server. Anthropic bills the usage.',
-        'Open the work order, select the saved version, choose whose key pays, enter a cost limit and choose “Start agent”.',
+        'This is off by default. It needs the Docker installation with the additional agent file, an administrator account and either an Anthropic API key or a local model. Connect your own key under My account → Profile or use the key of the server. Anthropic bills the usage. A local model costs nothing but only suits small orders.',
+        'Open the work order, select the saved version, choose whose key pays or the local model, enter a cost limit if a key pays and choose “Start agent”.',
       ],
     ),
     de: (
       title: 'Auftrag von einem Agenten erledigen lassen',
       body: [
         'Claude Code kann einen gespeicherten Arbeitsauftrag in einem abgeschotteten Container ausführen. Du bekommst einen geprüften Branch, den du selbst kontrollierst. Gemergt wird nichts.',
-        'Die Funktion ist standardmäßig aus. Sie braucht die Docker-Installation mit der zusätzlichen Agenten-Datei, einen Anthropic-API-Schlüssel und ein Administratorkonto. Verbinde deinen eigenen unter Mein Konto → Profil oder nutze den des Servers. Die Nutzung rechnet Anthropic ab.',
-        'Öffne den Arbeitsauftrag, wähle die gespeicherte Version und wessen Schlüssel bezahlt, trage ein Kostenlimit ein und wähle „Agent starten“.',
+        'Die Funktion ist standardmäßig aus. Sie braucht die Docker-Installation mit der zusätzlichen Agenten-Datei, ein Administratorkonto und entweder einen Anthropic-API-Schlüssel oder ein lokales Modell. Verbinde deinen eigenen Schlüssel unter Mein Konto → Profil oder nutze den des Servers. Die Nutzung rechnet Anthropic ab. Ein lokales Modell kostet nichts, eignet sich aber nur für kleine Aufträge.',
+        'Öffne den Arbeitsauftrag, wähle die gespeicherte Version und wessen Schlüssel bezahlt oder das lokale Modell. Trage bei einem Schlüssel ein Kostenlimit ein und wähle „Agent starten“.',
       ],
     ),
   ),

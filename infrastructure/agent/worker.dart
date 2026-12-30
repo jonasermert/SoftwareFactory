@@ -131,6 +131,8 @@ class Worker {
   }
 
   Future<void> _agent(String prompt) async {
+    // A local model can take minutes until its first word.
+    final local = setup['local'] == true;
     final code = await _run(
       [
         'claude',
@@ -152,7 +154,14 @@ class Worker {
         '--strict-mcp-config',
       ],
       input: prompt,
-      environment: {'ANTHROPIC_API_KEY': setup['key'] as String},
+      environment: {
+        'ANTHROPIC_API_KEY': setup['key'] as String,
+        if (local) ...{
+          'API_TIMEOUT_MS': '3600000',
+          'API_FORCE_IDLE_TIMEOUT': '0',
+        },
+      },
+      limit: Duration(minutes: local ? 120 : 30),
     );
     await _git(['add', '--all']);
     final patch = BytesBuilder(copy: false);
