@@ -22,12 +22,11 @@ class DesktopProbe {
   final StreamIterator<String> messages;
   late final Timer timer;
 
-  static Future<DesktopProbe> start(File exe, Directory profile, bool trial) =>
-      launch(
-        [exe.absolute.path, if (trial) 'desktop'],
-        profile,
-        root: trial ? exe.absolute.parent.parent : null,
-      );
+  static Future<DesktopProbe> start(File exe, Directory profile) => launch(
+    [exe.absolute.path, 'desktop'],
+    profile,
+    root: exe.absolute.parent.parent,
+  );
 
   static Future<DesktopProbe> launch(
     List<String> command,

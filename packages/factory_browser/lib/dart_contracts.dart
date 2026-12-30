@@ -48,23 +48,8 @@ String? missingBrowserReason(String log) {
   return null;
 }
 
-/// Compare actual test events with the reference titles. Setup, teardown and
+/// Compare actual test events with the expected titles. Setup, teardown and
 /// loader events may fail a run, but never count towards coverage.
-int checkContractEvents(Map<String, dynamic> groups, Iterable<String> lines) {
-  Never invalid() =>
-      throw const FormatException('Incomplete or unstable browser contracts');
-  final remaining = <String>{};
-  for (final group in groups.entries) {
-    for (final title in group.value as List) {
-      if (title is! String ||
-          title.isEmpty ||
-          !remaining.add('Reference dashboard ${group.key} $title'))
-        invalid();
-    }
-  }
-  return checkNamedEvents(remaining, lines);
-}
-
 int checkNamedEvents(Set<String> names, Iterable<String> lines) {
   final remaining = {...names};
   final started = <int, String>{};
@@ -129,83 +114,6 @@ int checkNamedEvents(Set<String> names, Iterable<String> lines) {
     throw BrowserContractFailure(remaining, places);
   }
   return names.length;
-}
-
-/// A diagnostic filter is available for interactive runs only. The acceptance
-/// commands never accept a filter or consume evidence from a filtered run.
-Map<String, dynamic> selectBrowserCases(
-  Map<String, dynamic> groups,
-  String pattern,
-) {
-  if (pattern.isEmpty) throw const FormatException('Empty title pattern');
-  final matcher = RegExp(pattern);
-  final selected = <String, dynamic>{};
-  for (final entry in groups.entries) {
-    final matches = (entry.value as List)
-        .where(
-          (title) =>
-              matcher.hasMatch('Reference dashboard ${entry.key} $title'),
-        )
-        .toList();
-    if (matches.isNotEmpty) selected[entry.key] = matches;
-  }
-  if (selected.isEmpty) throw const FormatException('No matching browser case');
-  return selected;
-}
-
-Future<int> runDartContracts(
-  Directory root,
-  String browser, {
-  bool reference = false,
-  String? grep,
-}) async {
-  if (!browsers.contains(browser))
-    throw const FormatException('Unknown browser');
-  final expected = jsonDecode(
-    await File(p.join(root.path, 'docs', 'contracts', 'browsers.json'))
-        .readAsString(),
-  );
-  final cases = grep == null ? expected : selectBrowserCases(expected, grep);
-  final out = await Directory.systemTemp.createTemp('browser-events-');
-  try {
-    final report = File(p.join(out.absolute.path, 'events.json'));
-    final diagnostics = StringBuffer();
-    final processes = LocalProcesses(
-      (line, {required isError}) {
-        if (diagnostics.length < 65536) diagnostics.write(line);
-        (isError ? stderr : stdout).write(line);
-      },
-      environment: {
-        'FACTORY_BROWSER': browser,
-        'DART_TEST_BOARD': reference ? 'reference' : 'shelf',
-      },
-    );
-    final code = await processes.run(
-      Command('.', [
-        Platform.resolvedExecutable,
-        'test',
-        '--reporter',
-        'expanded',
-        '--file-reporter',
-        'json:${report.path}',
-        if (grep != null) '--name=$grep',
-        'test/reference_contracts_test.dart',
-      ]),
-      Directory(p.join(root.absolute.path, 'packages', 'factory_browser')),
-      const Duration(minutes: 12),
-      Cancellation(),
-    );
-    if (code != 0 ||
-        !report.existsSync() ||
-        report.lengthSync() > 16 * 1024 * 1024) {
-      final missing = missingBrowserReason(diagnostics.toString());
-      if (missing != null) throw BrowserUnavailable(missing);
-      throw StateError('Browser contract checks failed for $browser');
-    }
-    return checkContractEvents(cases, await report.readAsLines());
-  } finally {
-    await out.delete(recursive: true);
-  }
 }
 
 Future<int> runFlutterContracts(Directory root, String browser) async {
@@ -290,7 +198,7 @@ Future<T> withFlutterBoard<T>(
     final web = Directory(
       p.join(root.path, 'apps', 'factory_dashboard', 'build', 'dart-web'),
     );
-    final app = await Dashboard.open(root, state, web: web, dartFactory: true);
+    final app = await Dashboard.open(root, state, web: web);
     try {
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       try {

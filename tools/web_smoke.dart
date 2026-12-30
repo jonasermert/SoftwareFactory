@@ -9,20 +9,6 @@ import 'package:factory_core/public_status.dart';
 
 import 'web_manifest.dart';
 
-const _legacy = {
-  'index.html',
-  'factory.js',
-  'Dashboard.js',
-  'Status.js',
-  'shared.js',
-  'assets/index.css',
-  'factory.svg',
-  'NOTICES.md',
-  'fonts/Geist.ttf',
-  'fonts/GeistMono.ttf',
-  'fonts/OFL.txt',
-};
-
 void _require(bool ok, String step) {
   if (!ok) throw StateError('Web check failed at $step');
 }
@@ -290,22 +276,19 @@ class WebProbe {
     return winner!;
   }
 
-  Future<void> smoke({bool? flutter, String? expectedManifest}) async {
+  Future<void> smoke({String? expectedManifest}) async {
     _require(_cookie == null, 'anonymous smoke test');
     final index = await _get('');
     final entry = utf8.decode(index);
-    final dart = flutter ?? entry.contains('flutter_bootstrap.js');
     _require(
-      entry.contains(dart ? 'flutter_bootstrap.js' : '/factory.js') &&
+      entry.contains('flutter_bootstrap.js') &&
           sha256.convert(index) == sha256.convert(await _get('status')),
       'entry point',
     );
     final hashes = (await _manifest(expectedManifest))['hashes'] as Map;
     _require(
       hashes.length <= 512 &&
-          hashes.keys.toSet().containsAll(
-            dart ? requiredFlutterAssets : _legacy,
-          ),
+          hashes.keys.toSet().containsAll(requiredFlutterAssets),
       'required assets',
     );
     for (final path in hashes.keys.cast<String>()) {

@@ -19,7 +19,6 @@ const windowsEngineResources = {
   'factory/factory.yaml',
   'factory/runners/linux-dart.yaml',
   'factory/runners/linux-flutter.yaml',
-  'factory/runners/linux-python.yaml',
   'factory/skills/dart-clean-code/SKILL.md',
   'factory/skills/dart-cli/SKILL.md',
   'factory/skills/dart-concurrency/SKILL.md',

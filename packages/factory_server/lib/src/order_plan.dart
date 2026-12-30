@@ -21,7 +21,6 @@ RowData simulateOrder(
   RowData doc,
   RowData profile,
   Map blueprint, {
-  bool? dartFactory,
   bool Function(String) hasSdk = _hasSdk,
 }) {
   final routing = RowData.from(profile)
@@ -31,7 +30,6 @@ RowData simulateOrder(
   if (routing['directory'] == '.') routing.remove('directory');
   final stages = blueprint['stages'] as Map;
   final kind = routing['type'] as String, sdk = kind.split('-').first;
-  if (dartFactory == true) _require(kind == 'warp-factory');
   final scope = (doc['scope'] as String).toLowerCase(),
       limits = (doc['limits'] as String).toLowerCase(),
       tests = (doc['tests'] as String).toLowerCase();
@@ -155,13 +153,8 @@ RowData simulateOrder(
       'analyze': 'Perform static analysis.',
       'test': 'Checking regressions in the project.',
       'run': 'Checking workspace configuration and behavior.',
-      '-m': 'Checking factory configuration and behavior.',
     };
-    for (final command in profilePlan(
-      routing,
-      python: 'python',
-      dartFactory: dartFactory,
-    )) {
+    for (final command in profilePlan(routing)) {
       final args = command.argv;
       if (['flutter', 'dart'].contains(args.first)) sdks.add(args.first);
       check("${command.cwd} · ${args.join(' ')}", reasons[args[1]]!);

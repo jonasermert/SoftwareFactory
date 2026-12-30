@@ -91,9 +91,8 @@ int _dartTestFiles(Directory root) {
 
 Map<String, Object?> inspectCheckout(
   Directory checkout,
-  Map<String, Object?> profile, {
-  bool dartFactory = true,
-}) {
+  Map<String, Object?> profile,
+) {
   final root = packageRoot(checkout, profile);
   final base = root.path;
   if (profile['type'] == 'warp-factory') {
@@ -101,19 +100,7 @@ Map<String, Object?> inspectCheckout(
     if (definition['name'] != profile['name']) {
       throw const FormatException('Unexpected factory');
     }
-    return {
-      'type': 'warp-factory',
-      'tests':
-          dartFactory
-              ? _dartTestFiles(root)
-              : _children(Directory(_join(base, 'tests')))
-                  .whereType<File>()
-                  .where(
-                    (f) =>
-                        _name(f).startsWith('test_') && f.path.endsWith('.py'),
-                  )
-                  .length,
-    };
+    return {'type': 'warp-factory', 'tests': _dartTestFiles(root)};
   }
   for (final relative in (profile['required'] as List? ?? const [])) {
     final file = File(_join(base, relative as String));
@@ -161,22 +148,20 @@ Map<String, Object?> inspectCheckout(
 
 Future<Map<String, Object?>> identifyCheckout(
   Directory root,
-  Map<String, Object?> profile, {
-  bool dartFactory = true,
-}) async {
+  Map<String, Object?> profile,
+) async {
   final repository = profile['repository'] as String;
   await verifyGitOrigin(root, repository);
   return {
     'repository': repository,
     'head': await checkoutGit(root, ['rev-parse', 'HEAD']),
-    ...inspectCheckout(root, profile, dartFactory: dartFactory),
+    ...inspectCheckout(root, profile),
   };
 }
 
 /// Inspect a project for the Dart operator and server. Factory projects count
 /// the same bounded set of Dart test directories as the native quality plan.
-/// Reference evidence uses [identifyCheckout] with `dartFactory: false`.
 Future<Map<String, Object?>> identifyDartCheckout(
   Directory root,
   Map<String, Object?> profile,
-) => identifyCheckout(root, profile, dartFactory: true);
+) => identifyCheckout(root, profile);

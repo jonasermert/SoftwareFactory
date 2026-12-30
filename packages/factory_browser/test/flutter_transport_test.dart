@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:factory_browser/compatibility.dart' show createBrowserCheckout;
+import 'package:factory_browser/fixtures.dart' show createBrowserCheckout;
 import 'package:factory_server/factory_server.dart';
 import 'package:path/path.dart' as p;
 import 'package:playwright/playwright.dart';
@@ -71,7 +71,6 @@ void main() {
           Directory(p.join(folder.path, engine)),
           web: build,
           webCheckoutConfig: checkout,
-          dartFactory: true,
         );
         try {
           final random = Random.secure();

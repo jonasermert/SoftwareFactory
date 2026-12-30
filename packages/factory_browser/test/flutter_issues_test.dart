@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:factory_browser/compatibility.dart' show OfflinePreview;
+import 'package:factory_browser/fixtures.dart' show OfflinePreview;
 import 'package:factory_browser/editor.dart';
 import 'package:factory_server/factory_server.dart';
 import 'package:path/path.dart' as p;
@@ -33,7 +33,6 @@ void main() {
           web: Directory(
             p.join(root.path, 'apps', 'factory_dashboard', 'build', 'dart-web'),
           ),
-          dartFactory: true,
           gitHubView: OfflinePreview(),
         );
         addTearDown(app.close);

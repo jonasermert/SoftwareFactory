@@ -28,12 +28,10 @@ bool validOrderArgs(List<String> args) {
     return false;
   final flags = args.skip(2).toSet();
   return flags.length == args.length - 2 &&
-      !(flags.contains('--reference') && flags.contains('--dart-engine')) &&
       flags.every(
         (flag) =>
             flag == '--board' ||
-            (flag == '--dart-engine' || flag == '--reference') &&
-                args.first == 'plan',
+            flag == '--dart-engine' && args.first == 'plan',
       );
 }
 

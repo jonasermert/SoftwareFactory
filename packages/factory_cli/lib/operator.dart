@@ -9,12 +9,12 @@ const factoryVersion = '2.1.0';
 
 const help = '''
 Software Factory · local operator
-  factory --version | init | doctor [--dart-engine | --reference]
+  factory --version | init | doctor [--dart-engine]
   factory projects list | projects add KEY CHECKOUT | projects remove KEY
   factory analyzer-diff BASE.json HEAD.json
   factory analyze KEY [CHECKOUT]
   factory plan|run|test --local CHECKOUT [--member DIR] [quality options]
-  factory plan|run|test softwarefactory [CHECKOUT] [--dart-engine [--offline] | --reference]
+  factory plan|run|test softwarefactory [CHECKOUT] [--dart-engine] [--offline]
   factory plan KEY [CHECKOUT] [quality options]
   factory run KEY [CHECKOUT] [quality options]
   factory test KEY [CHECKOUT] [quality options]
@@ -45,7 +45,7 @@ Software Factory · local operator
   factory stable [FILE]
   factory proof MANIFEST ARTIFACT COMMIT
   factory order read FILE [--board]
-  factory order plan FILE [--board] [--dart-engine | --reference]
+  factory order plan FILE [--board] [--dart-engine]
   factory package-links EXPORT --project KEY [--project KEY ...]
   factory api-diff CHECKOUT LIBRARY FROM TO
   factory consumer-trial PLAN CONSUMER PROVIDER --trusted
@@ -156,7 +156,7 @@ Software Factory · local operator
   factory access init-admin NAME
   factory access rename-admin OLD NEW
   factory access link-github NAME GITHUB_USER
-  factory dashboard [--dart-engine | --reference] [--port PORT]
+  factory dashboard [--dart-engine] [--port PORT]
   factory campaign plan|status|refresh|evidence MANIFEST
   factory campaign stage MANIFEST --project KEY --checkout DIR --out NEW_DIR
   factory analytics [--unit day|week|month] [--project KEY] [--format json|csv]
@@ -168,8 +168,6 @@ Quality options: --min-coverage N, --suite NAME, --device ID,
                  --package-preview, --repair-format (run/test only).
 Use FACTORY_ROOT outside the repository. No remote agent starts or publication.
 ''';
-
-String get python => Platform.environment['FACTORY_PYTHON'] ?? 'python3';
 
 Directory findRoot({bool localPreview = false}) {
   final override = Platform.environment['FACTORY_ROOT'];
@@ -265,43 +263,6 @@ class Operator {
     ], interruptible: action == 'web-rehearsal');
   }
 
-  Future<int> module(String name, List<String> args) =>
-      invoke(python, ['-m', 'scripts.$name', ...args]);
-
-  Future<int> doctor() async {
-    var failed = false;
-    final result = <String, Object>{
-      'root': root.path,
-      'dart': Platform.version,
-    };
-    for (final entry
-        in {
-          python: [
-            '-c',
-            'import yaml,sqlite3; sqlite3.connect(":memory:").execute("CREATE VIRTUAL TABLE t USING fts5(x)"); print(yaml.__version__)',
-          ],
-          'git': ['--version'],
-          'flutter': ['--version'],
-          'gh': ['--version'],
-        }.entries) {
-      var ok = false;
-      try {
-        final process = await Process.run(
-          entry.key,
-          entry.value,
-          workingDirectory: root.path,
-        );
-        ok = process.exitCode == 0;
-      } on ProcessException {
-        ok = false;
-      }
-      result[entry.key] = ok;
-      if (!ok && (entry.key == python || entry.key == 'git')) failed = true;
-    }
-    printJson(result);
-    return failed ? 1 : 0;
-  }
-
   Future<int> projects(List<String> args) async {
     final catalog = await profiles();
     final paths = linked();
@@ -354,7 +315,6 @@ class Operator {
         ArgParser()
           ..addFlag('dart-engine', negatable: false)
           ..addFlag('offline', negatable: false)
-          ..addFlag('reference', negatable: false)
           ..addFlag('repair-format', negatable: false)
           ..addFlag('package-preview', negatable: false)
           ..addOption('device')
@@ -369,10 +329,6 @@ class Operator {
     int? minimum;
     try {
       args = parser.parse(options);
-      if (args.flag('reference') &&
-          (args.flag('dart-engine') || args.flag('offline'))) {
-        throw const FormatException('Choose one Factory engine');
-      }
       if (args.rest.isNotEmpty)
         throw const FormatException('Unexpected quality arguments');
       if (args.option('min-coverage') case final value?)
@@ -395,13 +351,11 @@ class Operator {
               ? const <String, Map<String, Object?>>{}
               : await profiles();
       final factory = catalog[key]?['type'] == 'warp-factory';
-      if (args.flag('reference') && !factory) {
+      if (args.flag('dart-engine') && !factory) {
         throw const FormatException(
-          'Use --reference alone for a Factory checkout',
+          'Dart self-check requires a Factory checkout',
         );
       }
-      final dartFactory =
-          args.flag('dart-engine') || (factory && !args.flag('reference'));
       final engine = QualityEngine(
         catalog,
         FactoryPolicy.parse(
@@ -409,16 +363,15 @@ class Operator {
         ),
         LocalProcesses(
           (text, {required isError}) => stderr.write(text),
-          inherit: !dartFactory,
+          inherit: !factory,
           environment:
-              dartFactory
+              factory
                   ? {
                     ...checkoutEnvironment(Platform.environment),
                     'FACTORY_DART_SELF_CHECK': '1',
                   }
                   : null,
         ).run,
-        python: python,
       );
       result = await engine.check(
         Directory(checkout),
@@ -428,7 +381,6 @@ class Operator {
         offline: args.flag('offline'),
         preview: args.flag('package-preview'),
         repair: args.flag('repair-format'),
-        dartFactory: dartFactory,
         suites: args.multiOption('suite'),
         device: args.option('device'),
         minimum: minimum,
@@ -548,11 +500,7 @@ class Operator {
       case 'doctor':
         if (args.isEmpty || args.length == 1 && args.first == '--dart-engine')
           return engine('doctor', []);
-        require(
-          args.length == 1 && args.first == '--reference',
-          'doctor [--dart-engine | --reference]',
-        );
-        return doctor();
+        throw ArgumentError('doctor [--dart-engine]');
       case 'projects':
         return projects(args);
       case 'logs':
@@ -1476,7 +1424,7 @@ class Operator {
       case 'order':
         require(
           validOrderArgs(args),
-          'order read FILE [--board] | order plan FILE [--board] [--dart-engine | --reference]',
+          'order read FILE [--board] | order plan FILE [--board] [--dart-engine]',
         );
         args[1] = File(args[1]).absolute.path;
         return engine('order', args);
@@ -1496,18 +1444,16 @@ class Operator {
         );
         return engine('access', args);
       case 'dashboard':
-        final dartEngine = args.firstOrNull != '--reference';
-        if (!dartEngine || args.firstOrNull == '--dart-engine')
-          args.removeAt(0);
+        if (args.firstOrNull == '--dart-engine') args.removeAt(0);
         require(
           args.isEmpty ||
               (args.length == 2 &&
                   args.first == '--port' &&
                   (int.tryParse(args.last) ?? 0) > 0 &&
                   int.parse(args.last) <= 65535),
-          'dashboard [--dart-engine | --reference] [--port PORT]',
+          'dashboard [--dart-engine] [--port PORT]',
         );
-        return dartEngine ? engine('serve', args) : module('dashboard', args);
+        return engine('serve', args);
       case 'campaign':
         if (args.isNotEmpty && ['refresh', 'evidence'].contains(args.first)) {
           require(args.length == 2, 'campaign refresh|evidence MANIFEST');

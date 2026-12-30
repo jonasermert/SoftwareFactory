@@ -8,7 +8,7 @@
 
 - Open an [issue](https://github.com/jonasermert/SoftwareFactory/issues/new/choose) first for anything larger than a small fix. Describe the goal, the acceptance criteria and what stays unchanged.
 - Report vulnerabilities as described in [SECURITY.md](SECURITY.md), not in an issue.
-- New features go into the Dart and Flutter code. The Python engine and the React client in `apps/web` are kept for comparison only.
+- Software Factory is written in Dart and Flutter. Please do not add code in other languages.
 
 ### Set up
 
@@ -38,7 +38,7 @@ dart test tools/test
 (cd apps/factory_dashboard && flutter test --no-pub)
 ```
 
-The README lists [all checks](README.md#check-the-dart-workspace). If your shell sets `FACTORY_ROOT` or `FACTORY_PYTHON`, unset them first. Use a disposable profile and never test against your own board data.
+The README lists [all checks](README.md#check-the-dart-workspace). If your shell sets `FACTORY_ROOT`, unset it first. Use a disposable profile and never test against your own board data.
 
 ### Open a pull request
 
@@ -60,7 +60,7 @@ A maintainer reviews and merges. Green checks alone do not approve a release.
 
 - Lege für alles, was größer als eine kleine Korrektur ist, zuerst ein [Issue](https://github.com/jonasermert/SoftwareFactory/issues/new/choose) an. Beschreibe Ziel, Abnahmekriterien und was unverändert bleibt.
 - Melde Sicherheitslücken wie in [SECURITY.md](SECURITY.md) beschrieben, nicht in einem Issue.
-- Neue Funktionen gehören in den Dart- und Flutter-Code. Die Python-Engine und der React-Client in `apps/web` dienen nur noch dem Vergleich.
+- Software Factory ist in Dart und Flutter geschrieben. Bitte ergänze keinen Code in anderen Sprachen.
 
 ### Einrichten
 
@@ -90,7 +90,7 @@ dart test tools/test
 (cd apps/factory_dashboard && flutter test --no-pub)
 ```
 
-In der README stehen [alle Prüfungen](README.md#dart-workspace-prüfen). Setzt deine Shell `FACTORY_ROOT` oder `FACTORY_PYTHON`, entferne die Variablen vorher. Verwende ein Testprofil und niemals deine eigenen Board-Daten.
+In der README stehen [alle Prüfungen](README.md#dart-workspace-prüfen). Setzt deine Shell `FACTORY_ROOT`, entferne die Variable vorher. Verwende ein Testprofil und niemals deine eigenen Board-Daten.
 
 ### Pull Request öffnen
 

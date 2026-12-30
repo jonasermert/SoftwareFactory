@@ -35,7 +35,6 @@ Future<void> main(List<String> args) async {
           'FACTORY_LOCAL_SIGN_IN': '1',
           'FACTORY_STATE': p.join(temp.path, 'private-state'),
           'FACTORY_DART_BINARY': server,
-          'FACTORY_PYTHON': p.join(temp.path, 'missing-python'),
         },
         stdoutEncoding: utf8,
         stderrEncoding: utf8,

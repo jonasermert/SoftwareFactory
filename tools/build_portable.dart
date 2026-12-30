@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:archive/archive_io.dart';
 import 'package:path/path.dart' as p;
 
 import 'dart_distribution.dart' show run, sourceRevision, dashboard, server;
@@ -16,100 +15,6 @@ File regular(String path) {
     throw FileSystemException('Expected regular distribution file', path);
   }
   return file;
-}
-
-Future<Directory?> yamlLocation(String executable) async {
-  final result = await Process.run(executable, ['-m', 'pip', 'show', 'PyYAML']);
-  if (result.exitCode != 0) return null;
-  final fields = <String, String>{};
-  for (final line in result.stdout.toString().split('\n')) {
-    final split = line.indexOf(':');
-    if (split > 0)
-      fields[line.substring(0, split)] = line.substring(split + 1).trim();
-  }
-  if (fields['Version'] != '6.0.3' || !fields.containsKey('Location'))
-    return null;
-  return Directory(fields['Location']!);
-}
-
-Future<void> legacy(
-  String work,
-  String python,
-  Map<String, File> payload,
-) async {
-  var site = await yamlLocation(python);
-  if (site == null) {
-    final venv = '$work/venv';
-    await run(python, ['-m', 'venv', venv]);
-    final builder = '$venv/bin/python';
-    await run(builder, ['-m', 'pip', 'install', '-r', 'requirements-dev.txt']);
-    site = await yamlLocation(builder);
-  }
-  if (site == null) throw const FormatException('PyYAML 6.0.3 required');
-  final encoder = ZipFileEncoder()
-    ..create('$work/SoftwareFactory.pyz', level: 6);
-  try {
-    await encoder.addFile(
-      regular('infrastructure/portable/start.py'),
-      '__main__.py',
-    );
-    encoder.addArchiveFile(ArchiveFile.string('scripts/__init__.py', ''));
-    // Include lazy imports and extension providers, but no untracked files.
-    List<String> names;
-    if (FileSystemEntity.typeSync('.git') == FileSystemEntityType.notFound) {
-      final inventory = jsonDecode(
-        regular('docs/pure-dart-inventory.json').readAsStringSync(),
-      );
-      names = [
-        for (final entry in inventory['files'])
-          if (entry['path'].startsWith('scripts/') &&
-              entry['path'].endsWith('.py') &&
-              File(entry['path']).existsSync())
-            entry['path'] as String,
-      ];
-    } else {
-      final sources = await Process.run('git', [
-        'ls-files',
-        '-z',
-        '--',
-        'scripts/*.py',
-      ]);
-      if (sources.exitCode != 0)
-        throw const FormatException('Cannot identify legacy modules');
-      names = sources.stdout.toString().split('\x00')
-        ..removeWhere((s) => s.isEmpty);
-    }
-    if (!names.contains('scripts/dashboard.py'))
-      throw const FormatException('Missing legacy dashboard');
-    for (final path in names) {
-      if (!RegExp(r'^scripts/(?:\w+/)*\w+\.py$').hasMatch(path))
-        throw FormatException('Invalid source path $path');
-      if (path != 'scripts/__init__.py')
-        await encoder.addFile(regular(path), path);
-    }
-    for (final entry in payload.entries) {
-      await encoder.addFile(
-        entry.value,
-        entry.key.replaceFirst(
-          '$dashboard/build/dart-web/',
-          '$dashboard/build/web/',
-        ),
-      );
-    }
-    for (final file in Directory(
-      '${site.path}/yaml',
-    ).listSync(followLinks: false).whereType<File>()) {
-      if (file.path.endsWith('.py'))
-        await encoder.addFile(file, 'yaml/${p.basename(file.path)}');
-    }
-    await encoder.addFile(
-      File('${site.path}/pyyaml-6.0.3.dist-info/licenses/LICENSE'),
-      'PyYAML-LICENSE',
-    );
-  } finally {
-    await encoder.close();
-  }
-  await run(python, ['$work/SoftwareFactory.pyz', '--help']);
 }
 
 Future<void> stagePortablePayload(
@@ -171,8 +76,7 @@ Map<String, File> portablePayload(String web) {
 }
 
 Future<void> main(List<String> args) async {
-  if (args.isEmpty ||
-      args.length > 2 ||
+  if (args.length != 1 ||
       !p.isWithin(Directory('.factory').absolute.path, args.first)) {
     throw const FormatException('Use sh start.sh [--dart-engine] --rebuild');
   }
@@ -197,7 +101,6 @@ Future<void> main(List<String> args) async {
       throw const FormatException('Incomplete web build');
   }
   final payload = portablePayload(web);
-  if (args.length == 2) return legacy(root, args.last, payload);
   await run(Platform.resolvedExecutable, [
     'build',
     'cli',

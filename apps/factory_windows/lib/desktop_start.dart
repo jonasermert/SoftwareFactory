@@ -11,20 +11,15 @@ class StartProblem implements Exception {
 /// Everything the Windows app decides before its window opens. It has no
 /// Windows calls, so it can be tested on every platform.
 class DesktopStart {
-  DesktopStart._(this.app, this.dart, this.state, this.preference, this.fixed);
+  DesktopStart._(this.app, this.state, this.preference, this.fixed);
 
-  factory DesktopStart.read(
-    Map<String, String> environment,
-    Directory app, {
-    required bool dart,
-  }) {
+  factory DesktopStart.read(Map<String, String> environment, Directory app) {
     final local = environment['LOCALAPPDATA'];
     if (local == null) {
       throw const StartProblem('The Windows data folder was not found.');
     }
     final separator = Platform.pathSeparator;
-    final base =
-        '$local$separator${dart ? 'SoftwareFactory-Dart' : 'SoftwareFactory'}';
+    final base = '$local${separator}SoftwareFactory-Dart';
     final preference = File('$base${separator}selected-folder.txt');
     final fixed = environment['FACTORY_STATE'];
     var state = fixed ?? base;
@@ -40,13 +35,11 @@ class DesktopStart {
         );
       }
     }
-    return DesktopStart._(app, dart, state, preference, fixed != null);
+    return DesktopStart._(app, state, preference, fixed != null);
   }
 
   final Directory app;
 
-  /// False only for older reference bundles with the Python engine.
-  final bool dart;
   final String state;
   final File preference;
 
@@ -56,18 +49,15 @@ class DesktopStart {
   File get engine {
     final separator = Platform.pathSeparator;
     return File(
-      dart
-          ? [app.path, 'engine', 'bin', 'factory_server.exe'].join(separator)
-          : [app.path, 'engine', 'FactoryEngine.exe'].join(separator),
+      [app.path, 'engine', 'bin', 'factory_server.exe'].join(separator),
     );
   }
 
-  List<String> get arguments => dart ? const ['desktop'] : const [];
+  List<String> get arguments => const ['desktop'];
 
   Map<String, String> environment(String folder) => {
     'FACTORY_STATE': folder,
-    if (dart) 'FACTORY_ROOT': engine.parent.parent.path,
-    if (!dart) 'PYTHONUTF8': '1',
+    'FACTORY_ROOT': engine.parent.parent.path,
   };
 
   DesktopRuntime runtime() => DesktopRuntime(

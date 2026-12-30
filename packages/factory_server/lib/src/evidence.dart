@@ -249,10 +249,7 @@ String get _architecture {
   };
 }
 
-Future<RowData> captureEnvironment(
-  Directory folder, {
-  bool reference = false,
-}) async {
+Future<RowData> captureEnvironment(Directory folder) async {
   final versions = <String, String>{};
   Future<void> readVersion(String tool, String? path, String pattern) async {
     if (path == null) return;
@@ -274,13 +271,6 @@ Future<RowData> captureEnvironment(
     }
   }
 
-  // Probe the old interpreter only during explicit compatibility comparisons.
-  if (reference)
-    await readVersion(
-      'python',
-      _tool(Platform.isWindows ? 'python.exe' : 'python3'),
-      r'^Python ([0-9.]+)',
-    );
   final flutter = _tool(Platform.isWindows ? 'flutter.bat' : 'flutter');
   if (flutter != null) {
     try {
@@ -299,7 +289,7 @@ Future<RowData> captureEnvironment(
   }
   // A standalone SDK can be available on runners without Flutter. The
   // runtime bundled with a compiled Factory binary is not evidence of one.
-  if (!reference && !versions.containsKey('dartSdkVersion')) {
+  if (!versions.containsKey('dartSdkVersion')) {
     await readVersion(
       'dartSdkVersion',
       _tool(Platform.isWindows ? 'dart.exe' : 'dart'),
@@ -377,13 +367,7 @@ Future<RowData> reproduce(
     data['checksum'] == evidenceDigest(data, 'checksum') &&
         data['profile']['sha256'] == evidenceDigest(data['profile'], 'sha256'),
   );
-  final local = await captureEnvironment(
-    dir,
-    reference:
-        Platform.environment['FACTORY_REFERENCE_TEST'] == '1' &&
-        data['profile']['tools'] is Map &&
-        data['profile']['tools'].containsKey('python'),
-  );
+  final local = await captureEnvironment(dir);
   final head = await _inspectGit(dir, [
     'rev-parse',
     '--verify',

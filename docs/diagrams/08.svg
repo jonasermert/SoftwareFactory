@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="641" height="363" viewBox="0 0 641 363" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">React-Dashboard</title><rect x="0" y="0" width="641" height="363" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">08</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">React-Dashboard</text><path d="M20 64 H621" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.30000000000001 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 245.2)">
+<svg xmlns="http://www.w3.org/2000/svg" width="641" height="363" viewBox="0 0 641 363" role="img" aria-labelledby="title" font-family="Geist, Arial, Liberation Sans, sans-serif"><title id="title">Flutter dashboard</title><rect x="0" y="0" width="641" height="363" rx="0" fill="#ffffff" stroke="none"/><rect x="18" y="16" width="42" height="32" rx="8" fill="#ff862e" stroke="none"/><text x="39" y="38" font-size="16" fill="#101011" font-weight="700" text-anchor="middle">08</text><text x="76" y="38" font-size="19" fill="#101011" font-weight="600" text-anchor="start">Flutter dashboard</text><path d="M20 64 H621" stroke="#dedee2" fill="none" stroke-width="1.5" /><g transform="translate(25.30000000000001 84)"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 245.2)">
 
 <g id="edge1" class="edge">
 <title>A&#45;&gt;Auth</title>
@@ -51,7 +51,7 @@
 <g id="node1" class="node">
 <title>A</title>
 <path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M201,-238C201,-238 69,-238 69,-238 63,-238 57,-232 57,-226 57,-226 57,-213 57,-213 57,-207 63,-201 69,-201 69,-201 201,-201 201,-201 207,-201 213,-207 213,-213 213,-213 213,-226 213,-226 213,-232 207,-238 201,-238"/>
-<text text-anchor="middle" x="135" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">React · TypeScript</text>
+<text text-anchor="middle" x="135" y="-216" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Flutter · Dart</text>
 </g>
 
 <g id="node2" class="node">

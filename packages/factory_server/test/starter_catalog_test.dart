@@ -117,12 +117,7 @@ void main() {
       template = File('${state.path}/templates/$key/v1/template.json')
         ..createSync(recursive: true)
         ..writeAsStringSync(jsonEncode(sample));
-      app = await Dashboard.open(
-        Directory('../..'),
-        state,
-        desktopMode: true,
-        dartFactory: true,
-      );
+      app = await Dashboard.open(Directory('../..'), state, desktopMode: true);
       addTearDown(app.close);
     });
     test(

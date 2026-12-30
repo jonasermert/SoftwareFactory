@@ -6,7 +6,6 @@ import 'dart:io';
 
 import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart';
-import 'package:factory_server/factory_server.dart' show requiredWebFiles;
 import 'package:factory_server/publish.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
@@ -68,19 +67,12 @@ const _fixed = {
   'campaigns/regression-pilot.yaml',
 };
 
-bool bundledSource(String name, {required bool reference}) =>
+bool bundledSource(String name) =>
     _fixed.contains(name) ||
-    (!reference && _automation.contains(name)) ||
+    _automation.contains(name) ||
     RegExp(r'^docs/previews/windows-[A-Za-z0-9_-]+\.png$').hasMatch(name) ||
     RegExp(r'^factory/workers/[A-Za-z0-9_-]+/worker\.md$').hasMatch(name) ||
-    (reference
-        ? name == 'requirements-dev.txt' ||
-              RegExp(
-                r'^scripts/(?:(?:extensions(?:/lab)?|acceptance)/)?[A-Za-z0-9_-]+\.py$',
-              ).hasMatch(name) ||
-              RegExp(r'^(config|campaigns)/[A-Za-z0-9_-]+\.yaml$')
-                  .hasMatch(name)
-        : containerResource(name));
+    containerResource(name);
 
 // Distribution templates are reviewed inputs, not operator overrides. Pin
 // the whole document, including the overlay copied verbatim into the ZIP.
@@ -88,8 +80,6 @@ bool bundledSource(String name, {required bool reference}) =>
 const _reviewedCompose = {
   'compose.dart.yaml':
       '0e3563eeecf76596294ff0a25b319675d047f9ed4d99d608e4c0ae31b4c4aec2',
-  'compose.reference.yaml':
-      '296b07a758434036a7d2d2a011fc6a5a023f88e88ef87ab05c7d44677808cf0c',
   'compose.n8n.yaml':
       '73b7b3833af415b70ce7658951846eac4a3cf21d6de4b9ca16a873f5c6067328',
   'compose.n8n-cloud.yaml':
@@ -115,10 +105,7 @@ void _verifyTemplate(String name, String source) {
 }
 
 Map<String, dynamic> bundleCompose(String source, String target) {
-  _verifyTemplate(
-    target == 'reference' ? 'compose.reference.yaml' : 'compose.dart.yaml',
-    source,
-  );
+  _verifyTemplate('compose.dart.yaml', source);
   final compose =
       jsonDecode(jsonEncode(loadYaml(source))) as Map<String, dynamic>;
   final service = compose['services']['dashboard'] as Map;
@@ -129,21 +116,13 @@ Map<String, dynamic> bundleCompose(String source, String target) {
         service['security_opt'].single == 'no-new-privileges:true',
     'Unsafe dashboard configuration',
   );
-  if (target == 'reference') {
-    _require(
-      service['build']['dockerfile'] == 'infrastructure/Dockerfile',
-      'Wrong reference build',
-    );
-    service['build']['args'] = {'WEB_SOURCE': 'bundled'};
-  } else {
-    _require(['amd64', 'arm64'].contains(target), 'Invalid architecture');
-    service['platform'] = 'linux/$target';
-    service['image'] = 'factory-migration:$target';
-    service['build'] = {
-      'context': '.',
-      'dockerfile': 'infrastructure/Dockerfile.dart',
-    };
-  }
+  _require(['amd64', 'arm64'].contains(target), 'Invalid architecture');
+  service['platform'] = 'linux/$target';
+  service['image'] = 'factory-migration:$target';
+  service['build'] = {
+    'context': '.',
+    'dockerfile': 'infrastructure/Dockerfile.dart',
+  };
   return compose;
 }
 
@@ -237,7 +216,7 @@ class _Tree {
     return value;
   }
 
-  Future<Set<String>> sources(bool reference) async {
+  Future<Set<String>> sources() async {
     final tracked = await Process.run('git', [
       'ls-files',
       '-z',
@@ -249,18 +228,12 @@ class _Tree {
     );
     final paths = (tracked.stdout as String)
         .split('\x00')
-        .where((n) => bundledSource(n, reference: reference))
+        .where(bundledSource)
         .toSet();
     _require(
       paths.containsAll(_fixed) &&
           paths.any((n) => n.startsWith('factory/workers/')) &&
-          (reference
-              ? paths.containsAll({
-                  'scripts/docker_start.py',
-                  'scripts/dashboard.py',
-                  'requirements-dev.txt',
-                })
-              : paths.containsAll({..._automation, ...containerConfiguration})),
+          paths.containsAll({..._automation, ...containerConfiguration}),
       'Incomplete distribution inputs',
     );
     return paths;
@@ -273,38 +246,20 @@ Future<void> packageDocker(
   String target, {
   required String commit,
 }) async {
-  final reference = target == 'reference';
   final tree = _Tree(Directory(directory.resolveSymbolicLinksSync()));
   final version = tree.version;
   final compose = bundleCompose(
-    tree
-        .file(reference ? 'compose.reference.yaml' : 'compose.dart.yaml')
-        .readAsStringSync(),
+    tree.file('compose.dart.yaml').readAsStringSync(),
     target,
   );
-  final recipe = 'infrastructure/Dockerfile${reference ? '' : '.dart'}';
-  final files = await tree.sources(reference)
+  const recipe = 'infrastructure/Dockerfile.dart';
+  final files = await tree.sources()
     ..addAll([recipe, '$recipe.dockerignore']);
   final hashes = <String, String>{};
-  final web = '$_web${reference ? 'web' : 'dart-web'}';
+  final web = '${_web}dart-web';
   final metadata = tree.file('$web/version.json');
   final metadataBytes = metadata.readAsBytesSync();
-  if (reference) {
-    final info = jsonDecode(utf8.decode(metadataBytes));
-    _require(info['version'] == version, 'Dashboard version mismatch');
-    final entries = Map<String, String>.from(info['hashes']);
-    _require(
-      {...entries.keys, 'version.json'}.containsAll(requiredWebFiles),
-      'Incomplete reference dashboard',
-    );
-    for (final entry in entries.entries) {
-      _require(
-        validWebAsset(entry.key) && !entry.key.endsWith('.map'),
-        'Unexpected browser file',
-      );
-      hashes['$web/${entry.key}'] = entry.value;
-    }
-  } else {
+  {
     final folder = '.factory/server-$target';
     final stamp = '$folder/factory-commit.txt';
     final manifest = '$folder/web-version.json';
@@ -377,10 +332,7 @@ Future<void> packageDocker(
       // Keep the explicit filename in the server's first-account prompt
       // usable alongside the standard Compose entry point.
       final config = const JsonEncoder.withIndent('  ').convert(compose);
-      for (final name in [
-        'compose.yaml',
-        if (!reference) 'compose.dart.yaml',
-      ]) {
+      for (final name in ['compose.yaml', 'compose.dart.yaml']) {
         add(name, utf8.encode(config));
       }
       for (final name in files.toList()..sort()) {
@@ -403,32 +355,23 @@ Future<void> packageDocker(
 }
 
 Future<void> main(List<String> args) async {
-  if (args.length != 1 ||
-      !const ['amd64', 'arm64', '--reference'].contains(args.single)) {
-    stderr.writeln(
-      'dart run tools/docker_bundle.dart amd64 | arm64 | --reference',
-    );
+  if (args.length != 1 || !const ['amd64', 'arm64'].contains(args.single)) {
+    stderr.writeln('dart run tools/docker_bundle.dart amd64 | arm64');
     exitCode = 64;
     return;
   }
   try {
-    final ref = args.single == '--reference';
     final root = Directory(Directory.current.resolveSymbolicLinksSync());
     final folder = Directory(p.join(root.path, '.factory'))..createSync();
     _require(
       p.equals(folder.path, folder.resolveSymbolicLinksSync()),
       'Linked output folder',
     );
-    final label = ref ? 'Docker' : 'Docker-Dart-${args.single}';
+    final label = 'Docker-Dart-${args.single}';
     final out = File(
       p.join(folder.path, 'SoftwareFactory-$label-${_Tree(root).version}.zip'),
     );
-    await packageDocker(
-      root,
-      out,
-      ref ? 'reference' : args.single,
-      commit: ref ? '' : await sourceRevision(),
-    );
+    await packageDocker(root, out, args.single, commit: await sourceRevision());
     stdout.writeln(out.path);
   } catch (e) {
     stderr.writeln('Docker bundle failed ($e)');

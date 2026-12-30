@@ -184,7 +184,7 @@ Future<void> _webTransfer(
     final port = await listening.future.timeout(const Duration(seconds: 45));
     require(port != null, 'server terminated before listening');
     web = WebProbe(port!);
-    await web.smoke(flutter: true, expectedManifest: manifest);
+    await web.smoke(expectedManifest: manifest);
     await web.login(password);
     verify(await web.snapshot());
   } finally {

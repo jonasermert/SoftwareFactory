@@ -34,12 +34,4 @@ Use one dashboard per profile. Finish runs before switching profiles. Restoring 
 
 ## Practice a rollback
 
-This exercise works with temporary profiles and generated accounts. It needs a complete checkout with the Python reference dependencies.
-
-```sh
-(cd packages/factory_server && FACTORY_ENGINE_TEST=1 dart run test:test test/rollback_reader_test.dart)
-```
-
-It upgrades a copy of an old backup, refuses a newer format and lets the Python reference read the old card. Backup, wrong input and database must stay unchanged. One refusal out of two is above the 25 percent limit of this example and blocks the next group. Passing does not approve a release.
-
-To test writing in both directions, set `FACTORY_DART_BINARY` to a compiled `factory_server` with its libraries next to it and run the command again. Dart makes a backup, the reference adds a comment to a copy, Dart ticks an item and the reference reads the card. Both must refuse an outdated revision. This does not prove that any profile can be downgraded.
+Compare two versions of the engine with [upgrade and return to the previous engine](windows.md#upgrade-and-return-to-the-previous-engine). The exercise uses temporary profiles. It does not prove that any profile can be downgraded.

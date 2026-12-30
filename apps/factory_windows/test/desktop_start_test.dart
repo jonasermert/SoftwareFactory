@@ -11,8 +11,8 @@ void main() {
   late Directory root;
   late Directory app;
   String join(List<String> parts) => parts.join(Platform.pathSeparator);
-  DesktopStart read({Map<String, String> more = const {}, bool dart = true}) =>
-      DesktopStart.read({'LOCALAPPDATA': root.path, ...more}, app, dart: dart);
+  DesktopStart read({Map<String, String> more = const {}}) =>
+      DesktopStart.read({'LOCALAPPDATA': root.path, ...more}, app);
   final blocked = throwsA(
     isA<StartProblem>().having(
       (problem) => problem.message,
@@ -49,14 +49,6 @@ void main() {
     expect(root.listSync(), hasLength(1));
   });
 
-  test('older bundles keep their own profile and engine', () {
-    final start = read(dart: false);
-    expect(start.state, join([root.path, 'SoftwareFactory']));
-    expect(start.engine.path, join([app.path, 'engine', 'FactoryEngine.exe']));
-    expect(start.arguments, isEmpty);
-    expect(start.environment('x'), {'FACTORY_STATE': 'x', 'PYTHONUTF8': '1'});
-  });
-
   test('a selected folder opens again and a missing one is never replaced', () {
     final selected = Directory(join([root.path, 'Meine Daten']))..createSync();
     choose('${selected.path}\r\n');
@@ -72,10 +64,7 @@ void main() {
   });
 
   test('a missing Windows profile is explained', () {
-    expect(
-      () => DesktopStart.read({}, app, dart: true),
-      throwsA(isA<StartProblem>()),
-    );
+    expect(() => DesktopStart.read({}, app), throwsA(isA<StartProblem>()));
   });
 
   Future<void> pump(WidgetTester t, DesktopRuntime runtime) => t.pumpWidget(

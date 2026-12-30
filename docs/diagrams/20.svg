@@ -159,7 +159,7 @@
 <g id="node10" class="node">
 <title>I</title>
 <path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M384,-117.88C384,-117.88 258,-117.88 258,-117.88 252,-117.88 246,-111.88 246,-105.88 246,-105.88 246,-92.88 246,-92.88 246,-86.88 252,-80.88 258,-80.88 258,-80.88 384,-80.88 384,-80.88 390,-80.88 396,-86.88 396,-92.88 396,-92.88 396,-105.88 396,-105.88 396,-111.88 390,-117.88 384,-117.88"/>
-<text text-anchor="middle" x="321" y="-95.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">React&#45;Dashboard</text>
+<text text-anchor="middle" x="321" y="-95.88" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Flutter dashboard</text>
 </g>
 
 <g id="node11" class="node">

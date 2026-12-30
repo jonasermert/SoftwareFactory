@@ -12,7 +12,7 @@ Check the current destination code. Name ID and source. In case of conflicts, pa
 
 Require fresh LCOV data. Count each line once and apply the threshold before rounding. Check declared line counts within each record and compare the final bytes with the measured input.
 
-Source `scripts/evidence.py` · ID `coverage` · SHA-256 `28f8062887d7caed31c66aebcf00ae0e011a76a69a1933c8c692b2b791f420fa`
+Source `packages/factory_quality/lib/src/evidence.dart` · ID `coverage` · SHA-256 `c12891e455dcd100f4fd965c67837aa5f9c363b455193644b6aafb77cb3e5464`
 
 ## demobutton · Flutter SDK for the example app
 
@@ -30,10 +30,10 @@ Source `docs/pilots/demoexpenses.md` · ID `ledger` · SHA-256 `4e5143eb0767d2c9
 
 Verify the fetch and push URLs of origin against the project registry. Matching the package name alone is insufficient.
 
-Source `scripts/projects.py` · ID `origin` · SHA-256 `d59fb6f885b06debdaefdd62e466fb102d1c014e84e55328f9b4a346f3aa7ec9`
+Source `packages/factory_core/lib/src/git_origin.dart` · ID `origin` · SHA-256 `c0b62b047b7399835191dafbc0def9ad7717c2d42ec78417cdc0c6ddf966657d`
 
 ## softwarefactory · Stop repairs without progress
 
 Stop automatic formatting when a failed retry produces the same diff. Only tracked Dart files under lib and bin are eligible.
 
-Source `scripts/repair.py` · ID `retries` · SHA-256 `4f1bff5761342258f19e9995b67107aa524c82fcd80393c12c55c813159de14c`
+Source `packages/factory_quality/lib/src/repair.dart` · ID `retries` · SHA-256 `4b8e426003af97b0aa07864db14ed067b8fec93cd33ac4aa8b6fe95f45c9f85f`

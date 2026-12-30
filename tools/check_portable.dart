@@ -153,7 +153,7 @@ Future<void> main() async {
         if (port == null) throw StateError('Portable dashboard did not bind');
         web = WebProbe(port);
         await web.ready(revision, version, expectedManifest: initialManifest);
-        await web.smoke(flutter: true, expectedManifest: initialManifest);
+        await web.smoke(expectedManifest: initialManifest);
         await web.login(password);
         expectedBoard = await web.board(
           'Portable restart fixture',

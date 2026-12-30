@@ -1,6 +1,6 @@
 # Degradation of phases 61–99
 
-Opening **Operations → 100** in the factory checkout or start `python -m scripts.extensions.p100 COMMIT FILE.json`. Exit code 1 Means open points. All supporting documents shall be entered manually and checked before the decision is taken. The advertisement does not verify external content. A logged decision does not generate a release.
+Opening **Operations → 100** in the factory checkout or start `factory acceptance COMMIT FILE.json`. Exit code 1 Means open points. All supporting documents shall be entered manually and checked before the decision is taken. The advertisement does not verify external content. A logged decision does not generate a release.
 
 ```json
 {

@@ -51,7 +51,7 @@
 <g id="node2" class="node">
 <title>B</title>
 <path fill="#19191b" stroke="#505055" stroke-width="1.35" d="M179.5,-439C179.5,-439 83.5,-439 83.5,-439 77.5,-439 71.5,-433 71.5,-427 71.5,-427 71.5,-414 71.5,-414 71.5,-408 77.5,-402 83.5,-402 83.5,-402 179.5,-402 179.5,-402 185.5,-402 191.5,-408 191.5,-414 191.5,-414 191.5,-427 191.5,-427 191.5,-433 185.5,-439 179.5,-439"/>
-<text text-anchor="middle" x="131.5" y="-417" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Python&#45;Tests</text>
+<text text-anchor="middle" x="131.5" y="-417" font-family="Geist, Arial, Liberation Sans, sans-serif" font-size="15.00" fill="#f5f5f6">Dart tests</text>
 </g>
 
 <g id="node3" class="node">

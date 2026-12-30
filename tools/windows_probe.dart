@@ -242,7 +242,6 @@ Future<void> verifyUninstall(
 /// No credentials are placed on a command line or recorded in the output.
 Future<void> verifyEngine(
   File executable, {
-  bool trial = false,
   Future<void> Function()? reinstall,
   Future<void> Function()? uninstall,
 }) async {
@@ -275,12 +274,12 @@ Future<void> verifyEngine(
       ];
       final engine = await Process.start(
         executable.absolute.path,
-        [if (trial) 'desktop'],
+        ['desktop'],
         workingDirectory: state.path,
         environment: {
           'FACTORY_LOCAL_SIGN_IN': '1',
           'FACTORY_STATE': state.path,
-          if (trial) 'FACTORY_ROOT': executable.absolute.parent.parent.path,
+          'FACTORY_ROOT': executable.absolute.parent.parent.path,
         },
       );
       final lines = engine.stdout
@@ -299,7 +298,7 @@ Future<void> verifyEngine(
           engine.exitCode,
           errors,
           lines,
-        ).wait.timeout(Duration(seconds: trial ? 45 : 40));
+        ).wait.timeout(const Duration(seconds: 45));
         final replies = raw.map(jsonDecode).toList();
         final count = verifyEngineReplies(
           replies,
@@ -330,8 +329,6 @@ Future<void> verifyEngine(
 }
 
 Future<void> main(List<String> args) async {
-  if (args.length != 2 || !['legacy', 'trial'].contains(args.first)) {
-    throw const FormatException('legacy|trial ENGINE');
-  }
-  await verifyEngine(File(args.last), trial: args.first == 'trial');
+  if (args.length != 1) throw const FormatException('ENGINE');
+  await verifyEngine(File(args.single));
 }

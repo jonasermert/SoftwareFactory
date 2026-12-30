@@ -1,6 +1,6 @@
 # Check SQLite migration
 
-With `python -m scripts.schema_snapshot FILE` Create a JSON export before and after the upgrade. SQLite and drift files are opened in read-only form. The output contains table and index definitions, including static default values. Check for confidential information before disclosure.
+With `factory schema-snapshot FILE` Create a JSON export before and after the upgrade. SQLite and drift files are opened in read-only form. The output contains table and index definitions, including static default values. Check for confidential information before disclosure.
 
 In Phase 272 Insert the objects in before and after. The edition names new, removed and changed definitions with the hashes of the two stands.
 

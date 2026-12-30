@@ -11,7 +11,7 @@ import 'desktop_recovery.dart' show verifyDesktopRecovery;
 import 'windows_acceptance.dart' show measureInstall, installedDisplayVersion;
 import 'windows_probe.dart' show verifyEngine;
 
-Future<void> checkWindows({bool trial = true}) async {
+Future<void> checkWindows() async {
   final env = Platform.environment;
   if (!Platform.isWindows ||
       env['FACTORY_CI_ENVIRONMENT'] != 'github-hosted' ||
@@ -25,10 +25,10 @@ Future<void> checkWindows({bool trial = true}) async {
       'Windows',
       'Start Menu',
       'Programs',
-      trial ? 'Software Factory Dart Trial.lnk' : 'Software Factory.lnk',
+      'Software Factory Dart Trial.lnk',
     ),
   );
-  if (installedDisplayVersion(trial) != null || link.existsSync()) {
+  if (installedDisplayVersion() != null || link.existsSync()) {
     throw StateError(
       'Existing installation or unable to check Windows registry',
     );
@@ -36,18 +36,8 @@ Future<void> checkWindows({bool trial = true}) async {
   final temp = Directory.systemTemp.createTempSync('installer-');
   final app = Directory(p.join(temp.path, 'Software Factory'));
   final exe = File(p.join(app.path, 'SoftwareFactory.exe'));
-  final setup = trial
-      ? p.join(build.path, 'SoftwareFactory-Dart-Setup-x64.exe')
-      : p.absolute(
-          '.factory',
-          'windows-build',
-          'SoftwareFactory-Setup-x64.exe',
-        );
-  final engine = File(
-    trial
-        ? p.join(app.path, 'engine', 'bin', 'factory_server.exe')
-        : p.join(app.path, 'engine', 'FactoryEngine.exe'),
-  );
+  final setup = p.join(build.path, 'SoftwareFactory-Dart-Setup-x64.exe');
+  final engine = File(p.join(app.path, 'engine', 'bin', 'factory_server.exe'));
   const flags = ['/VERYSILENT', '/NORESTART', '/SUPPRESSMSGBOXES', '/SP-'];
   try {
     Future<void> install() async {
@@ -57,7 +47,7 @@ Future<void> checkWindows({bool trial = true}) async {
       ], timeout: const Duration(minutes: 3));
       if (!exe.existsSync() || !link.existsSync())
         throw StateError('Installation incomplete');
-      if (trial) await verifyDesktop(app);
+      await verifyDesktop(app);
     }
 
     Future<void> uninstall() async {
@@ -73,27 +63,20 @@ Future<void> checkWindows({bool trial = true}) async {
       }
       if (exe.existsSync() ||
           link.existsSync() ||
-          installedDisplayVersion(trial) != null)
+          installedDisplayVersion() != null)
         throw StateError('Uninstall incomplete');
     }
 
-    await measureInstall(engine, install, trial: trial, mode: 'vm');
-    if (trial) {
-      await verifyDesktopRecovery(
-        engine,
-        root: engine.parent.parent,
-        reinstall: () async {
-          await uninstall();
-          await install();
-        },
-      );
-    }
-    await verifyEngine(
+    await measureInstall(engine, install, mode: 'vm');
+    await verifyDesktopRecovery(
       engine,
-      trial: trial,
-      reinstall: install,
-      uninstall: uninstall,
+      root: engine.parent.parent,
+      reinstall: () async {
+        await uninstall();
+        await install();
+      },
     );
+    await verifyEngine(engine, reinstall: install, uninstall: uninstall);
   } finally {
     await temp.delete(recursive: true);
   }
@@ -174,8 +157,6 @@ Future<void> checkContainer(String arch) async {
 
 Future<void> main(List<String> args) async {
   switch (args) {
-    case ['windows-compatibility']:
-      await checkWindows(trial: false);
     case ['windows']:
       await checkWindows();
     case ['container', final arch]:
@@ -188,7 +169,7 @@ Future<void> main(List<String> args) async {
       );
     default:
       throw const FormatException(
-        'windows | windows-compatibility | container amd64 | container arm64 | restart-arm64 MANIFEST',
+        'windows | container amd64 | container arm64 | restart-arm64 MANIFEST',
       );
   }
 }

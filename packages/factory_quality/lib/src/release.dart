@@ -60,6 +60,12 @@ void _requireEvidence(
     if (report[entry.key] != entry.value)
       throw FormatException('Test report does not conform: ${entry.key}');
   }
+  // Local self-checks never grant release approval, and the Factory has no
+  // other quality report.
+  if (!native && identity['type'] == 'warp-factory')
+    throw const FormatException(
+      'A Factory self-check cannot approve a release',
+    );
   final steps = report['steps'];
   if (steps is! List || steps.isEmpty)
     throw const FormatException('Full successful test run required');
@@ -73,7 +79,6 @@ void _requireEvidence(
   }
   final required = profilePlan(
     profile,
-    dartFactory: native,
     offline: native && report['offline'] == true,
   );
   if (native && steps.length != required.length) {
@@ -93,18 +98,8 @@ void _requireEvidence(
     if (next == required.length) continue;
     final command = required[next];
     final actual = (step['argv'] as List).cast<String>();
-    final factory = !native && identity['type'] == 'warp-factory';
-    if (factory &&
-        !RegExp(r'^python(?:3(?:\.\d+)?)?(?:\.exe)?$')
-            .hasMatch(p.basename(actual.first))) {
-      throw const FormatException('Unexpected Python interpreter');
-    }
-    final offset = factory ? 1 : 0;
     if (step['cwd'] == command.cwd &&
-        const IterableEquality<String>().equals(
-          actual.skip(offset),
-          command.argv.skip(offset),
-        ))
+        const IterableEquality<String>().equals(actual, command.argv))
       next++;
   }
   if (next != required.length)
@@ -184,9 +179,7 @@ Future<Json> prepareRelease(
   Object? report,
 ) async {
   final root = Directory(checkout.resolveSymbolicLinksSync());
-  // This path validates historical release reports. Local Dart self-checks
-  // have a separate contract and cannot grant release approval.
-  final identity = await identifyCheckout(root, profile, dartFactory: false);
+  final identity = await identifyCheckout(root, profile);
   final head = identity['head'] as String;
   Future<String> git(List<String> args) =>
       checkoutGit(root, ['--no-replace-objects', ...args]);

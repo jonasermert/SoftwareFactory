@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:factory_browser/browser_names.dart' show planningBudget;
-import 'package:factory_browser/compatibility.dart' show createBrowserCheckout;
+import 'package:factory_browser/fixtures.dart' show createBrowserCheckout;
 import 'package:factory_browser/editor.dart';
 import 'package:factory_core/platform_evidence.dart';
 import 'package:factory_server/factory_server.dart';
@@ -38,7 +38,6 @@ void main() {
           folder,
           web: build,
           webCheckoutConfig: await createBrowserCheckout(folder),
-          dartFactory: true,
         );
         addTearDown(app.close);
         final random = Random.secure();
