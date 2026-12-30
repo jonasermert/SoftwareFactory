@@ -12,7 +12,7 @@
 
 - The container check no longer fails at random because of a generated image name. The new [roadmap](ROADMAP.md) shows only what is planned next.
 
-- Published images can carry a version tag. Start the image workflow on the release tag, then select the version with `FACTORY_TAG`.
+- The image workflow can publish a version tag when it is started on a release tag. No image has been published for 2.0.0. Use the Docker packages of the release.
 
 - The Raspberry Pi tools now also set private file permissions when they run on macOS. The browser checks, the Windows packaging check and the ARM64 image build run in GitHub Actions again.
 
