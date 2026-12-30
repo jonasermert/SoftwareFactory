@@ -1,5 +1,11 @@
 # Change course
 
+## Unreleased
+
+- Let a [local AI model draft work from new GitHub issues](docs/n8n-local-model.md). The n8n example runs with Ollama on your own computer, needs no API key and leaves every decision to you.
+- Administrators can [connect their own Anthropic API key](docs/agent-runs.md#connect-your-own-key) in their profile and choose for every agent run whether it or the key of the server pays. The key is stored encrypted and never shown again. `ANTHROPIC_API_KEY` in `.env` is now optional. Rebuild the agent image when you update. This was tested with a simulated Anthropic API.
+- The [README](README.md) explains in English and German what the factory does, what has been tested, where AI is used and how to run n8n day to day.
+
 ## 2.0.0 · Docker
 
 - [2.0.0 for Docker](docs/releases/2.0.0.md) is the first stable release. It adds the changes below to the features of 2.0.0-rc.15. The notes list what has not been tested with real services.

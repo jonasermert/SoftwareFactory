@@ -118,8 +118,9 @@ class _AgentBudget {
     String path,
     String token,
     int cents,
-    void Function(double spent) changed,
-  ) async {
+    void Function(double spent) changed, {
+    String? key,
+  }) async {
     final Socket socket;
     try {
       socket = await Socket.connect(
@@ -143,6 +144,13 @@ class _AgentBudget {
               if (!ready.isCompleted) ready.completeError(CheckFailure(code));
               return;
             }
+            // An older gateway ignores the personal key and would charge the
+            // key of the server.
+            if (data['own'] != (key != null)) {
+              if (!ready.isCompleted)
+                ready.completeError(const CheckFailure('gateway'));
+              return;
+            }
             budget
               ..spent = (data['spent'] as num).toDouble()
               ..exhausted = data['exhausted'] == true;
@@ -155,7 +163,9 @@ class _AgentBudget {
               ready.completeError(const CheckFailure('offline'));
           },
         );
-    socket.writeln(jsonEncode({'token': token, 'limit': cents / 100}));
+    socket.writeln(
+      jsonEncode({'token': token, 'limit': cents / 100, 'key': ?key}),
+    );
     try {
       await ready.future.timeout(
         const Duration(seconds: 10),
@@ -372,10 +382,23 @@ class AgentRuns {
     bool? enabled,
     this.remote = _githubRemote,
     this.remoteConfig = const {},
-  }) : enabled = enabled ?? Platform.environment['FACTORY_AGENT'] == '1';
+    bool? serverKey,
+    Uri? upstream,
+  }) : enabled = enabled ?? Platform.environment['FACTORY_AGENT'] == '1',
+       serverKey =
+           serverKey ?? Platform.environment['FACTORY_AGENT_SERVER_KEY'] == '1',
+       connections = AnthropicConnections(
+         app.db,
+         Directory(p.join(sockets, 'control')),
+         upstream: upstream,
+       );
   final Dashboard app;
   final String sockets;
   final bool enabled;
+
+  /// Whether the operator gave the gateway a key. The key itself stays there.
+  final bool serverKey;
+  final AnthropicConnections connections;
   final String Function(String repository) remote;
   final Map<String, String> remoteConfig;
   static String _githubRemote(String repository) =>
@@ -433,6 +456,8 @@ class AgentRuns {
     Future<RowData> Function() identity,
   ) async {
     final first = await identity();
+    if (const {'connection', 'connect', 'disconnect'}.contains(data['action']))
+      return _connection(data, first, identity);
     final key = data['project'], task = data['task'];
     _require(key is String && _positive(task));
     Future<RowData> authorize() async {
@@ -442,7 +467,7 @@ class AgentRuns {
       return actor;
     }
 
-    await authorize();
+    final viewer = await authorize();
     if (!app.board.projects.containsKey(key)) throw const Denied();
     switch (data['action']) {
       case 'status':
@@ -456,6 +481,7 @@ class AgentRuns {
             'version',
             'sha256',
             'cents',
+            'key',
           }),
         );
         await _start(key as String, task as int, data, authorize);
@@ -474,12 +500,52 @@ class AgentRuns {
       'model': agentModel,
       'attempts': agentAttempts,
       'busy': live != null,
+      'keys': {
+        'own': await connections.keyOf(viewer['name']) != null,
+        'server': serverKey,
+      },
       'runs': [
         for (final row in history(key as String, task as int))
           row['id'] == live?['id']
               ? {...live!, 'output': redactConsole(_log)}
               : row,
       ],
+    };
+  }
+
+  /// Everyone sees and removes only their own connection. Agent runs are
+  /// reserved for administrators, so only they can add one.
+  Future<RowData> _connection(
+    RowData data,
+    RowData actor,
+    Future<RowData> Function() identity,
+  ) async {
+    final name = actor['name'] as String, action = data['action'];
+    switch (action) {
+      case 'connection':
+        _require(_keys(data, {'action'}));
+      case 'connect':
+        _require(_keys(data, {'action', 'key'}));
+        if (actor['role'] != 'admin') throw const Denied();
+        _ensure(enabled, 'disabled');
+        final key = data['key'];
+        await connections.verify(key);
+        // The check takes a moment. The session may have ended meanwhile.
+        final now = await identity();
+        if (now['sid'] != actor['sid'] || now['role'] != 'admin')
+          throw const Denied();
+        await connections.save(name, key as String);
+        await app.db.write(() => app.db.audit(name, 'agent.connect', name));
+      case 'disconnect':
+        _require(_keys(data, {'action'}));
+        await connections.remove(name);
+        if (_active?['key'] == 'own' && _active?['by'] == name) _stop?.cancel();
+        await app.db.write(() => app.db.audit(name, 'agent.disconnect', name));
+    }
+    return {
+      'enabled': enabled,
+      'allowed': actor['role'] == 'admin',
+      ...await connections.status(name),
     };
   }
 
@@ -493,6 +559,10 @@ class AgentRuns {
     _ensure(_active == null && !_launching, 'busy');
     final cents = data['cents'];
     _ensure(cents is int && cents >= 50 && cents <= 10000, 'limit');
+    // The person says whose key pays. Nothing switches to the other one.
+    final source = data['key'];
+    _require(source == 'own' || source == 'server');
+    _ensure(source == 'own' || serverKey, 'key');
     _launching = true;
     try {
       final profile = app.board.projects[key]!;
@@ -521,6 +591,10 @@ class AgentRuns {
       final root = Directory(app.links()[key]!);
       final id = _identifier();
       final actor = await authorize();
+      _ensure(
+        source == 'server' || await connections.keyOf(actor['name']) != null,
+        'connection',
+      );
       final record = <String, dynamic>{
         'id': id,
         'project': key,
@@ -532,6 +606,7 @@ class AgentRuns {
         'by': actor['name'],
         'model': agentModel,
         'limit': cents,
+        'key': source,
         'spent': 0.0,
         'status': 'running',
         'step': 'prepare',
@@ -539,7 +614,11 @@ class AgentRuns {
       };
       await app.db.write(() async {
         await _book(key, id, cents as int, reserved: true);
-        await app.db.audit(actor['name'], 'agent.start', '$key/$task/$cents');
+        await app.db.audit(
+          actor['name'],
+          'agent.start',
+          '$key/$task/$cents/$source',
+        );
       });
       // A stopped server can leave a copy behind.
       if (!_publishing && _work.existsSync()) _work.deleteSync(recursive: true);
@@ -609,11 +688,17 @@ class AgentRuns {
       await repository.git(['cat-file', '-e', commit], problem: 'commit');
       final base = await repository.line(['rev-parse', '$commit^{tree}']);
       final token = base64Url.encode(_random(32)).replaceAll('=', '');
+      final own = record['key'] == 'own'
+          ? await connections.keyOf(record['by'] as String)
+          : null;
+      if (stop.cancelled) throw const Cancelled();
+      _ensure(record['key'] == 'server' || own != null, 'connection');
       budget = await _AgentBudget.open(
         p.join(sockets, 'control', 'run.sock'),
         token,
         record['limit'] as int,
         (spent) => record['spent'] = spent,
+        key: own,
       );
       agent = await _AgentLink.connect(
         p.join(sockets, 'job', 'run.sock'),

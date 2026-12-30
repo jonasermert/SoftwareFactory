@@ -44,6 +44,8 @@ void main() {
   late Dashboard app;
   late HttpServer upstream;
   late List<Map> requests;
+  late List<String?> checked;
+  var modelStatus = 200;
   late String commit;
   late Map<String, dynamic> order;
   final workers = <Process>[];
@@ -125,12 +127,20 @@ void main() {
     File(p.join(state.path, 'checkouts.json'))
         .writeAsStringSync(jsonEncode({key: root.path}));
     requests = [];
+    checked = [];
+    modelStatus = 200;
     upstream = await HttpServer.bind('127.0.0.1', 0);
     final proxy = gateway.Gateway(
       'real-key',
       upstream: Uri.parse('http://127.0.0.1:${upstream.port}/api'),
     );
     upstream.listen((request) async {
+      if (request.method == 'GET') {
+        checked.add(request.headers.value('x-api-key'));
+        expect(request.uri.path, '/api/v1/models/${gateway.model}');
+        request.response.statusCode = modelStatus;
+        return request.response.close();
+      }
       final body = jsonDecode(await utf8.decodeStream(request)) as Map;
       requests.add({
         'key': request.headers.value('x-api-key'),
@@ -193,6 +203,8 @@ if [ "\$1" = test ]; then . "${state.path}/test.sh"; fi
         app,
         enabled: true,
         sockets: sockets.path,
+        serverKey: true,
+        upstream: Uri.parse('http://127.0.0.1:${upstream.port}/api'),
         remote: (repository) => p.join(state.path, 'remote.git'),
         remoteConfig: const {'protocol.file.allow': 'always'},
       ),
@@ -237,13 +249,20 @@ if [ "\$1" = test ]; then . "${state.path}/test.sh"; fi
         'task': 1,
         ...more.cast<String, dynamic>(),
       }, () async => admin);
-  Future<Map<String, dynamic>> start([int cents = 500]) => agent('start', {
+  Future<Map<String, dynamic>> start([
+    int cents = 500,
+    String key = 'server',
+  ]) => agent('start', {
+    'key': key,
     'version': order['version'],
     'sha256': order['sha256'],
     'cents': cents,
   });
-  Future<Map<String, dynamic>> finish([int cents = 500]) async {
-    expect((await start(cents))['runs'].first['status'], 'running');
+  Future<Map<String, dynamic>> finish([
+    int cents = 500,
+    String key = 'server',
+  ]) async {
+    expect((await start(cents, key))['runs'].first['status'], 'running');
     await app.agents.running;
     return ((await agent('status'))['runs'] as List).first;
   }
@@ -401,7 +420,12 @@ if [ "\$1" = test ]; then . "${state.path}/test.sh"; fi
       expect(run['branch'], isNull);
 
       await expectLater(
-        agent('start', {'version': 1, 'sha256': '0' * 64, 'cents': 100}),
+        agent('start', {
+          'version': 1,
+          'sha256': '0' * 64,
+          'cents': 100,
+          'key': 'server',
+        }),
         throwsA(isA<CheckFailure>().having((e) => e.code, 'code', 'changed')),
       );
       await expectLater(
@@ -414,6 +438,163 @@ if [ "\$1" = test ]; then . "${state.path}/test.sh"; fi
       );
     },
   );
+
+  test('a personal key pays only for the runs of its owner', () async {
+    const personal = 'sk-ant-api03-synthetic-personal-key';
+    Future<Map<String, dynamic>> profile(
+      Map<String, dynamic> data, [
+      Map<String, dynamic> who = admin,
+    ]) => app.agents.handle(data, () async => who);
+    Matcher refused(String code) =>
+        throwsA(isA<CheckFailure>().having((e) => e.code, 'code', code));
+    await app.access.bootstrap('tester', 'synthetic passphrase');
+    await app.db.write(
+      () => app.db.customStatement(
+        "INSERT INTO accounts SELECT 'other','other',role,projects,enabled,x'00112233',verifier FROM accounts",
+      ),
+    );
+    final other = {...admin, 'name': 'other', 'sid': 2};
+
+    // Without a connection nothing falls back to the key of the server.
+    await expectLater(start(500, 'own'), refused('connection'));
+    expect(requests, isEmpty);
+
+    for (final (key, status, code) in [
+      ('real-key', 200, 'key-format'),
+      ('sk-ant-admin01-synthetic-personal-key', 200, 'key-format'),
+      ('$personal\r\nx: y', 200, 'key-format'),
+      (personal, 401, 'key-invalid'),
+      (personal, 403, 'key-permission'),
+      (personal, 404, 'key-model'),
+      (personal, 302, 'key-offline'),
+      (personal, 529, 'key-offline'),
+    ]) {
+      modelStatus = status;
+      await expectLater(
+        profile({'action': 'connect', 'key': key}),
+        refused(code),
+        reason: '$status',
+      );
+      expect((await profile({'action': 'connection'}))['connected'], isFalse);
+    }
+    modelStatus = 200;
+    await expectLater(
+      profile(
+        {'action': 'connect', 'key': personal},
+        {...admin, 'role': 'developer'},
+      ),
+      throwsA(isA<Denied>()),
+    );
+    checked.clear();
+    final saved = await profile({'action': 'connect', 'key': personal});
+    expect(saved['connected'], isTrue);
+    expect(checked, [personal]);
+    // The check sends no model request.
+    expect(requests, isEmpty);
+
+    final run = await finish(500, 'own');
+    expect(run['status'], 'passed', reason: '$run');
+    expect(run['key'], 'own');
+    expect(requests.map((row) => row['key']).toSet(), {personal});
+    requests.clear();
+    await finish();
+    expect(requests.map((row) => row['key']).toSet(), {'real-key'});
+
+    // Another administrator neither sees nor uses it.
+    expect(
+      (await profile({'action': 'connection'}, other))['connected'],
+      isFalse,
+    );
+    await expectLater(
+      app.agents.handle({
+        'action': 'start',
+        'project': key,
+        'task': 1,
+        'version': order['version'],
+        'sha256': order['sha256'],
+        'cents': 500,
+        'key': 'own',
+      }, () async => other),
+      refused('connection'),
+    );
+
+    // No file, audit entry or answer contains it.
+    final answers = jsonEncode([
+      saved,
+      await agent('status'),
+      await app.db.rows('SELECT * FROM audit'),
+    ]);
+    expect(answers, isNot(contains(personal)));
+    for (final folder in [state, sockets])
+      for (final file in folder.listSync(recursive: true).whereType<File>())
+        // Sockets are listed as files as well.
+        if (file.statSync().type == FileSystemEntityType.file)
+          expect(
+            latin1.decode(file.readAsBytesSync()),
+            isNot(contains(personal)),
+            reason: file.path,
+          );
+    final stored = app.agents.connections.file;
+    final secret = File(p.join(sockets.path, 'control/profile.key'));
+    for (final file in [stored, secret])
+      expect(file.statSync().mode & 0x1ff, 0x180, reason: file.path);
+
+    // Moving the entry to another account does not open it.
+    final rows = jsonDecode(stored.readAsStringSync()) as Map;
+    final (:name, :salt) = await () async {
+      final row = (await app.db.rows(
+        "SELECT name,hex(salt) AS salt FROM accounts WHERE name='tester'",
+      )).single;
+      return (name: row['name'] as String, salt: row['salt'] as String);
+    }();
+    final before = stored.readAsStringSync();
+    await app.agents.connections.save('other', personal);
+    final both = jsonDecode(stored.readAsStringSync()) as Map;
+    final foreign = both.keys.singleWhere((id) => !rows.containsKey(id));
+    stored.writeAsStringSync(jsonEncode({foreign: rows.values.single}));
+    expect(await app.agents.connections.keyOf('other'), isNull);
+    expect((await app.agents.connections.status('other'))['lost'], isTrue);
+    stored.writeAsStringSync(before);
+
+    // A new password by someone else does not hand over the key.
+    await app.db.write(
+      () => app.db.customStatement(
+        "UPDATE accounts SET salt=x'44556677' WHERE name='tester'",
+      ),
+    );
+    expect(await app.agents.connections.keyOf(name), isNull);
+    await app.db.write(
+      () => app.db.customStatement(
+        "UPDATE accounts SET salt=x'$salt' WHERE name='tester'",
+      ),
+    );
+    expect(await app.agents.connections.keyOf(name), personal);
+
+    // Disconnecting deletes the key and stops the run that uses it.
+    File(p.join(state.path, 'agent.sh')).writeAsStringSync('sleep 30\n');
+    await start(500, 'own');
+    await profile({'action': 'disconnect'});
+    await app.agents.running!.timeout(const Duration(seconds: 10));
+    expect((await agent('status'))['runs'].first['status'], 'cancelled');
+    expect((await profile({'action': 'connection'}))['lost'], isFalse);
+    expect(jsonDecode(stored.readAsStringSync()), isEmpty);
+  });
+
+  test('a gateway without personal keys never charges its own', () async {
+    await app.access.bootstrap('tester', 'synthetic passphrase');
+    await app.agents.handle({
+      'action': 'connect',
+      'key': 'sk-ant-api03-synthetic-personal-key',
+    }, () async => admin);
+    final path = p.join(sockets.path, 'control/run.sock');
+    File(path).deleteSync();
+    final old = await gateway.listen(path);
+    old.listen((client) => client.writeln('{"spent":0.0,"requests":0}'));
+    addTearDown(old.close);
+    final run = await finish(500, 'own');
+    expect(run['error'], 'gateway');
+    expect(requests, isEmpty);
+  });
 
   test('a draft needs its own request and never merges', () async {
     final remote = p.join(state.path, 'remote.git');
