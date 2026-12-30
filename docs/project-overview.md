@@ -53,6 +53,23 @@ The factory checks the project after the download and connects it. If [Flutter c
 - **Submodules and Git LFS files** are not downloaded. Run `git submodule update --init` or `git lfs pull` in the folder if the project needs them.
 - **No access** usually means that the GitHub App is not installed for this repository. With local sign-in, only public projects can be cloned.
 
+### Search project sources
+
+1. [Connect](#connect-a-project) or [clone](#clone-a-project) the project.
+2. Open **Knowledge** as an administrator, choose the project and select **Switch on source search**. The page updates by itself once the sources are read.
+3. Search for a term. Each hit names the file and its lines. The link to GitHub works once the commit has been pushed.
+
+After a new commit, the next look at the page builds the index again. Until then no hits are shown.
+
+- **Who sees it** · Everyone with access to the project, including viewers.
+- **What is read** · Committed Dart, Python and Markdown files in `lib`, `bin`, `src`, `packages`, `apps`, `scripts` and `docs`, plus the README, roadmap and changelog. Tests, uncommitted changes, generated files, private keys and files with `secret` or `credential` in their name stay out. Other files are not checked for passwords.
+- **Where it is stored** · Unencrypted under `knowledge` in the profile. Nothing is sent to other services. **Switch off source search** deletes the index.
+- **Limits** · Up to 1,000 files and 4 MB for code and the same for documents. Single files over 256 KB are skipped.
+
+If the operator names a project in `FACTORY_KNOWLEDGE`, the dashboard does not change its search. Its index is then built with `factory knowledge index KEY`.
+
+To test the search in a real image, run `dart run tools/container_knowledge.dart IMAGE`. It uses an invented project and removes its container afterwards.
+
 ### Projects in Docker
 
 The Docker image contains Git and keeps projects in the `projects` volume, which appears as `/projects`. The folder dialog opens there. Cloned projects survive a restart and an update of the image. `docker compose down -v` deletes them.

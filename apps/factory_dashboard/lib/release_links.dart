@@ -17,6 +17,9 @@ bool allowedGithubLink(String url) =>
     url == 'https://flutter.dev/flutterbench/methodology' ||
     url == 'https://github.com/login/device' ||
     RegExp(
+      r'^https://github\.com/jonasermert/softwarefactory/blob/main/docs/[a-z0-9-]+\.md$',
+    ).hasMatch(url) ||
+    RegExp(
           r'^https://github\.com/[a-zA-Z0-9][a-zA-Z0-9_-]{0,38}/[\w.-]+/(?:(?:pull|issues)/\d+|actions/runs/\d+/attempts/\d+|commit/[a-f0-9]{40}|blob/(?:main|[a-f0-9]{40})/[\w./-]+#L\d+-L\d+)$',
         ).hasMatch(url) &&
         !url.split('/').contains('..');

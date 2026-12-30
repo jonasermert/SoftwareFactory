@@ -159,6 +159,7 @@ part 'src/operation_quality.dart';
 part 'src/operation_ci.dart';
 part 'src/operation_evidence.dart';
 part 'src/retrieval.dart';
+part 'src/knowledge_index.dart';
 part 'src/cli_contract.dart';
 part 'src/cli_smoke.dart';
 part 'src/cli_preview.dart';

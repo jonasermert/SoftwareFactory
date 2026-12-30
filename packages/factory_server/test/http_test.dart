@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:factory_core/factory_core.dart' show GitHubView, readRuns;
+import 'package:factory_core/factory_core.dart'
+    show GitHubView, checkoutGit, readRuns;
 import 'package:sqlite3/sqlite3.dart' as raw;
 import 'package:factory_server/factory_server.dart';
 import 'package:shelf/shelf.dart' as shelf;
@@ -819,6 +820,132 @@ void main() {
       expect((await request('knowledge', body: body))['status'], 'disabled');
       app.shared.add('softwarefactory');
       expect((await request('knowledge', body: body))['status'], 'missing');
+    });
+    test('administrators switch source search on for a connected folder', () async {
+      await start();
+      final admin = cookie;
+      final repo = Directory('${temp.path}/demobutton')..createSync();
+      Future<String> git(List<String> args) => checkoutGit(repo, [
+        '-c',
+        'user.name=Testing',
+        '-c',
+        'user.email=test@example.invalid',
+        ...args,
+      ]);
+      void write(String path, String text) => File('${repo.path}/$path')
+        ..createSync(recursive: true)
+        ..writeAsStringSync(text);
+      await git(['init', '-q']);
+      final profile = app.board.projects['demobutton']!;
+      final origin = 'https://github.com/${profile['repository']}.git';
+      await git(['remote', 'add', 'origin', origin]);
+      write(
+        'pubspec.yaml',
+        'name: ${profile['name']}\ndependencies:\n  flutter:\n    sdk: flutter\n',
+      );
+      for (final path in profile['required'] as List? ?? const []) {
+        if (!File('${repo.path}/$path').existsSync()) write(path, '# Demo');
+      }
+      if ('${profile['type']}'.endsWith('app'))
+        write('lib/main.dart', 'void main() {}');
+      write('README.md', '# Pairing\nThe lighthouse blinks twice.');
+      write('lib/secrets.dart', 'const lighthouse = "hidden";');
+      await git(['add', '.']);
+      await git(['commit', '-qm', 'first']);
+
+      const query = {
+        'project': 'demobutton',
+        'query': 'lighthouse',
+        'mode': 'hybrid',
+      };
+      Future<dynamic> search() => request('knowledge', body: query);
+      Future<dynamic> change(String action, {int status = 200}) => request(
+        'knowledge',
+        body: {'project': 'demobutton', 'action': action},
+        status: status,
+      );
+      final index = File('${temp.path}/knowledge/demobutton.json');
+
+      // Without a folder nothing is switched on.
+      const missing = {'status': 'disabled', 'hits': [], 'issue': 'checkout'};
+      expect(await search(), missing);
+      expect(await change('enable'), missing);
+      expect(await search(), missing);
+      await change('build', status: 400);
+      await change('other', status: 400);
+
+      File('${temp.path}/web-checkouts.json')
+          .writeAsStringSync(jsonEncode({'demobutton': repo.path}));
+      cookie = await createUser('viewer');
+      await deny('knowledge', {'project': 'demobutton', 'action': 'enable'});
+      cookie = admin;
+      final started = await change('enable');
+      expect(started, containsPair('building', true));
+      expect(started['hits'], isEmpty);
+      await app.knowledge.running;
+      final ready = await search();
+      expect(ready['status'], 'ready');
+      expect(ready.containsKey('building'), isFalse);
+      expect(ready['hits'].map((h) => h['path']), ['README.md']);
+
+      // The next look after a commit replaces the index.
+      write('README.md', '# Pairing\nThe lighthouse blinks four times.');
+      await git(['commit', '-qam', 'second']);
+      final stale = await search();
+      expect(stale['status'], 'stale');
+      expect(stale['hits'], isEmpty);
+      expect(stale['building'], isTrue);
+      await app.knowledge.running;
+      expect((await search())['hits'].single['text'], contains('four times'));
+
+      // Many short sections still fit once documents and code are apart.
+      write(
+        'docs/long.md',
+        List.generate(5100, (i) => '# Section $i').join('\n'),
+      );
+      await git(['add', '.']);
+      await git(['commit', '-qm', 'long']);
+      await search();
+      await app.knowledge.running;
+      final large = await search();
+      expect(large['status'], 'ready');
+      expect(large['meta']['version'], 2);
+
+      // A failed build waits for the next commit or an administrator.
+      final name = profile['name'];
+      profile['name'] = 'another';
+      await git(['commit', '--allow-empty', '-qm', 'third']);
+      await search();
+      await app.knowledge.running;
+      final failed = await search();
+      expect(failed['status'], 'stale');
+      expect(failed['issue'], 'failed');
+      expect(app.knowledge.running, isNull);
+      profile['name'] = name;
+      expect((await search())['issue'], 'failed');
+      await change('build');
+      await app.knowledge.running;
+      expect((await search())['status'], 'ready');
+
+      // A key that now belongs to another repository starts switched off.
+      final repository = profile['repository'];
+      profile['repository'] = 'sample_apps/another';
+      expect((await search())['status'], 'disabled');
+      profile['repository'] = repository;
+
+      expect(await change('disable'), {'status': 'disabled', 'hits': []});
+      expect(index.existsSync(), isFalse);
+      expect((await search())['status'], 'disabled');
+
+      // Switching off during a build leaves no copy of the sources behind.
+      await change('enable');
+      await change('disable');
+      await app.knowledge.running;
+      expect(index.existsSync(), isFalse);
+
+      app.shared.add('demobutton');
+      expect(await search(), containsPair('managed', true));
+      await change('disable', status: 400);
     });
     test('test_pilot_visibility', () async {
       await start();

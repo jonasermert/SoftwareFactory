@@ -49,6 +49,7 @@ class Dashboard {
   late final _automation = _Automation(this, _automationConfig);
   late final agents = _agentFactory?.call(this) ?? AgentRuns(this);
   late final checkouts = DesktopCheckouts(this);
+  late final knowledge = ProjectKnowledge(this);
   late final updates = DesktopUpdates(this);
   late final releases = ReleaseManager(this);
   late final overview = ProjectOverview(this);
@@ -70,6 +71,7 @@ class Dashboard {
     await signIn?.close();
     await agents.close();
     await checkouts.close();
+    await knowledge.close();
     await releases.close();
     await dependencies.close();
     await security.close();
@@ -180,7 +182,8 @@ class Dashboard {
       }
     }
     final db = await BoardStore.open(state);
-    final app = Dashboard._(
+    late final Dashboard app;
+    app = Dashboard._(
       Access(db, catalog.keys.toSet()),
       TaskBoard(db, catalog, workers.map((w) => w['name'] as String).toSet()),
       workers,
@@ -192,7 +195,7 @@ class Dashboard {
       dartFactory,
       Map.unmodifiable(webCheckouts),
       managed,
-      CheckoutIndex(root, state, catalog),
+      CheckoutIndex(root, state, catalog, links: () => app.links()),
       (Platform.environment['FACTORY_KNOWLEDGE'] ?? '')
           .split(',')
           .map((s) => s.trim())
@@ -585,9 +588,8 @@ class Dashboard {
           Future<RowData> authorize() async {
             final actor = await access.current(token, sid);
             if (key is! String ||
-                data.length != 3 ||
-                !data.containsKey('query') ||
-                !data.containsKey('mode'))
+                !_keys(data, {'project', 'query', 'mode'}) &&
+                    !_keys(data, {'project', 'action'}))
               throw const FormatException();
             if (actor['role'] != 'admin' &&
                 (!actor['projects'].contains(key) ||
@@ -598,12 +600,13 @@ class Dashboard {
           }
 
           final actor = await authorize();
-          if (!shared.contains(key))
-            return reply(200, {'status': 'disabled', 'hits': []});
-          final result = await index.search(
+          if (data.containsKey('action'))
+            return reply(200, await knowledge.change(data, authorize));
+          final result = await knowledge.search(
             key,
-            query: data['query'],
-            mode: data['mode'],
+            data['query'],
+            data['mode'],
+            admin: actor['role'] == 'admin',
           );
           if ((await authorize())['sid'] != actor['sid']) throw const Denied();
           return reply(200, result);

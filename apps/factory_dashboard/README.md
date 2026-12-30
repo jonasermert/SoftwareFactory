@@ -79,7 +79,7 @@ Initialize the first administrator in the same profile as the server. Open **My 
 
 ![Knowledge search with test data](../../docs/previews/knowledge.png)
 
-[Build a local index](../../README.md#knowledge-and-integrations) and enable `FACTORY_KNOWLEDGE=softwarefactory` on the server. Check which source excerpts project users can read. Hybrid search includes related terms. Literal search compares words directly. Follow links to the indexed revision or export results as unverified JSON context. After HEAD changes, rebuild the index from the terminal.
+Administrators [switch the search on](../../docs/project-overview.md#search-project-sources) for connected projects on this page. For a fixed server setup, [build a local index](../../README.md#knowledge-and-integrations) and enable `FACTORY_KNOWLEDGE=softwarefactory` on the server. Check which source excerpts project users can read. Hybrid search includes related terms. Literal search compares words directly. Follow links to the indexed revision or export results as unverified JSON context. Indexes from the terminal have to be rebuilt there after HEAD changes.
 
 ## Pilot acceptance
 

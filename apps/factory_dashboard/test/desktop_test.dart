@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:factory_dashboard/desktop_engine.dart';
 import 'package:factory_dashboard/main.dart';
 import 'package:factory_dashboard/design.dart';
+import 'package:factory_dashboard/handbook.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,9 +29,19 @@ void main() {
       'https://github.com/sample_apps/../issues/1',
       'https://github.com/other/demo/settings',
       'https://example.com/other/demo/issues/2',
+      'https://github.com/other/demo/blob/main/docs/n8n.md',
+      'https://github.com/jonasermert/softwarefactory/blob/main/docs/../n8n.md',
     ]) {
       expect(allowedGithubLink(bad), isFalse);
     }
+  });
+  test('every built-in guide links to a file in docs', () {
+    for (final guide in guides)
+      expect(
+        File('../../docs/${guide.doc}.md').existsSync(),
+        isTrue,
+        reason: guide.doc,
+      );
   });
   testWidgets('Windows setup uses the shared theme and confirms the password', (
     tester,

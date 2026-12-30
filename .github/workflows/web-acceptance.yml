@@ -13,6 +13,7 @@ name: Web acceptance
       - 'apps/factory_dashboard/**'
       - 'packages/factory_server/**'
       - 'tools/container_acceptance.dart'
+      - 'tools/container_knowledge.dart'
       - 'scripts/**'
       - 'config/**'
       - 'factory/**'
@@ -88,6 +89,11 @@ jobs:
         run: dart run tools/container_acceptance.dart pi-arm64 --mode emulated --isolated
       - if: matrix.arch == 'amd64'
         run: dart run tools/container_acceptance.dart web-amd64 --mode vm --isolated
+      - name: Search the sources of a connected project
+        if: matrix.arch == 'amd64'
+        run: |
+          dart run tools/dart_distribution.dart container amd64
+          dart run tools/container_knowledge.dart factory-migration:amd64
       - uses: actions/upload-artifact@v7
         if: always()
         with:
