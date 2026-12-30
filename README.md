@@ -48,6 +48,7 @@
      - [Morning mail](#morning-mail)
      - [GitHub event](#github-event)
      - [Watchdog](#watchdog)
+     - [Issue drafts with a local model](#issue-drafts-with-a-local-model)
    - [All eight workflows](#workflow-catalogue)
      - [Automation stereotypes](#automation-stereotypes)
    - [Test a request and inspect the response](#test-an-automation-request)
@@ -429,7 +430,7 @@ docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation up 
 
 ### n8n examples
 
-Four workflows to import and adapt. They work with n8n Cloud and with your own n8n. All of them are inactive and contain no keys.
+Five workflows to import and adapt. The first four work with n8n Cloud and with your own n8n. The issue drafts need your own n8n. All of them are inactive and contain no keys.
 
 | I want to … | Import | Starts | Runs in 31 days |
 | --- | --- | --- | --- |
@@ -437,6 +438,7 @@ Four workflows to import and adapt. They work with n8n Cloud and with your own n
 | read a summary before work | [morning-mail.json](infrastructure/n8n/examples/morning-mail.json) | weekdays at 07:50 | about 23 |
 | react as soon as something happens on GitHub | [github-event.json](infrastructure/n8n/examples/github-event.json) | on every event | one per event |
 | know when my computer or tunnel is down | [watchdog.json](infrastructure/n8n/examples/watchdog.json) | every hour | 744 |
+| let a local AI model sort new issues and draft the work | [issue-drafts.json](infrastructure/n8n/examples/issue-drafts.json) | every hour | 744 |
 
 ```mermaid
 flowchart LR
@@ -455,7 +457,7 @@ flowchart LR
   Out --> You["You decide in the dashboard"]
 ```
 
-**Set up each example in the same way**
+**Set up the first four in the same way**
 
 1. Import the file and open **Your settings**. Enter your address: the tunnel for [n8n Cloud](#n8n-cloud), `http://dashboard:8765` for [n8n in the same Compose network](#self-hosted-n8n).
 2. Open **Ask Software Factory** and select your **Header Auth** credential with the name `X-Factory-Automation`. The watchdog needs no key.
@@ -572,6 +574,18 @@ return [{ json: { text: healthy ? '✅ Software Factory is back.' : '🔴 Softwa
 ```
 
 n8n keeps this memory only for published workflows, so a manual run always starts fresh.
+
+#### Issue drafts with a local model
+
+n8n reads new issues from GitHub. An AI model on your own computer sorts each one as bug, feature, docs or question, suggests an urgency and drafts a goal with checks. You get the draft as a chat message and decide what goes on the board.
+
+```mermaid
+flowchart LR
+  G["GitHub issues"] -->|"read only"| N["n8n"] <--> M["Local model<br/>Ollama"]
+  N -->|"draft"| C["Chat"] --> You["You decide"]
+```
+
+It needs no API key and costs nothing per run. The issue text goes to your model and your chat, not to an AI provider. A small model makes mistakes, so read the issue before you act. [Setup, measured accuracy and limits](docs/n8n-local-model.md)
 
 #### Combine them
 
@@ -1208,6 +1222,7 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
      - [Morgenmail](#morgenmail)
      - [GitHub-Ereignis](#github-ereignis)
      - [Watchdog](#watchdog-1)
+     - [Issue-Entwürfe mit lokalem Modell](#issue-entwürfe-mit-lokalem-modell)
    - [Alle acht Workflows](#workflow-katalog)
      - [Stereotypen für Automatisierungen](#stereotypen-für-automatisierungen)
    - [Anfrage testen und Antwort prüfen](#automatisierung-testen)
@@ -1589,7 +1604,7 @@ docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation up 
 
 ### Beispiele für n8n
 
-Vier Workflows zum Importieren und Anpassen. Sie laufen mit n8n Cloud und mit einem eigenen n8n. Alle sind zunächst inaktiv und enthalten keine Schlüssel.
+Fünf Workflows zum Importieren und Anpassen. Die ersten vier laufen mit n8n Cloud und mit einem eigenen n8n. Die Issue-Entwürfe brauchen ein eigenes n8n. Alle sind zunächst inaktiv und enthalten keine Schlüssel.
 
 | Ich möchte … | Importieren | Start | Läufe in 31 Tagen |
 | --- | --- | --- | --- |
@@ -1597,6 +1612,7 @@ Vier Workflows zum Importieren und Anpassen. Sie laufen mit n8n Cloud und mit ei
 | vor der Arbeit eine Zusammenfassung lesen | [morning-mail.json](infrastructure/n8n/examples/morning-mail.json) | werktags um 07:50 Uhr | etwa 23 |
 | sofort reagieren, wenn auf GitHub etwas passiert | [github-event.json](infrastructure/n8n/examples/github-event.json) | bei jedem Ereignis | einer pro Ereignis |
 | wissen, wenn mein Rechner oder Tunnel ausfällt | [watchdog.json](infrastructure/n8n/examples/watchdog.json) | stündlich | 744 |
+| neue Issues von einem lokalen KI-Modell einordnen und die Arbeit entwerfen lassen | [issue-drafts.json](infrastructure/n8n/examples/issue-drafts.json) | stündlich | 744 |
 
 ```mermaid
 flowchart LR
@@ -1615,7 +1631,7 @@ flowchart LR
   Out --> You["Du entscheidest im Dashboard"]
 ```
 
-**Jedes Beispiel richtest du gleich ein**
+**Die ersten vier richtest du gleich ein**
 
 1. Importiere die Datei und öffne **Your settings**. Trage deine Adresse ein: den Tunnel bei [n8n Cloud](#n8n-cloud-verbinden), `http://dashboard:8765` bei [n8n im selben Compose-Netz](#n8n-selbst-betreiben).
 2. Öffne **Ask Software Factory** und wähle deine **Header Auth**-Zugangsdaten mit dem Namen `X-Factory-Automation`. Der Watchdog braucht keinen Schlüssel.
@@ -1732,6 +1748,18 @@ return [{ json: { text: healthy ? '✅ Software Factory is back.' : '🔴 Softwa
 ```
 
 n8n behält diesen Zustand nur bei veröffentlichten Workflows. Ein Start von Hand beginnt immer neu.
+
+#### Issue-Entwürfe mit lokalem Modell
+
+n8n liest neue Issues bei GitHub. Ein KI-Modell auf deinem eigenen Rechner ordnet jedes als Fehler, Wunsch, Dokumentation oder Frage ein, schlägt eine Dringlichkeit vor und entwirft ein Ziel mit Prüfungen. Du bekommst den Entwurf als Chatnachricht und entscheidest, was aufs Board kommt.
+
+```mermaid
+flowchart LR
+  G["GitHub-Issues"] -->|"nur lesen"| N["n8n"] <--> M["Lokales Modell<br/>Ollama"]
+  N -->|"Entwurf"| C["Chat"] --> You["Du entscheidest"]
+```
+
+Du brauchst keinen API-Schlüssel, und ein Lauf kostet nichts. Der Issue-Text geht an dein Modell und deinen Chat, nicht an einen KI-Anbieter. Ein kleines Modell macht Fehler, lies das Issue also selbst, bevor du handelst. [Einrichtung, gemessene Trefferquote und Grenzen](docs/n8n-local-model.md) (Englisch)
 
 #### Beispiele kombinieren
 

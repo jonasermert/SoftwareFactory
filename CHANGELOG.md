@@ -1,5 +1,9 @@
 # Change course
 
+## Unreleased
+
+- Let a [local AI model draft work from new GitHub issues](docs/n8n-local-model.md). The n8n example runs with Ollama on your own computer, needs no API key and leaves every decision to you.
+
 ## 2.0.0 · Docker
 
 - [2.0.0 for Docker](docs/releases/2.0.0.md) is the first stable release. It adds the changes below to the features of 2.0.0-rc.15. The notes list what has not been tested with real services.

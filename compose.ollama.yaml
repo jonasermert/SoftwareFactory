@@ -1,0 +1,14 @@
+services:
+  # Local model for infrastructure/n8n/examples/issue-drafts.json. It has no
+  # login, so it publishes no port. Only services of this project reach it.
+  ollama:
+    image: ${OLLAMA_IMAGE:?Set OLLAMA_IMAGE to a reviewed Ollama image tag or digest}
+    profiles: [automation]
+    init: true
+    volumes:
+      - ollama_models:/root/.ollama
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  ollama_models:
