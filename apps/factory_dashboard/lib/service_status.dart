@@ -10,8 +10,6 @@ import 'package:flutter/services.dart'
 import 'design.dart';
 import 'stub.dart' show bindHistoryNavigation;
 
-const _darkOrange = Color(0xffa44708);
-
 bool isStatusEntry(Uri url) =>
     url.path == '/status' || (url.path == '/' && url.fragment == '/status');
 
@@ -126,9 +124,19 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
           (componentFilter.isEmpty || item['component'] == componentFilter) &&
           (item['end'] == null || (!onlyOpen && item['end'] >= first)),
     );
-    final problem = offline || parts.containsValue(false);
-    final color = problem ? red : gold;
-    final foreground = problem ? panel : ink;
+    // Green works, yellow is a partial failure, red is a complete one. Without
+    // a measurement the banner stays neutral.
+    final failed = parts.containsValue(false);
+    final works = parts.containsValue(true);
+    final outage = offline || failed && !works;
+    final problem = outage || failed;
+    final (color, foreground) = outage
+        ? (red, panel)
+        : failed
+        ? (gold, ink)
+        : works
+        ? (green, panel)
+        : (context.colors.line, context.colors.ink);
     return Scaffold(
       backgroundColor: context.colors.paper,
       body: SafeArea(
@@ -182,6 +190,7 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
                 ),
                 const SizedBox(height: 16),
                 Container(
+                  key: const Key('status-banner'),
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: color,
@@ -192,7 +201,9 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
                       Icon(
                         problem
                             ? Icons.warning_amber
-                            : Icons.check_circle_outline,
+                            : works
+                            ? Icons.check_circle_outline
+                            : Icons.info_outline,
                         color: foreground,
                       ),
                       const SizedBox(width: 12),
@@ -202,9 +213,11 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
                               ? context.tr("Status not achievable")
                               : data == null
                               ? context.tr("Status is loaded …")
+                              : outage
+                              ? context.tr("All tested systems have failed")
                               : problem
                               ? context.tr("Limitations recognised")
-                              : !parts.containsValue(true)
+                              : !works
                               ? context.tr("No active measurements")
                               : context.tr("All tested systems work"),
                           style: geist(18, weight: 600, color: foreground),
@@ -257,7 +270,7 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
                   const SizedBox(height: 10),
                   Text(
                     context.tr(
-                      "Percentages show the percentage of successful samples. Gray means no measurement. In the event of a complete failure of the factory, no data is recorded. The most recent measurement is on the right.",
+                      "Percentages show the percentage of successful samples. Green means that every sample succeeded, yellow that some failed and red that all failed. Gray means no measurement. In the event of a complete failure of the factory, no data is recorded. The most recent measurement is on the right.",
                     ),
                     style: geist(13, color: context.colors.muted, height: 1.5),
                   ),
@@ -332,7 +345,7 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
                             : Icons.check_circle_outline,
                         color: i['end'] == null
                             ? context.colors.red
-                            : _darkOrange,
+                            : context.colors.green,
                       ),
                       title: Text(
                         '${context.tr(_names[i["component"]] ?? 'Unknown')} · ${i["end"] == null ? context.tr("Open") : context.tr("Resolved")}',
@@ -362,7 +375,7 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
     final color = state == null
         ? context.colors.muted
         : state
-        ? _darkOrange
+        ? context.colors.green
         : context.colors.red;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -395,7 +408,7 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
                     ? context.tr("Not measured")
                     : state
                     ? context.tr("Operational")
-                    : context.tr("Restricted"),
+                    : context.tr("Outage"),
                 style: geist(13, color: color, weight: 600),
               ),
             ],
@@ -481,8 +494,8 @@ class _HistoryStripState extends State<_HistoryStrip> {
   Color color(String date) {
     final pair = widget.counts[date];
     if (pair == null) return context.colors.line;
-    if (pair[0] == pair[1]) return gold;
-    return pair[0] == 0 ? context.colors.red : _darkOrange;
+    if (pair[0] == pair[1]) return context.colors.green;
+    return pair[0] == 0 ? context.colors.red : gold;
   }
 
   @override

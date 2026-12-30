@@ -151,11 +151,11 @@ void main() {
         .first;
     expect(
       (t.widget<Container>(banner).decoration as BoxDecoration).color,
-      gold,
+      green,
     );
     expect(
       t.widget<Text>(find.text("All tested systems work")).style?.color,
-      ink,
+      panel,
     );
     await t.pump(const Duration(seconds: 61));
     await t.pumpAndSettle();
@@ -197,7 +197,7 @@ void main() {
   testWidgets('Status preview with example measurements', (t) async {
     final dir = kIsWeb ? null : Platform.environment['STATUS_PREVIEW'];
     if (dir == null) return;
-    await t.binding.setSurfaceSize(const Size(940, 1380));
+    await t.binding.setSurfaceSize(const Size(940, 1610));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.runAsync(() async {
       for (final font in ['Geist', 'GeistMono', 'MaterialIcons']) {

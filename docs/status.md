@@ -12,10 +12,12 @@ Choose 7, 30 or 90 days. The default is 90. The rightmost day is the UTC date of
 
 | Day colour in Flutter | Meaning |
 | --- | --- |
-| Gold | All recorded checks passed |
-| Dark orange | Some checks passed |
+| Green | All recorded checks passed |
+| Yellow | Some checks passed |
 | Red | All recorded checks failed |
 | Grey | No measurement for this day |
+
+The label beside a component shows its latest check: **Operational** in green, **Outage** in red or **Not measured** in grey. A component can work again while today's bar is yellow because an earlier check failed. The banner is green when every measured component works, yellow when some have failed, and red when all have failed or the status cannot be reached. It is grey while there is nothing to show.
 
 Select a day to read the date and counts. Use **Tab** to focus a component's history, then **←** and **→** to move one day at a time. **Home** and **End** jump to the first and last day in the period. Press **Tab** again and **Enter** to open the date selector. Each component keeps its own selected day. On touch screens, tap the selector below the history.
 
