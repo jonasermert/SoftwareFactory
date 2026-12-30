@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:factory_dashboard/design.dart';
 import 'package:factory_dashboard/main.dart' show FactoryApp;
 import 'package:factory_dashboard/service_status.dart';
 import 'package:flutter/services.dart';
@@ -138,6 +139,67 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
+  }
+
+  for (final dark in [false, true]) {
+    testWidgets(
+      'daily bars, labels and banner are green, yellow or red, dark: $dark',
+      (t) async {
+        await t.binding.setSurfaceSize(const Size(920, 2800));
+        addTearDown(() => t.binding.setSurfaceSize(null));
+        Object? components = {'api': true, 'board': false, 'scheduler': null};
+        await t.pumpWidget(
+          MaterialApp(
+            theme: factoryTheme(dark: dark),
+            home: ServiceStatusPage(
+              request: (_, _) async => jsonEncode({
+                ...jsonDecode(fixture('2026-12-19T13:00:00Z')) as Map,
+                'components': components,
+              }),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        final colors = dark ? darkColors : lightColors;
+        Color? fill(Finder finder) =>
+            (t.widget<Container>(finder).decoration as BoxDecoration).color;
+        for (final (day, color) in [
+          ('2026-12-19', colors.green), // 1/1
+          ('2026-12-18', gold), // 2/3
+          ('2026-12-01', colors.red), // 0/1
+          ('2026-12-02', colors.line), // no measurement
+        ]) {
+          final bar = find.descendant(
+            of: find.byKey(Key('api-$day')),
+            matching: find.byType(Container),
+          );
+          expect(fill(bar), color, reason: day);
+        }
+        Color? text(String value) =>
+            t.widget<Text>(find.text(value)).style?.color;
+        expect(text('Operational'), colors.green);
+        expect(text('Outage'), colors.red);
+
+        for (final (state, message, color) in [
+          ({'api': true, 'board': false}, 'Limitations recognised', gold),
+          ({'api': true, 'board': null}, 'All tested systems work', green),
+          (
+            {'api': false, 'board': null},
+            'All tested systems have failed',
+            red,
+          ),
+          ({'api': null}, 'No active measurements', colors.line),
+          ({'api': 'invalid'}, 'Status not achievable', red),
+        ]) {
+          components = state;
+          await t.tap(find.byTooltip('Refresh status'));
+          await t.pumpAndSettle();
+          expect(find.text(message), findsOneWidget);
+          expect(fill(find.byKey(const Key('status-banner'))), color);
+        }
+        await t.pumpWidget(const SizedBox());
+      },
+    );
   }
 
   testWidgets(
