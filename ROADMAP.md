@@ -1,6 +1,6 @@
 # Roadmap
 
-This page shows what is planned after [2.0.0](docs/releases/2.0.0.md). The steps are listed in order. Version numbers are targets, and there are no dates. Finished work is in the [change log](CHANGELOG.md).
+This page shows what is planned after [2.1.0](docs/releases/2.1.0.md). The steps are listed in order. Version numbers are targets, and there are no dates. Finished work is in the [change log](CHANGELOG.md).
 
 | Step | Goal | Done when |
 |---|---|---|
