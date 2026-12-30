@@ -163,7 +163,7 @@ Future<void> main() async {
     final trial = (await cli(args))['plan'];
     verify(
       trial['approved'] == false &&
-          trial['checks'].length == 12 &&
+          trial['checks'].length == 13 &&
           !jsonEncode(trial['checks']).contains('python'),
       'Native order plan',
     );
@@ -300,7 +300,7 @@ echo '{"data":{"repository":{"nameWithOwner":"jonasermert/softwarefactory","defa
     verify(
       preview['status'] == 'planned' &&
           preview['factoryEngine'] == 'dart' &&
-          preview['steps'].length == 12,
+          preview['steps'].length == 13,
       'Plan',
     );
     await cli(['plan', 'softwarefactory', '--reference'], 2);
