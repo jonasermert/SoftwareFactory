@@ -29,6 +29,16 @@ void main() {
     );
   });
 
+  test('every probe name is a valid Docker image name', () {
+    // Path component of the Docker image reference grammar.
+    final valid = RegExp(r'^[a-z0-9]+(?:(?:\.|_{1,2}|-+)[a-z0-9]+)*$');
+    // This generated name stopped the AMD64 container check.
+    expect('factory-probe-_u9elgo1edd56xbqyahrizcx', isNot(matches(valid)));
+    final names = List.generate(10000, (_) => probeName());
+    expect(names, everyElement(matches(valid)));
+    expect(names.toSet(), hasLength(names.length));
+  });
+
   test('interrupted startup removes the allocated container and volume and redacts failure details', () async {
     final calls = <List<String>>[];
     await expectLater(
@@ -49,6 +59,7 @@ void main() {
       ),
       throwsStateError,
     );
+    expect(calls.first.last, matches(RegExp(r'^factory-probe-[0-9a-f]{36}$')));
     final stored = (await evidence.save(temp)).readAsStringSync();
     expect(stored, isNot(contains('sensitive')));
     expect(stored, isNot(contains('owned-id')));
