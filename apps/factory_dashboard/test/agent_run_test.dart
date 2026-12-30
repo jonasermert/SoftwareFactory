@@ -63,8 +63,10 @@ void main() {
     bool enabled = true,
     bool own = false,
     bool server = true,
+    bool local = false,
   }) => {
-    'keys': {'own': own, 'server': server},
+    'keys': {'own': own, 'server': server, 'local': local},
+    'localModel': local ? 'small:1b' : '',
     'enabled': enabled,
     'model': 'claude-opus-5-6',
     'attempts': 3,
@@ -151,7 +153,10 @@ void main() {
     await t.pump();
     final start = find.widgetWithText(FilledButton, 'Start agent');
     expect(t.widget<FilledButton>(start).onPressed, isNull);
-    expect(find.textContaining('No Anthropic key yet'), findsOneWidget);
+    expect(
+      find.textContaining('No Anthropic key and no local'),
+      findsOneWidget,
+    );
 
     await t.pumpWidget(const SizedBox());
     answer = (_) => reply([
@@ -175,6 +180,43 @@ void main() {
     await t.tap(find.text(r'Start for up to $5.00'));
     await t.pumpAndSettle();
     expect(calls.last['key'], 'server');
+  });
+
+  testWidgets('a local model needs no limit and shows no cost', (t) async {
+    answer = (_) => reply(
+      [
+        run('passed', {
+          'key': 'local',
+          'model': 'small:1b',
+          'spent': 0,
+          'limit': 0,
+        }),
+      ],
+      server: false,
+      local: true,
+    );
+    await show(t);
+    await t.pump();
+    expect(find.text('Local model small:1b · no cost'), findsOneWidget);
+    expect(find.textContaining('US dollars'), findsNothing);
+    expect(find.textContaining('Paid with'), findsNothing);
+    await t.tap(find.text('Start agent'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('not to Anthropic'), findsOneWidget);
+    await t.tap(find.text('Start with the local model'));
+    await t.pumpAndSettle();
+    expect(calls.last['key'], 'local');
+    expect(calls.last['cents'], 0);
+
+    // With a key as well, the paid choice stays first and visible.
+    await t.pumpWidget(const SizedBox());
+    answer = (_) => reply([], local: true);
+    await show(t);
+    await t.pump();
+    expect(find.byKey(const ValueKey('agent-limit')), findsOneWidget);
+    await t.tap(find.text('Local model · free'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('agent-limit')), findsNothing);
   });
 
   testWidgets('without the containers nothing can start', (t) async {

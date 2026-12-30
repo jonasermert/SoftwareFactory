@@ -91,7 +91,7 @@ const _reviewedCompose = {
   'compose.flutter.yaml':
       'ef79b13fbbad4cb51021efb89c655d1e5285ff4c740e5b1e1ef60ed6ef2cc41a',
   'compose.agent.yaml':
-      '7281e08b7d618514d6cb5a7b71c0c3ae6200d36ef9d482571575f8a9f7db2c46',
+      '4d9f91a6c9d3d725b311c5ea63430755cbcfbd50f8088617d7c12e1dc9decaab',
   'infrastructure/n8n/cloud/factory-cloud.json':
       'f4c2268f3dde0ca3cb9786a8b1b26eaf89a2eb1d3334721062985e55ab0e0cf2',
 };

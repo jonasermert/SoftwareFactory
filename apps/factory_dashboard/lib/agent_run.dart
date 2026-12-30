@@ -42,8 +42,8 @@ const _errors = {
   'key': 'The server has no API key. Set ANTHROPIC_API_KEY or connect your own key in your profile.',
   'connection':
       'Your Anthropic key is missing. Connect it again in your profile.',
-  'gateway':
-      'The gateway is too old for personal keys. Rebuild the agent image.',
+  'gateway': 'The gateway is too old for this choice. Rebuild the agent image.',
+  'local': 'The local model does not answer. Start its server and check AGENT_LOCAL_URL and AGENT_LOCAL_MODEL.',
   'agent':
       'Claude Code ended with an error. The output below shows the reason.',
   'worker': 'The container stopped before it was finished.',
@@ -82,11 +82,12 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
   String? error;
   bool busy = false;
 
-  /// Whose key pays: 'own' or 'server'. Null until someone chooses.
+  /// Whose key pays: 'own' or 'server'. A 'local' model costs nothing. Null
+  /// until someone chooses.
   String? chosen;
 
   List<String> get sources => [
-    for (final name in ['own', 'server'])
+    for (final name in ['own', 'server', 'local'])
       if (state?['keys']?[name] == true) name,
   ];
   String? get source => sources.contains(chosen) ? chosen : sources.firstOrNull;
@@ -116,6 +117,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
         result['attempts'] is! int ||
         result['keys'] is! _Row ||
         result['keys'].values.any((value) => value is! bool) ||
+        result['localModel'] is! String ||
         rows is! List ||
         rows.any(
           (row) =>
@@ -125,7 +127,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
               row['task'] != widget.order['taskId'] ||
               row['version'] is! int ||
               !_status.containsKey(row['status']) ||
-              !const [null, 'own', 'server'].contains(row['key']) ||
+              !const [null, 'own', 'server', 'local'].contains(row['key']) ||
               row['spent'] is! num ||
               row['limit'] is! int ||
               row['attempt'] is! int ||
@@ -198,7 +200,27 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
       ) ??
       false;
 
+  Future<void> _startLocal() async {
+    if (await _confirm(
+          context.tr('Start the agent?'),
+          context.tr(
+            'The agent gets a copy of the project at the commit of this order. What it reads goes to the local model {0}, not to Anthropic. The run costs nothing and can take an hour or more. Your files and GitHub stay unchanged.',
+            [state!['localModel']],
+          ),
+          context.tr('Start with the local model'),
+        ) &&
+        mounted) {
+      await send('start', {
+        'version': widget.order['version'],
+        'sha256': widget.order['sha256'],
+        'cents': 0,
+        'key': 'local',
+      });
+    }
+  }
+
   Future<void> start() async {
+    if (source == 'local') return _startLocal();
     final value = double.tryParse(limit.text.trim().replaceAll(',', '.'));
     final cents = value == null || !value.isFinite ? 0 : (value * 100).round();
     if (cents < 50 || cents > 10000) {
@@ -260,13 +282,16 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
               state!['attempts'],
             ]),
           ),
-        Text(
-          context.tr('Cost · {0} of {1} US dollars', [
-            (run['spent'] as num).toStringAsFixed(2),
-            ((run['limit'] as int) / 100).toStringAsFixed(2),
-          ]),
-        ),
-        if (run['key'] != null)
+        if (run['key'] == 'local')
+          Text(context.tr('Local model {0} · no cost', [run['model']]))
+        else
+          Text(
+            context.tr('Cost · {0} of {1} US dollars', [
+              (run['spent'] as num).toStringAsFixed(2),
+              ((run['limit'] as int) / 100).toStringAsFixed(2),
+            ]),
+          ),
+        if (const ['own', 'server'].contains(run['key']))
           Text(
             context.tr(
               run['key'] == 'own'
@@ -371,7 +396,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
         if (data != null && data['enabled'] != true)
           Text(
             context.tr(
-              'Off. The guide "Agent runs" shows how to start Docker with an API key.',
+              'Off. The guide "Agent runs" shows how to start Docker with an API key or a local model.',
             ),
           ),
         if (data?['enabled'] == true) ...[
@@ -383,15 +408,18 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
           if (sources.isEmpty)
             Text(
               context.tr(
-                'No Anthropic key yet. Connect yours under My account → Profile.',
+                'No Anthropic key and no local model yet. Connect a key under My account → Profile or set up a local model with the guide "Agent runs".',
               ),
             )
           else if (sources.length == 1)
             Text(
               context.tr(
-                source == 'own'
-                    ? 'Your own Anthropic key pays.'
-                    : 'The Anthropic key of this server pays.',
+                switch (source) {
+                  'own' => 'Your own Anthropic key pays.',
+                  'server' => 'The Anthropic key of this server pays.',
+                  _ => 'The local model {0} does the work. It costs nothing.',
+                },
+                [data!['localModel']],
               ),
             )
           else
@@ -403,7 +431,11 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
                 for (final name in sources)
                   ChoiceChip(
                     label: Text(
-                      context.tr(name == 'own' ? 'My key' : 'Server key'),
+                      context.tr(switch (name) {
+                        'own' => 'My key',
+                        'server' => 'Server key',
+                        _ => 'Local model · free',
+                      }),
                     ),
                     selected: source == name,
                     onSelected: running
@@ -417,24 +449,25 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              SizedBox(
-                width: 190,
-                child: TextField(
-                  key: const ValueKey('agent-limit'),
-                  controller: limit,
-                  enabled: !running,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
-                    LengthLimitingTextInputFormatter(6),
-                  ],
-                  decoration: InputDecoration(
-                    labelText: context.tr('Cost limit in US dollars'),
+              if (source != 'local')
+                SizedBox(
+                  width: 190,
+                  child: TextField(
+                    key: const ValueKey('agent-limit'),
+                    controller: limit,
+                    enabled: !running,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+                      LengthLimitingTextInputFormatter(6),
+                    ],
+                    decoration: InputDecoration(
+                      labelText: context.tr('Cost limit in US dollars'),
+                    ),
                   ),
                 ),
-              ),
               FilledButton(
                 onPressed: busy || running || source == null ? null : start,
                 child: Text(context.tr('Start agent')),

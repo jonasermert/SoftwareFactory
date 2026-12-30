@@ -30,6 +30,8 @@ services:
       # Only tells whether .env has a key. Administrators can also connect
       # their own key in the profile.
       FACTORY_AGENT_SERVER_KEY: ${ANTHROPIC_API_KEY:+1}
+      # Offers a model on your own computer. docs/agent-runs.md explains it.
+      FACTORY_AGENT_LOCAL_MODEL: ${AGENT_LOCAL_MODEL:-}
     volumes:
       - agent-job:/agent/job
       - agent-check:/agent/check
@@ -58,6 +60,10 @@ services:
     entrypoint: ["dart", "/opt/agent/gateway.dart"]
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AGENT_LOCAL_MODEL: ${AGENT_LOCAL_MODEL:-}
+      AGENT_LOCAL_URL: ${AGENT_LOCAL_URL:-http://host.docker.internal:11434}
+    # Reaches a model server on this computer, on Linux as well.
+    extra_hosts: ["host.docker.internal:host-gateway"]
     networks: [agent, agent-check, agent-out]
     volumes:
       - agent-control:/control

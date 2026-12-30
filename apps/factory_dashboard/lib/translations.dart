@@ -1583,7 +1583,7 @@ const germanMessages = <String, String>{
   "Open draft pull request #{0} ↗": "Entwurf #{0} auf GitHub öffnen ↗",
   "Create draft pull request": "Pull Request als Entwurf erstellen",
   "Let an agent do it": "Von einem Agenten erledigen lassen",
-  "Off. The guide \"Agent runs\" shows how to start Docker with an API key.": "Aus. Die Anleitung „Agent runs“ zeigt, wie du Docker mit einem API-Schlüssel startest.",
+  "Off. The guide \"Agent runs\" shows how to start Docker with an API key or a local model.": "Aus. Die Anleitung „Agent runs“ zeigt, wie du Docker mit einem API-Schlüssel oder einem lokalen Modell startest.",
   "Claude Code works in a closed container on a copy. You get a tested branch.": "Claude Code arbeitet in einem abgeschotteten Container an einer Kopie. Du bekommst einen geprüften Branch.",
   "Cost limit in US dollars": "Kostenlimit in US-Dollar",
   "Start agent": "Agent starten",
@@ -1591,7 +1591,13 @@ const germanMessages = <String, String>{
   "The server has no API key. Set ANTHROPIC_API_KEY or connect your own key in your profile.": "Der Server hat keinen API-Schlüssel. Setze ANTHROPIC_API_KEY oder verbinde deinen eigenen Schlüssel im Profil.",
   "Your Anthropic key is missing. Connect it again in your profile.":
       "Dein Anthropic-Schlüssel fehlt. Verbinde ihn im Profil neu.",
-  "The gateway is too old for personal keys. Rebuild the agent image.": "Das Gateway ist zu alt für persönliche Schlüssel. Baue das Agenten-Image neu.",
+  "The gateway is too old for this choice. Rebuild the agent image.": "Das Gateway ist zu alt für diese Auswahl. Baue das Agenten-Image neu.",
+  "The local model does not answer. Start its server and check AGENT_LOCAL_URL and AGENT_LOCAL_MODEL.": "Das lokale Modell antwortet nicht. Starte seinen Server und prüfe AGENT_LOCAL_URL und AGENT_LOCAL_MODEL.",
+  "The agent gets a copy of the project at the commit of this order. What it reads goes to the local model {0}, not to Anthropic. The run costs nothing and can take an hour or more. Your files and GitHub stay unchanged.": "Der Agent bekommt eine Kopie des Projekts zum Commit dieses Auftrags. Was er liest, geht an das lokale Modell {0}, nicht an Anthropic. Der Lauf kostet nichts und kann eine Stunde oder länger dauern. Deine Dateien und GitHub bleiben unverändert.",
+  "Start with the local model": "Mit lokalem Modell starten",
+  "Local model {0} · no cost": "Lokales Modell {0} · keine Kosten",
+  "The local model {0} does the work. It costs nothing.": "Das lokale Modell {0} erledigt die Arbeit. Es kostet nichts.",
+  "Local model · free": "Lokales Modell · kostenlos",
   "Your own Anthropic key pays for this run.":
       "Diesen Lauf bezahlt dein eigener Anthropic-Schlüssel.",
   "The Anthropic key of this server pays for this run, not yours.": "Diesen Lauf bezahlt der Anthropic-Schlüssel dieses Servers, nicht deiner.",
@@ -1599,7 +1605,7 @@ const germanMessages = <String, String>{
       "Bezahlt mit dem persönlichen Schlüssel von {0}",
   "Paid with the key of this server":
       "Bezahlt mit dem Schlüssel dieses Servers",
-  "No Anthropic key yet. Connect yours under My account → Profile.": "Noch kein Anthropic-Schlüssel. Verbinde deinen unter Mein Konto → Profil.",
+  "No Anthropic key and no local model yet. Connect a key under My account → Profile or set up a local model with the guide \"Agent runs\".": "Noch kein Anthropic-Schlüssel und kein lokales Modell. Verbinde einen Schlüssel unter Mein Konto → Profil oder richte mit der Anleitung „Agent runs“ ein lokales Modell ein.",
   "Your own Anthropic key pays.": "Dein eigener Anthropic-Schlüssel bezahlt.",
   "The Anthropic key of this server pays.":
       "Der Anthropic-Schlüssel dieses Servers bezahlt.",

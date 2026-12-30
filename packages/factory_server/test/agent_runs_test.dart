@@ -133,6 +133,8 @@ void main() {
     final proxy = gateway.Gateway(
       'real-key',
       upstream: Uri.parse('http://127.0.0.1:${upstream.port}/api'),
+      localUpstream: Uri.parse('http://127.0.0.1:${upstream.port}'),
+      localModel: 'small:1b',
     );
     upstream.listen((request) async {
       if (request.method == 'GET') {
@@ -202,6 +204,7 @@ if [ "\$1" = test ]; then . "${state.path}/test.sh"; fi
       agentFactory: (app) => AgentRuns(
         app,
         enabled: true,
+        localModel: 'small:1b',
         sockets: sockets.path,
         serverKey: true,
         upstream: Uri.parse('http://127.0.0.1:${upstream.port}/api'),
@@ -596,6 +599,96 @@ if [ "\$1" = test ]; then . "${state.path}/test.sh"; fi
     expect(requests, isEmpty);
   });
 
+  test('a local model works without a key, a limit or a booking', () async {
+    final run = await finish(0, 'local');
+    expect(run['status'], 'passed', reason: '$run');
+    expect(run['model'], 'small:1b');
+    expect(run['spent'], 0);
+    expect(requests.single['model'], 'small:1b');
+    expect(requests.single['key'], 'local');
+    // Nothing shrinks the answer to fit a limit.
+    expect(requests.single['max_tokens'], 4000);
+    expect(jsonEncode(requests), isNot(contains('real-key')));
+    final jobs = await app.operations.handle({
+      'action': 'operations',
+      'project': key,
+      'page': 'budgets',
+    }, () async => admin);
+    expect(jsonEncode(jobs), isNot(contains(run['id'])));
+
+    // A limit only makes sense for a model that costs money.
+    for (final (cents, source) in [(500, 'local'), (0, 'server')])
+      await expectLater(
+        start(cents, source),
+        throwsA(isA<CheckFailure>().having((e) => e.code, 'code', 'limit')),
+      );
+    expect(requests, hasLength(1));
+  });
+
+  test('a local run never falls back to Anthropic', () async {
+    final path = p.join(sockets.path, 'control/run.sock');
+    // An older gateway does not know local runs.
+    for (final (answer, code) in [
+      ('{"spent":0.0,"requests":0,"own":false}', 'gateway'),
+      ('{"error":"local"}', 'local'),
+    ]) {
+      File(path).deleteSync();
+      final old = await gateway.listen(path);
+      old.listen((client) => client.writeln(answer));
+      final run = await finish(0, 'local');
+      expect(run['error'], code);
+      await old.close();
+      if (!File(path).existsSync()) File(path).createSync();
+    }
+    expect(requests, isEmpty);
+  });
+
+  test('the gateway says when the local model is off or missing', () async {
+    final free = await ServerSocket.bind('127.0.0.1', 0);
+    final port = free.port;
+    await free.close();
+    for (final (address, model) in [
+      ('http://127.0.0.1:$port', 'small:1b'),
+      ('http://127.0.0.1:${upstream.port}', ''),
+      ('', 'small:1b'),
+    ]) {
+      final path = p.join(sockets.path, 'local.sock');
+      final control = await gateway.listen(path);
+      control.listen(
+        gateway.Gateway(
+          'real-key',
+          localUpstream: gateway.localAddress(address),
+          localModel: model,
+        ).control,
+      );
+      final client = await Socket.connect(
+        InternetAddress(path, type: InternetAddressType.unix),
+        0,
+      );
+      client.writeln(
+        jsonEncode({'token': 'a' * 40, 'limit': 0, 'local': true}),
+      );
+      expect(
+        await utf8.decoder.bind(client).join(),
+        contains('{"error":"local"}'),
+        reason: '$address $model',
+      );
+      await control.close();
+    }
+    for (final address in [
+      'file:///etc/passwd',
+      'http://user:pass@host:1',
+      'http://host/path',
+      'host:11434',
+      'http://host?x=1',
+    ])
+      expect(gateway.localAddress(address), isNull, reason: address);
+    expect(
+      gateway.localAddress(' http://host.docker.internal:11434/ ')?.port,
+      11434,
+    );
+  });
+
   test('a draft needs its own request and never merges', () async {
     final remote = p.join(state.path, 'remote.git');
     await git(['init', '--bare', '--quiet', remote]);
@@ -701,9 +794,108 @@ if [ "\$1" = test ]; then . "${state.path}/test.sh"; fi
     );
     // An interrupted answer still counts.
     final broken = gateway.UsageReader(stream: true)
-      ..add(utf8.encode('data: {"type":"x"}\n' * 1000));
+      ..add(utf8.encode('data: {"type":"x"}\n'));
     expect(broken.cost, greaterThan(0));
   });
+
+  for (final local in [true, false])
+    test('a given up answer does not block the next one, local $local', () async {
+      final model = await HttpServer.bind('127.0.0.1', 0);
+      var asked = 0;
+      final resume = Completer<void>();
+      model.listen((request) async {
+        final first = asked++ == 0;
+        await request.drain<void>();
+        request.response
+          ..bufferOutput = false
+          ..headers.contentType = ContentType('text', 'event-stream')
+          ..write('data: {"type":"message_start"}\n\n');
+        await request.response.flush();
+        if (first) await resume.future;
+        try {
+          for (var i = 0; first && i < 3; i++) {
+            request.response.write('data: {"type":"x"}\n\n');
+            await request.response.flush();
+          }
+          request.response.write('data: {"type":"message_stop"}\n\n');
+          await request.response.close();
+        } on Exception {
+          // The gateway may stop reading.
+        }
+      });
+      final path = p.join(sockets.path, 'slow.sock');
+      final control = await gateway.listen(path);
+      final proxy = gateway.Gateway(
+        'real-key',
+        upstream: Uri.parse('http://127.0.0.1:${model.port}'),
+        localUpstream: Uri.parse('http://127.0.0.1:${model.port}'),
+        localModel: 'small:1b',
+        pause: const Duration(milliseconds: 100),
+      );
+      control.listen(proxy.control);
+      final web = await HttpServer.bind('127.0.0.1', 0);
+      web.listen(proxy.handle);
+      final run = await Socket.connect(
+        InternetAddress(path, type: InternetAddressType.unix),
+        0,
+      );
+      addTearDown(() async {
+        run.destroy();
+        await control.close();
+        await web.close(force: true);
+        await model.close(force: true);
+      });
+      final token = 'a' * 40;
+      run.writeln(
+        jsonEncode({'token': token, 'limit': local ? 0 : 5, 'local': local}),
+      );
+      // Reading on keeps the connection open, and with it the run.
+      final opened = Completer<void>();
+      run.listen((_) => opened.isCompleted ? null : opened.complete());
+      await opened.future;
+      Future<HttpClientResponse> ask(HttpClient client) async {
+        final request = await client.post(
+          '127.0.0.1',
+          web.port,
+          '/v1/messages',
+        );
+        request.headers.set('x-api-key', token);
+        request.write(
+          jsonEncode({'model': gateway.model, 'max_tokens': 9, 'stream': true}),
+        );
+        return request.close();
+      }
+
+      // The model is silent, so the gateway keeps the connection alive.
+      final impatient = await Socket.connect('127.0.0.1', web.port);
+      final body = jsonEncode({
+        'model': gateway.model,
+        'max_tokens': 9,
+        'stream': true,
+      });
+      impatient.write(
+        'POST /v1/messages HTTP/1.1\r\nHost: gateway\r\nx-api-key: $token\r\nContent-Length: ${body.length}\r\n\r\n$body',
+      );
+      final seen = StringBuffer();
+      await for (final text in utf8.decoder.bind(impatient)) {
+        seen.write(text);
+        // Only a local model gets signs of life. Anthropic sends its own.
+        if (local
+            ? 'event: ping'.allMatches('$seen').length >= 2
+            : '$seen'.contains('message_start'))
+          break;
+      }
+      impatient.destroy();
+      // The server notices the end first. The model answers later.
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      resume.complete();
+      // Claude Code gave up and asks again.
+      final answer = await utf8.decoder
+          .bind(await ask(HttpClient()))
+          .join()
+          .timeout(const Duration(seconds: 20));
+      expect(answer, contains('message_stop'));
+    });
 
   test('only known package hosts can be reached through the gateway', () async {
     final proxy = gateway.Gateway('real-key', hosts: {'localhost'});

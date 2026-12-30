@@ -120,6 +120,7 @@ class _AgentBudget {
     int cents,
     void Function(double spent) changed, {
     String? key,
+    bool local = false,
   }) async {
     final Socket socket;
     try {
@@ -144,9 +145,10 @@ class _AgentBudget {
               if (!ready.isCompleted) ready.completeError(CheckFailure(code));
               return;
             }
-            // An older gateway ignores the personal key and would charge the
-            // key of the server.
-            if (data['own'] != (key != null)) {
+            // An older gateway ignores the choice and would charge the key of
+            // the server.
+            if (data['own'] != (key != null) ||
+                (data['local'] == true) != local) {
               if (!ready.isCompleted)
                 ready.completeError(const CheckFailure('gateway'));
               return;
@@ -164,7 +166,12 @@ class _AgentBudget {
           },
         );
     socket.writeln(
-      jsonEncode({'token': token, 'limit': cents / 100, 'key': ?key}),
+      jsonEncode({
+        'token': token,
+        'limit': cents / 100,
+        'key': ?key,
+        if (local) 'local': true,
+      }),
     );
     try {
       await ready.future.timeout(
@@ -383,10 +390,16 @@ class AgentRuns {
     this.remote = _githubRemote,
     this.remoteConfig = const {},
     bool? serverKey,
+    String? localModel,
     Uri? upstream,
   }) : enabled = enabled ?? Platform.environment['FACTORY_AGENT'] == '1',
        serverKey =
            serverKey ?? Platform.environment['FACTORY_AGENT_SERVER_KEY'] == '1',
+       localModel =
+           (localModel ??
+                   Platform.environment['FACTORY_AGENT_LOCAL_MODEL'] ??
+                   '')
+               .trim(),
        connections = AnthropicConnections(
          app.db,
          Directory(p.join(sockets, 'control')),
@@ -398,6 +411,9 @@ class AgentRuns {
 
   /// Whether the operator gave the gateway a key. The key itself stays there.
   final bool serverKey;
+
+  /// Name of the model on the operator's own computer, empty without one.
+  final String localModel;
   final AnthropicConnections connections;
   final String Function(String repository) remote;
   final Map<String, String> remoteConfig;
@@ -503,7 +519,9 @@ class AgentRuns {
       'keys': {
         'own': await connections.keyOf(viewer['name']) != null,
         'server': serverKey,
+        'local': localModel.isNotEmpty,
       },
+      'localModel': localModel,
       'runs': [
         for (final row in history(key as String, task as int))
           row['id'] == live?['id']
@@ -557,12 +575,17 @@ class AgentRuns {
   ) async {
     _ensure(enabled, 'disabled');
     _ensure(_active == null && !_launching, 'busy');
-    final cents = data['cents'];
-    _ensure(cents is int && cents >= 50 && cents <= 10000, 'limit');
-    // The person says whose key pays. Nothing switches to the other one.
-    final source = data['key'];
-    _require(source == 'own' || source == 'server');
-    _ensure(source == 'own' || serverKey, 'key');
+    // The person says whose key pays or that the local model works. Nothing
+    // switches to another source.
+    final source = data['key'], cents = data['cents'];
+    _require(const ['own', 'server', 'local'].contains(source));
+    final local = source == 'local';
+    _ensure(!local || localModel.isNotEmpty, 'local');
+    _ensure(source != 'server' || serverKey, 'key');
+    _ensure(
+      cents is int && (local ? cents == 0 : cents >= 50 && cents <= 10000),
+      'limit',
+    );
     _launching = true;
     try {
       final profile = app.board.projects[key]!;
@@ -592,7 +615,7 @@ class AgentRuns {
       final id = _identifier();
       final actor = await authorize();
       _ensure(
-        source == 'server' || await connections.keyOf(actor['name']) != null,
+        source != 'own' || await connections.keyOf(actor['name']) != null,
         'connection',
       );
       final record = <String, dynamic>{
@@ -604,7 +627,7 @@ class AgentRuns {
         'commit': order['commit'],
         'started': _reportTime(_epoch().toInt()),
         'by': actor['name'],
-        'model': agentModel,
+        'model': local ? localModel : agentModel,
         'limit': cents,
         'key': source,
         'spent': 0.0,
@@ -613,7 +636,7 @@ class AgentRuns {
         'attempt': 0,
       };
       await app.db.write(() async {
-        await _book(key, id, cents as int, reserved: true);
+        if (!local) await _book(key, id, cents as int, reserved: true);
         await app.db.audit(
           actor['name'],
           'agent.start',
@@ -692,13 +715,15 @@ class AgentRuns {
           ? await connections.keyOf(record['by'] as String)
           : null;
       if (stop.cancelled) throw const Cancelled();
-      _ensure(record['key'] == 'server' || own != null, 'connection');
+      _ensure(record['key'] != 'own' || own != null, 'connection');
+      final local = record['key'] == 'local';
       budget = await _AgentBudget.open(
         p.join(sockets, 'control', 'run.sock'),
         token,
         record['limit'] as int,
         (spent) => record['spent'] = spent,
         key: own,
+        local: local,
       );
       agent = await _AgentLink.connect(
         p.join(sockets, 'job', 'run.sock'),
@@ -708,6 +733,7 @@ class AgentRuns {
         'mode': 'agent',
         'key': token,
         'model': agentModel,
+        if (local) 'local': true,
       }, await repository.archive(commit));
       var prompt = agentPrompt(order, profile);
       String? accepted;
@@ -796,14 +822,16 @@ class AgentRuns {
       }..remove('step');
       try {
         _save(result, _log);
-        await app.db.write(
-          () => _book(
-            record['project'] as String,
-            record['id'] as String,
-            ((record['spent'] as double) * 100).ceil(),
-            seconds: watch.elapsed.inSeconds,
-          ),
-        );
+        // A local model costs nothing, so there is nothing to book.
+        if (record['key'] != 'local')
+          await app.db.write(
+            () => _book(
+              record['project'] as String,
+              record['id'] as String,
+              ((record['spent'] as double) * 100).ceil(),
+              seconds: watch.elapsed.inSeconds,
+            ),
+          );
       } catch (_) {
         // The reservation stays, which errs on the safe side.
       }
