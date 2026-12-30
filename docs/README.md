@@ -42,7 +42,7 @@ Start with the [main README](../README.md). This page lists the guides by what y
 
 | I want to … | Guide |
 |---|---|
-| start n8n workflows | [n8n](n8n.md) · [n8n Cloud](n8n-cloud.md) |
+| start n8n workflows | [n8n](n8n.md) · [n8n Cloud](n8n-cloud.md) · [Issue drafts with a local AI model](n8n-local-model.md) |
 | back up or restore the board | [Board backup](board-backups.md) |
 | see whether everything is running | [System status](status.md) |
 | practice with a second person | [Practice manual](handbook.md) |
