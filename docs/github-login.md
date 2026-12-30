@@ -72,5 +72,4 @@ Earlier versions shipped a list of the publisher's projects. That list is gone. 
 
 - The server accepts connections from its own computer only. Each person runs their own installation. A shared public service additionally needs HTTPS, a domain, abuse protection and a separate security review.
 - Publishing releases uses the GitHub CLI or token file on the server, because the GitHub App has read access only.
-- The Python reference server started with `--reference` keeps its previous sign-in. Its GitHub sync works with any account.
 - Automated checks set `FACTORY_LOCAL_SIGN_IN=1` to use disposable password profiles. Do not set it for normal use.

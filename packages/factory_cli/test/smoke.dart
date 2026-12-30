@@ -172,13 +172,7 @@ Future<void> main() async {
       jsonEncode(defaults) == jsonEncode(trial),
       'Default plan differs from Dart',
     );
-    final previous = (await cli([...args.take(3), '--reference']))['plan'];
-    verify(
-      previous['checks'].length == 4 &&
-          jsonEncode(previous['checks']).contains('python'),
-      'Reference order',
-    );
-    await cli([...args, '--reference'], 64);
+    await cli([...args.take(3), '--reference'], 64);
     await cli([...args, '--board'], 2);
     await cli([...args, '--dart-engine'], 64);
     await cli(['order', 'read', orderFile.path, '--dart-engine'], 64);
@@ -309,17 +303,10 @@ echo '{"data":{"repository":{"nameWithOwner":"jonasermert/softwarefactory","defa
           preview['steps'].length == 12,
       'Plan',
     );
-    await cli(['plan', 'softwarefactory', '--reference', '--dart-engine'], 2);
+    await cli(['plan', 'softwarefactory', '--reference'], 2);
     await cli(['plan', 'softwarefactory', '--run'], 64);
     verify((await cli(['logs']) as List).isEmpty, 'Preview wrote history');
-    final result = await cli([
-      'run',
-      'softwarefactory',
-      if (Platform.environment['FACTORY_REFERENCE_TEST'] == '1')
-        '--reference'
-      else
-        '--offline',
-    ]);
+    final result = await cli(['run', 'softwarefactory', '--offline']);
     verify(result['status'] == 'passed', 'Run');
     final latest = (await cli(['status']))[0];
     verify(latest['head'] == result['head'], 'Wrong SHA');

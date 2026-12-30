@@ -1,5 +1,7 @@
 # Pure Dart migration evidence
 
+This is a record of the migration, not a guide. The Python and React version was removed after 2.0.0. Where a section mentions the reference, it describes a comparison that was made before. The [last commit with both versions](https://github.com/jonasermert/SoftwareFactory/tree/42d815adb8c065e38e26012fee9ec00cd3e6c0fb) still contains the tools for it.
+
 ## Compatibility baseline (#1459)
 
 [Git tree](pure-dart-inventory.json) and [entry points, imports, routes, test suites and SQL](contracts/surface.json) refer to commit `43bbea68f689c084c4547a7fd8ae6d959c6d1c49`. The latter includes the CommonJS layer editor test missed by the extension filter. At the pinned revision its implementation was inline in `docs/tools/layers.html`. The React entry point is `apps/web/src/main.tsx`. See `apps/web/package-lock.json` for the npm dependency closure.
@@ -14,33 +16,17 @@ The inventory uses tracked paths, Python AST imports, modules containing `__main
 
 Keep native Flutter runners, platform project files, installers, third-party SDKs, manifests, deployment configuration and generated Flutter output separate from first-party application logic. The eight Flutter reference packages remain independent test subjects with their own SDK requirements. The desktop transport is private JSON over pipes and must never implicitly start an HTTP listener.
 
-See the [migration gates](pure-dart-migration.md) and session record. The legacy services and tests remain required until their replacements pass.
+See the [migration gates](pure-dart-migration.md) and session record. The legacy services and tests were removed after 2.0.0.
 
 ## Quality runner (#1461, #1465)
 
 After locked resolution, run `dart run packages/factory_cli/bin/factory.dart plan --local examples/adaptive_form`. A project key uses the registered repository and checks every fetch and push URL. Use `--local` for explicitly selected Flutter packages. A real `run` requires a clean trusted Git root. Keep reports outside the checkout. The tests in `packages/factory_quality` compare both JSON and exit status, exercise temporary repositories and run cancellation against a live subprocess.
 
-Use `factory doctor` and `factory run softwarefactory` for the Dart workspace. The CLI now selects Dart for these commands and for the dashboard. Use `--reference` to compare with Python. Do not remove Python from an installed system.
+Use `factory doctor` and `factory run softwarefactory` for the Dart workspace. Both use Dart.
 
-Direct library calls follow the CLI default. For a registered `warp-factory` profile, `inspectCheckout`, `identifyCheckout`, `profilePlan`, `QualityEngine.check`, `simulateOrder`, `readOrderFile` and `Dashboard.open` select the Dart workspace. Pass `dartFactory: false` for reference comparisons. Existing Flutter and Dart project profiles keep their own commands. A Dart self-check cannot authorize a release. See the regression record.
+Direct library calls follow the CLI default. For a registered `warp-factory` profile, `inspectCheckout`, `identifyCheckout`, `profilePlan`, `QualityEngine.check`, `simulateOrder`, `readOrderFile` and `Dashboard.open` select the Dart workspace. Existing Flutter and Dart project profiles keep their own commands. A Dart self-check cannot authorize a release. See the regression record.
 
-### Compare the two quality runners
-
-From `packages/factory_quality`, run `FACTORY_COMPARE_QUALITY=1 dart run test:test -r expanded` on a Linux host with the Flutter SDK, Git, the cached Flutter test dependencies and the Python reference environment. The normal suite compares frozen JSON and exit values, including package previews. The historical adaptive form expected only Flutter. Its current manifest explicitly adds `material_ui`.
-
-For a Linux host with cached dependencies and no package index access, use the same SDK for both commands. Run from `packages/factory_quality` with the real Flutter binary on PATH.
-
-```sh
-FACTORY_COMPARE_QUALITY=1 \
-FACTORY_COMPARE_OFFLINE_FLUTTER="$(command -v flutter)" \
-dart test -r expanded test/live_reference_test.dart
-```
-
-This opt-in compiles a private Dart launcher for the two test processes. It sends dependency resolution to the local cache, preserves fatal analysis diagnostics and coverage collection, and refuses unrecognized Flutter invocations. It leaves the production CLI and shell environment unchanged. A missing cached dependency still fails the run.
-
-The opt-in test creates one temporary Git checkout and separate report storage. Both CLIs run real formatting, analysis and coverage on the same revision. A zero threshold must pass. A 100 percent threshold must fail because the negative branch is uncovered. An untracked file must block execution. The comparison checks the full JSON after validating and removing only the variable step durations. The test removes the checkout and report directory.
-
-The default quality plan runs Dart and Flutter. Keep the explicit reference switch available for compatibility checks while the wider migration remains open.
+The default quality plan runs Dart and Flutter. The last comparison of the two quality runners is noted in the [migration record](pure-dart-migration.md#last-comparison).
 
 ## Shelf and Drift (#1462)
 
@@ -236,7 +222,7 @@ A migration preview needs the current consumer and provider commits, a passing c
 
 ### Shared checkout API migration (#701)
 
-Two applications depend on `factory_core` in the Pub workspace. The operator CLI uses `identifyDartCheckout` for registration and analysis. The Shelf server uses the same API before indexing a checkout or staging campaign work. The previous API remains available for reference evidence. Both paths still check the checkout root and every Git origin. The scoped Dart inventory rejects linked test roots, including dangling links.
+Two applications depend on `factory_core` in the Pub workspace. The operator CLI uses `identifyCheckout` for registration and analysis. The Shelf server uses the same API before indexing a checkout or staging campaign work. Both paths still check the checkout root and every Git origin. The scoped Dart inventory rejects linked test roots, including dangling links.
 
 | Application | Before at `1c15d95` | With the shared API |
 | --- | --- | --- |
@@ -431,14 +417,6 @@ The offline publisher test compiles a private Dart recorder into its temporary d
 
 The plan contract compares the live count of top-level Python test modules with the checkout before comparing the captured baseline. Operation tests supply the node client's existing load option to request a free slot deterministically. Production overload detection remains enabled.
 
-## Same browser contracts on Shelf (#1465)
-
-Build the retained client with npm ci and npm run build under apps/web. From the repository root run `dart run packages/factory_browser/bin/compatibility.dart chromium` with no operator environment. The harness binds a private Shelf port, creates scoped profiles and an empty Git repository, and supplies two offline issue previews. Web acceptance runs the same Playwright cases against both backends. Scheduled worker completion is polled through the existing status button.
-
-## Dart browser launchers (#1465)
-
-`npm run test:all` starts the three reference suites through the SDK-only `tools/reference_browsers.dart`. The retained rehearsal delegates the browser step to `packages/factory_browser/bin/legacy_profile.dart` with the locally generated credential on stdin. Prepare the Pub workspace and select Chromium with FACTORY_CHROMIUM when needed. Trial verification checks the digest of the new source in both implementations.
-
 ## Versioned Flutter web rehearsals (#1463)
 
 `factory web-rehearsal BUILD --base /demo/` serves an in-memory build on IPv4 loopback. Missing extensionless HTML navigations fall back to the shell only inside the mount. WebVersions checks every SHA-256 entry before switching, retains one rollback point and answers conditional GETs. Use trusted builds only.
@@ -453,11 +431,7 @@ Use `dart run packages/factory_browser/bin/journey.dart BEFORE AFTER PLAN.json` 
 
 ## Flutter web acceptance (#1465)
 
-The [default v2 report](local-acceptance.md#importable-flutter-report) measures the compiled Flutter application and Dart containers. It records the actual Flutter and Dart SDKs. The importer validates the v1 and v2 tool sets separately and continues to reject incomplete or stale results. A v2 browser result covers transport, public status, offline GitHub issue import, planning and task entry. The 30 named React reference cases remain available as a separate comparison.
-
-## Local v1 web acceptance in Dart (#1463)
-
-`dart run tools/web_acceptance.dart --react [--out NEW_FILE] [--skip-browsers] [--skip-docker]` checks the checkout at both ends, collects tool versions and runs the seven v1 checks. HTTP and browser checks use the reference client on Shelf. Container checks build the separate reference image without pushing or exposing ports. Reports are verified before atomic publication. Codes 0, 1 and 2 mean passed, failed and incomplete respectively. Use the independent platform workflow for Flutter distribution evidence.
+The [default v2 report](local-acceptance.md#importable-flutter-report) measures the compiled Flutter application and Dart containers. It records the actual Flutter and Dart SDKs. The importer validates the v1 and v2 tool sets separately and continues to reject incomplete or stale results. A v2 browser result covers transport, public status, offline GitHub issue import, planning and task entry.
 
 ## Administrator web terminal (#1464)
 
@@ -597,7 +571,7 @@ Use `factory flutter-host LABEL PACKAGE... --out NEW.json [--baseline FIRST.json
 
 ## Desktop engine crash and profile switch (#1465)
 
-The dashboard storage panel suite now runs its real restart scenario with `FACTORY_DART_BINARY`. Set `FACTORY_ENGINE_TEST=1` to exercise the retained reference adapter alongside it. Both engines use fresh state directories.
+The dashboard storage panel suite now runs its real restart scenario with `FACTORY_DART_BINARY`.
 
 ## Dart workspace self-check (#1461)
 
@@ -629,15 +603,11 @@ A protected host report directory can be unreadable by container UID 10001. In t
 
 ## Dart checks for saved Factory orders (#1461)
 
-Use `factory order plan FILE --board` to display the workspace checks for the verified stored version. The Dart server selects this plan on desktop and web for Factory projects. The CLI now defaults to the same plan. Use `--reference` for the previous plan. Documentation-only scopes retain the writing route. Safety assessment, human review and conflict detection remain part of the simulation.
+Use `factory order plan FILE --board` to display the workspace checks for the verified stored version. The Dart server selects this plan on desktop and web for Factory projects. The CLI uses the same plan. Documentation-only scopes retain the writing route. Safety assessment, human review and conflict detection remain part of the simulation.
 
 ## Test files in the selected Factory plan (#1461)
 
-The `tests` field in a plan counts discovered test files. In Dart mode this covers the tools, five shared packages and the Flutter dashboard. A file can contain many tests and their results are recorded by the runner. Reference plans keep counting the original Python files.
-
-## Dart Playwright against the reference web client (#1465)
-
-After building `apps/web`, run `dart run packages/factory_browser/bin/contracts.dart chromium`, then repeat with `firefox` and `webkit`. The Dart test runner starts a disposable loopback board and records named test events in an isolated directory. The inventory rejects missing, skipped, retried and unexpected cases. The native Flutter client has its own acceptance suite.
+The `tests` field in a plan counts discovered test files. In Dart mode this covers the tools, five shared packages and the Flutter dashboard. A file can contain many tests and their results are recorded by the runner.
 
 ## Work order regression suite (#1465)
 
@@ -663,17 +633,9 @@ The web overview can display a verified checkout before its first commit. Manual
 
 The login fields share one autofill group. A successful response finalizes the credentials before opening the board. Leaving the form cancels any unfinished context. The release browser check inspects the presence of dormant password fields after authentication and sign-out without collecting their contents.
 
-## Replay Dart browser cases on the reference backend (#1465)
-
-Pass `--reference` before the engine name to `packages/factory_browser/bin/contracts.dart` to compare with the Python test board. The fixture binds loopback and signals readiness through a child pipe. Closing stdin shuts down the server and releases the temporary profile. The default uses the Dart board on a private ephemeral port.
-
 ## Canonical overview fixtures on Windows (#1465)
 
 Construct checkout and diagnostic paths with the host's path separator, including the path sent back by the test client. The server still checks the exact verified directory before executing a check, scheduling a job or opening an editor.
-
-## Dart browser test cutover (#1465)
-
-Resolve the locked workspace and install the Dart Playwright browsers as described in apps/web/README.md. The npm compatibility entry points and the v1 acceptance report now call the Dart test driver. The isolated reference fixture still uses Python. The three TypeScript suites, their configuration and the npm Playwright dependency have been retired. The migration audit counts 677 legacy sources including tests and 36 files with potential runtime references.
 
 ## Offline layer editor in Dart Playwright (#1465)
 
@@ -693,7 +655,7 @@ Use `dart run tools/windows_bundle.dart BUNDLE INVENTORY.json` with GNU objdump 
 
 ## Windows installer and private engine probes (#1466)
 
-Use the [Windows commands](windows.md#measuring-installation) for both builds. Dart now owns the standalone engine, installed profile and hosted setup checks. Keep installer runs on clean hosted Windows machines. The legacy package still embeds its Python engine.
+Use the [Windows commands](windows.md#measuring-installation). Dart now owns the standalone engine, installed profile and hosted setup checks. Keep installer runs on clean hosted Windows machines.
 
 ## Roadmap runner cutover (#1465)
 
@@ -785,11 +747,7 @@ The Chromium fresh-profile run pins an administrator-only view, rejects one prof
 
 ## Compose ZIP for both Linux architectures (#1466)
 
-After building an image from a clean checkout, run `dart run tools/docker_bundle.dart amd64` or `arm64`. See the [transfer instructions](../infrastructure/README.md#dart-compose-zip). The server revision and Flutter manifest must match, the two shared libraries must use the requested ELF architecture, and existing archives cannot be overwritten. Both Compose filenames support the first-account prompt. The separate `--reference` mode packages the tracked legacy service with a verified browser build until the runtime gate passes.
-
-## Dart acceptance reports for both services (#1463)
-
-`dart run tools/web_acceptance.dart --reference --out .factory/acceptance/python-backend.json` runs the v1 HTTP and browser checks on an isolated Python fixture. Use `--react` for the same client with Shelf. Keep the two outputs separate because v1 has no backend field. Both modes use the same Docker checks for the reference image. See [local acceptance](local-acceptance.md) for preparation, skip semantics and platform limits.
+After building an image from a clean checkout, run `dart run tools/docker_bundle.dart amd64` or `arm64`. See the [transfer instructions](../infrastructure/README.md#dart-compose-zip). The server revision and Flutter manifest must match, the two shared libraries must use the requested ELF architecture, and existing archives cannot be overwritten. Both Compose filenames support the first-account prompt.
 
 ## Flutter candidate formatting gate (#1464)
 
@@ -801,7 +759,7 @@ The `web-rehearsal` command rejects parent directory segments before Dart URI no
 
 ## Inventory and workspace on main (#1459, #1460)
 
-The baseline and shared core are integrated through #1468. Compare `git ls-tree -lr 43bbea68f689c084c4547a7fd8ae6d959c6d1c49` with the original inventory and the additional CommonJS entry in `contracts/surface.json`. To check the integrated workspace, use `flutter pub get --enforce-lockfile --offline` with populated caches, `dart pub workspace list`, `dart analyze packages/factory_core`, then `dart test -r expanded` from `packages/factory_core`. Runtime retirement remains gated separately under #1467.
+The baseline and shared core are integrated through #1468. Compare `git ls-tree -lr 43bbea68f689c084c4547a7fd8ae6d959c6d1c49` with the original inventory and the additional CommonJS entry in `contracts/surface.json`. To check the integrated workspace, use `flutter pub get --enforce-lockfile --offline` with populated caches, `dart pub workspace list`, `dart analyze packages/factory_core`, then `dart test -r expanded` from `packages/factory_core`.
 
 ## Portable SDK rehearsal and archived v1 verification (#1463)
 
@@ -809,17 +767,13 @@ See [general rehearsal](generalprobe.md) for running and independently checking 
 
 ## Outbound runner and recovery of pending receipts (#1463)
 
-`factory node` now owns the client path. Continue using the same private state directory for pairing, verified claims, isolated Git checks and receipt reconciliation. [Interruption handling](phase-70.md) explains how to upload outstanding receipts. The reference controller and its outbox library remain in use by the legacy service and endurance panel. The recovery page rejects premature retry requests before casting untrusted fields.
+`factory node` now owns the client path. Continue using the same private state directory for pairing, verified claims, isolated Git checks and receipt reconciliation. [Interruption handling](phase-70.md) explains how to upload outstanding receipts. The recovery page rejects premature retry requests before casting untrusted fields.
 
 ## Local Flutter candidate (#1463)
 
 Run `dart run tools/candidate.dart --out ../candidate` on a clean trusted checkout with the pinned Flutter SDK. The v2 builder compiles a CLI and temporary server, exercises the operator and Flutter tests, and builds Flutter web with local renderer assets in a private directory. The CLI smoke test uses offline resolution. Populate the cache first. Add `--offline` for the initial package resolution as well.
 
-The final directory must be new and outside the checkout. The verifier checks the version, commit, asset hashes and outer checksums. The ZIP excludes source maps. A candidate is local evidence only. Keep the reference regression gate and platform approvals before publishing.
-
-## Local v1 candidate (#1463)
-
-On a trusted, clean checkout run `flutter pub get --enforce-lockfile`, install the reference service dependencies from `requirements-dev.txt` and provide Git, Python, Flutter, Node.js and npm on PATH. `dart run tools/candidate.dart --reference --out ../reference-candidate` runs the existing reference tests, checks CLI and dashboard formatting and analysis, compiles the CLI and a temporary Dart service, exercises the operator and Flutter tests, then builds the v1 frontend. `--offline` uses local Pub and npm caches. The output must be a new directory outside the checkout. The verified set contains the CLI, web ZIP, release notes, manifest and checksums. The temporary server is excluded from that contract. No tag or GitHub release is created. Keep separate evidence for native platform approval.
+The final directory must be new and outside the checkout. The verifier checks the version, commit, asset hashes and outer checksums. The ZIP excludes source maps. A candidate is local evidence only. Keep the platform approvals before publishing.
 
 ## Release evidence regression tests (#1465)
 
@@ -831,7 +785,7 @@ Campaign evaluations bind an approval to its project's status, head, report and 
 
 ## Local queue recovery and costs (#1465)
 
-The Dart suite covers duplicate launches, approval changes, cancellation during a restart, idempotent recovery and cursor replay. It checks final settlement per currency, duplicate closure, missing costs, comparable stability results, PR findings and retry confirmation. The shared phase 52 Python fixture remains available to other suites.
+The Dart suite covers duplicate launches, approval changes, cancellation during a restart, idempotent recovery and cursor replay. It checks final settlement per currency, duplicate closure, missing costs, comparable stability results, PR findings and retry confirmation.
 
 ## Dart-only package proofs (#1463)
 

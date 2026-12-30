@@ -205,84 +205,74 @@ void main() {
   });
 
   final binary = Platform.environment['FACTORY_DART_BINARY'];
-  for (final native in [true, false]) {
-    if (native && binary == null) continue;
-    test(
-      '${native ? "Dart" : "Python"} crash restarts only the engine, with a fresh session and no repeated writes',
-      () async {
-        final temp = await Directory.systemTemp.createTemp();
-        final processes = <Process>[];
-        final runtime = DesktopRuntime(
-          (path) async {
-            final p = await Process.start(
-              native ? binary! : (Platform.isWindows ? 'python' : 'python3'),
-              native ? ['desktop'] : ['-X', 'utf8', '-m', 'scripts.desktop'],
-              workingDirectory: '../..',
-              environment: {
-                'FACTORY_LOCAL_SIGN_IN': '1',
-                'FACTORY_STATE': path,
-              },
-            );
-            processes.add(p);
-            return p;
-          },
-          temp.path,
-          retryDelay: Duration.zero,
+  test('an engine crash restarts only the engine, with a fresh session and no repeated writes', () async {
+    final temp = await Directory.systemTemp.createTemp();
+    final processes = <Process>[];
+    final runtime = DesktopRuntime(
+      (path) async {
+        final p = await Process.start(
+          binary!,
+          ['desktop'],
+          workingDirectory: '../..',
+          environment: {'FACTORY_LOCAL_SIGN_IN': '1', 'FACTORY_STATE': path},
         );
-        try {
-          await runtime.start();
-          final engine = runtime.engine!;
-          final credentials = jsonEncode({
-            'name': 'admin',
-            'password': 'Local test password 4567!',
-          });
-          await engine.request('setup', credentials);
-          await engine.request(
-            'tasks',
-            jsonEncode({'project': 'demonested', 'title': 'Once'}),
-          );
-          final ready = Completer<void>();
-          runtime.addListener(() {
-            if (runtime.engine != null && !ready.isCompleted) ready.complete();
-          });
-          processes.single.kill();
-          await ready.future.timeout(const Duration(seconds: 12));
-          expect(runtime.restarts, 1);
-          expect(
-            jsonDecode(await runtime.engine!.request('snapshot', ''))['error'],
-            'login',
-          );
-          await runtime.engine!.request('login', credentials);
-          expect(
-            jsonDecode(await runtime.engine!.request('snapshot', ''))['tasks'],
-            hasLength(1),
-          );
-          final pref = File('${temp.path}/preference.txt');
-          final profile =
-              '${temp.resolveSymbolicLinksSync()}${Platform.pathSeparator}profile';
-          await Directory(profile).create();
-          await runtime.switchFolder(profile, pref);
-          expect(pref.readAsStringSync(), profile);
-          expect(
-            jsonDecode(await runtime.engine!.request('snapshot', ''))['error'],
-            'setup',
-          );
-          final bad = File('${temp.path}/bad')..writeAsStringSync('invalid');
-          await expectLater(
-            runtime.switchFolder(bad.path, pref),
-            throwsA(anything),
-          );
-          expect(pref.readAsStringSync(), profile);
-          expect(runtime.folder, profile);
-        } finally {
-          runtime.dispose();
-          for (final p in processes) {
-            await p.exitCode;
-          }
-          await temp.delete(recursive: true);
-        }
+        processes.add(p);
+        return p;
       },
-      skip: !native && Platform.environment['FACTORY_ENGINE_TEST'] != '1',
+      temp.path,
+      retryDelay: Duration.zero,
     );
-  }
+    try {
+      await runtime.start();
+      final engine = runtime.engine!;
+      final credentials = jsonEncode({
+        'name': 'admin',
+        'password': 'Local test password 4567!',
+      });
+      await engine.request('setup', credentials);
+      await engine.request(
+        'tasks',
+        jsonEncode({'project': 'demonested', 'title': 'Once'}),
+      );
+      final ready = Completer<void>();
+      runtime.addListener(() {
+        if (runtime.engine != null && !ready.isCompleted) ready.complete();
+      });
+      processes.single.kill();
+      await ready.future.timeout(const Duration(seconds: 12));
+      expect(runtime.restarts, 1);
+      expect(
+        jsonDecode(await runtime.engine!.request('snapshot', ''))['error'],
+        'login',
+      );
+      await runtime.engine!.request('login', credentials);
+      expect(
+        jsonDecode(await runtime.engine!.request('snapshot', ''))['tasks'],
+        hasLength(1),
+      );
+      final pref = File('${temp.path}/preference.txt');
+      final profile =
+          '${temp.resolveSymbolicLinksSync()}${Platform.pathSeparator}profile';
+      await Directory(profile).create();
+      await runtime.switchFolder(profile, pref);
+      expect(pref.readAsStringSync(), profile);
+      expect(
+        jsonDecode(await runtime.engine!.request('snapshot', ''))['error'],
+        'setup',
+      );
+      final bad = File('${temp.path}/bad')..writeAsStringSync('invalid');
+      await expectLater(
+        runtime.switchFolder(bad.path, pref),
+        throwsA(anything),
+      );
+      expect(pref.readAsStringSync(), profile);
+      expect(runtime.folder, profile);
+    } finally {
+      runtime.dispose();
+      for (final p in processes) {
+        await p.exitCode;
+      }
+      await temp.delete(recursive: true);
+    }
+  }, skip: binary == null);
 }

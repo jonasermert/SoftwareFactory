@@ -133,26 +133,20 @@ void main() {
       );
       final file = File('${state.path}/order.json')
         ..writeAsStringSync(jsonEncode(doc));
-      RowData plan(bool native) => readOrderFile(
+      RowData plan({bool factoryOnly = false}) => readOrderFile(
         root,
         state,
         file.path,
         plan: true,
         board: true,
-        dartFactory: native,
+        factoryOnly: factoryOnly,
       )['plan'];
-      final original = plan(false), native = plan(true);
-      expect(
-        readOrderFile(root, state, file.path, plan: true, board: true)['plan'],
-        native,
-      );
+      final native = plan();
+      expect(plan(factoryOnly: true), native);
       expect(
         (await request('orderRead', extra: {'version': 1}))['plan'],
         native,
       );
-      expect(native['order'], original['order']);
-      expect(native['profile'], original['profile']);
-      expect(native['workers'], original['workers']);
       expect(native['approved'], false);
       expect(
         native['conflicts'],
@@ -173,15 +167,9 @@ void main() {
       ]);
       expect(names, contains('packages/factory_cli · dart test'));
       expect(names.join(), isNot(contains('python')));
-      expect(jsonEncode(original['checks']), contains('python -m unittest'));
       for (final desktop in [true, false]) {
         await app.close();
-        app = await Dashboard.open(
-          root,
-          state,
-          desktopMode: desktop,
-          dartFactory: true,
-        );
+        app = await Dashboard.open(root, state, desktopMode: desktop);
         final read = await request('orderRead', extra: {'version': 1});
         expect(read['plan'], native);
         expect(read['document'], doc);
@@ -189,35 +177,38 @@ void main() {
       final edited = {...doc, 'version': 2}..remove('sha256');
       edited['sha256'] = orderHash(edited);
       file.writeAsStringSync(jsonEncode(edited));
-      expect(() => plan(true), throwsFormatException);
+      expect(plan, throwsFormatException);
       expect(File('${checkout.path}/nope').existsSync(), false);
     },
   );
-  test('Dart mode retains docs-only checks and requires a Factory order', () {
-    final cases = jsonDecode(
-      File('../../docs/contracts/orders.json').readAsStringSync(),
-    ) as List;
-    final file = File('${state.path}/order.json');
-    for (final item in cases) {
-      final doc = item['doc'];
-      file.writeAsStringSync(jsonEncode(doc));
-      RowData read(bool plan) => readOrderFile(
-        root,
-        state,
-        file.path,
-        plan: plan,
-        board: false,
-        dartFactory: true,
-      );
-      expect(() => read(false), throwsFormatException);
-      if (doc['project'] == key) {
-        expect(read(true)['plan'], item['plan']);
-      } else {
-        expect(() => read(true), throwsFormatException);
+  test(
+    'Factory-only mode retains docs-only checks and requires a Factory order',
+    () {
+      final cases = jsonDecode(
+        File('../../docs/contracts/orders.json').readAsStringSync(),
+      ) as List;
+      final file = File('${state.path}/order.json');
+      for (final item in cases) {
+        final doc = item['doc'];
+        file.writeAsStringSync(jsonEncode(doc));
+        RowData read(bool plan) => readOrderFile(
+          root,
+          state,
+          file.path,
+          plan: plan,
+          board: false,
+          factoryOnly: true,
+        );
+        expect(() => read(false), throwsFormatException);
+        if (doc['project'] == key) {
+          expect(read(true)['plan'], item['plan']);
+        } else {
+          expect(() => read(true), throwsFormatException);
+        }
       }
-    }
-  });
-  test('verify Python hashes and inert simulations for three profiles', () {
+    },
+  );
+  test('verify recorded hashes and inert simulations for three profiles', () {
     final fixture = jsonDecode(
       File('../../docs/contracts/orders.json').readAsStringSync(),
     );
@@ -227,7 +218,6 @@ void main() {
         doc,
         app.board.projects[doc['project']]!,
         app.blueprint,
-        dartFactory: false,
       );
       expect(result['plan'], item['plan']);
       expect(

@@ -50,18 +50,16 @@ Json localProfile(Directory base, String member) {
   };
 }
 
-/// Factory profiles use Dart unless the caller explicitly requests the
-/// reference plan. Ordinary Flutter and Dart profiles keep their own SDK.
+/// Factory profiles check the Dart workspace. Ordinary Flutter and Dart
+/// profiles keep their own SDK.
 List<Command> profilePlan(
   Json profile, {
   bool preview = false,
   List<List<String>> suites = const [],
-  String python = 'python3',
-  bool? dartFactory,
   bool offline = false,
 }) {
-  dartFactory ??= profile['type'] == 'warp-factory';
-  if (offline && !dartFactory)
+  final factory = profile['type'] == 'warp-factory';
+  if (offline && !factory)
     throw const FormatException(
       'Offline resolution requires a Dart Factory check',
     );
@@ -81,11 +79,7 @@ List<Command> profilePlan(
   }
   if (preview && !kind.endsWith('-package'))
     throw const FormatException('Package Preview Requires a Package');
-  if (dartFactory) {
-    if (kind != 'warp-factory')
-      throw const FormatException(
-        'Dart self-check requires a Factory checkout',
-      );
+  if (factory) {
     return [
       Command('.', [
         'flutter',
@@ -120,16 +114,6 @@ List<Command> profilePlan(
       for (final member in factoryDartTestPackages)
         Command(member, ['dart', 'test']),
       Command('.', ['dart', 'run', 'tools/check_dart_desktop.dart']),
-    ];
-  }
-  if (kind == 'warp-factory') {
-    // These are checks of the selected factory checkout. Keep its regression
-    // suite in the plan until the final parity gate permits removal.
-    return [
-      Command('.', [python, '-m', 'scripts.sync']),
-      for (final action in ['audit', 'sync'])
-        Command('.', [python, '-m', 'scripts.knowledge', action]),
-      Command('.', [python, '-m', 'unittest', 'discover', '-s', 'tests']),
     ];
   }
   if (!['dart', 'flutter'].contains(sdk))
@@ -172,7 +156,7 @@ List<Command> profilePlan(
       'dependencies',
       'Check SDK boundaries, resolution and network. Release changes.',
     );
-  if (argv.contains('test') || argv.contains('unittest'))
+  if (argv.contains('test'))
     return (
       'test',
       'Repeat single test, safeguard regression and restart the entire suite.',

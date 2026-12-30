@@ -120,7 +120,7 @@ flowchart LR
   N["n8n · optional"] -.->|"reports open items"| Review
 ```
 
-> **Runtime status** · The default launcher, CLI, dashboard and Compose deployment use Dart. The Python engine and React client remain available for comparison and rollback. See [migration scope](docs/pure-dart-migration.md), [current evidence](docs/pure-dart-progress.md) and [open platform checks](docs/platform-acceptance.md) before upgrading an existing installation.
+> **Runtime status** · Software Factory runs on Dart and Flutter only. Release 2.0.0 is the last one that contains the earlier Python and React version. If you still use its data, read [how to take over an old board](docs/pure-dart-migration.md#take-over-an-old-board) first. The [platform checks](docs/platform-acceptance.md) list what is still open.
 
 ## Quick start
 
@@ -360,7 +360,7 @@ flowchart TD
 - **Stop** · `docker compose -f compose.dart.yaml down` retains the board. With n8n enabled, use `docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation down`. Omit `-v` to preserve managed volumes.
 - **Projects** · The image contains Git. [Clone or connect projects](docs/project-overview.md#projects-in-docker) in the dashboard. Flutter checks are not available in the image.
 - **Back up** · Save `dart-board` and `n8n_data` and keep `N8N_ENCRYPTION_KEY` separately. Edits made in the n8n editor live in the n8n volume. The JSON templates in the repository stay unchanged.
-- **Raspberry Pi** · The [Pi bundle](infrastructure/pi/compose.yaml) uses external volumes and `./reports`. Follow the [backup and adoption guide](infrastructure/pi/README.md) before switching. For an older Python board, use the [reference configuration](compose.reference.yaml) with its original project name.
+- **Raspberry Pi** · The [Pi bundle](infrastructure/pi/compose.yaml) uses external volumes and `./reports`. Follow the [backup and adoption guide](infrastructure/pi/README.md) before switching. For an older Python board, see [how to take over an old board](docs/pure-dart-migration.md#take-over-an-old-board).
 
 [Back to contents](#table-of-contents) · [Set up n8n](#n8n-automation) · [Docker operations and rollback](infrastructure/README.md)
 
@@ -847,7 +847,7 @@ sequenceDiagram
 
 ### GitHub sign-in
 
-Everyone signs in with their own GitHub account and manages its own Flutter projects and those of its organizations. The web dashboard, the Windows app and the React client no longer ask for a username and password.
+Everyone signs in with their own GitHub account and manages its own Flutter projects and those of its organizations. The web dashboard and the Windows app no longer ask for a username and password.
 
 <a href="docs/videos/github-login-en.mp4"><img src="docs/videos/github-login-en.gif" width="640" alt="Video: Sign in to SoftwareFactory with GitHub, 2 minutes 36 seconds"></a>
 
@@ -1054,28 +1054,19 @@ dart run packages/factory_cli/test/smoke.dart
 With Chrome installed, run `flutter test --no-pub --platform chrome test/browser_contracts.dart` in `apps/factory_dashboard`. To test the compiled app with Shelf in three browsers, follow the [release checks](docs/pure-dart-migration.md#compiled-dashboard-checks).
 
 <details>
-<summary>Reference comparison and migration inventory</summary>
+<summary>Browser checks and migration records</summary>
 
 Run `dart run packages/factory_browser/bin/contracts.dart --flutter` after building the [local web release](docs/pure-dart-migration.md#compiled-dashboard-checks). The checks create a project-scoped viewer and verify which controls remain available after login. A simulated terminal job checks that cancellation works and switching projects clears the output. The browser checks follow a task into the next sprint, compare a downloaded work order with its preview, reject a damaged report and verify the release confirmation. They intercept release requests locally and publish nothing. [Desktop recovery](docs/windows.md#recovery-without-setup) uses disposable profiles.
 
-The [migration guide](docs/pure-dart-migration.md) separates the Flutter release tests from the React comparisons and lists the remaining platform trials. To run a reviewed positive and negative case across multiple runners, see [journey-demo](docs/journey-criteria.md#run-a-reviewed-demonstration).
+The [migration record](docs/pure-dart-migration.md) explains what was compared before the old version was removed and which platform trials are still open. To run a reviewed positive and negative case across multiple runners, see [journey-demo](docs/journey-criteria.md#run-a-reviewed-demonstration).
 
 The deployment checks import two emulated Pi reports and verify that physical acceptance stays open after reloading. They also check the downloaded diagnostics at 390 px and rehearse a [board backup](docs/board-backups.md) while preserving a newer task on the live test board.
 
-The [test index](docs/contracts/test-traceability.md) links 358 Python methods to named Dart tests. Use the [case table](docs/contracts/test-cases.tsv) to find a regression by method or suite. Run `dart test tools/test/test_traceability_test.dart` to check the links and declarations. Create your own execution record with `dart run tools/compare_test_results.dart REPORT_DIRECTORY`. It links each fixture and its assertions to the Dart result and lists all 30 Chromium scenarios on both backends. [Platform checks](docs/platform-acceptance.md) are tracked separately.
+The [test index](docs/contracts/test-traceability.md) links the 358 former Python test methods to named Dart tests. Use the [case table](docs/contracts/test-cases.tsv) to find a regression by method or suite. Run `dart test tools/test/test_traceability_test.dart` to check the links and declarations. [Platform checks](docs/platform-acceptance.md) are tracked separately.
 
 A workspace trial showed how a breaking change in `factory_core` affected eight files and how the migration was rolled back with two SDK versions. The monitoring comparison covered scheduled checks, Git remotes and desktop alerts.
 
-Retain Python 3.12 for the reference suite. Use a disposable profile for `sh start.sh --reference` or PowerShell `-Reference`. The [React client](apps/web/README.md) has a separate build. See [browser comparison](apps/web/README.md#dart-browser-checks), [checkout tests](tests/test_quality_checkout.py) and [coverage fixtures](tests/test_evidence.py). The strict inventory deliberately fails while legacy runtime sources remain.
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python -m unittest discover -s tests -v
-(cd apps/web && npm ci && npm run build)
-dart tools/migration_audit.dart --require-dart-only
-```
+Run `dart tools/migration_audit.dart` to list source files in other languages and calls to outside programs that need a review.
 
 </details>
 
@@ -1091,7 +1082,7 @@ Use **Runs** to filter recent runs by project, commit prefix and status. Coverag
 
 **Do I need Docker, Python or n8n?**
 
-The [local web app](#quick-start) builds with Git, Flutter and Dart. With Docker, the [ready-made package](#ready-made-docker-package) needs none of them. Choose [Docker Compose](#docker-compose) for a containerized service you build yourself. Python is only needed for the reference engine. Add [n8n](#n8n-automation) if you want scheduled workflows.
+The [local web app](#quick-start) builds with Git, Flutter and Dart. With Docker, the [ready-made package](#ready-made-docker-package) needs none of them. Choose [Docker Compose](#docker-compose) for a containerized service you build yourself. Python and Node.js are not needed. Add [n8n](#n8n-automation) if you want scheduled workflows.
 
 **How do I sign in for the first time?**
 
@@ -1280,7 +1271,7 @@ flowchart LR
   N["n8n · optional"] -.->|"meldet offene Punkte"| Review
 ```
 
-> **Stand der Migration** · Starter, CLI, Dashboard und Compose verwenden standardmäßig Dart. Für Vergleiche und einen möglichen Rückwechsel stehen die Python-Engine und der React-Client weiter zur Verfügung. Prüfe vor einem Upgrade den [Migrationsumfang](docs/pure-dart-migration.md), den [aktuellen Stand](docs/pure-dart-progress.md) und die [offenen Plattformprüfungen](docs/platform-acceptance.md).
+> **Stand der Migration** · Software Factory läuft nur noch mit Dart und Flutter. Version 2.0.0 enthält als letzte die frühere Python- und React-Fassung. Nutzt du noch Daten aus dieser Fassung, lies zuerst, [wie du ein altes Board übernimmst](docs/pure-dart-migration.md#take-over-an-old-board). Was noch nicht geprüft ist, steht in den [Plattformprüfungen](docs/platform-acceptance.md).
 
 ## Schnellstart
 
@@ -1520,7 +1511,7 @@ flowchart TD
 - **Stoppen** · `docker compose -f compose.dart.yaml down` behält das Board. Läuft auch n8n, verwende `docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation down`. Lasse `-v` weg, damit die verwalteten Volumes erhalten bleiben.
 - **Projekte** · Das Image enthält Git. [Klone oder verbinde Projekte](docs/project-overview.md#projects-in-docker) im Dashboard. Flutter-Prüfungen sind im Image nicht möglich.
 - **Sichern** · Sichere `dart-board` und `n8n_data` und verwahre `N8N_ENCRYPTION_KEY` separat. Änderungen im n8n-Editor liegen im n8n-Volume. Die JSON-Vorlagen im Repository bleiben unverändert.
-- **Raspberry Pi** · Das [Pi-Paket](infrastructure/pi/compose.yaml) verwendet externe Volumes und `./reports`. Folge vor einem Wechsel der [Anleitung zur Sicherung und Übernahme](infrastructure/pi/README.md). Für ein älteres Python-Board brauchst du die [Referenzkonfiguration](compose.reference.yaml) mit dem ursprünglichen Projektnamen.
+- **Raspberry Pi** · Das [Pi-Paket](infrastructure/pi/compose.yaml) verwendet externe Volumes und `./reports`. Folge vor einem Wechsel der [Anleitung zur Sicherung und Übernahme](infrastructure/pi/README.md). Für ein älteres Python-Board gibt es eine [Anleitung zur Übernahme](docs/pure-dart-migration.md#take-over-an-old-board).
 
 [Zurück zum Inhaltsverzeichnis](#inhaltsverzeichnis) · [n8n einrichten](#automatisierung-mit-n8n) · [Docker-Betrieb und Rückkehr](infrastructure/README.md)
 
@@ -2007,7 +1998,7 @@ sequenceDiagram
 
 ### Anmeldung mit GitHub
 
-Alle melden sich mit ihrem eigenen GitHub-Konto an und verwalten ihre eigenen Flutter-Projekte. Web-Dashboard, Windows-App und React-Client fragen nicht mehr nach Benutzername und Passwort.
+Alle melden sich mit ihrem eigenen GitHub-Konto an und verwalten ihre eigenen Flutter-Projekte. Web-Dashboard und Windows-App fragen nicht mehr nach Benutzername und Passwort.
 
 <a href="docs/videos/github-login-de.mp4"><img src="docs/videos/github-login-de.gif" width="640" alt="Video: Mit GitHub bei SoftwareFactory anmelden, 2 Minuten 36 Sekunden"></a>
 
@@ -2214,28 +2205,19 @@ dart run packages/factory_cli/test/smoke.dart
 Mit installiertem Chrome kannst du in `apps/factory_dashboard` die Widgets über `flutter test --no-pub --platform chrome test/browser_contracts.dart` testen. Für die kompilierte App mit Shelf in drei Browsern gibt es die [Release-Prüfungen](docs/pure-dart-migration.md#compiled-dashboard-checks).
 
 <details>
-<summary>Referenzvergleich und Migrationsinventar</summary>
+<summary>Browserprüfungen und Unterlagen zur Migration</summary>
 
 Nach dem [lokalen Web-Build](docs/pure-dart-migration.md#compiled-dashboard-checks) startet `dart run packages/factory_browser/bin/contracts.dart --flutter` die Browserprüfungen. Die Tests legen ein Lesekonto für ein einzelnes Projekt an und prüfen nach der Anmeldung, welche Funktionen verfügbar sind. Ein simulierter Terminalauftrag prüft den Abbruch und das Ausblenden der Ausgabe beim Projektwechsel. Die Tests übertragen eine Aufgabe in den nächsten Sprint, vergleichen den heruntergeladenen Arbeitsauftrag mit der Vorschau, weisen einen beschädigten Bericht zurück und prüfen die Release-Bestätigung. Alle Release-Anfragen werden lokal abgefangen. Es wird nichts veröffentlicht. Die [Wiederherstellungsprobe](docs/windows.md#recovery-without-setup) verwendet temporäre Profile.
 
-Die [Migrationsanleitung](docs/pure-dart-migration.md) trennt die Flutter-Release-Tests von den React-Vergleichen und nennt die noch offenen Plattformprüfungen. Mit [journey-demo](docs/journey-criteria.md#run-a-reviewed-demonstration) prüfst du einen bestätigten Positiv- und Negativfall auf mehreren Runnern.
+Das [Migrationsprotokoll](docs/pure-dart-migration.md) beschreibt, was vor dem Entfernen der alten Fassung verglichen wurde und welche Plattformprüfungen noch offen sind. Mit [journey-demo](docs/journey-criteria.md#run-a-reviewed-demonstration) prüfst du einen bestätigten Positiv- und Negativfall auf mehreren Runnern.
 
 Die Bereitstellungstests importieren zwei Berichte einer Pi-Emulation. Nach dem Neuladen muss die Abnahme auf echter Hardware weiterhin offen sein. Die Tests prüfen außerdem den Diagnoseexport bei 390 Pixeln Fensterbreite. Bei der [Wiederherstellungsprobe](docs/board-backups.md) muss eine nach der Sicherung erstellte Aufgabe auf dem aktiven Testboard erhalten bleiben.
 
-Der [Testindex](docs/contracts/test-traceability.md) ordnet 358 Python-Methoden konkreten Dart-Tests zu. In der [Tabelle](docs/contracts/test-cases.tsv) kannst du nach Methode oder Testsuite suchen. Mit `dart test tools/test/test_traceability_test.dart` prüfst du die Verweise und Testdeklarationen. Ein eigenes Prüfprotokoll erstellst du mit `dart run tools/compare_test_results.dart BERICHTSORDNER`. Es verknüpft die Eingaben und Erwartungen jedes Falls mit dem Dart-Ergebnis und enthält auch alle 30 Chromium-Szenarien auf beiden Backends. Die [Plattformprüfungen](docs/platform-acceptance.md) sind separat aufgeführt.
+Der [Testindex](docs/contracts/test-traceability.md) ordnet die 358 früheren Python-Testmethoden konkreten Dart-Tests zu. In der [Tabelle](docs/contracts/test-cases.tsv) kannst du nach Methode oder Testsuite suchen. Mit `dart test tools/test/test_traceability_test.dart` prüfst du die Verweise und Testdeklarationen. Die [Plattformprüfungen](docs/platform-acceptance.md) sind separat aufgeführt.
 
 Ein Pakettest zeigte, wie sich eine inkompatible Änderung an `factory_core` auf acht Dateien auswirkte und wie der Rückbau mit zwei SDK-Versionen lief. Der Monitoring-Vergleich behandelte geplante Prüfungen, Git-Remotes und Desktop-Hinweise.
 
-Behalte Python 3.12 für die Referenztests. Verwende für `sh start.sh --reference` oder PowerShell `-Reference` ein Testprofil. Der [React-Client](apps/web/README.md) hat einen eigenen Build. Siehe [Browservergleich](apps/web/README.md#dart-browser-checks), [Checkout-Tests](tests/test_quality_checkout.py) und [Abdeckungsbeispiele](tests/test_evidence.py). Die strenge Inventarprüfung meldet absichtlich einen Fehler, solange Quellen der früheren Laufzeiten vorhanden sind.
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python -m unittest discover -s tests -v
-(cd apps/web && npm ci && npm run build)
-dart tools/migration_audit.dart --require-dart-only
-```
+`dart tools/migration_audit.dart` listet Quelldateien in anderen Sprachen und Aufrufe fremder Programme auf, die du prüfen solltest.
 
 </details>
 
@@ -2251,7 +2233,7 @@ Filtere unter **Läufe** nach Projekt, Commit-Anfang und Status. Die Änderung d
 
 **Brauche ich Docker, Python oder n8n?**
 
-Für die [lokale Web-App](#schnellstart) reichen Git, Flutter und Dart. Mit Docker und dem [fertigen Paket](#fertiges-docker-paket) brauchst du nichts davon. Mit [Docker Compose](#docker-compose-unter-linux) kannst du den Dienst in einem Container betreiben. Python brauchst du nur für die Referenz-Engine. Mit [n8n](#automatisierung-mit-n8n) kannst du Abläufe zeitgesteuert ausführen.
+Für die [lokale Web-App](#schnellstart) reichen Git, Flutter und Dart. Mit Docker und dem [fertigen Paket](#fertiges-docker-paket) brauchst du nichts davon. Mit [Docker Compose](#docker-compose-unter-linux) kannst du den Dienst in einem Container betreiben. Python und Node.js brauchst du nicht. Mit [n8n](#automatisierung-mit-n8n) kannst du Abläufe zeitgesteuert ausführen.
 
 **Wie melde ich mich zum ersten Mal an?**
 

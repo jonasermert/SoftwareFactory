@@ -10,7 +10,6 @@ class Dashboard {
     this.github,
     this.blueprint,
     this.desktopMode,
-    this.dartFactory,
     this.webCheckouts,
     this.managedCheckouts,
     this.index,
@@ -85,7 +84,6 @@ class Dashboard {
 
   final Map blueprint;
   final bool desktopMode;
-  final bool dartFactory;
   final Map<String, String> webCheckouts;
 
   /// The operator chose the folders. The browser may then not change them.
@@ -108,7 +106,6 @@ class Dashboard {
     GitHubView? gitHubView,
     File? webCheckoutConfig,
     bool desktopMode = false,
-    bool dartFactory = true,
     Map<String, String>? terminalEnvironment,
     StarterHost? starterHost,
     FlutterChecks Function(Dashboard)? checkFactory,
@@ -192,7 +189,6 @@ class Dashboard {
       github,
       config['blueprint'],
       desktopMode,
-      dartFactory,
       Map.unmodifiable(webCheckouts),
       managed,
       CheckoutIndex(root, state, catalog, links: () => app.links()),

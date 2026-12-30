@@ -247,7 +247,6 @@ Future<void> packageWindows({
       'windows',
       '--release',
       '--no-pub',
-      '--dart-define=FACTORY_DART_ENGINE=true',
     ], cwd: windows);
     copyTree('$windows/build/windows/x64/runner/Release', stage.path);
     checkWindowsFonts(Directory(p.join(stage.path, 'data', 'flutter_assets')));

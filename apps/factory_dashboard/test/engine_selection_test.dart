@@ -10,14 +10,8 @@ import 'package:material_ui/material_ui.dart';
 import 'preview_test.dart' show fixture;
 
 void main() {
-  const native = bool.fromEnvironment(
-    'FACTORY_DART_ENGINE',
-    defaultValue: true,
-  );
   for (final role in ['admin', 'viewer']) {
-    testWidgets('desktop automation follows the build and role ($role)', (
-      t,
-    ) async {
+    testWidgets('desktop automation follows the role ($role)', (t) async {
       t.view.devicePixelRatio = 1;
       t.view.physicalSize = const Size(1440, 940);
       addTearDown(t.view.reset);
@@ -40,7 +34,7 @@ void main() {
       await t.tap(find.text('Projects').first);
       await t.pumpAndSettle();
       final entry = find.widgetWithText(ChoiceChip, 'Automation');
-      if (native && role == 'admin') {
+      if (role == 'admin') {
         expect(entry, findsOneWidget);
         await t.tap(entry);
         await t.pumpAndSettle();

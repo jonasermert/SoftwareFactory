@@ -65,26 +65,22 @@ Within a rank, the order of rework applies, other commit, expired, open, pending
 | 461–470 | Operation and error diagnosis | Compare error groups and session numbers from exports | Validate Symbolization with Real Debug Data |
 | 471–480 | Team and project portfolio | Calculate capacity, buffer and critical path | Reconcile permissions and team data |
 | 481–490 | Factory operation and restoration | Backup SQLite Profile to New Folders and Check Integrity | Restart on replacement host |
-| [491–500](../scripts/extensions/lab/b491.py) | Total and reference projects | Evaluate evidence for each topic block and commit | Implement reference projects and independently approve |
+| 491–500 | Total and reference projects | Evaluate evidence for each topic block and commit | Implement reference projects and independently approve |
 
 ## Local adapters
 
-The JSON cards process input. File system, SDK and Git helpers are separate Python calls on the respective host. Use only trusted local projects and tools. Temporary copies are not a security border. Specifically, dart tests and generators can execute project code. The following examples require the respective modules.
+The JSON cards process input. File system, SDK and Git helpers are separate `factory` commands on the respective host. Use only trusted local projects and tools. Temporary copies are not a security border. Specifically, dart tests and generators can execute project code. Examples:
 
-```python
-from scripts.extensions.lab.b331 import checkout, validate_bundle
-from scripts.extensions.lab.b341 import mac_inventory
-from scripts.extensions.lab.b371 import local_run
-
+```sh
 # Android with Java and a locally tested bundletool version
-print(checkout("demo/android"))
-print(validate_bundle("tools/bundletool.jar", "demo/app.aab"))
+factory platform android demo/android
+factory platform bundle tools/bundletool.jar demo/app.aab --trusted
 
 # macOS with Xcode
-print(mac_inventory())
+factory platform xcode
 
 # Pure Dart package with local SDK
-print(local_run("demo_package", "/opt/dart-sdk/bin/dart", "minimum"))
+factory package-probe demo_package /opt/dart-sdk/bin/dart minimum --trusted
 ```
 
 The package helper also supports `generate`, `docs`, `snippets`, `example` and `dry`. Prepare a Dart project before running `snippets`. The `dry` command runs only `dart pub publish --dry-run`. Output may include local paths.

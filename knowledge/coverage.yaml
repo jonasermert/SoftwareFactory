@@ -4,5 +4,5 @@ kind: Error analysis
 status: verified
 title: Coverage and blank LCOV reports
 text: Require fresh LCOV data. Count each line once and apply the threshold before rounding. Check declared line counts within each record and compare the final bytes with the measured input.
-source: scripts/evidence.py
-sha256: 28f8062887d7caed31c66aebcf00ae0e011a76a69a1933c8c692b2b791f420fa
+source: packages/factory_quality/lib/src/evidence.dart
+sha256: c12891e455dcd100f4fd965c67837aa5f9c363b455193644b6aafb77cb3e5464

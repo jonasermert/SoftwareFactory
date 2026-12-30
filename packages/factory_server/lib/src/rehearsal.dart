@@ -4,8 +4,8 @@ const _trialConfig = [
   'config/rehearsal.lock.json',
   'config/reference-projects.json',
 ];
-// The v1 verifier still checks the exact tools from 579bddb after their
-// retirement. Choose the checkout's line endings from the local lock file.
+// The v1 verifier still checks the exact tools after their retirement, those
+// from 579bddb and the last Python modules it used. Choose the checkout's line endings from the local lock file.
 // Keep checking all live inputs against the local filesystem.
 const _retiredTrialTools = {
   'scripts/rehearsal.py': (
@@ -24,12 +24,19 @@ const _retiredTrialTools = {
     '9cb28e4732b738c220ac759d4d80014e5057ce0a1aefd5cfc8df31f5a5fcaa52',
     '99dc503c8e90e1b8176dfd1f8b3df3a0b2364baab14ffab0fd5f1f120b084e45',
   ),
+  'scripts/extensions/starter_storage.py': (
+    '5259be63a966f493136150becdac03453bb51e97d606cff17d9d3817d2abb9d0',
+    '13a943547ed55b54091867b3dd5c8d9f0b44ae87115ed2a2a04ee765d6b2394c',
+  ),
+  'scripts/feature_kit.py': (
+    'c759938e5b1a0925fd7bae479ee28ee8b660a40181cae9d6a0ecc41b4a8250ba',
+    '7fa638e058d09f2b8ebd8333a5f49ea4d1c35f982dc9bb7ccc354a0eb224c445',
+  ),
+  'scripts/scheduling.py': (
+    '7c067591fd749e9baee1c65400aad6b9efb2c86cf842e972f093d31a76982468',
+    '33020da33e790d9fd890d2423637bcddbfed524b1a4e15fa5808e09436b4b97c',
+  ),
 };
-const _legacyTools = [
-  'scripts/extensions/starter_storage.py',
-  'scripts/feature_kit.py',
-  'scripts/scheduling.py',
-];
 const _dartTools = [
   'packages/factory_server/lib/src/rehearsal.dart',
   'packages/factory_server/lib/src/rehearsal_sdk.dart',
@@ -72,10 +79,7 @@ Map<String, String> rehearsalInputs(Directory root, {bool legacy = false}) {
   final inputs = <String, String>{};
   final config = <RowData>[];
   var crlf = false;
-  for (final path in [
-    ..._trialConfig,
-    ...(legacy ? _legacyTools : _dartTools),
-  ]) {
+  for (final path in [..._trialConfig, if (!legacy) ..._dartTools]) {
     final file = File(p.join(root.path, path));
     final bytes = _deliveryInput(file, 4000000);
     if (path == _trialConfig.first) crlf = utf8.decode(bytes).contains('\r\n');

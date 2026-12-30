@@ -245,7 +245,7 @@ void main() {
     });
     final probe = WebProbe(server.port);
     addTearDown(probe.close);
-    await probe.smoke(flutter: true);
+    await probe.smoke();
     for (final invalid in [
       jsonEncode(status)
           .replaceFirst('"stored":true', '"stored":false,"stored":true'),
@@ -299,7 +299,7 @@ void main() {
       });
       paths.clear();
       await expectLater(
-        probe.smoke(flutter: true, expectedManifest: prepared),
+        probe.smoke(expectedManifest: prepared),
         throwsStateError,
       );
       expect(paths, ['/', '/status', '/version.json']);
@@ -311,7 +311,7 @@ void main() {
       expect(paths, ['/api/health', '/version.json']);
       served = prepared.replaceFirst('{', '{"hashes":{},');
       paths.clear();
-      await expectLater(probe.smoke(flutter: true), throwsStateError);
+      await expectLater(probe.smoke(), throwsStateError);
       expect(paths, ['/', '/status', '/version.json']);
     },
   );
@@ -416,25 +416,14 @@ void main() {
   });
 
   test(
-    'reference smoke rejects leaked bulletin notes and nonempty damaged assets',
+    'smoke test rejects leaked bulletin notes and nonempty damaged assets',
     () async {
-      const paths = [
-        'index.html',
-        'factory.js',
-        'Dashboard.js',
-        'Status.js',
-        'shared.js',
-        'assets/index.css',
-        'factory.svg',
-        'NOTICES.md',
-        'fonts/Geist.ttf',
-        'fonts/GeistMono.ttf',
-        'fonts/OFL.txt',
-      ];
       final files = {
-        for (final name in paths)
+        for (final name in requiredFlutterAssets)
           name: utf8.encode(
-            name == 'index.html' ? '<script src="/factory.js"></script>' : name,
+            name == 'index.html'
+                ? '<script src="flutter_bootstrap.js"></script>'
+                : name,
           ),
       };
       final hashes = {
@@ -464,7 +453,12 @@ void main() {
           case 'api/snapshot':
             reply.statusCode = 401;
           case 'version.json':
-            reply.write(jsonEncode({'hashes': hashes}));
+            reply.write(
+              jsonEncode({
+                'package_name': 'factory_dashboard',
+                'hashes': hashes,
+              }),
+            );
           default:
             reply.add(
               files[path.isEmpty || path == 'status' ? 'index.html' : path]!,
@@ -474,10 +468,10 @@ void main() {
       });
       final client = WebProbe(service.port);
       addTearDown(client.close);
-      await client.smoke(flutter: false);
+      await client.smoke();
       bulletin['notes'] = ['intern'];
       await expectLater(
-        client.smoke(flutter: false),
+        client.smoke(),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
@@ -487,14 +481,14 @@ void main() {
         ),
       );
       bulletin.remove('notes');
-      files['Status.js'] = utf8.encode('broken');
+      files['main.dart.js'] = utf8.encode('broken');
       await expectLater(
-        client.smoke(flutter: false),
+        client.smoke(),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
             'reason',
-            contains('Status.js'),
+            contains('main.dart.js'),
           ),
         ),
       );

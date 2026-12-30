@@ -1,16 +1,12 @@
 import 'dart:io';
 
-// Publication stages the native build. Compatibility packaging is opt-in.
+// Publication stages the native build.
 List<String> windowsCommand(List<String> args) {
   final request = args.map((a) => a.toLowerCase()).toList();
-  final reference =
-      request.remove('-reference') || request.remove('--reference');
-  if (!reference && request.length == 1 && request.first == 'publish') {
-    return ['tools/windows_distribution.dart', 'publish'];
-  }
   switch (request) {
+    case ['publish']:
+      return ['tools/windows_distribution.dart'];
     case ['build'] || ['build', '-testwindow'] || ['package']:
-      if (reference) return ['tools/windows_distribution.dart', ...request];
       return [
         'tools/dart_distribution.dart',
         'windows',
@@ -20,9 +16,7 @@ List<String> windowsCommand(List<String> args) {
         ],
       ];
     default:
-      throw const FormatException(
-        'build [-TestWindow] [-Reference] | package [-Reference] | publish',
-      );
+      throw const FormatException('build [-TestWindow] | package | publish');
   }
 }
 

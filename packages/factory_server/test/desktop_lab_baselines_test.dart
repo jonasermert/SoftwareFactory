@@ -25,12 +25,7 @@ void main() {
   }
 
   Future<void> open({bool first = false}) async {
-    app = await Dashboard.open(
-      Directory('../..'),
-      state,
-      desktopMode: true,
-      dartFactory: true,
-    );
+    app = await Dashboard.open(Directory('../..'), state, desktopMode: true);
     session = DesktopSession(app);
     await send(first ? 'setup' : 'login', {
       'name': 'admin',

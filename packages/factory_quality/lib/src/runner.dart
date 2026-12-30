@@ -1,16 +1,10 @@
 part of '../factory_quality.dart';
 
 class QualityEngine {
-  QualityEngine(
-    this.projects,
-    this.policy,
-    this.executor, {
-    this.python = 'python3',
-  });
+  QualityEngine(this.projects, this.policy, this.executor);
   final Map<String, Json> projects;
   final FactoryPolicy policy;
   final Executor executor;
-  final String python;
 
   Future<Json> check(
     Directory checkout, {
@@ -22,12 +16,11 @@ class QualityEngine {
     String? device,
     int? minimum,
     bool repair = false,
-    bool? dartFactory,
     bool offline = false,
     Cancellation? cancellation,
     Duration? timeout,
   }) async {
-    dartFactory ??=
+    final factory =
         project != null && projects[project]?['type'] == 'warp-factory';
     final root = Directory(checkout.resolveSymbolicLinksSync());
     final Json profile, identity;
@@ -55,11 +48,7 @@ class QualityEngine {
       profile =
           projects[project] ??
           (throw const FormatException('Project is not registered'));
-      identity = await identifyCheckout(
-        root,
-        profile,
-        dartFactory: dartFactory,
-      );
+      identity = await identifyCheckout(root, profile);
     }
     final package = packageRoot(root, profile);
     final folder = profile['directory'] as String? ?? '.';
@@ -82,9 +71,7 @@ class QualityEngine {
       profile,
       preview: preview,
       suites: selectTests(package, suites, device),
-      python: python,
       offline: offline,
-      dartFactory: dartFactory,
     );
     final steps = commands
         .map<Json>((cmd) => <String, dynamic>{...cmd.toJson()})
@@ -94,7 +81,7 @@ class QualityEngine {
       ...identity,
       'project': project ?? profile['name'],
       'status': 'planned',
-      if (dartFactory) 'factoryEngine': 'dart',
+      if (factory) 'factoryEngine': 'dart',
       if (offline) 'offline': true,
       'steps': steps,
       'minimum': minimum,
@@ -243,7 +230,7 @@ class QualityEngine {
         'reason': 'Check local diff, commit and re-test the new stand',
       });
     report['status'] = 'passed';
-    if (dartFactory) requireDartSelfCheck(report, project!, identity, profile);
+    if (factory) requireDartSelfCheck(report, project, identity, profile);
     return report;
   }
 }

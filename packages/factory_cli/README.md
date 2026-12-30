@@ -12,7 +12,7 @@ dart run packages/factory_cli/test/smoke.dart
 
 The smoke test clones the current local commit into a temporary directory. It exercises the native plan offline and needs a complete checkout and a populated Pub cache. It leaves remote branches untouched.
 
-The CLI shares `factory_core` through the root Pub workspace. Doctor, the dashboard and Factory plans use Dart by default. Pass `--reference` to compare with the older engine. Install Python 3.12 and `requirements-dev.txt` for reference runs. Set `FACTORY_STATE` to a separate directory for trials.
+The CLI shares `factory_core` through the root Pub workspace. Set `FACTORY_STATE` to a separate directory for trials.
 
 [Operation, installation and examples](../../README.md)
 

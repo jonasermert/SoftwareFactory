@@ -13,13 +13,12 @@ const revisionA = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 const revisionB = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 
 class Runner extends WebAcceptance {
-  Runner(super.root, Execute run, {super.reference}) : super(command: run);
+  Runner(super.root, Execute run) : super(command: run);
   final Map<String, String?> tools = {
     for (final tool in [
-      'python',
+      'dart',
+      'flutter',
       'git',
-      'node',
-      'npm',
       'playwright',
       'docker',
       'buildx',
@@ -30,10 +29,25 @@ class Runner extends WebAcceptance {
   Revision start = (sha: revisionA, clean: true);
   Revision? finish;
   int visits = 0;
+  Exception? buildError;
   @override
   Future<Revision> revision() async => visits++ == 0 ? start : finish ?? start;
   @override
   Future<Map<String, String?>> versions() async => tools;
+  @override
+  Future<Outcome> build() async {
+    steps.add('build');
+    final error = buildError;
+    if (error != null) throw error;
+    return (status: 'passed', reason: 'OK');
+  }
+
+  @override
+  Future<Outcome> container(String arch, String? sha) async {
+    steps.add(arch);
+    return (status: 'passed', reason: 'OK');
+  }
+
   @override
   Future<Outcome> http() async {
     steps.add('http');
@@ -52,7 +66,7 @@ void main() {
   late Runner runner;
   late List<List<String>> calls;
   setUp(() async {
-    temp = await Directory.systemTemp.createTemp('reference report ');
+    temp = await Directory.systemTemp.createTemp('web report ');
     calls = [];
     runner = Runner(temp, (args, cwd, seconds) async {
       calls.add(args);
@@ -75,8 +89,8 @@ void main() {
     ).writeAsStringSync('{"package_name":"factory_dashboard","version":"1.0"}');
   }
 
-  test('Flutter reports never launch the compatibility toolchain', () async {
-    final candidate = FlutterAcceptance(
+  test('the report asks only for the tools it uses', () async {
+    final candidate = WebAcceptance(
       temp,
       command: (args, cwd, timeout) async {
         calls.add(args);
@@ -136,7 +150,7 @@ void main() {
     'a second valid build cannot replace the original during acceptance',
     () async {
       var changed = false;
-      late FlutterAcceptance replacement;
+      late WebAcceptance replacement;
       Future<String> command(
         List<String> args,
         Directory cwd,
@@ -152,8 +166,8 @@ void main() {
         return '';
       }
 
-      final candidate = FlutterAcceptance(temp, command: command);
-      replacement = FlutterAcceptance(temp, command: command);
+      final candidate = WebAcceptance(temp, command: command);
+      replacement = WebAcceptance(temp, command: command);
       prepareFlutter('first');
       await candidate.build();
       await expectLater(
@@ -183,8 +197,8 @@ void main() {
     },
   );
 
-  test('incomplete v2 report without Flutter never attempts browser or image builds', () async {
-    final candidate = FlutterAcceptance(
+  test('an incomplete report without Flutter never attempts browser or image builds', () async {
+    final candidate = WebAcceptance(
       temp,
       command: (args, cwd, timeout) async {
         calls.add(args);
@@ -210,104 +224,55 @@ void main() {
     expect(calls.expand((a) => a), isNot(contains('build')));
   });
 
-  test(
-    'two local builds without publication and a seven-check compatible report',
-    () async {
-      final report = await runner.run();
-      expect(acceptanceSummary(report, revisionA)['accepted'], true);
-      expect(acceptanceSummary(report, revisionB)['accepted'], false);
-      expect(runner.steps, ['http', 'chromium', 'firefox', 'webkit']);
-      final images = calls.where((args) => args.contains('buildx'));
-      expect(images.map((args) => args[4]), ['linux/amd64', 'linux/arm64']);
-      for (final args in images) {
-        expect(args, containsAll(['--load', 'FACTORY_BUILD_SHA=$revisionA']));
-        expect(args, isNot(contains('--push')));
-      }
-      for (final args in calls.where(
-        (args) => args.first == 'docker' && args[1] == 'run',
-      )) {
-        expect(
-          args,
-          containsAll([
-            '--read-only',
-            '--cap-drop',
-            'ALL',
-            'no-new-privileges:true',
-          ]),
-        );
-        expect(args, isNot(contains('-p')));
-      }
-      expect(
-        calls.where((args) => args.contains('scripts.web_smoke')),
-        hasLength(2),
-      );
-      expect(calls.where((args) => args.contains('rm')), hasLength(4));
-      final dest = File('${temp.path}/evidence/web.json');
-      await writeWebAcceptance(dest, report);
-      final raw = dest.readAsStringSync();
-      expect(jsonDecode(raw), report);
-      await expectLater(
-        writeWebAcceptance(dest, {...report, 'clean': false}),
-        throwsA(anything),
-      );
-      expect(dest.readAsStringSync(), raw);
-      final invalid = File('${temp.path}/bad.json');
-      await expectLater(
-        writeWebAcceptance(invalid, {...report, 'accepted': true}),
-        throwsA(anything),
-      );
-      expect(invalid.existsSync(), false);
-    },
-  );
+  test('a complete report covers seven checks and is written once', () async {
+    final report = await runner.run();
+    expect(report['schema'], 'softwarefactory.web-acceptance.v2');
+    expect(acceptanceSummary(report, revisionA)['accepted'], true);
+    expect(acceptanceSummary(report, revisionB)['accepted'], false);
+    expect(runner.steps, [
+      'build',
+      'http',
+      'chromium',
+      'firefox',
+      'webkit',
+      'amd64',
+      'arm64',
+    ]);
+    final dest = File('${temp.path}/evidence/web.json');
+    await writeWebAcceptance(dest, report);
+    final raw = dest.readAsStringSync();
+    expect(jsonDecode(raw), report);
+    await expectLater(
+      writeWebAcceptance(dest, {...report, 'clean': false}),
+      throwsA(anything),
+    );
+    expect(dest.readAsStringSync(), raw);
+    final invalid = File('${temp.path}/bad.json');
+    await expectLater(
+      writeWebAcceptance(invalid, {...report, 'accepted': true}),
+      throwsA(anything),
+    );
+    expect(invalid.existsSync(), false);
+  });
   test('missing daemon and explicitly skipped browsers cannot pass', () async {
     runner.tools['docker'] = null;
     final report = await runner.run(skipBrowsers: true);
     expect(report['checks']['arm64']['status'], 'missing');
     expect(report['checks']['amd64']['status'], 'missing');
     expect(report['checks']['firefox']['status'], 'skipped');
-    expect(runner.steps, ['http']);
-    expect(calls.any((args) => args.first == 'docker'), false);
+    expect(runner.steps, ['build', 'http']);
     expect(acceptanceSummary(report, revisionA)['result'], 'incomplete');
   });
-  test(
-    'failed build blocks HTTP and browsers, Docker remains independent',
-    () async {
-      runner = Runner(temp, (args, cwd, seconds) async {
-        calls.add(args);
-        if (args.first != 'docker') throw TimeoutException('expired');
-        return '';
-      });
-      final report = await runner.run();
-      expect(runner.steps, isEmpty);
-      expect(report['checks']['build']['reason'], 'Time limit exceeded');
-      expect(report['checks']['http']['status'], 'skipped');
-      expect(report['checks']['webkit']['status'], 'skipped');
-      expect(report['checks']['amd64']['status'], 'passed');
-      expect(acceptanceSummary(report, revisionA)['result'], 'failed');
-    },
-  );
-  test(
-    'failed container still cleans up its unique image and container',
-    () async {
-      runner = Runner(temp, (args, cwd, seconds) async {
-        calls.add(args);
-        if (args[1] == 'exec') throw TimeoutException('expired');
-        return '';
-      });
-      final report = await runner.run();
-      expect(report['checks']['amd64']['status'], 'failed');
-      expect(report['checks']['arm64']['status'], 'failed');
-      final names = calls
-          .where((args) => args.contains('rm'))
-          .map((args) => args.last);
-      expect(names, hasLength(4));
-      expect(names.toSet(), hasLength(2));
-      expect(
-        names,
-        everyElement(matches(RegExp(r'^factory-acceptance-[a-f0-9]{32}$'))),
-      );
-    },
-  );
+  test('a failed build blocks every later check', () async {
+    runner.buildError = TimeoutException('expired');
+    final report = await runner.run();
+    expect(runner.steps, ['build']);
+    expect(report['checks']['build']['reason'], 'Time limit exceeded');
+    for (final key in ['http', 'webkit', 'amd64', 'arm64']) {
+      expect(report['checks'][key]['status'], 'skipped');
+    }
+    expect(acceptanceSummary(report, revisionA)['result'], 'failed');
+  });
   test('clean start cannot mask an edit or a moved commit', () async {
     for (final end in [
       (sha: revisionB, clean: true),
@@ -321,21 +286,5 @@ void main() {
       expect(report['clean'], false);
       expect(acceptanceSummary(report, revisionA)['result'], 'incomplete');
     }
-  });
-
-  test('reference checks cannot pass without the selected backend', () async {
-    final comparison = Runner(
-      temp,
-      (args, cwd, timeout) async => '',
-      reference: true,
-    );
-    comparison.tools['python'] = null;
-    final result = await comparison.run(skipDocker: true);
-    expect(comparison.steps, isEmpty);
-    for (final name in ['http', 'chromium', 'firefox', 'webkit']) {
-      expect(result['checks'][name]['status'], 'missing');
-      expect(result['checks'][name]['reason'], contains('python'));
-    }
-    expect(acceptanceSummary(result, revisionA)['accepted'], false);
   });
 }

@@ -1,5 +1,11 @@
 # Change course
 
+## Not yet published
+
+- **Breaking** · The earlier Python and React version is removed. `--reference`, `-Reference`, `compose.reference.yaml` and the `.pyz` file no longer exist. Boards and backups from that version can still be [taken over](docs/pure-dart-migration.md#take-over-an-old-board). To run the old version itself, use the source of 2.0.0.
+
+- `factory release prepare softwarefactory` now stops with an error. It only accepted reports of the Python checks, and a self-check of the factory cannot approve its own release. Releases of other projects work as before.
+
 ## 2.0.0 · Docker
 
 - [2.0.0 for Docker](docs/releases/2.0.0.md) is the first stable release. It adds the changes below to the features of 2.0.0-rc.15. The notes list what has not been tested with real services.
@@ -249,7 +255,7 @@
 
 ## Not yet published · Phase 39
 
-- [Web-Dashboard](apps/web/README.md) and public status page to React, TypeScript and Tailwind CSS.
+- [Web-Dashboard](https://github.com/jonasermert/SoftwareFactory/blob/42d815adb8c065e38e26012fee9ec00cd3e6c0fb/apps/web/README.md) and public status page to React, TypeScript and Tailwind CSS.
 - The local build is needed Node.js 24 and npm. The Docker image compiles the surface in a separate build stage. Desktop and local data are preserved.
 
 ## 2.0.0-rc.10 · Docker Compose

@@ -8,7 +8,7 @@ Use Flutter 3.50.4, Visual Studio with Desktop development with C++ and the Wind
 
 The Dart installer and portable ZIP use the same [engine resource list](../tools/windows_resources.dart). When adding a worker or skill, review its contents and update the list before packaging. The build rejects missing, empty or linked resources. Keep operator settings outside the checkout. Local changes to a listed file would be copied into a local build.
 
-Add `-Reference` to either build command to reproduce the older Windows package. The release path builds Dart and retains the three existing public asset names. Complete native acceptance before publishing.
+The release keeps the three existing public asset names. Complete native acceptance before publishing.
 
 
 [Local build without GitHub Actions](#building-on-windows-yourself) · [Data and updates](#data-updates-and-backup)
@@ -199,12 +199,7 @@ The daily backup lacks later changes of the same day. Choose **Secure now** befo
 
 Only import your own SQLite files. The import replaces the data of the active profile. To try it first, choose an empty folder with **Change the folder**.
 
-For the Python reference service, use the original project name in place of PROJECT. Confirm the board volume before export. Use a new filename to avoid overwriting an earlier backup. For the Dart service, use the dashboard backup and download controls.
-
-```sh
-docker compose -p PROJECT -f compose.reference.yaml exec dashboard python -c "import sqlite3,pathlib; p=pathlib.Path('/data/desktop-export.sqlite3'); p.touch(exist_ok=False); src=sqlite3.connect('file:/data/board.sqlite3?mode=ro',uri=True); dst=sqlite3.connect(p); src.backup(dst); dst.close(); src.close()"
-docker compose -p PROJECT -f compose.reference.yaml cp dashboard:/data/desktop-export.sqlite3 ./desktop-export.sqlite3
-```
+Create and download a backup in the dashboard under **Data & backups**. For a board of the earlier Python version, first [copy its database](pure-dart-migration.md#take-over-an-old-board).
 
 Copy the file to the Windows PC. Choose **Data & backups → Import SQLite**, select it and confirm. The Docker database does not change, and the two installations do not synchronize. Delete the copy afterwards or keep it protected.
 
@@ -235,16 +230,16 @@ dart run test:test tools/test/windows_fonts_test.dart
 Remove-Item Env:FACTORY_WINDOWS_ASSETS
 ```
 
-For the Dart trial, run these commands from a clean checkout.
+Run these commands from a clean checkout.
 
 ```powershell
 flutter pub get --enforce-lockfile
 dart run tools/dart_distribution.dart windows
 ```
 
-The trial writes the portable ZIP, installer and checksums to `.factory/dart-windows`. It has a separate application ID and profile. The packaging check starts the staged GUI against a temporary profile, waits for a visible window and the database, and asks that process to close. Never point a trial at your only copy of production data.
+The build writes the portable ZIP, installer and checksums to `.factory/dart-windows`. It has a separate application ID and profile. The packaging check starts the staged GUI against a temporary profile, waits for a visible window and the database, and asks that process to close. Never point a test at your only copy of production data.
 
-The compatibility build requires Python 3.12 x64 for PyInstaller. The PowerShell entry points forward to Dart. Run `./scripts/build-windows.ps1 -Reference` for the portable ZIP or `./scripts/package-windows.ps1 -Reference` for the full installer from the exact ZIP contents. The latter runs the window check and writes `SHA256SUMS.txt` alongside both binaries in `.factory/windows-build`. The unpacked app includes its engine. Publication remains an explicit, separate command.
+The PowerShell entry points forward to Dart. Publication remains an explicit, separate command.
 
 The [Workflow](../.github/workflows/windows.yml) runs on matching pull requests, on every push to main and manually over **Run workflow**. It uploads Setup, ZIP and checksums as an action artifact. For Windows RC 11 In addition, the above-described publication procedure applies.
 
@@ -260,15 +255,15 @@ Windows administrators can connect an authenticated GitHub CLI or use their own 
 
 **Window preferences.** Open **Window and start** to control minimize-to-tray, session-only always-on-top and optional sign-in startup. Click the tray icon to restore the window. Closing the window exits the app. Disable startup before moving or deleting a portable installation.
 
-Download **SoftwareFactory-Windows-x64** from a successful Windows Desktop workflow run. Extract the complete archive and launch **SoftwareFactory.exe**. [Sign in with GitHub](github-login.md) on first use. Windows and web share one Flutter theme and widget tree. The bundled engine runs locally without Docker or an HTTP listener. Back up the entire data directory under `%LOCALAPPDATA%\SoftwareFactory` with the app closed. Run `./scripts/build-windows.ps1 -Reference` from the checkout in PowerShell 7 to build the unsigned portable ZIP.
+Download **SoftwareFactory-Windows-x64** from a successful Windows Desktop workflow run. Extract the complete archive and launch **SoftwareFactory.exe**. [Sign in with GitHub](github-login.md) on first use. Windows and web share one Flutter theme and widget tree. The bundled engine runs locally without Docker or an HTTP listener. Back up the entire data directory under `%LOCALAPPDATA%\SoftwareFactory` with the app closed. Run `./scripts/build-windows.ps1` from the checkout in PowerShell 7 to build the unsigned portable ZIP.
 
 ## Measuring installation
 
-For a fresh, disposable Windows x64 account, start `dart run tools/windows_acceptance.dart --mode hardware` from the exact clean revision before installing the Dart build. The observer expects `%LOCALAPPDATA%\Programs\SoftwareFactory-Dart\engine\bin\factory_server.exe`. Use `--reference --mode hardware` for the separate compatibility build. Choose `vm` or `emulated` for those environments. The observer never installs or removes software. Complete the interactive setup in its default folder without starting the app, then confirm in the terminal. The test checks the registry version, runs an offline Flutter test in a new local fixture, reopens a temporary profile and probes a backup after writing another task.
+For a fresh, disposable Windows x64 account, start `dart run tools/windows_acceptance.dart --mode hardware` from the exact clean revision before installing the Dart build. The observer expects `%LOCALAPPDATA%\Programs\SoftwareFactory-Dart\engine\bin\factory_server.exe`. Choose `vm` or `emulated` for those environments. The observer never installs or removes software. Complete the interactive setup in its default folder without starting the app, then confirm in the terminal. The test checks the registry version, runs an offline Flutter test in a new local fixture, reopens a temporary profile and probes a backup after writing another task.
 
-On a fresh GitHub-hosted Windows runner, the workflow uses `dart run tools/check_distribution.dart windows-compatibility` or `dart run tools/check_distribution.dart windows` for silent install, reinstall and removal checks. Both refuse existing installations and compare the temporary profile inventory across reinstall and removal. The comparison covers file contents, relative names and directories, including earlier backups and reports. The Dart check also removes the application between a verified detached backup and a fresh install. It restores into a new disposable profile and checks the original files again after two cold starts. Compatibility reports go to `.factory/platform`, trial reports to `.factory/dart-platform`. Check the commit and target before importing either report.
+On a fresh GitHub-hosted Windows runner, the workflow uses `dart run tools/check_distribution.dart windows` for silent install, reinstall and removal checks. It refuses existing installations and compares the temporary profile inventory across reinstall and removal. The comparison covers file contents, relative names and directories, including earlier backups and reports. The check also removes the application between a verified detached backup and a fresh install. It restores into a new disposable profile and checks the original files again after two cold starts. The report goes to `.factory/dart-platform`. Check the commit and target before importing it.
 
-For a packaged engine alone, run `dart run tools/windows_probe.dart legacy PATH_TO_FACTORYENGINE_EXE` or `dart run tools/windows_probe.dart trial PATH_TO_FACTORY_SERVER_EXE`. This opens a fresh temporary profile twice and checks setup, login, backups, history, version, projects, task persistence and logout. It never runs the installer.
+For a packaged engine alone, run `dart run tools/windows_probe.dart PATH_TO_FACTORY_SERVER_EXE`. This opens a fresh temporary profile twice and checks setup, login, backups, history, version, projects, task persistence and logout. It never runs the installer.
 
 ### Recovery without setup
 
@@ -291,16 +286,3 @@ After the first import, the probe restarts and checks that an unconfirmed restor
 The probe also checks the SQLite files beside each recovery point. A nonempty write-ahead log or rollback journal can contain changes outside the main file's SHA-256. The probe refuses to count such a file as an independent snapshot. It also rejects links and directories in place of SQLite side files. With a matching checksum on a disposable copy, the candidate must reject both journal cases while preserving the original board, checksum and journal contents. Keep the affected files together for diagnosis. Do not remove journals to force a recovery check to pass.
 
 This exercises the engine and its data format. Run the separate [installation and platform checks](platform-acceptance.md) on Windows as well.
-
-### Compare the desktop engine with the React reference
-
-Build the retained reference with `npm run build` in `apps/web`. In a clean terminal without operator settings, run the following from the repository root with a trusted Dart engine. Replace the executable path with the installed location.
-
-```powershell
-$env:DART_TEST_DESKTOP_BINARY = "$env:LOCALAPPDATA\Programs\SoftwareFactory-Dart\engine\bin\factory_server.exe"
-$env:FACTORY_BROWSER = 'chromium'
-Set-Location packages/factory_browser
-dart test -r expanded test/desktop_comparison_test.dart
-```
-
-Repeat with `firefox` and `webkit` using the respective Playwright browsers. Their uppercase environment variables may select explicit executable paths. The test replays the React client’s task mutations over a private desktop pipe. It also compares API refusals for a dependency cycle, blocked moves and archiving an unfinished prerequisite. The desktop process uses the repository configuration and a disposable database. It never receives web cookies. The comparison covers task data, conflict handling and restart. It saves and renames a personal startup view, rejects edits and deletion using outdated revisions, then reloads the board. The browser and the restarted desktop must agree on the view, event history and the dependent card. Reset must reveal its prerequisite again. Window behavior and installer packaging have separate checks.

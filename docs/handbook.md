@@ -24,7 +24,7 @@ Compare commit, order and result in the [Approval center](approvals.md). Let the
 
 ## 6 · Failure
 
-Run `python -m scripts.extensions.p095` in the project folder. All four examples must return exactly one card without approval. A stopped computer leaves an interrupted run that a person has to check. Compare the times with area 95 and record a deviation as an internal incident in area 92. Leave the public report empty.
+Run `factory recovery-drill`. All four examples must return exactly one card without approval. A stopped computer leaves an interrupted run that a person has to check. Compare the times with area 95 and record a deviation as an internal incident in area 92. Leave the public report empty.
 
 ## 7 · Backup and restart
 

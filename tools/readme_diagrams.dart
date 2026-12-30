@@ -11,10 +11,7 @@ const line = '#dedee2',
     muted = '#515158';
 final root = File.fromUri(Platform.script).parent.parent;
 final dir = Directory('${root.path}/docs/diagrams');
-final css = File('${root.path}/apps/web/src/style.css').readAsStringSync();
-String theme(String key) =>
-    RegExp('--color-$key:' + r'\s*(#[a-f0-9]+)').firstMatch(css)![1]!;
-final brand = theme('brand'), panel = theme('panel');
+const brand = '#ff862e', panel = '#19191b';
 String escape(String s) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 String n(num v) => v == v.truncate() ? v.truncate().toString() : v.toString();

@@ -3,46 +3,14 @@ import 'dart:convert';
 
 import 'package:factory_browser/dart_contracts.dart';
 import 'package:test/test.dart';
-import 'package:crypto/crypto.dart';
-
-import 'package:factory_browser/reference_board.dart';
 
 void main() {
-  test('reference server port accepts only local unprivileged ports', () {
-    expect(referencePort(null), 18765);
-    expect(referencePort(''), 18765);
-    expect(referencePort('1024'), 1024);
-    expect(referencePort('65535'), 65535);
-    for (final invalid in [
-      '80',
-      '0',
-      '1023',
-      '65536',
-      '18765.0',
-      '0x5000',
-      'test',
-      '127.0.0.1:18765',
-    ]) {
-      expect(() => referencePort(invalid), throwsFormatException);
-    }
-  });
-  const titles = {
-    'Login': ['admin', 'viewer'],
-  };
-  test('diagnostics filter against the full test name and cannot pass an empty selection', () {
-    expect(selectBrowserCases(titles, 'Login admin'), {
-      'Login': ['admin'],
-    });
-    expect(selectBrowserCases(titles, 'admin|viewer'), titles);
-    for (final invalid in ['', 'invalid', '[']) {
-      expect(() => selectBrowserCases(titles, invalid), throwsFormatException);
-    }
-  });
+  const titles = {'Login admin', 'Login viewer'};
   final events = [
     for (final (id, name) in ['load', 'admin', 'viewer'].indexed) ...[
       {
         'type': 'testStart',
-        'test': {'id': id, 'name': 'Reference dashboard Login $name'},
+        'test': {'id': id, 'name': 'Login $name'},
       },
       {
         'type': 'testDone',
@@ -55,7 +23,7 @@ void main() {
     {'type': 'done', 'success': true},
   ];
   test('only executed stable cases count, excluding hidden fixture steps', () {
-    expect(checkContractEvents(titles, events.map(jsonEncode)), 2);
+    expect(checkNamedEvents(titles, events.map(jsonEncode)), 2);
     for (final run in [
       events.take(6),
       events.skip(2).skip(2),
@@ -87,7 +55,7 @@ void main() {
       [...events, events.last],
     ]) {
       expect(
-        () => checkContractEvents(titles, run.map(jsonEncode)),
+        () => checkNamedEvents(titles, run.map(jsonEncode)),
         throwsFormatException,
       );
     }
@@ -107,12 +75,10 @@ void main() {
       {...events.last, 'success': false},
     ];
     expect(
-      () => checkContractEvents(titles, run.map(jsonEncode)),
+      () => checkNamedEvents(titles, run.map(jsonEncode)),
       throwsA(
         isA<BrowserContractFailure>()
-            .having((error) => error.unverified, 'unverified', [
-              'Reference dashboard Login viewer',
-            ])
+            .having((error) => error.unverified, 'unverified', ['Login viewer'])
             .having((error) => error.places, 'places', [
               'test/flutter_board_test.dart 27:26',
             ])
@@ -124,7 +90,7 @@ void main() {
       ),
     );
     expect(
-      () => checkContractEvents(titles, [
+      () => checkNamedEvents(titles, [
         ...events.take(6).map(jsonEncode),
         'private malformed event',
       ]),
@@ -136,32 +102,6 @@ void main() {
         ),
       ),
     );
-  });
-  test('all original titles have a named Dart contract', () {
-    final raw = File('../../docs/contracts/browsers.json')
-        .readAsStringSync()
-        .replaceAll('\r\n', '\n');
-    // Captured from the three original suites before their retirement.
-    expect(
-      sha256.convert(utf8.encode(raw)).toString(),
-      '0b15b5f9511b51eaf04d314c774fef38aa5e852e9d6786a848c9f77f278407f6',
-    );
-    final groups = jsonDecode(raw) as Map;
-    const files = [
-      'status',
-      'terminal',
-      'dashboard',
-      'acceptance',
-      'planning',
-      'orders',
-    ];
-    expect(groups.length, files.length);
-    for (final (index, values) in groups.values.indexed) {
-      final suite = File('test/reference/${files[index]}.dart')
-          .readAsStringSync();
-      final matches = RegExp(r'  browserCase\(\s*"([^"]+)"').allMatches(suite);
-      expect(matches.map((m) => m[1]), orderedEquals(values));
-    }
   });
   test('missing browsers and libraries stay distinct from test failures', () {
     expect(
@@ -176,7 +116,7 @@ void main() {
   });
   test('reject invalid browsers before reading repository state', () async {
     await expectLater(
-      runDartContracts(Directory.systemTemp, 'any'),
+      runFlutterContracts(Directory.systemTemp, 'any'),
       throwsFormatException,
     );
   });

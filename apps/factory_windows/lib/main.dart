@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
-import 'package:factory_dashboard/engine_config.dart';
 import 'package:factory_dashboard/desktop_host.dart';
 import 'package:factory_dashboard/storage_panel.dart';
 import 'package:factory_dashboard/stub.dart' as desktop;
@@ -17,7 +16,6 @@ void main(List<String> args) {
     start = DesktopStart.read(
       Platform.environment,
       File(Platform.resolvedExecutable).parent,
-      dart: useDartEngine,
     );
   } on StartProblem catch (problem) {
     notice(problem.message);

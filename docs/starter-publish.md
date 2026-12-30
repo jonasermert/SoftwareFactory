@@ -7,7 +7,7 @@ The factory compares template, run, configuration and file checksums. An exclusi
 Check the project locally. Once you have your own Git-Commit and a suitable Origin, you can register from Phase in the Factory 96 prepare. Replace the sample values with your own registrable repository.
 
 ```sh
-python -m scripts.extensions.p096 /pfad/field_notes YOUR_ACCOUNT/field_notes --key field-notes --scope "Note-taking app"
+factory onboard /pfad/field_notes YOUR_ACCOUNT/field_notes --key field-notes --scope "Note-taking app"
 ```
 
 Only the new call with `--confirm` and the displayed checksum changes the project register.

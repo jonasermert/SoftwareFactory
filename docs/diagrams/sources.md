@@ -145,11 +145,11 @@ flowchart TD
     G --> H["Research and specification"]
 ```
 
-## 08 · React-Dashboard
+## 08 · Flutter dashboard
 
 ```mermaid
 flowchart TD
-    A["React · TypeScript"] --> Auth["Meeting and rights"]
+    A["Flutter · Dart"] --> Auth["Meeting and rights"]
     Auth --> B["Local API"]
     B --> C["Project Register and Worker"]
     B --> D["SQLite Task Table"]
@@ -375,7 +375,7 @@ flowchart TD
     G --> N["Local analysis"]
     N --> H
     G -.-> H["API on Mac or Pi"]
-    H --> I["React-Dashboard"]
+    H --> I["Flutter dashboard"]
     I --> H
     H --> L["Read GitHub data by project"]
     L --> M["GitHub CLI"]
@@ -388,7 +388,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["Clean Checkout and Version"] --> B["Python-Tests"]
+    A["Clean Checkout and Version"] --> B["Dart tests"]
     B --> C["CLI compile and test"]
     C --> D["Flutter Testing and Web build"]
     D --> E["Checking fonts and licenses"]
