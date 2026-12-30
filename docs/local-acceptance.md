@@ -50,7 +50,7 @@ Import the new JSON under Projects → Acceptance. A missing SDK, browser, faile
 
 ## Phase 41 reference client
 
-[Web-Dashboard](../apps/web/README.md) · [Acceptance plan](../ROADMAP.md)
+[Web-Dashboard](../apps/web/README.md) · [Platform acceptance](platform-acceptance.md)
 
 The local run checks the current factory checkout with the browser and HTTP tests from phase 40. GitHub Actions is not needed for this. The run creates local test images and does not publish anything. For npm, Playwright and Docker downloads may be necessary.
 

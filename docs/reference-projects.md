@@ -2,7 +2,7 @@
 
 `demoexpenses` and `demologs` are placeholders. Replace their repository and commit in [config/reference-projects.json](../config/reference-projects.json) with your own Flutter projects before running these checks.
 
-[Strengthening plan](../ROADMAP.md) · [Assignment](../config/reference-projects.json) · [Project register](../config/projects.yaml)
+[Earlier plan, phases 501–600](closeout/501-600.md) · [Assignment](../config/reference-projects.json) · [Project register](../config/projects.yaml)
 
 Serving as first app [demoexpenses on the Detained Commit](https://github.com/sample_apps/demoexpenses/tree/af1019d2ed103e34d8afdb0c556ec624f35b2a57). Synthetic ledger data is provided for the test. Firebase registration, production data and signing remain outside.
 
