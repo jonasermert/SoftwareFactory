@@ -68,6 +68,8 @@ After a new commit, the next look at the page builds the index again. Until then
 
 If the operator names a project in `FACTORY_KNOWLEDGE`, the dashboard does not change its search. Its index is then built with `factory knowledge index KEY`.
 
+To test the search in a real image, run `dart run tools/container_knowledge.dart IMAGE`. It uses an invented project and removes its container afterwards.
+
 ### Projects in Docker
 
 The Docker image contains Git and keeps projects in the `projects` volume, which appears as `/projects`. The folder dialog opens there. Cloned projects survive a restart and an update of the image. `docker compose down -v` deletes them.
