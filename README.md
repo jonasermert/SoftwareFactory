@@ -16,15 +16,22 @@
 <summary><strong>English · Chapter overview</strong></summary>
 
 1. **Get started**
+   - [What it does](#what-it-does)
+   - [What has been tested](#what-has-been-tested)
    - [Quick start](#quick-start)
    - [Ready-made Docker package](#ready-made-docker-package)
    - [Sign in with GitHub](#github-sign-in)
+   - [Update to a newer version](#update-to-a-newer-version)
    - [Language and theme](#language-and-theme)
    - [Review walkthrough](#review-walkthrough)
    - [Board permissions](#board-permissions)
 
 2. **Work with the dashboard**
    - [Dashboard guide](#dashboard-guide)
+     - [Knowledge and source search](#knowledge-and-source-search)
+     - [System status](#system-status)
+   - [AI in Software Factory](#ai-in-software-factory)
+     - [Agent runs with Claude Code](#agent-runs-with-claude-code)
    - [Wireframes and UI mockups](#wireframes-and-ui-mockups)
    - [Project tools](#project-tools)
    - [Board, reports and campaigns](#board-reports-and-campaigns)
@@ -40,7 +47,9 @@
      - [Session lifetime](#session-lifetime)
 
 4. **Automate checks with n8n**
-   - [Set up n8n](#n8n-automation)
+   - [What n8n does here](#n8n-automation)
+     - [Which workflow for which purpose](#which-workflow-for-which-purpose)
+     - [What n8n gets to see](#what-n8n-gets-to-see)
      - [n8n Cloud account](#n8n-cloud)
      - [Self-hosted n8n](#self-hosted-n8n)
    - [n8n examples](#n8n-examples)
@@ -55,6 +64,8 @@
      - [Who answers n8n](#who-answers-n8n)
    - [Automated Flutter checks](#automated-flutter-checks)
    - [Local inbox](#local-inbox)
+   - [Run n8n day to day](#run-n8n-day-to-day)
+     - [When a workflow fails](#when-a-workflow-fails)
    - [Raspberry Pi access](#raspberry-pi-access)
      - [Deployment diagram](#software-on-the-pi)
 
@@ -123,6 +134,35 @@ flowchart LR
 
 > **Runtime status** · The default launcher, CLI, dashboard and Compose deployment use Dart. The Python engine and React client remain available for comparison and rollback. See [migration scope](docs/pure-dart-migration.md), [current evidence](docs/pure-dart-progress.md) and [open platform checks](docs/platform-acceptance.md) before upgrading an existing installation.
 
+## What it does
+
+Software Factory runs on your own computer and is meant for anyone who builds Flutter apps or packages, alone or in a small team.
+
+- **Plan** · Cards on a board, with subtasks, dependencies, milestones and sprints. A [work order](docs/work-orders.md) describes goal, limits and tests of a change.
+- **Check** · Flutter analysis, tests and coverage, always tied to one commit. An old result does not count for new code.
+- **Decide** · Reviews, [approvals](docs/approvals.md) and releases stay with a person. No workflow or agent merges on its own.
+- **Search** · Short guides and, if you switch it on, the sources of your projects.
+- **Automate** · Optional [n8n workflows](#n8n-automation) report what is waiting. An optional [AI agent](#agent-runs-with-claude-code) carries out a work order in a closed container.
+
+You need neither n8n nor an AI account for the board, the checks and the search. The server accepts connections from its own computer only. Every installation is separate, and it is [not built to run as a public service](docs/github-login.md#current-limits).
+
+### What has been tested
+
+Tests with sample data and simulated services are part of the repository. They do not replace a trial with the real service. As of 30 December 2026:
+
+| Part | Tested | Not tested |
+| --- | --- | --- |
+| Board, checks and dashboard | Automated tests on Linux, browser tests with the compiled app | Your own project setup |
+| Docker | Image build and start on AMD64 and ARM64 Linux | A physical Raspberry Pi |
+| Agent runs, own or server key | The whole run with a **simulated** Anthropic API and a simulated Claude Code | The real Anthropic API, a real bill |
+| Your own n8n | The examples with sample data, storing imported workflows | Continuous operation over weeks |
+| n8n Cloud | The Cloud workflow ran in a local n8n through an HTTPS proxy | A real n8n Cloud account, Cloudflare Tunnel, Tailscale Funnel |
+| Issue drafts with a local model | n8n, Ollama and the model, with 24 invented issues | Real issues, the Ollama container, other models |
+| GitHub sign-in | Automated tests with simulated GitHub responses | Private repositories and organizations with a real installation of the GitHub App |
+| Windows app | Built and tested automatically | Acceptance on a Windows computer. There is no installer for the current version. |
+
+The [release notes](docs/releases/2.0.0.md) and the [platform checks](docs/platform-acceptance.md) go into detail.
+
 ## Quick start
 
 Do you have Docker and only want to try it? Use the [ready-made package](#ready-made-docker-package). To build from source, follow these steps.
@@ -160,6 +200,22 @@ You need Docker with Compose v2 and a GitHub account, but no Flutter or Dart. Po
 4. Open [the dashboard](http://127.0.0.1:8765) and [sign in with GitHub](#github-sign-in).
 
 `docker compose down` stops the factory and keeps your data. Versions with `-rc` in their name are release candidates. There is no Windows installer for the current version yet. The [release notes](docs/releases/2.0.0.md) list what has only been tested with simulated services.
+
+### Update to a newer version
+
+This applies to the ready-made package from 2.0.0-rc.13 on.
+
+1. Create a [board backup](docs/board-backups.md) under **Projects → Backups** and copy it out of the Docker volume:
+
+   ```sh
+   docker compose cp dashboard:/data/backups ./board-backups
+   ```
+
+2. Extract the new package into a **new** folder.
+3. Run `docker compose build dashboard` and `docker compose up -d --wait` there. The data volume has the same name and is used again.
+4. If you use the Flutter or agent container, build these images again too. Name the same Compose files as before.
+
+Accounts, cards and connected projects are kept. Everyone signs in again, because a restart ends all sessions. The [release notes](docs/releases/2.0.0.md) say what else changes.
 
 ### Language and theme
 
@@ -201,6 +257,38 @@ Try a small change such as “Keep the selected project after refresh”.
 | Knowledge | Read and search short guides, even without a project. Search indexed project material and inspect its source. |
 
 The bell shows recent events. Select a 5, 15 or 30 second refresh interval and inspect up to 50 recent items. See the [handbook](docs/handbook.md) for workflows and [project overview](docs/project-overview.md) for repository details. [All guides](docs/README.md) are listed by topic.
+
+### Knowledge and source search
+
+**Knowledge** always shows short guides in English and German, for example on sign-in, work orders, backups and n8n. They need no project and no setup.
+
+An administrator can also make the sources of a project searchable:
+
+1. [Connect or clone](docs/project-overview.md#connect-a-project) the project.
+2. Open **Knowledge**, choose the project and select **Switch on source search**.
+3. Search for a term. Each hit names file and lines and links to GitHub.
+
+The index stays on your computer and is stored unencrypted. Everyone with access to the project can then read excerpts of its code. Key files and files with `secret` or `credential` in their name are left out, but passwords inside ordinary source files are **not** detected. [What is read and where it is stored](docs/project-overview.md#search-project-sources)
+
+### System status
+
+The [status page](http://127.0.0.1:8765/status) works without signing in and samples once a minute.
+
+| Color | One day in the history |
+| --- | --- |
+| Green | Every check passed. |
+| Yellow | Some checks failed. |
+| Red | Every check failed. |
+| Grey | Nothing was measured. This is not a success. |
+
+If the factory itself is off, it cannot record that. The n8n [watchdog](#watchdog) covers this case from outside if n8n runs on another machine.
+
+<details>
+<summary>Show the status page</summary>
+
+![Status page with green history, one yellow day and one component without measurements](docs/previews/status-demo.png)
+
+</details>
 
 ### Wireframes and UI mockups
 
@@ -256,6 +344,56 @@ stateDiagram-v2
   doing --> todo
   done --> todo
 ```
+
+## AI in Software Factory
+
+AI is optional and appears in two separate places. Neither one merges, releases or changes the board by itself.
+
+> **Newer than 2.0.0** · Your own Anthropic key in the profile and the issue drafts are not in the 2.0.0 package. Until the next release, use a checkout of `main`. Agent runs with a key in `.env` work in 2.0.0.
+
+| | Agent runs | Issue drafts |
+| --- | --- | --- |
+| Purpose | Carries out a finished work order and returns a branch | Sorts new GitHub issues and drafts goal and checks |
+| Model | Claude Code with `claude-opus-5-6` | A local model in Ollama, for example `qwen3:4b-instruct` |
+| Runs in | Docker containers next to the dashboard | Your own n8n |
+| Cost | Anthropic bills the owner of the API key | No API costs |
+| Your data | A copy of the project goes to Anthropic as far as the agent reads it | Issue texts go to your model and your chat |
+| You decide | Branch, draft pull request and merge | What becomes a card |
+| Tested | With a simulated API only | With 24 invented issues |
+| Start here | [Agent runs](#agent-runs-with-claude-code) | [Issue drafts](#issue-drafts-with-a-local-model) |
+
+### Agent runs with Claude Code
+
+An administrator hands a stored [work order](docs/work-orders.md) to Claude Code. It works on a copy of your project. A second container then runs the analysis and the tests. If they fail, the agent gets up to three attempts in total.
+
+```mermaid
+flowchart LR
+  O["Work order<br/>and cost limit"] --> A["Agent container<br/>writes the change"]
+  A --> C["Check container<br/>analyze and test"]
+  C -->|"failed, up to 3 attempts"| A
+  C -->|"passed"| B["Local branch"]
+  B -->|"your click"| P["Draft pull request"]
+  P --> M["You review and merge"]
+```
+
+1. Build and start the additional containers. In a checkout, use `compose.dart.yaml` in place of `compose.yaml`.
+
+   ```sh
+   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build flutter
+   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build
+   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml up -d --wait
+   ```
+
+2. Connect a key. Each administrator can store their own under **My account → Profile → Anthropic API**. The operator can also set one `ANTHROPIC_API_KEY` in `.env` for the whole server. Both are optional, but a run needs one of them.
+3. Open the card, export a version of the work order, enter a cost limit between 0.50 and 100 US dollars and choose **Start agent**.
+4. Read the output and the branch before you use it.
+
+- **Costs** · You see before the start whose key pays. A run never switches to the other key. It stops before the next answer could exceed the limit. The invoice from Anthropic is what counts.
+- **Keys** · A personal key is stored encrypted and never shown again. Whoever controls the server or Docker could still read it. Connect it only on a server you trust.
+- **Boundaries** · The agent sees neither the board, the API key nor other projects. It reaches only Anthropic and `pub.dev`. Everything Git tracks is part of the copy, so do not commit secrets.
+- **Draft pull requests** · The included GitHub App can only read. For this step you need [your own app](docs/github-login.md#provide-the-github-app-once) with write access.
+
+The run has been tested with a simulated Anthropic API only. Start with a small limit. [Setup, limits and error messages](docs/agent-runs.md)
 
 ## Web and Windows
 
@@ -359,21 +497,51 @@ flowchart TD
 ```
 
 - **Stop** · `docker compose -f compose.dart.yaml down` retains the board. With n8n enabled, use `docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation down`. Omit `-v` to preserve managed volumes.
-- **Projects** · The image contains Git. [Clone or connect projects](docs/project-overview.md#projects-in-docker) in the dashboard. Flutter checks are not available in the image.
-- **Back up** · Save `dart-board` and `n8n_data` and keep `N8N_ENCRYPTION_KEY` separately. Edits made in the n8n editor live in the n8n volume. The JSON templates in the repository stay unchanged.
+- **Projects** · The image contains Git. [Clone or connect projects](docs/project-overview.md#projects-in-docker) in the dashboard. Flutter checks need the additional [Flutter container](docs/project-overview.md#flutter-checks-in-docker).
+- **Back up** · Save `dart-board` and `n8n_data` and keep `N8N_ENCRYPTION_KEY` separately. Edits made in the n8n editor live in the n8n volume. The JSON templates in the repository stay unchanged. See [Run n8n day to day](#run-n8n-day-to-day).
 - **Raspberry Pi** · The [Pi bundle](infrastructure/pi/compose.yaml) uses external volumes and `./reports`. Follow the [backup and adoption guide](infrastructure/pi/README.md) before switching. For an older Python board, use the [reference configuration](compose.reference.yaml) with its original project name.
 
 [Back to contents](#table-of-contents) · [Set up n8n](#n8n-automation) · [Docker operations and rollback](infrastructure/README.md)
 
 ## n8n automation
 
-Choose how you use n8n:
+[n8n](https://n8n.io/) is a separate tool that starts steps on a schedule or after an event. Software Factory does not need it. With it, you no longer have to open the dashboard to find out that something is waiting.
 
-| Your n8n | Start here |
-|---|---|
-| Account or subscription at n8n.io | [Connect n8n Cloud](#n8n-cloud) |
-| Raspberry Pi | [ARM64 deployment guide](infrastructure/pi/README.md) |
-| Own computer or server with Docker | [Run n8n yourself](#self-hosted-n8n) |
+n8n keeps the schedule and sends the messages. Software Factory runs the check and decides what the result means. n8n can only start fixed checks. It cannot choose a command, a path or another project, and it cannot approve, merge or publish.
+
+| Your n8n | Good for | You need | Start here |
+| --- | --- | --- | --- |
+| Own computer or server with Docker | Trying it out, local AI model, no public address | Docker with Compose v2 | [Run n8n yourself](#self-hosted-n8n) |
+| Raspberry Pi | Running all day | A 64-bit Pi, SSH | [ARM64 deployment guide](infrastructure/pi/README.md) |
+| Account at n8n.io | No server for n8n | A plan at n8n and a tunnel to your computer | [Connect n8n Cloud](#n8n-cloud) |
+
+n8n Cloud has not been tested with a real account and the Pi package not on a physical Pi. New to n8n? Run it yourself and import [factory-health.json](infrastructure/n8n/workflows/factory-health.json) first. It needs no key and shows at once whether the connection works.
+
+### Which workflow for which purpose
+
+The repository contains 14 workflows in three folders. All of them are inactive after the import and contain no keys.
+
+| Folder | Content | Take it if |
+| --- | --- | --- |
+| [examples](infrastructure/n8n/examples) | Five [ready-made examples](#n8n-examples) for chat, mail, GitHub events, outages and issue drafts | you want a message or a draft |
+| [workflows](infrastructure/n8n/workflows) | Eight [single checks](#workflow-catalogue), one per file, for the internal Compose address | you want the results in the dashboard or build your own workflow on them |
+| [cloud](infrastructure/n8n/cloud) | One [combined workflow](#n8n-cloud) for n8n Cloud | your plan counts every run |
+
+Do not run several workflows for the same check. Only the first one to ask gets a result marked as new. [Why this matters](#combine-them)
+
+### What n8n gets to see
+
+| Workflow | Passes through n8n | Leaves your computer |
+| --- | --- | --- |
+| Checks of Software Factory | Name of the check, status, count, time and whether it changed | With your own n8n nothing, until you add a message |
+| Chat message, mail, watchdog, GitHub event | The same, plus the address of your chat or mail server | The short message to your chat or mailbox |
+| Issue drafts | Title and text of the GitHub issues, the draft | The draft to your chat. The model runs locally. |
+
+Task titles, code and GitHub tokens stay in Software Factory. The address of your chat is readable in the workflow. Give access to the n8n editor only to people you trust.
+
+- Every project has its own key. Software Factory stores only its SHA-256 digest.
+- The key works for the checks of this one project, not for signing in.
+- **Projects → Automation** shows the last call and rejected calls. **Replace key** and **Disconnect n8n** take effect at once.
 
 ### n8n Cloud
 
@@ -414,7 +582,7 @@ docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation up 
 ```
 
 3. Create the owner at [localhost:5678](http://localhost:5678). Import [factory-health.json](infrastructure/n8n/workflows/factory-health.json). Run **Manual Trigger** and expect HTTP 200 with `{"status":"ok"}`.
-4. Open **Projects → Automation**, choose the project and select **Create key**. Store the key in n8n **Header Auth** as `X-Factory-Automation`. Every project has its own key. [Key setup and rotation](docs/n8n.md#connect-a-project)
+4. Open **Projects → Automation**, choose the project and select **Create key**. Copy it at once, because it is shown only once. Store the key in n8n **Header Auth** as `X-Factory-Automation`. Every project has its own key. [Key setup and rotation](docs/n8n.md#connect-a-project)
 5. Test one scoped workflow manually. Inspect **Projects → Automation** before enabling a schedule. The image has no Flutter without the [Flutter container](docs/project-overview.md#flutter-checks-in-docker). A `blocked` result requires investigation. Workflows cannot grant approval, merge or publish a release.
 
 <details>
@@ -585,7 +753,40 @@ flowchart LR
   N -->|"draft"| C["Chat"] --> You["You decide"]
 ```
 
-It needs no API key and costs nothing per run. The issue text goes to your model and your chat, not to an AI provider. A small model makes mistakes, so read the issue before you act. [Setup, measured accuracy and limits](docs/n8n-local-model.md)
+It needs no API key and costs nothing per run. The issue text goes to your model and your chat, not to an AI provider. The workflow only reads from GitHub. It creates no card, label or reply.
+
+![Workflow from the GitHub issues through the local model to the chat message](docs/screenshots/n8n-issue-drafts.png)
+
+**Set it up.** You need [your own n8n](#self-hosted-n8n), about 3 GB of disk space, 5 GB of free memory and a chat webhook.
+
+1. Start Ollama next to n8n, with the same `N8N_IMAGE` and `N8N_ENCRYPTION_KEY` as before. Then load the model once.
+
+   ```sh
+   export OLLAMA_IMAGE=ollama/ollama:0.40.26
+   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation up -d --wait
+   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation exec ollama ollama pull qwen3:4b-instruct
+   ```
+
+2. Import [issue-drafts.json](infrastructure/n8n/examples/issue-drafts.json) and fill in **Your settings**: `repository` as `owner/name`, `language` and `chatWebhook`. Keep `limit` at 5 on a slow computer.
+3. Run it by hand and compare the drafts with the issues. Publish it only if they help you.
+
+A message has this structure. The content is invented:
+
+```text
+#42 Total is wrong after deleting an entry
+https://github.com/your-name/your-repository/issues/42
+AI draft, please check: bug, urgency normal
+The total still contains an entry that was deleted.
+Goal: The total matches the visible entries at any time.
+- Delete an entry. The total changes at once.
+Missing: App version; platform
+```
+
+**How good is it?** Before the run, the expected answers for 24 invented issues in English and German were written down. `qwen3:4b-instruct` got the kind right in 21 of 24 cases and the urgency in 14 of 24. It found all five urgent issues. An issue took about 14 seconds on four CPU cores. Treat the urgency as a hint and read the issue before you act.
+
+**Strangers write issues.** A text can try to steer the model. The model has no tools and fills in fixed fields only. The workflow removes links and mentions. A misleading draft is still possible, and in the test one such issue was sorted as the wrong kind.
+
+[Private repositories, Ollama without Docker and all limits](docs/n8n-local-model.md)
 
 #### Combine them
 
@@ -727,6 +928,28 @@ flowchart TD
 ```
 
 The health probe stays in n8n's execution history. The dashboard keeps up to 50 project run entries. Notifications stay local. Importing issues, merging changes and publishing releases remain operator decisions.
+
+### Run n8n day to day
+
+- **Back up** · Save the `n8n_data` volume and `N8N_ENCRYPTION_KEY` in separate places. Without this key, n8n cannot read its stored credentials any more. The downloaded models in `ollama_models` need no backup.
+- **Update n8n** · Back up, set `N8N_IMAGE` to the new tag and run the same `up` command again. Then start one workflow by hand. Not every workflow has been tested with every n8n version.
+- **Change a key** · Select **Replace key** under **Projects → Automation** and enter the new value in the n8n credential. The old key stops working at once.
+- **Stop** · Unpublish a workflow to end its schedule. **Disconnect n8n** blocks the project even if a workflow is still running.
+- **After a restart of Software Factory** · `issues` and `pulls` use the GitHub sign-in of an administrator and report `blocked` until someone signs in again. For permanent access, [set a read-only token on the server](docs/n8n.md#github-and-flutter-on-a-trusted-host).
+
+#### When a workflow fails
+
+| What you see in n8n | Cause and next step |
+| --- | --- |
+| Connection refused with `localhost` in the address | In the n8n container, `localhost` is n8n itself. Use `http://dashboard:8765`. |
+| `dashboard` is not found | n8n does not run in the same Compose network. Start both with the two Compose files from [the setup](#self-hosted-n8n). n8n Cloud needs your tunnel address. |
+| `403` | Wrong key, header name or address. The dashboard shows rejected calls. |
+| `409` | The same check is still running. Wait for it. |
+| `502` or `530` through a tunnel | The tunnel cannot reach your computer, or a check failed. Look at **Projects → Automation**. |
+| Green run, but no message | Nothing new was found, or another workflow asked first. [Combine them](#combine-them) |
+| Green run with `blocked` | Something is missing, for example a linked checkout, a current test result or the GitHub sign-in. A green run in n8n does not mean that your tests passed. |
+| Issue drafts: model not found | Load it with `ollama pull` as shown [above](#issue-drafts-with-a-local-model). |
+| Issue drafts: the same draft arrives again | n8n remembers sent drafts only in published workflows. A run by hand starts fresh. |
 
 ### Raspberry Pi access
 
@@ -1119,6 +1342,22 @@ The [local web app](#quick-start) builds with Git, Flutter and Dart. With Docker
 
 The quick start keeps `board.sqlite3` in `$HOME/.softwarefactory-dart-trial`. The [Windows app](#windows-x64) defaults to `%LOCALAPPDATA%\SoftwareFactory-Dart` unless `FACTORY_STATE` overrides it. [Compose](#volumes-and-backups) mounts the `dart-board` volume at `/data`. Stop all writers and back up the entire profile or volume before switching versions.
 
+**Does it cost anything?**
+
+Software Factory is open source and has no fees. n8n on your own computer and the local model cause no API costs. You pay only for services you choose yourself: Anthropic for [agent runs](#agent-runs-with-claude-code) or a plan at [n8n Cloud](#n8n-cloud).
+
+**Do I need an AI account?**
+
+No. Board, checks, search and the n8n checks work without AI. The [issue drafts](#issue-drafts-with-a-local-model) use a model on your own computer. Only [agent runs](#agent-runs-with-claude-code) need an Anthropic API key.
+
+**Does it work for projects without Flutter?**
+
+The project overview, the checks and the agent runs are made for Flutter and Dart. Agent runs for other projects are [not planned](ROADMAP.md) at the moment.
+
+**Can n8n or the AI change my code?**
+
+n8n cannot. An agent run writes to a copy and hands you a new branch. Your open files, the current branch and `main` stay as they are.
+
 **Can I use my n8n Cloud subscription?**
 
 Yes. [Connect it through a tunnel](#n8n-cloud). The templates for self-hosted n8n use an internal address that n8n Cloud cannot reach, so import `factory-cloud.json` instead.
@@ -1190,15 +1429,22 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
 <summary><strong>Deutsch · Kapitelübersicht</strong></summary>
 
 1. **Erste Schritte**
+   - [Was sie kann](#was-sie-kann)
+   - [Was getestet ist](#was-getestet-ist)
    - [Schnellstart](#schnellstart)
    - [Fertiges Docker-Paket](#fertiges-docker-paket)
    - [Mit GitHub anmelden](#anmeldung-mit-github)
+   - [Auf eine neue Version aktualisieren](#auf-eine-neue-version-aktualisieren)
    - [Sprache und Design](#sprache-und-design)
    - [Erster Auftrag](#erster-auftrag)
    - [Rechte am Board](#rechte-am-board)
 
 2. **Arbeiten mit dem Dashboard**
    - [Das Dashboard](#das-dashboard)
+     - [Wissen und Quellensuche](#wissen-und-quellensuche)
+     - [Systemstatus](#systemstatus)
+   - [KI in der Software Factory](#ki-in-der-software-factory)
+     - [Agentenläufe mit Claude Code](#agentenläufe-mit-claude-code)
    - [Wireframes und UI-Mockups](#wireframes-und-ui-mockups)
    - [Projektwerkzeuge](#projektwerkzeuge)
    - [Board, Berichte und Kampagnen](#board-berichte-und-kampagnen)
@@ -1214,7 +1460,9 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
      - [Sitzungsdauer](#sitzungsdauer)
 
 4. **Prüfungen mit n8n automatisieren**
-   - [n8n einrichten](#automatisierung-mit-n8n)
+   - [Was n8n hier macht](#automatisierung-mit-n8n)
+     - [Welcher Workflow wofür](#welcher-workflow-wofür)
+     - [Was n8n zu sehen bekommt](#was-n8n-zu-sehen-bekommt)
      - [Konto bei n8n Cloud](#n8n-cloud-verbinden)
      - [n8n selbst betreiben](#n8n-selbst-betreiben)
    - [Beispiele für n8n](#beispiele-für-n8n)
@@ -1229,6 +1477,8 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
      - [Wer n8n antwortet](#wer-n8n-antwortet)
    - [Automatische Flutter-Prüfungen](#automatische-flutter-prüfungen)
    - [Lokaler Posteingang](#lokaler-posteingang)
+   - [n8n im Alltag](#n8n-im-alltag)
+     - [Wenn ein Workflow scheitert](#wenn-ein-workflow-scheitert)
    - [Zugriff auf den Raspberry Pi](#zugriff-auf-den-raspberry-pi)
      - [Verteilungsdiagramm](#software-auf-dem-pi)
 
@@ -1297,6 +1547,35 @@ flowchart LR
 
 > **Stand der Migration** · Starter, CLI, Dashboard und Compose verwenden standardmäßig Dart. Für Vergleiche und einen möglichen Rückwechsel stehen die Python-Engine und der React-Client weiter zur Verfügung. Prüfe vor einem Upgrade den [Migrationsumfang](docs/pure-dart-migration.md), den [aktuellen Stand](docs/pure-dart-progress.md) und die [offenen Plattformprüfungen](docs/platform-acceptance.md).
 
+## Was sie kann
+
+Die Software Factory läuft auf deinem eigenen Rechner. Sie ist für alle gedacht, die Flutter-Apps oder Pakete bauen, allein oder in einem kleinen Team.
+
+- **Planen** · Karten auf einem Board, mit Unteraufgaben, Abhängigkeiten, Meilensteinen und Sprints. Ein [Arbeitsauftrag](docs/work-orders.md) beschreibt Ziel, Grenzen und Tests einer Änderung.
+- **Prüfen** · Flutter-Analyse, Tests und Testabdeckung, immer für einen bestimmten Commit. Ein altes Ergebnis zählt nicht für neuen Code.
+- **Entscheiden** · Reviews, [Freigaben](docs/approvals.md) und Releases bleiben bei einem Menschen. Kein Workflow und kein Agent merged von selbst.
+- **Suchen** · Kurze Anleitungen und, wenn du es einschaltest, die Quellen deiner Projekte.
+- **Automatisieren** · Optionale [n8n-Workflows](#automatisierung-mit-n8n) melden, was wartet. Ein optionaler [KI-Agent](#agentenläufe-mit-claude-code) erledigt einen Arbeitsauftrag in einem abgeschotteten Container.
+
+Für Board, Prüfungen und Suche brauchst du weder n8n noch ein KI-Konto. Der Server nimmt nur Verbindungen vom eigenen Rechner an. Jede Installation steht für sich und ist [nicht als öffentlicher Dienst gedacht](docs/github-login.md#current-limits).
+
+### Was getestet ist
+
+Tests mit Beispieldaten und simulierten Diensten gehören zum Repository. Einen Versuch mit dem echten Dienst ersetzen sie nicht. Stand 30. Dezember 2026:
+
+| Teil | Getestet | Nicht getestet |
+| --- | --- | --- |
+| Board, Prüfungen und Dashboard | Automatische Tests unter Linux, Browsertests mit der kompilierten App | Deine eigene Projektumgebung |
+| Docker | Bau und Start des Images unter Linux auf AMD64 und ARM64 | Ein echter Raspberry Pi |
+| Agentenläufe mit eigenem oder Server-Schlüssel | Der ganze Ablauf mit **simulierter** Anthropic-API und simuliertem Claude Code | Die echte Anthropic-API, eine echte Rechnung |
+| Eigenes n8n | Die Beispiele mit Beispieldaten, das Speichern importierter Workflows | Dauerbetrieb über Wochen |
+| n8n Cloud | Der Cloud-Workflow in einem lokalen n8n über einen HTTPS-Proxy | Ein echtes Konto bei n8n Cloud, Cloudflare Tunnel, Tailscale Funnel |
+| Issue-Entwürfe mit lokalem Modell | n8n, Ollama und das Modell mit 24 erfundenen Issues | Echte Issues, der Ollama-Container, andere Modelle |
+| Anmeldung mit GitHub | Automatische Tests mit simulierten Antworten von GitHub | Private Repositories und Organisationen mit einer echten Installation der GitHub App |
+| Windows-App | Automatisch gebaut und getestet | Abnahme auf einem Windows-Rechner. Für die aktuelle Version gibt es keinen Installer. |
+
+Einzelheiten stehen in den [Release Notes](docs/releases/2.0.0.md) und den [Plattformprüfungen](docs/platform-acceptance.md) (Englisch).
+
 ## Schnellstart
 
 Hast du Docker und möchtest die Software Factory nur ausprobieren? Dann nimm das [fertige Paket](#fertiges-docker-paket). Mit den folgenden Schritten baust du sie aus dem Quellcode.
@@ -1334,6 +1613,22 @@ Du brauchst Docker mit Compose v2 und ein GitHub-Konto, aber weder Flutter noch 
 4. Öffne [das Dashboard](http://127.0.0.1:8765) und [melde dich mit GitHub an](#anmeldung-mit-github).
 
 `docker compose down` beendet die Factory und behält deine Daten. Versionen mit `-rc` im Namen sind Vorabversionen. Einen Windows-Installer für die aktuelle Version gibt es noch nicht. Was bisher nur mit simulierten Diensten getestet ist, steht in den [Release Notes](docs/releases/2.0.0.md) (Englisch).
+
+### Auf eine neue Version aktualisieren
+
+Das gilt für das fertige Paket ab 2.0.0-rc.13.
+
+1. Lege unter **Projekte → Backups** eine [Sicherung des Boards](docs/board-backups.md) an und kopiere sie aus dem Docker-Volume:
+
+   ```sh
+   docker compose cp dashboard:/data/backups ./board-backups
+   ```
+
+2. Entpacke das neue Paket in einen **neuen** Ordner.
+3. Führe dort `docker compose build dashboard` und `docker compose up -d --wait` aus. Das Datenvolume heißt gleich und wird weiterverwendet.
+4. Nutzt du den Flutter- oder den Agenten-Container, baue auch diese Images neu. Gib dabei dieselben Compose-Dateien an wie bisher.
+
+Konten, Karten und verbundene Projekte bleiben erhalten. Alle melden sich neu an, denn ein Neustart beendet jede Sitzung. Was sich sonst ändert, steht in den [Release Notes](docs/releases/2.0.0.md).
 
 ### Sprache und Design
 
@@ -1375,6 +1670,35 @@ Probiere eine kleine Änderung aus, etwa „Das ausgewählte Projekt nach dem Ak
 | Wissen | Kurze Anleitungen lesen und durchsuchen, auch ohne Projekt. Indizierte Projektinhalte durchsuchen und die Quelle öffnen. |
 
 Die Glocke zeigt aktuelle Ereignisse. Wähle ein Intervall von 5, 15 oder 30 Sekunden und prüfe bis zu 50 aktuelle Einträge. Das [Handbuch](docs/handbook.md) erklärt die Abläufe, die [Projektübersicht](docs/project-overview.md) die Details zum Repository. [Alle Anleitungen](docs/README.md) findest du nach Themen sortiert.
+
+### Wissen und Quellensuche
+
+**Wissen** zeigt immer kurze Anleitungen auf Deutsch und Englisch, zum Beispiel zu Anmeldung, Arbeitsaufträgen, Sicherung und n8n. Dafür brauchst du weder ein Projekt noch eine Einrichtung.
+
+Ein Administrator kann außerdem die Quellen eines Projekts durchsuchbar machen:
+
+1. [Verbinde oder klone](docs/project-overview.md#connect-a-project) das Projekt.
+2. Öffne **Wissen**, wähle das Projekt und klicke auf **Quellensuche einschalten**.
+3. Suche nach einem Begriff. Jeder Treffer nennt Datei und Zeilen und verlinkt zu GitHub.
+
+![Quellensuche nach payment im Beispielprojekt demobutton mit drei Treffern](docs/screenshots/source-search-de.png)
+
+*Quellensuche mit einem erfundenen Projekt.*
+
+Der Index bleibt auf deinem Rechner und liegt dort unverschlüsselt. Alle mit Zugriff auf das Projekt können dann Ausschnitte aus dem Code lesen. Schlüsseldateien und Dateien mit `secret` oder `credential` im Namen bleiben außen vor. Passwörter in gewöhnlichen Quelldateien werden **nicht** erkannt. [Was gelesen und wo es gespeichert wird](docs/project-overview.md#search-project-sources) (Englisch)
+
+### Systemstatus
+
+Die [Statusseite](http://127.0.0.1:8765/status) ist ohne Anmeldung erreichbar und misst einmal pro Minute.
+
+| Farbe | Ein Tag im Verlauf |
+| --- | --- |
+| Grün | Alle Prüfungen waren erfolgreich. |
+| Gelb | Einige Prüfungen sind fehlgeschlagen. |
+| Rot | Alle Prüfungen sind fehlgeschlagen. |
+| Grau | Es wurde nichts gemessen. Das ist kein Erfolg. |
+
+Ist die Factory selbst aus, kann sie das nicht aufzeichnen. Diesen Fall deckt der [Watchdog](#watchdog-1) in n8n von außen ab, wenn n8n auf einem anderen Rechner läuft.
 
 ### Wireframes und UI-Mockups
 
@@ -1430,6 +1754,56 @@ stateDiagram-v2
   doing --> todo
   done --> todo
 ```
+
+## KI in der Software Factory
+
+KI ist freiwillig und kommt an zwei getrennten Stellen vor. Keine davon merged, veröffentlicht oder ändert das Board von selbst.
+
+> **Neuer als 2.0.0** · Der eigene Anthropic-Schlüssel im Profil und die Issue-Entwürfe fehlen im Paket 2.0.0. Bis zum nächsten Release brauchst du dafür das geklonte Repository auf dem Stand von `main`. Agentenläufe mit einem Schlüssel in `.env` gibt es schon in 2.0.0.
+
+| | Agentenläufe | Issue-Entwürfe |
+| --- | --- | --- |
+| Zweck | Erledigt einen fertigen Arbeitsauftrag und liefert einen Branch | Ordnet neue GitHub-Issues ein und entwirft Ziel und Prüfungen |
+| Modell | Claude Code mit `claude-opus-5-6` | Ein lokales Modell in Ollama, zum Beispiel `qwen3:4b-instruct` |
+| Läuft in | Docker-Containern neben dem Dashboard | Deinem eigenen n8n |
+| Kosten | Anthropic rechnet mit dem Inhaber des API-Schlüssels ab | Keine API-Kosten |
+| Deine Daten | Was der Agent von der Projektkopie liest, geht an Anthropic | Issue-Texte gehen an dein Modell und deinen Chat |
+| Du entscheidest über | Branch, Pull-Request-Entwurf und Merge | Was zur Karte wird |
+| Getestet | Nur mit simulierter API | Mit 24 erfundenen Issues |
+| Hier geht es los | [Agentenläufe](#agentenläufe-mit-claude-code) | [Issue-Entwürfe](#issue-entwürfe-mit-lokalem-modell) |
+
+### Agentenläufe mit Claude Code
+
+Ein Administrator übergibt einen gespeicherten [Arbeitsauftrag](docs/work-orders.md) an Claude Code. Der Agent arbeitet an einer Kopie deines Projekts. Danach führt ein zweiter Container Analyse und Tests aus. Schlagen sie fehl, hat der Agent insgesamt bis zu drei Versuche.
+
+```mermaid
+flowchart LR
+  O["Arbeitsauftrag<br/>und Kostenlimit"] --> A["Agenten-Container<br/>schreibt die Änderung"]
+  A --> C["Prüf-Container<br/>Analyse und Tests"]
+  C -->|"fehlgeschlagen, bis zu 3 Versuche"| A
+  C -->|"bestanden"| B["Lokaler Branch"]
+  B -->|"dein Klick"| P["Pull-Request-Entwurf"]
+  P --> M["Du prüfst und mergst"]
+```
+
+1. Baue und starte die zusätzlichen Container. Im geklonten Repository nimmst du `compose.dart.yaml` statt `compose.yaml`.
+
+   ```sh
+   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build flutter
+   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build
+   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml up -d --wait
+   ```
+
+2. Verbinde einen Schlüssel. Jeder Administrator kann unter **Mein Konto → Profil → Anthropic-API** seinen eigenen hinterlegen. Der Betreiber kann außerdem in `.env` einen `ANTHROPIC_API_KEY` für den ganzen Server setzen. Beides ist freiwillig, aber ein Lauf braucht einen der beiden.
+3. Öffne die Karte, exportiere eine Version des Arbeitsauftrags, gib ein Kostenlimit zwischen 0,50 und 100 US-Dollar ein und klicke auf **Agent starten**.
+4. Lies die Ausgabe und den Branch, bevor du ihn verwendest.
+
+- **Kosten** · Vor dem Start siehst du, wessen Schlüssel zahlt. Ein Lauf wechselt nie zum anderen Schlüssel. Er endet, bevor die nächste Antwort das Limit überschreiten könnte. Maßgeblich ist die Rechnung von Anthropic.
+- **Schlüssel** · Ein persönlicher Schlüssel wird verschlüsselt gespeichert und nie wieder angezeigt. Wer den Server oder Docker kontrolliert, könnte ihn trotzdem lesen. Verbinde ihn nur auf einem Server, dem du vertraust.
+- **Grenzen** · Der Agent sieht weder das Board noch den API-Schlüssel noch andere Projekte. Er erreicht nur Anthropic und `pub.dev`. Zur Kopie gehört alles, was Git verfolgt. Committe deshalb keine Geheimnisse.
+- **Pull-Request-Entwürfe** · Die mitgelieferte GitHub App darf nur lesen. Für diesen Schritt brauchst du [eine eigene App](docs/github-login.md#provide-the-github-app-once) mit Schreibzugriff.
+
+Der Ablauf ist nur mit simulierter Anthropic-API getestet. Beginne mit einem kleinen Limit. [Einrichtung, Grenzen und Fehlermeldungen](docs/agent-runs.md) (Englisch)
 
 ## Web und Windows
 
@@ -1533,21 +1907,51 @@ flowchart TD
 ```
 
 - **Stoppen** · `docker compose -f compose.dart.yaml down` behält das Board. Läuft auch n8n, verwende `docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation down`. Lasse `-v` weg, damit die verwalteten Volumes erhalten bleiben.
-- **Projekte** · Das Image enthält Git. [Klone oder verbinde Projekte](docs/project-overview.md#projects-in-docker) im Dashboard. Flutter-Prüfungen sind im Image nicht möglich.
-- **Sichern** · Sichere `dart-board` und `n8n_data` und verwahre `N8N_ENCRYPTION_KEY` separat. Änderungen im n8n-Editor liegen im n8n-Volume. Die JSON-Vorlagen im Repository bleiben unverändert.
+- **Projekte** · Das Image enthält Git. [Klone oder verbinde Projekte](docs/project-overview.md#projects-in-docker) im Dashboard. Für Flutter-Prüfungen brauchst du zusätzlich den [Flutter-Container](docs/project-overview.md#flutter-checks-in-docker).
+- **Sichern** · Sichere `dart-board` und `n8n_data` und verwahre `N8N_ENCRYPTION_KEY` separat. Änderungen im n8n-Editor liegen im n8n-Volume. Die JSON-Vorlagen im Repository bleiben unverändert. Mehr dazu unter [n8n im Alltag](#n8n-im-alltag).
 - **Raspberry Pi** · Das [Pi-Paket](infrastructure/pi/compose.yaml) verwendet externe Volumes und `./reports`. Folge vor einem Wechsel der [Anleitung zur Sicherung und Übernahme](infrastructure/pi/README.md). Für ein älteres Python-Board brauchst du die [Referenzkonfiguration](compose.reference.yaml) mit dem ursprünglichen Projektnamen.
 
 [Zurück zum Inhaltsverzeichnis](#inhaltsverzeichnis) · [n8n einrichten](#automatisierung-mit-n8n) · [Docker-Betrieb und Rückkehr](infrastructure/README.md)
 
 ## Automatisierung mit n8n
 
-Wähle, wie du n8n nutzt:
+[n8n](https://n8n.io/) ist ein eigenes Werkzeug, das Schritte nach Zeitplan oder nach einem Ereignis startet. Die Software Factory braucht es nicht. Mit n8n musst du aber nicht mehr das Dashboard öffnen, um zu erfahren, dass etwas wartet.
 
-| Dein n8n | Hier geht es los |
-|---|---|
-| Konto oder Abo bei n8n.io | [n8n Cloud verbinden](#n8n-cloud-verbinden) |
-| Raspberry Pi | [Anleitung für ARM64](infrastructure/pi/README.md) |
-| Eigener Rechner oder Server mit Docker | [n8n selbst betreiben](#n8n-selbst-betreiben) |
+n8n kümmert sich um Zeitplan und Nachrichten. Die Software Factory prüft und bewertet das Ergebnis. n8n kann nur fest vorgegebene Prüfungen starten. Es kann keinen Befehl, keinen Pfad und kein anderes Projekt wählen und weder freigeben noch mergen oder veröffentlichen.
+
+| Dein n8n | Gut für | Du brauchst | Hier geht es los |
+| --- | --- | --- | --- |
+| Eigener Rechner oder Server mit Docker | Ausprobieren, lokales KI-Modell, keine öffentliche Adresse | Docker mit Compose v2 | [n8n selbst betreiben](#n8n-selbst-betreiben) |
+| Raspberry Pi | Dauerbetrieb | Einen Pi mit 64-Bit-System, SSH | [Anleitung für ARM64](infrastructure/pi/README.md) |
+| Konto bei n8n.io | Kein eigener Server für n8n | Einen Tarif bei n8n und einen Tunnel zu deinem Rechner | [n8n Cloud verbinden](#n8n-cloud-verbinden) |
+
+n8n Cloud ist nicht mit einem echten Konto getestet und das Pi-Paket nicht auf einem echten Pi. Du kennst n8n noch nicht? Dann betreibe es selbst und importiere zuerst [factory-health.json](infrastructure/n8n/workflows/factory-health.json). Der Workflow braucht keinen Schlüssel und zeigt sofort, ob die Verbindung steht.
+
+### Welcher Workflow wofür
+
+Das Repository enthält 14 Workflows in drei Ordnern. Alle sind nach dem Import inaktiv und enthalten keine Schlüssel.
+
+| Ordner | Inhalt | Nimm ihn, wenn |
+| --- | --- | --- |
+| [examples](infrastructure/n8n/examples) | Fünf [fertige Beispiele](#beispiele-für-n8n) für Chat, Mail, GitHub-Ereignisse, Ausfälle und Issue-Entwürfe | du eine Nachricht oder einen Entwurf möchtest |
+| [workflows](infrastructure/n8n/workflows) | Acht [einzelne Prüfungen](#workflow-katalog), je eine pro Datei, für die interne Compose-Adresse | dir die Ergebnisse im Dashboard reichen oder du darauf eigene Workflows aufbaust |
+| [cloud](infrastructure/n8n/cloud) | Ein [gebündelter Workflow](#n8n-cloud-verbinden) für n8n Cloud | dein Tarif jeden Lauf zählt |
+
+Lass nicht mehrere Workflows dieselbe Prüfung abfragen. Nur wer zuerst fragt, bekommt ein Ergebnis als neu gemeldet. [Warum das wichtig ist](#beispiele-kombinieren)
+
+### Was n8n zu sehen bekommt
+
+| Workflow | Läuft durch n8n | Verlässt deinen Rechner |
+| --- | --- | --- |
+| Prüfungen der Software Factory | Name der Prüfung, Status, Anzahl, Zeit und ob sich etwas geändert hat | Bei eigenem n8n nichts, solange du keine Nachricht ergänzt |
+| Chatnachricht, Mail, Watchdog, GitHub-Ereignis | Dasselbe, dazu die Adresse deines Chats oder Mailservers | Die kurze Nachricht an deinen Chat oder dein Postfach |
+| Issue-Entwürfe | Titel und Text der GitHub-Issues, der Entwurf | Der Entwurf an deinen Chat. Das Modell läuft lokal. |
+
+Aufgabentitel, Code und GitHub-Tokens bleiben in der Software Factory. Die Adresse deines Chats steht lesbar im Workflow. Gib deshalb nur Menschen Zugang zum n8n-Editor, denen du vertraust.
+
+- Jedes Projekt hat einen eigenen Schlüssel. Die Software Factory speichert davon nur den SHA-256-Wert.
+- Der Schlüssel gilt für die Prüfungen dieses einen Projekts, nicht für die Anmeldung.
+- **Projekte → Automatisierung** zeigt den letzten Aufruf und abgelehnte Aufrufe. **Schlüssel ersetzen** und **n8n trennen** wirken sofort.
 
 ### n8n Cloud verbinden
 
@@ -1588,7 +1992,7 @@ docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation up 
 ```
 
 3. Lege unter [localhost:5678](http://localhost:5678) das Besitzerkonto an. Importiere [factory-health.json](infrastructure/n8n/workflows/factory-health.json). Starte **Manual Trigger**. Erwartet werden HTTP 200 und `{"status":"ok"}`.
-4. Öffne **Projekte → Automatisierung**, wähle das Projekt und klicke auf **Schlüssel erstellen**. Speichere den Schlüssel in n8n unter **Header Auth** als `X-Factory-Automation`. Jedes Projekt hat einen eigenen Schlüssel. [Schlüssel verwalten](docs/n8n.md#connect-a-project) (Englisch)
+4. Öffne **Projekte → Automatisierung**, wähle das Projekt und klicke auf **Schlüssel erstellen**. Kopiere ihn sofort, denn er wird nur einmal angezeigt. Speichere den Schlüssel in n8n unter **Header Auth** als `X-Factory-Automation`. Jedes Projekt hat einen eigenen Schlüssel. [Schlüssel verwalten](docs/n8n.md#connect-a-project) (Englisch)
 5. Teste einen projektbezogenen Workflow manuell. Prüfe **Projekte → Automatisierung**, bevor du einen Zeitplan aktivierst. Ohne den [Flutter-Container](docs/project-overview.md#flutter-checks-in-docker) enthält das Image kein Flutter. Untersuche Meldungen mit `blocked`. Workflows können weder Freigaben erteilen noch PRs mergen oder Releases veröffentlichen.
 
 <details>
@@ -1759,7 +2163,40 @@ flowchart LR
   N -->|"Entwurf"| C["Chat"] --> You["Du entscheidest"]
 ```
 
-Du brauchst keinen API-Schlüssel, und ein Lauf kostet nichts. Der Issue-Text geht an dein Modell und deinen Chat, nicht an einen KI-Anbieter. Ein kleines Modell macht Fehler, lies das Issue also selbst, bevor du handelst. [Einrichtung, gemessene Trefferquote und Grenzen](docs/n8n-local-model.md) (Englisch)
+Du brauchst keinen API-Schlüssel, und für einen Lauf fallen keine API-Kosten an. Der Issue-Text geht an dein Modell und deinen Chat, nicht an einen KI-Anbieter. Der Workflow liest nur bei GitHub. Er legt keine Karte an, vergibt keine Labels und antwortet niemandem.
+
+![Workflow von den GitHub-Issues über das lokale Modell bis zur Chatnachricht](docs/screenshots/n8n-issue-drafts.png)
+
+**So richtest du es ein.** Du brauchst [ein eigenes n8n](#n8n-selbst-betreiben), etwa 3 GB Speicherplatz, 5 GB freien Arbeitsspeicher und einen Chat-Webhook.
+
+1. Starte Ollama neben n8n, mit denselben Werten für `N8N_IMAGE` und `N8N_ENCRYPTION_KEY` wie bisher. Lade danach einmalig das Modell.
+
+   ```sh
+   export OLLAMA_IMAGE=ollama/ollama:0.40.26
+   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation up -d --wait
+   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation exec ollama ollama pull qwen3:4b-instruct
+   ```
+
+2. Importiere [issue-drafts.json](infrastructure/n8n/examples/issue-drafts.json) und fülle **Your settings** aus: `repository` als `besitzer/name`, `chatWebhook` und für deutsche Entwürfe `language` mit dem Wert `German`. Lass `limit` auf einem langsamen Rechner bei 5.
+3. Starte den Workflow von Hand und vergleiche die Entwürfe mit den Issues. Veröffentliche ihn nur, wenn sie dir helfen.
+
+So ist eine Nachricht aufgebaut. Der Inhalt ist erfunden, die festen Wörter sind immer englisch:
+
+```text
+#42 Summe stimmt nach dem Löschen nicht
+https://github.com/your-name/your-repository/issues/42
+AI draft, please check: bug, urgency normal
+Die Summe enthält noch einen gelöschten Eintrag.
+Goal: Die Summe passt immer zu den sichtbaren Einträgen.
+- Einen Eintrag löschen. Die Summe ändert sich sofort.
+Missing: App-Version; Plattform
+```
+
+**Wie gut ist das?** Für 24 erfundene Issues auf Deutsch und Englisch standen die richtigen Antworten vor dem Lauf fest. `qwen3:4b-instruct` traf die Art in 21 von 24 Fällen und die Dringlichkeit in 14 von 24. Alle fünf dringenden Issues hat es erkannt. Ein Issue dauerte auf vier CPU-Kernen etwa 14 Sekunden. Nimm die Dringlichkeit als Hinweis und lies das Issue selbst, bevor du handelst.
+
+**Issues schreiben auch Fremde.** Ein Text kann versuchen, das Modell zu lenken. Das Modell hat keine Werkzeuge und füllt nur feste Felder aus. Der Workflow entfernt Links und Erwähnungen. Ein irreführender Entwurf bleibt möglich, und im Test wurde ein solches Issue falsch eingeordnet.
+
+[Private Repositories, Ollama ohne Docker und alle Grenzen](docs/n8n-local-model.md) (Englisch)
 
 #### Beispiele kombinieren
 
@@ -1901,6 +2338,28 @@ flowchart TD
 ```
 
 Der Health-Check erscheint im Ausführungsverlauf von n8n. Das Dashboard hält bis zu 50 Einträge pro Projekt vor. Die Benachrichtigungen bleiben lokal. Über Issue-Importe, Merges und Veröffentlichungen entscheidest du selbst.
+
+### n8n im Alltag
+
+- **Sichern** · Bewahre das Volume `n8n_data` und den `N8N_ENCRYPTION_KEY` getrennt voneinander auf. Ohne diesen Schlüssel kann n8n seine gespeicherten Zugangsdaten nicht mehr lesen. Die geladenen Modelle in `ollama_models` musst du nicht sichern.
+- **n8n aktualisieren** · Sichere zuerst, setze `N8N_IMAGE` auf den neuen Tag und führe denselben `up`-Befehl noch einmal aus. Starte danach einen Workflow von Hand. Nicht jeder Workflow ist mit jeder n8n-Version getestet.
+- **Schlüssel wechseln** · Klicke unter **Projekte → Automatisierung** auf **Schlüssel ersetzen** und trage den neuen Wert in n8n ein. Der alte Schlüssel gilt sofort nicht mehr.
+- **Anhalten** · Nimm die Veröffentlichung eines Workflows zurück, um seinen Zeitplan zu beenden. **n8n trennen** sperrt das Projekt auch dann, wenn noch ein Workflow läuft.
+- **Nach einem Neustart der Software Factory** · `issues` und `pulls` nutzen die GitHub-Anmeldung eines Administrators und melden `blocked`, bis sich wieder jemand anmeldet. Für dauerhaften Zugriff [hinterlegst du auf dem Server ein Token mit Leserechten](docs/n8n.md#github-and-flutter-on-a-trusted-host).
+
+#### Wenn ein Workflow scheitert
+
+| Das siehst du in n8n | Ursache und nächster Schritt |
+| --- | --- |
+| Verbindung abgelehnt, in der Adresse steht `localhost` | Im n8n-Container ist `localhost` n8n selbst. Nimm `http://dashboard:8765`. |
+| `dashboard` wird nicht gefunden | n8n läuft nicht im selben Compose-Netz. Starte beide mit den zwei Compose-Dateien aus [der Einrichtung](#n8n-selbst-betreiben). n8n Cloud braucht die Adresse deines Tunnels. |
+| `403` | Schlüssel, Header-Name oder Adresse stimmt nicht. Das Dashboard zeigt abgelehnte Aufrufe. |
+| `409` | Dieselbe Prüfung läuft noch. Warte sie ab. |
+| `502` oder `530` über einen Tunnel | Der Tunnel erreicht deinen Rechner nicht, oder eine Prüfung ist gescheitert. Sieh unter **Projekte → Automatisierung** nach. |
+| Grüner Lauf, aber keine Nachricht | Es gab nichts Neues, oder ein anderer Workflow hat zuerst gefragt. [Beispiele kombinieren](#beispiele-kombinieren) |
+| Grüner Lauf mit `blocked` | Etwas fehlt, zum Beispiel ein verbundener Checkout, ein aktuelles Testergebnis oder die GitHub-Anmeldung. Ein grüner Lauf in n8n heißt nicht, dass deine Tests bestanden sind. |
+| Issue-Entwürfe: Modell nicht gefunden | Lade es mit `ollama pull`, wie [oben](#issue-entwürfe-mit-lokalem-modell) gezeigt. |
+| Issue-Entwürfe: Derselbe Entwurf kommt noch einmal | n8n merkt sich gesendete Entwürfe nur bei veröffentlichten Workflows. Ein Start von Hand beginnt immer neu. |
 
 ### Zugriff auf den Raspberry Pi
 
@@ -2292,6 +2751,22 @@ Du musst [nichts vorbereiten](#anmeldung-mit-github). Öffne das Dashboard und w
 **Wo liegen mein Board und meine Konten?**
 
 Beim Schnellstart liegt `board.sqlite3` in `$HOME/.softwarefactory-dart-trial`. Die [Windows-App](#natives-windows-x64) verwendet standardmäßig `%LOCALAPPDATA%\SoftwareFactory-Dart`, sofern `FACTORY_STATE` keinen anderen Ordner vorgibt. [Compose](#volumes-und-datensicherung) bindet das Volume `dart-board` unter `/data` ein. Stoppe vor einem Versionswechsel alle schreibenden Prozesse und sichere das gesamte Profil oder Volume.
+
+**Kostet das etwas?**
+
+Die Software Factory ist quelloffen und kostet nichts. Ein eigenes n8n und das lokale Modell verursachen keine API-Kosten. Du zahlst nur für Dienste, die du selbst dazunimmst: Anthropic für [Agentenläufe](#agentenläufe-mit-claude-code) oder einen Tarif bei [n8n Cloud](#n8n-cloud-verbinden).
+
+**Brauche ich ein KI-Konto?**
+
+Nein. Board, Prüfungen, Suche und die Prüfungen über n8n funktionieren ohne KI. Die [Issue-Entwürfe](#issue-entwürfe-mit-lokalem-modell) nutzen ein Modell auf deinem eigenen Rechner. Nur [Agentenläufe](#agentenläufe-mit-claude-code) brauchen einen API-Schlüssel von Anthropic.
+
+**Geht das auch mit Projekten ohne Flutter?**
+
+Projektübersicht, Prüfungen und Agentenläufe sind für Flutter und Dart gemacht. Agentenläufe für andere Projekte sind [derzeit nicht geplant](ROADMAP.md).
+
+**Können n8n oder die KI meinen Code ändern?**
+
+n8n kann es nicht. Ein Agentenlauf arbeitet an einer Kopie und übergibt dir einen neuen Branch. Deine offenen Dateien, der aktuelle Branch und `main` bleiben, wie sie sind.
 
 **Kann ich mein Abo bei n8n Cloud nutzen?**
 
