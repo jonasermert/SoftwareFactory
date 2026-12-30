@@ -953,7 +953,7 @@ The [checkout inspector](packages/factory_core/lib/src/checkout.dart) checks roo
 | --- | --- |
 | GitHub | Authenticate `gh` on the server. Try `factory github softwarefactory`. Enable `FACTORY_GITHUB=softwarefactory` for permitted dashboard users. The minimal container omits `gh`. |
 | Web tools | [Connect trusted folders](docs/project-overview.md#connect-a-project) under **Projects → Checkouts**. `FACTORY_WEB_CHECKOUTS` fixes the list on the server. Enable `FACTORY_WEB_TOOLS=1` only on a host prepared to run project code. |
-| Repository search | Run `factory knowledge index softwarefactory --compact --partitioned` then `factory knowledge find softwarefactory "Coverage"`. Reindex after HEAD changes. Protect the plaintext index. Set `FACTORY_KNOWLEDGE=softwarefactory` for web access. |
+| Repository search | An administrator [switches it on](docs/project-overview.md#search-project-sources) for a connected project under **Knowledge**. For a fixed server setup, run `factory knowledge index softwarefactory --compact --partitioned` then `factory knowledge find softwarefactory "Coverage"`. Reindex after HEAD changes. Protect the plaintext index. Set `FACTORY_KNOWLEDGE=softwarefactory` for web access. |
 | Curated notes | `factory knowledge audit` checks source digests. `factory knowledge sync` updates shared content. Local SQLite FTS5 search uses no external model. Keep private notes outside the shared skill. |
 | Terminal | Follow the [project terminal guide](docs/project-terminal.md) to configure a trusted compiled binary with `FACTORY_CLI` and verify its digest. |
 
@@ -2113,7 +2113,7 @@ Die [Checkout-Prüfung](packages/factory_core/lib/src/checkout.dart) kontrollier
 | --- | --- |
 | GitHub | Melde `gh` auf dem Server an. Teste `factory github softwarefactory`. Aktiviere `FACTORY_GITHUB=softwarefactory` für berechtigte Dashboard-Nutzer. Im Minimal-Container fehlt `gh`. |
 | Webwerkzeuge | [Verbinde vertrauenswürdige Ordner](docs/project-overview.md#connect-a-project) unter **Projekte → Checkouts**. `FACTORY_WEB_CHECKOUTS` legt die Liste auf dem Server fest. Aktiviere `FACTORY_WEB_TOOLS=1` nur auf einem Host, der Projektcode ausführen darf. |
-| Repository-Suche | Führe `factory knowledge index softwarefactory --compact --partitioned` und dann `factory knowledge find softwarefactory "Coverage"` aus. Erneuere den Index bei geändertem HEAD. Schütze den Klartextindex. Für Webzugriff gilt `FACTORY_KNOWLEDGE=softwarefactory`. |
+| Repository-Suche | Ein Administrator [schaltet sie](docs/project-overview.md#search-project-sources) für ein verbundenes Projekt unter **Wissen** ein. Für eine feste Servereinrichtung führe `factory knowledge index softwarefactory --compact --partitioned` und dann `factory knowledge find softwarefactory "Coverage"` aus. Erneuere den Index bei geändertem HEAD. Schütze den Klartextindex. Für Webzugriff gilt `FACTORY_KNOWLEDGE=softwarefactory`. |
 | Geprüfte Notizen | `factory knowledge audit` prüft Quellprüfsummen. `factory knowledge sync` aktualisiert geteilte Inhalte. Die lokale SQLite-FTS5-Suche arbeitet ohne externes Modell. Halte private Notizen vom gemeinsamen Skill getrennt. |
 | Terminal | Richte über `FACTORY_CLI` eine vertrauenswürdige, kompilierte CLI ein und prüfe die Prüfsumme gemäß [Anleitung für das Projekt-Terminal](docs/project-terminal.md). |
 

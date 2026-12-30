@@ -187,6 +187,11 @@ Iterable<RowData> _sections(
   }
 }
 
+/// The project does not fit into one local index.
+class IndexLimit extends FormatException {
+  const IndexLimit(super.message);
+}
+
 /// Independent corpora for explicitly requested cross-language searches.
 /// Do not silently drop sources when a corpus reaches its budget.
 class _Corpus {
@@ -195,22 +200,25 @@ class _Corpus {
   void reserve(int length) {
     bytes += length;
     if (bytes > 4000000 || files >= 1000)
-      throw const FormatException('Too much source data for the local index');
+      throw const IndexLimit('Too much source data for the local index');
   }
 
   void add(Iterable<RowData> parts) {
     files++;
     for (final section in parts) {
-      if (chunks.length >= 5000)
-        throw const FormatException('Too many sections');
+      if (chunks.length >= 5000) throw const IndexLimit('Too many sections');
       chunks.add(section);
     }
   }
 }
 
 class CheckoutIndex {
-  CheckoutIndex(this.root, this.state, this.projects);
+  CheckoutIndex(this.root, this.state, this.projects, {this.links});
   final Directory root, state;
+
+  /// Folders connected in the dashboard. They come before the folders that an
+  /// operator registered on the command line.
+  final Map<String, String> Function()? links;
   final Map<String, Map<String, dynamic>> projects;
 
   File _file(String key) {
@@ -219,7 +227,17 @@ class CheckoutIndex {
     return File(p.join(state.path, 'knowledge', '$key.json'));
   }
 
+  /// Removes the copy of the sources that an index contains.
+  void discard(String key) {
+    final file = _file(key);
+    if (FileSystemEntity.isLinkSync(file.parent.path))
+      throw const FormatException('Linked index');
+    if (file.existsSync()) file.deleteSync();
+  }
+
   Directory _checkout(String key) {
+    if (links?.call()[key] case final path?)
+      return Directory(Directory(path).resolveSymbolicLinksSync());
     final file = File(p.join(state.path, 'projects.json'));
     if (FileSystemEntity.isLinkSync(file.path))
       throw const FormatException('Linked registration');

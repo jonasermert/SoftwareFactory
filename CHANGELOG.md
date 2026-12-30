@@ -4,6 +4,8 @@
 
 - **Knowledge** always shows short guides in English and German. They need no project, index or server setting, and one search field covers the guides and the project sources.
 
+- Search the code and documents of projects you [connected in the dashboard](docs/project-overview.md#search-project-sources), also in Docker. Administrators switch the search on under **Knowledge**. The index is built there and again after a new commit, without the command line. `FACTORY_KNOWLEDGE` still works and keeps those projects under the control of the operator.
+
 ## 2.0.0 · Docker
 
 - [2.0.0 for Docker](docs/releases/2.0.0.md) is the first stable release. It contains the features of 2.0.0-rc.15. The notes list what has not been tested with real services.

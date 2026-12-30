@@ -230,8 +230,100 @@ void main() {
     await t.pump();
     pending.complete(sampleKnowledge('softwarefactory', 'LCOV'));
     await t.pumpAndSettle();
-    expect(find.textContaining('disabled'), findsOneWidget);
+    expect(find.textContaining('Source search is off'), findsOneWidget);
     expect(find.text('scripts/evidence.py'), findsNothing);
+  });
+  Future<List<dynamic>> panel(
+    WidgetTester t,
+    List<Map<String, Object?>> answers, {
+    bool admin = true,
+  }) async {
+    await t.binding.setSurfaceSize(const Size(320, 2200));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final sent = <dynamic>[];
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: KnowledgePanel(
+              projects: const [
+                {'key': 'softwarefactory'},
+              ],
+              initial: null,
+              admin: admin,
+              request: (_, body) async {
+                sent.add(jsonDecode(body));
+                return jsonEncode({'hits': [], ...answers.removeAt(0)});
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    return sent;
+  }
+
+  testWidgets('an administrator switches the search on and off', (t) async {
+    final ready = jsonDecode(
+      sampleKnowledge('softwarefactory', ''),
+    ) as Map<String, dynamic>;
+    final sent = await panel(t, [
+      {'status': 'disabled'},
+      {'status': 'missing', 'building': true},
+      {'status': 'missing', 'building': true},
+      ready,
+      {'status': 'disabled'},
+    ]);
+    expect(find.text('Switch off source search'), findsNothing);
+    await t.tap(find.text('Switch on source search'));
+    await t.pump();
+    expect(sent.last, {'project': 'softwarefactory', 'action': 'enable'});
+    expect(find.textContaining('are being read'), findsOneWidget);
+    // The page asks again by itself until the index is there.
+    await t.pump(const Duration(seconds: 2));
+    expect(find.textContaining('are being read'), findsOneWidget);
+    await t.pump(const Duration(seconds: 2));
+    expect(find.text('●  Current'), findsOneWidget);
+    await t.pump(const Duration(seconds: 10));
+    expect(sent, hasLength(4));
+    await t.tap(find.text('Switch off source search'));
+    await t.pump();
+    expect(sent.last, {'project': 'softwarefactory', 'action': 'disable'});
+    expect(find.text('Switch on source search'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+  testWidgets('a failed index names the reason and can be repeated', (t) async {
+    final sent = await panel(t, [
+      {'status': 'missing', 'issue': 'limit'},
+      {'status': 'missing', 'issue': 'failed'},
+    ]);
+    expect(find.textContaining('too large'), findsOneWidget);
+    await t.tap(find.text('Read sources again'));
+    await t.pump();
+    expect(sent.last['action'], 'build');
+    expect(find.textContaining('could not be read'), findsOneWidget);
+  });
+  testWidgets('a project without a folder says what is missing', (t) async {
+    await panel(t, [
+      {'status': 'disabled', 'issue': 'checkout'},
+    ]);
+    expect(find.textContaining('no connected folder'), findsOneWidget);
+    expect(find.text('Switch on source search'), findsNothing);
+    expect(find.text('Check again'), findsOneWidget);
+  });
+  testWidgets('others and operator projects get no switch', (t) async {
+    await panel(t, [
+      {'status': 'disabled'},
+    ], admin: false);
+    expect(find.textContaining('administrator can switch'), findsOneWidget);
+    expect(find.text('Switch on source search'), findsNothing);
+    await t.pumpWidget(const SizedBox());
+    await panel(t, [
+      {'status': 'missing', 'managed': true},
+    ]);
+    expect(find.textContaining('factory knowledge index'), findsOneWidget);
+    expect(find.text('Switch off source search'), findsNothing);
   });
   for (final (name, projects, response) in [
     ('without projects', const <String>[], ''),

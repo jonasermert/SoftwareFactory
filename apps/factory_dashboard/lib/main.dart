@@ -993,6 +993,7 @@ class _BoardState extends State<Board> with WidgetsBindingObserver {
     7 => KnowledgePanel(
       projects: rows('projects'),
       initial: project,
+      admin: data!['user']['role'] == 'admin',
       request: widget.transport,
     ),
     _ => RunHistory(rows: scoped('runs')),
