@@ -39,6 +39,17 @@ String _secret(int count) {
       .replaceAll('=', '');
 }
 
+/// A random name that Docker accepts for containers, volumes and images.
+/// Base64url can contain runs such as "-_", which image names do not allow.
+String probeName() {
+  final random = Random.secure();
+  final id = List.generate(
+    18,
+    (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+  ).join();
+  return 'factory-probe-$id';
+}
+
 void checkArchitecture(
   String target,
   String mode,
@@ -156,7 +167,7 @@ Future<void> _exerciseImage({
   required Future<String> Function(List<String> args, {String? input}) docker,
   required Future<void> Function(String, Future<void> Function()) measure,
 }) async {
-  final name = 'factory-probe-${_secret(18).toLowerCase()}';
+  final name = probeName();
   final image = localImage ?? 'factory-migration:$arch';
   final password = _secret(32), title = _secret(16);
   final flags = [
@@ -302,7 +313,7 @@ Future<void> main(List<String> args) async {
     version: version,
     runtime: runtime,
   );
-  final image = isolated ? 'factory-probe-${_secret(18).toLowerCase()}' : null;
+  final image = isolated ? probeName() : null;
   var built = false;
   try {
     await exerciseContainer(
