@@ -1,6 +1,6 @@
 # Guides
 
-Start with the [main README](../README.md). This page lists the guides by what you want to do. Labels in the dashboard may be shown in German, depending on your language.
+Start with the [main README](../README.md). This page lists the guides by what you want to do. Labels in the dashboard may be shown in German, depending on your language. The [roadmap](../ROADMAP.md) shows what is planned next.
 
 ## Get started
 
@@ -55,7 +55,7 @@ Numbers of issues and pull requests in these pages, in the change log and in the
 
 | Area | Pages |
 |---|---|
-| History | [Roadmap](../ROADMAP.md) · [Changes](../CHANGELOG.md) · [Closeout report](closeout/2026-12-20.md) |
+| History | [Changes](../CHANGELOG.md) · [Closeout report](closeout/2026-12-20.md) |
 | Move to Dart | [Migration](pure-dart-migration.md) · [Evidence](pure-dart-progress.md) |
 | Features by phase | `phase-52.md` to `phase-70.md`, for example [Assignments](phase-68.md) |
 | Experiments | [Overview of phases 221–500](lab-coverage.md) with `lab-*.md` and `cases-*.md` · [Evidence overview](evidence-overview.md) |

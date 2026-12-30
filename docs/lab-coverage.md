@@ -2,7 +2,7 @@
 
 In the dashboard, these areas are under **Tasks → Approval center → Operations**. Turn on **Show experiments and evidence** or search for the area by name.
 
-The 28 Modules provide tools for the [roadmap](../ROADMAP.md). The table separates the built-in part from a pending sample per block. Further acceptance criteria are included in the respective issues. The references in the PRs do not close issues.
+The 28 Modules provide tools for phases 221–500 of the [earlier plan](closeout/README.md), which ended on 20 December 2026. The table separates the built-in part from a pending sample per block. Further acceptance criteria are included in the respective issues. The references in the PRs do not close issues.
 
 ## Entry
 
