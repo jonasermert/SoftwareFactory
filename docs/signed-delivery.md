@@ -17,7 +17,7 @@ Example structure with placeholders
 ```
 
 ```bash
-python -m scripts.extensions.lab.delivery ./files manifest.json manifest.sig trusted.json qa "$(git rev-parse HEAD)" ./handoff.zip
+factory deliver ./files manifest.json manifest.sig trusted.json qa "$(git rev-parse HEAD)" ./handoff.zip
 ```
 
-Needs Python 3.11, OpenSSL 3 and a destination directory with hardlink support. The output contains the manifest, signature and checked files per store and language. A false signature, deviating files, name collisions, expired releases or an existing destination prevent the transfer. The expiry date applies including the mentioned local day. There is no upload.
+Needs OpenSSL 3 and a destination directory with hardlink support. The output contains the manifest, signature and checked files per store and language. A false signature, deviating files, name collisions, expired releases or an existing destination prevent the transfer. The expiry date applies including the mentioned local day. There is no upload.

@@ -56,50 +56,38 @@ void main() {
     head = git(['rev-parse', 'HEAD']);
   });
 
+  late String web;
   Future<void> pack({
     Directory? destination,
-    bool native = false,
     String assetVersion = version,
     String? missing,
     void Function()? during,
   }) => buildLocalCandidate(
     root,
     destination ?? output,
-    flutterWeb: native,
     binaryName: 'factory-linux-x86_64',
     platform: 'Linux test',
     build: (stage, binary, actual) async {
       expect(actual, version);
       expect(p.isWithin(stage.path, binary.path), isTrue);
       binary.writeAsStringSync('compiled artifact');
-      if (native) {
-        for (final name in [
-          ...requiredFlutterAssets,
-          'flutter.js.map',
-          'version.json',
-        ]) {
-          if (name == missing) continue;
-          final file = File(p.join(stage.path, 'build', 'web', name))
-            ..createSync(recursive: true);
-          file.writeAsStringSync(
-            name == 'version.json'
-                ? jsonEncode({
-                    'version': assetVersion,
-                    'package_name': 'factory_dashboard',
-                  })
-                : 'asset $name',
-          );
-        }
-        during?.call();
-        return;
-      }
+      web = p.join(stage.path, 'build', 'web');
       for (final name in [
-        ...requiredWebFiles,
-        '.private',
-        'assets/extra.css',
+        ...requiredFlutterAssets,
+        'flutter.js.map',
+        'version.json',
       ]) {
-        if (name != missing)
-          fixture('$dashboard/build/web/$name', 'asset $name');
+        if (name == missing) continue;
+        final file = File(p.join(stage.path, 'build', 'web', name))
+          ..createSync(recursive: true);
+        file.writeAsStringSync(
+          name == 'version.json'
+              ? jsonEncode({
+                  'version': assetVersion,
+                  'package_name': 'factory_dashboard',
+                })
+              : 'asset $name',
+        );
       }
       during?.call();
     },
@@ -109,7 +97,7 @@ void main() {
     'Flutter candidate binds every asset to a fresh build and omits maps',
     () async {
       fixture('$dashboard/build/web/stale', 'old client');
-      await pack(native: true);
+      await pack();
       File file(String name) => File(p.join(output.path, name));
       final manifest = jsonDecode(file('manifest.json').readAsStringSync());
       expect(manifest['schema'], 'factory.candidate.v2');
@@ -147,51 +135,36 @@ void main() {
     'missing renderer or mismatched metadata never becomes a candidate',
     () async {
       await expectLater(
-        pack(native: true, missing: 'canvaskit/canvaskit.wasm'),
+        pack(missing: 'canvaskit/canvaskit.wasm'),
         throwsFormatException,
       );
-      await expectLater(
-        pack(native: true, assetVersion: '0.0.0'),
-        throwsFormatException,
-      );
+      await expectLater(pack(assetVersion: '0.0.0'), throwsFormatException);
       expect(output.parent.listSync(), isEmpty);
     },
   );
 
-  test(
-    'v1 metadata, archive, release notes and checksums survive verification',
-    () async {
-      await pack();
-      File file(String name) => File(p.join(output.path, name));
-      expect(
-        (await inspectBundle(output, head, version))['integrity'],
-        'passed',
-      );
-      expect(jsonDecode(file('manifest.json').readAsStringSync()), {
-        'binary': 'factory-linux-x86_64',
-        'status': 'candidate',
-        'head': head,
-        'version': version,
-        'platform': 'Linux test',
-      });
-      expect(file('RELEASE.md').readAsStringSync(), 'Reviewed notes.\n');
-      expect(
-        ZipDecoder()
-            .decodeBytes(file('dashboard-$version.zip').readAsBytesSync())
-            .files
-            .map((f) => f.name),
-        unorderedEquals([...requiredWebFiles, 'assets/extra.css']),
-      );
-      expect(output.parent.listSync(), hasLength(1));
-      expect(git(['status', '--porcelain']), isEmpty);
-      expect(git(['tag']), isEmpty);
-    },
-  );
+  test('metadata, release notes and checksums survive verification', () async {
+    await pack();
+    File file(String name) => File(p.join(output.path, name));
+    expect((await inspectBundle(output, head, version))['integrity'], 'passed');
+    expect(jsonDecode(file('manifest.json').readAsStringSync()), {
+      'binary': 'factory-linux-x86_64',
+      'status': 'candidate',
+      'head': head,
+      'version': version,
+      'platform': 'Linux test',
+      'schema': 'factory.candidate.v2',
+    });
+    expect(file('RELEASE.md').readAsStringSync(), 'Reviewed notes.\n');
+    expect(output.parent.listSync(), hasLength(1));
+    expect(git(['status', '--porcelain']), isEmpty);
+    expect(git(['tag']), isEmpty);
+  });
 
   test(
     'missing web entry and failed command leave no candidate or staging files',
     () async {
-      await expectLater(pack(missing: 'Status.js'), throwsFormatException);
+      await expectLater(pack(missing: 'main.dart.js'), throwsFormatException);
       await expectLater(
         pack(during: () => throw const ProcessException('flutter', [])),
         throwsA(isA<ProcessException>()),
@@ -262,11 +235,10 @@ void main() {
       await expectLater(
         pack(
           during: () {
-            Link(p.join(root.path, dashboard, 'build', 'web', 'leak'))
-                .createSync(p.join(root.path, 'VERSION'));
+            Link(p.join(web, 'leak')).createSync(p.join(root.path, 'VERSION'));
           },
         ),
-        throwsA(isA<CheckFailure>()),
+        throwsFormatException,
       );
       expect(output.parent.listSync(), isEmpty);
     },

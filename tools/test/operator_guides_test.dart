@@ -17,7 +17,7 @@ void main() {
         .convert(guide('platform-acceptance'))
         .singleWhere((line) => line.startsWith(prefix));
     final flags = command.substring(prefix.length).split(' ');
-    expect(parseObserver(flags), (trial: true, mode: 'hardware'));
+    expect(parseObserver(flags), 'hardware');
   });
 
   test(

@@ -81,67 +81,52 @@ void main() {
     expect(created, isTrue);
     expect(find.text('Test history'), findsOneWidget);
   });
-  for (final native in [true, false]) {
-    final binary = Platform.environment['FACTORY_DART_BINARY'];
-    if (native && binary == null) continue;
-    test(
-      'Dart adapter talks to real ${native ? "Dart" : "Python"} process with concurrent reads',
-      () async {
-        final dir = await Directory.systemTemp.createTemp();
-        final process = await Process.start(
-          native ? binary! : (Platform.isWindows ? 'python' : 'python3'),
-          native ? ['desktop'] : ['-X', 'utf8', '-m', 'scripts.desktop'],
-          workingDirectory: '../..',
-          environment: {
-            'FACTORY_LOCAL_SIGN_IN': '1',
-            'FACTORY_STATE': dir.path,
-          },
-        );
-        final engine = DesktopEngine(process);
-        try {
-          expect(
-            jsonDecode(await engine.request('snapshot', ''))['error'],
-            'setup',
-          );
-          final requests = await Future.wait([
-            engine.request(
-              'setup',
-              jsonEncode({
-                'name': 'admin',
-                'password': 'Only in the test 123456',
-              }),
-            ),
-            engine.request('snapshot', ''),
-          ]);
-          expect(jsonDecode(requests.first)['sid'], isNotNull);
-          expect(jsonDecode(requests.last)['user']['name'], 'admin');
-          if (native) {
-            final automation = jsonDecode(
-              await engine.request(
-                'automation',
-                jsonEncode({
-                  'action': 'run',
-                  'project': 'softwarefactory',
-                  'job': 'agents',
-                }),
-              ),
-            );
-            expect(automation['desktop'], isTrue);
-            expect(automation['connected'], isFalse);
-            expect(automation['runs'].single['status'], 'ok');
-            expect(automation['runs'].single['source'], 'Dashboard');
-          }
-          var ended = false;
-          engine.onSessionEnd = () => ended = true;
-          await engine.request('account', '{"action":"logout"}');
-          expect(ended, isTrue);
-        } finally {
-          engine.close();
-          await process.exitCode;
-          await dir.delete(recursive: true);
-        }
-      },
-      skip: !native && Platform.environment['FACTORY_ENGINE_TEST'] != '1',
+  final binary = Platform.environment['FACTORY_DART_BINARY'];
+  test('Dart adapter talks to the real engine with concurrent reads', () async {
+    final dir = await Directory.systemTemp.createTemp();
+    final process = await Process.start(
+      binary!,
+      ['desktop'],
+      workingDirectory: '../..',
+      environment: {'FACTORY_LOCAL_SIGN_IN': '1', 'FACTORY_STATE': dir.path},
     );
-  }
+    final engine = DesktopEngine(process);
+    try {
+      expect(
+        jsonDecode(await engine.request('snapshot', ''))['error'],
+        'setup',
+      );
+      final requests = await Future.wait([
+        engine.request(
+          'setup',
+          jsonEncode({'name': 'admin', 'password': 'Only in the test 123456'}),
+        ),
+        engine.request('snapshot', ''),
+      ]);
+      expect(jsonDecode(requests.first)['sid'], isNotNull);
+      expect(jsonDecode(requests.last)['user']['name'], 'admin');
+      final automation = jsonDecode(
+        await engine.request(
+          'automation',
+          jsonEncode({
+            'action': 'run',
+            'project': 'softwarefactory',
+            'job': 'agents',
+          }),
+        ),
+      );
+      expect(automation['desktop'], isTrue);
+      expect(automation['connected'], isFalse);
+      expect(automation['runs'].single['status'], 'ok');
+      expect(automation['runs'].single['source'], 'Dashboard');
+      var ended = false;
+      engine.onSessionEnd = () => ended = true;
+      await engine.request('account', '{"action":"logout"}');
+      expect(ended, isTrue);
+    } finally {
+      engine.close();
+      await process.exitCode;
+      await dir.delete(recursive: true);
+    }
+  }, skip: binary == null);
 }

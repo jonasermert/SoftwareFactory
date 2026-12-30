@@ -42,7 +42,7 @@ The JSON file arranges keys `config/projects.yaml` absolute repository roots on 
 {"demoexpenses":"/home/you/projects/demoexpenses"}
 ```
 
-Restart the Web service with these variables and updated React build. Docker requires the CLI, checkouts, JSON file and required SDKs **In containers** available. Use Linux paths and a suitable Linux binary file there. Do not include access data or Docker sockets for the terminal. The private CLI is not part of the public image.
+Restart the Web service with these variables. Docker requires the CLI, checkouts, JSON file and required SDKs **In containers** available. Use Linux paths and a suitable Linux binary file there. Do not include access data or Docker sockets for the terminal. The private CLI is not part of the public image.
 
 ## Start test
 
@@ -99,7 +99,7 @@ factory cli-smoke "$FACTORY_CLI"
 
 Under PowerShell, the second call is `factory cli-smoke $env:FACTORY_CLI`. The test uses a temporary project with local Git repository and new profile. The version, package info, dry-run, preview and confirmation of a model are tested. The test data is then removed. The test with the real CLI must be carried out separately from the test program.
 
-- **Web** · In `apps/web` After installation of the project dependencies `npm run build` and `npm test -- terminal.spec.ts`.
+- **Web** · Build the dashboard and run the [browser checks](pure-dart-migration.md#compiled-dashboard-checks).
 - **Windows** · In `apps/factory_dashboard` with `flutter test test/project_terminal_test.dart` check. Then the Windows build [Instructions](windows.md) Create.
 - **CLI missing** · Check the absolute path and execution rights of the service account. Do not use a global batch file as a replacement for the EXE.
 - **Working copy missing** · Linking, Git origin, commit, package name and pubspec.yaml check.
@@ -122,7 +122,7 @@ The API delivers in the catalogue `capabilities` in the order of `commands`. The
 An example of the evaluation of an already known exit code in the local terminal is
 
 ```sh
-python -m scripts.cli_contract demoexpenses "cli check --dry-run" --exit-code 64
+dart run packages/factory_server/bin/factory_server.dart cli-contract demoexpenses "cli check --dry-run" --exit-code 64
 ```
 
 The command checks the allowed syntax and explains the passed code. It does not run the CLI. **Reload** Shows the current course of your own session. After a change of session, the start and end of the process can be assigned via the complete order ID in the admin audit. There, it is `cli.finish` the project with ID, process status and code. A later takeover continues to generate `cli.apply`. In the event of a host crash, the termination may be missing. Expenditure and previews are limited to the original session.

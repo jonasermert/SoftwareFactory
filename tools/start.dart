@@ -34,20 +34,6 @@ Future<int> execute(String name, List<String> args) async {
   }
 }
 
-Future<String> python() async {
-  for (final name in [
-    Platform.environment['FACTORY_PYTHON'] ?? 'python3.12',
-    'python3',
-  ]) {
-    try {
-      if ((await Process.run(name, ['--version'])).exitCode == 0) return name;
-    } on ProcessException {
-      continue;
-    }
-  }
-  throw const FormatException('Python required for the legacy dashboard.');
-}
-
 Future<String> head() async {
   try {
     final result = await Process.run('git', ['rev-parse', '--verify', 'HEAD']);
@@ -60,15 +46,15 @@ Future<String> head() async {
   return '';
 }
 
-bool selectNative(List<String> args) {
-  final flags = args
-      .where((value) => value == '--reference' || value == '--dart-engine')
-      .toList();
-  if (flags.length > 1)
-    throw const FormatException('Choose a single portable engine');
-  if (flags.isEmpty) return true;
-  args.remove(flags.single);
-  return flags.single == '--dart-engine';
+/// Dart is the only engine. The flag stays valid for existing start commands.
+void acceptEngineFlag(List<String> args) {
+  if (args.contains('--reference'))
+    throw const FormatException(
+      'The Python engine was removed after 2.0.0. Start without --reference',
+    );
+  args.remove('--dart-engine');
+  if (args.contains('--dart-engine'))
+    throw const FormatException('Repeated --dart-engine');
 }
 
 Future<void> main(List<String> input) async {
@@ -76,28 +62,22 @@ Future<void> main(List<String> input) async {
     Directory.current = File.fromUri(Platform.script).parent.parent;
     final args = input.toList();
     final rebuild = args.remove('--rebuild');
-    final native = selectNative(args);
+    acceptEngineFlag(args);
     final only = args.remove('--build-only');
     final cache = Directory('.factory');
     if (FileSystemEntity.isLinkSync(cache.path))
       throw const FormatException('Linked cache');
     cache.createSync();
-    final stamp = File(
-      native ? '.factory/portable-dart-revision' : '.factory/portable-revision',
-    );
+    final stamp = File('.factory/portable-dart-revision');
     final revision = await head();
-    final legacy = native ? null : await python();
     final stored =
         stamp.existsSync() && !FileSystemEntity.isLinkSync(stamp.path)
         ? stamp.readAsLinesSync()
         : <String>[];
-    var name = native
-        ? (stored.elementAtOrNull(1) ?? '')
-        : 'SoftwareFactory.pyz';
+    var name = stored.elementAtOrNull(1) ?? '';
     bool valid() =>
-        !native ||
         RegExp(r'^SoftwareFactory-Dart-[a-zA-Z0-9_-]+$').hasMatch(name);
-    File app() => File('.factory/$name${native ? '/bin/factory_server' : ''}');
+    File app() => File('.factory/$name/bin/factory_server');
     if (FileSystemEntity.isLinkSync(stamp.path))
       throw const FormatException('Linked revision');
     if (rebuild ||
@@ -116,26 +96,17 @@ Future<void> main(List<String> input) async {
         final result = await execute(Platform.resolvedExecutable, [
           'tools/build_portable.dart',
           work.absolute.path,
-          if (legacy != null) legacy,
         ]);
         if (result != 0) {
           exitCode = result;
           return;
         }
-        if (native) {
-          name =
-              'SoftwareFactory-Dart-${work.path.split('portable-build-').last}';
-          if (!valid()) throw const FormatException('Invalid bundle name');
-          await Directory('${work.path}/server/bundle')
-              .rename('.factory/$name');
-        } else {
-          await File('${work.path}/SoftwareFactory.pyz').rename(app().path);
-        }
+        name =
+            'SoftwareFactory-Dart-${work.path.split('portable-build-').last}';
+        if (!valid()) throw const FormatException('Invalid bundle name');
+        await Directory('${work.path}/server/bundle').rename('.factory/$name');
         final tmp = File('${work.path}/revision')
-          ..writeAsStringSync(
-            '$revision\n${native ? '$name\n' : ''}',
-            flush: true,
-          );
+          ..writeAsStringSync('$revision\n$name\n', flush: true);
         await tmp.rename(stamp.path);
         stdout.writeln(
           'Package for other computers: ${cache.absolute.path}/$name',
@@ -147,9 +118,7 @@ Future<void> main(List<String> input) async {
     if (only) return;
     if (app().resolveSymbolicLinksSync() != app().absolute.path)
       throw const FormatException('Linked launcher');
-    exitCode = legacy == null
-        ? await execute(app().absolute.path, ['portable', ...args])
-        : await execute(legacy, [app().path, ...args]);
+    exitCode = await execute(app().absolute.path, ['portable', ...args]);
   } on Exception catch (error) {
     stderr.writeln('Start failed: $error');
     exitCode = 1;

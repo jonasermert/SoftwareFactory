@@ -1594,11 +1594,7 @@ Future<void> main(List<String> args) async {
         args[2],
         plan: args[1] == 'plan',
         board: args.contains('--board'),
-        dartFactory: args.contains('--reference')
-            ? false
-            : args.contains('--dart-engine')
-            ? true
-            : null,
+        factoryOnly: args.contains('--dart-engine'),
       );
       stdout.writeln(const JsonEncoder.withIndent('  ').convert(result));
     } catch (_) {
@@ -1631,7 +1627,6 @@ Future<void> main(List<String> args) async {
     desktopMode: args.firstOrNull == 'desktop',
     container: args.contains('--container'),
     automation: automation,
-    dartFactory: true,
     // Disposable checks run without GitHub. Installed apps never set this.
     githubSignIn: env['FACTORY_LOCAL_SIGN_IN'] != '1',
     web: web.existsSync() ? web : null,

@@ -55,7 +55,6 @@ void main() {
       final observed = <String>[];
       await acceptance.exerciseDesktop(
         exe,
-        trial: true,
         commit: commit,
         version: version,
         measure: (step, body) async {
@@ -71,21 +70,15 @@ void main() {
     timeout: const Timeout(Duration(minutes: 5)),
   );
 
-  test('Dart is the default and compatibility needs an explicit opt-in', () {
+  test('the observed mode is explicit and there is one engine', () {
     for (final mode in ['hardware', 'vm', 'emulated']) {
-      expect(acceptance.parseObserver(['--mode', mode]), (
-        trial: true,
-        mode: mode,
-      ));
-      expect(acceptance.parseObserver(['--reference', '--mode', mode]), (
-        trial: false,
-        mode: mode,
-      ));
+      expect(acceptance.parseObserver(['--mode', mode]), mode);
     }
     for (final bad in [
       ['--reference'],
       ['--mode', 'hosted'],
       ['--mode', 'vm', '--reference'],
+      ['--reference', '--mode', 'vm'],
       ['--legacy', '--mode', 'hardware'],
     ]) {
       expect(() => acceptance.parseObserver(bad), throwsFormatException);
@@ -94,14 +87,9 @@ void main() {
   test('unknown modes never run the installer', () async {
     var called = false;
     await expectLater(
-      acceptance.measureInstall(
-        File('missing'),
-        () async {
-          called = true;
-        },
-        trial: true,
-        mode: 'hosted',
-      ),
+      acceptance.measureInstall(File('missing'), () async {
+        called = true;
+      }, mode: 'hosted'),
       throwsStateError,
     );
     expect(called, isFalse);
@@ -118,7 +106,6 @@ void main() {
             acceptance.measureInstall(
               File('missing'),
               () async => fail('install'),
-              trial: true,
               mode: mode,
             ),
             throwsStateError,

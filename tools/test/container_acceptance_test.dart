@@ -240,8 +240,7 @@ void main() {
     }
 
     addTearDown(stop);
-    Future<Dashboard> open() =>
-        Dashboard.open(root, state, web: web, dartFactory: true);
+    Future<Dashboard> open() => Dashboard.open(root, state, web: web);
     Future<String> docker(List<String> args, {String? input}) async {
       if (transfer && ['run', 'create'].contains(args.first)) {
         expect(args, containsAllInOrder(['--platform', 'linux/arm64', id]));

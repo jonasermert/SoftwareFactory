@@ -16,10 +16,8 @@ void _require(bool ok, String step) {
   if (!ok) throw StateError('Platform check failed at $step');
 }
 
-String? installedDisplayVersion(bool trial) => using((arena) {
-  final name = trial
-      ? 'jonasermert.SoftwareFactory.DartTrial_is1'
-      : 'jonasermert.SoftwareFactory_is1';
+String? installedDisplayVersion() => using((arena) {
+  const name = 'jonasermert.SoftwareFactory.DartTrial_is1';
   final key = 'Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\$name';
   final handle = arena<ffi.Pointer>();
   final status = win.RegOpenKeyEx(
@@ -142,7 +140,6 @@ Future<void> exerciseDesktop(
   required String commit,
   required String version,
   required Future<void> Function(String, Future<void> Function()) measure,
-  required bool trial,
 }) async {
   final temp = await Directory.systemTemp.createTemp('desktop-acceptance-');
   final folder = Directory(temp.resolveSymbolicLinksSync());
@@ -155,7 +152,7 @@ Future<void> exerciseDesktop(
   late Object checkId;
   DesktopProbe? active;
   Future<void> login(DesktopProbe engine, bool first) async {
-    if (trial) await engine.expectStatus('snapshot', 401);
+    await engine.expectStatus('snapshot', 401);
     await engine.call(first ? 'setup' : 'login', {
       'name': 'admin',
       'password': password,
@@ -212,7 +209,7 @@ Future<void> exerciseDesktop(
 
   try {
     await measure('login', () async {
-      active = await DesktopProbe.start(exe, profile, trial);
+      active = await DesktopProbe.start(exe, profile);
       await login(active!, true);
     });
     await measure('flutter', () async {
@@ -235,7 +232,7 @@ Future<void> exerciseDesktop(
       await stop();
     });
     await measure('restart', () async {
-      active = await DesktopProbe.start(exe, profile, trial);
+      active = await DesktopProbe.start(exe, profile);
       _require(
         (await active!.call('status'))['components']['api'] == true,
         'API status',
@@ -244,28 +241,24 @@ Future<void> exerciseDesktop(
     await measure('relogin', () => login(active!, false));
     await measure('persisted', () async {
       await persisted();
-      if (trial) {
-        await active!.expectStatus('tasks', 409, {
-          'id': 1,
-          'revision': 1,
-          'comment': 'stale',
-        });
-        await persisted();
-      }
+      await active!.expectStatus('tasks', 409, {
+        'id': 1,
+        'revision': 1,
+        'comment': 'stale',
+      });
+      await persisted();
     });
     await measure('rehearsal', () async {
-      if (trial) {
-        final wrong = await active!.call('overview', {
-          'action': 'probeBackup',
-          ...selected,
-          'sha256': '0' * 64,
-        });
-        _require(
-          wrong['error'] == 'backup-invalid' && !wrong.containsKey('report'),
-          'reject changed digest',
-        );
-        await persisted();
-      }
+      final wrong = await active!.call('overview', {
+        'action': 'probeBackup',
+        ...selected,
+        'sha256': '0' * 64,
+      });
+      _require(
+        wrong['error'] == 'backup-invalid' && !wrong.containsKey('report'),
+        'reject changed digest',
+      );
+      await persisted();
       final report = (await active!.call('overview', {
         'action': 'probeBackup',
         ...selected,
@@ -278,12 +271,10 @@ Future<void> exerciseDesktop(
       );
       await persisted();
       await stop();
-      if (trial) {
-        active = await DesktopProbe.start(exe, profile, trial);
-        await login(active!, false);
-        await persisted();
-        await stop();
-      }
+      active = await DesktopProbe.start(exe, profile);
+      await login(active!, false);
+      await persisted();
+      await stop();
     });
   } finally {
     try {
@@ -297,7 +288,6 @@ Future<void> exerciseDesktop(
 Future<void> measureInstall(
   File exe,
   Future<void> Function() install, {
-  required bool trial,
   required String mode,
 }) async {
   _require(
@@ -324,68 +314,52 @@ Future<void> measureInstall(
   try {
     await evidence.measure('install', () async {
       await install();
-      _require(installedDisplayVersion(trial) == version, 'installed version');
+      _require(installedDisplayVersion() == version, 'installed version');
     });
     await exerciseDesktop(
       exe,
-      trial: trial,
       commit: sha,
       version: version,
       measure: evidence.measure<void>,
     );
   } finally {
-    await evidence.save(
-      Directory(trial ? '.factory/dart-platform' : '.factory/platform'),
-    );
+    await evidence.save(Directory('.factory/dart-platform'));
   }
 }
 
-({bool trial, String mode}) parseObserver(List<String> args) {
-  final reference = args.isNotEmpty && args.first == '--reference';
-  final flags = reference ? args.sublist(1) : args;
-  if (flags.length != 2 ||
-      flags.first != '--mode' ||
-      !['hardware', 'vm', 'emulated'].contains(flags.last)) {
-    throw const FormatException(
-      'Windows [--reference] --mode hardware|vm|emulated',
-    );
+String parseObserver(List<String> args) {
+  if (args.length != 2 ||
+      args.first != '--mode' ||
+      !['hardware', 'vm', 'emulated'].contains(args.last)) {
+    throw const FormatException('Windows --mode hardware|vm|emulated');
   }
-  return (trial: !reference, mode: flags.last);
+  return args.last;
 }
 
 Future<void> main(List<String> args) async {
-  final options = parseObserver(args);
+  final mode = parseObserver(args);
   if (!Platform.isWindows) throw StateError('Requires Windows x64');
   final app = Directory(
     p.join(
       Platform.environment['LOCALAPPDATA']!,
       'Programs',
-      options.trial ? 'SoftwareFactory-Dart' : 'SoftwareFactory',
+      'SoftwareFactory-Dart',
     ),
   );
-  final exe = File(
-    options.trial
-        ? p.join(app.path, 'engine', 'bin', 'factory_server.exe')
-        : p.join(app.path, 'engine', 'FactoryEngine.exe'),
-  );
+  final exe = File(p.join(app.path, 'engine', 'bin', 'factory_server.exe'));
   _require(
-    !app.existsSync() && installedDisplayVersion(options.trial) == null,
+    !app.existsSync() && installedDisplayVersion() == null,
     'fresh Windows account',
   );
-  await measureInstall(
-    exe,
-    () async {
-      stdout.writeln(
-        'Complete Setup in the default folder, leave the app closed and press Enter.',
-      );
-      _require(
-        stdin.readLineSync() != null &&
-            exe.existsSync() &&
-            File(p.join(app.path, 'SoftwareFactory.exe')).existsSync(),
-        'installation',
-      );
-    },
-    trial: options.trial,
-    mode: options.mode,
-  );
+  await measureInstall(exe, () async {
+    stdout.writeln(
+      'Complete Setup in the default folder, leave the app closed and press Enter.',
+    );
+    _require(
+      stdin.readLineSync() != null &&
+          exe.existsSync() &&
+          File(p.join(app.path, 'SoftwareFactory.exe')).existsSync(),
+      'installation',
+    );
+  }, mode: mode);
 }

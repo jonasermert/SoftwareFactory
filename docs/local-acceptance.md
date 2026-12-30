@@ -32,7 +32,7 @@ The reports journey reads saved run reports from Shelf, compares coverage in the
 
 The personal view journey closes an administrator’s sprint and signs into a scoped viewer account in the same context. It checks project and account isolation, saves a filtered startup view at 390 pixels, reloads it and then renames and deletes it at desktop width.
 
-The board journey uses touch controls at 390 pixels to edit, comment on, archive and restore a card. At 1360 pixels it creates a dependency, checks movement and archive restrictions, then edits the same card from two tabs. The stale editor must announce the conflict and keep the winning revision. These checks use a separate training database. Keep the remaining reference journeys available for comparison. The Playwright driver is external test infrastructure.
+The board journey uses touch controls at 390 pixels to edit, comment on, archive and restore a card. At 1360 pixels it creates a dependency, checks movement and archive restrictions, then edits the same card from two tabs. The stale editor must announce the conflict and keep the winning revision. These checks use a separate training database. The Playwright driver is external test infrastructure.
 
 ## Importable Flutter report
 
@@ -48,66 +48,12 @@ The v2 report records the Flutter build, HTTP checks, three browser engines and 
 
 Import the new JSON under Projects → Acceptance. A missing SDK, browser, failed build, changed checkout or skipped check prevents acceptance. Exit codes are 0 for passed, 1 for failed and 2 for incomplete or invalid arguments. Use `--skip-docker` or `--skip-browsers` for focused checks. Use a new output filename each time.
 
-## Phase 41 reference client
-
-[Web-Dashboard](../apps/web/README.md) · [Platform acceptance](platform-acceptance.md)
-
-The local run checks the current factory checkout with the browser and HTTP tests from phase 40. GitHub Actions is not needed for this. The run creates local test images and does not publish anything. For npm, Playwright and Docker downloads may be necessary.
-
-## Preparation
-
-Use a clean git checkout and an active Python environment with Python 3.12. Holding Node.js 24, npm, Git, Docker and Buildx ready. The Docker builder must be able to build Linux containers for AMD64 and ARM64, and the local engine must be able to launch both architectures. On a deviant host architecture, emulation may be required. Run the following commands in the repository root.
-
-```bash
-python -m pip install -r requirements-dev.txt
-cd apps/web
-npm ci
-cd ../..
-flutter pub get --enforce-lockfile
-cd packages/factory_browser
-dart run playwright install --with-deps chromium firefox webkit
-cd ../..
-```
-
-The Python reference browser test server uses port 18765 by default on the loopback interface and a new temporary profile for each engine. Set `WEB_TEST_PORT` to select a different port. Set local browser paths with `CHROMIUM`, `FIREFOX` and `WEBKIT`. The web build replaces the content of `apps/factory_dashboard/build/web`. Use your own checkout for acceptance if the checkout is currently supplying a productive server.
-
-### Running the v1 comparison
-
-The Dart compatibility runner uses the same v1 report and exit codes. Prepare
-the Flutter workspace and the reference frontend as above. Run on a trusted
-checkout without operator environment variables.
-
-```bash
-flutter pub get --enforce-lockfile
-dart run tools/web_acceptance.dart --react --out .factory/acceptance/reference.json
-```
-
-This command serves the reference frontend through an isolated Shelf profile
-for HTTP and browser checks. Each Shelf browser fixture uses an ephemeral loopback port.
-The Docker checks still measure the v1 Python image. Use
-`tools/container_acceptance.dart` for the separate Dart distribution.
-The report cannot establish native Raspberry Pi acceptance. Use `--reference` to run the HTTP and browser checks against the isolated Python service. The Dart runner owns both modes. Keep the two JSON reports in separate files. The v1 schema has no field for the selected backend.
-
-```bash
-dart run tools/web_acceptance.dart --reference --out .factory/acceptance/python-backend.json
-```
-
-At the end, the path to the JSON file is under `.factory/acceptance/`. For a fixed output file, use for example `--out .factory/abnahme-41.json`. Existing files are not overwritten. During the run, do not change the checkout checked.
-
 | Check | What is measured |
 |---|---|
-| Web build | TypeScript and Vite generate the dashboard and status page. |
-| HTTP | A temporary Shelf or Python server delivers the pages and files. The test checks for SHA-256 against the list generated during the build, public measurements and HTTP 401 For anonymous snapshot retrievals. |
-| Chromium, Firefox, WebKit | Dart checks the full list of 30 test events per engine. Skipped, missing or unstable results prevent acceptance. |
-| Docker · AMD64 and ARM64 | Buildx loads a local image for each architecture. A temporary container with a read-only file system and volatile data directory runs the HTTP test internally. No hostport is opened. Container and local test tag are then requested for removal. |
-
-The options `--skip-docker` and `--skip-browsers` Allow partial runs. A missing Docker engine is displayed individually for both architectures. A faulty build blocks the subsequent local HTTP and browser checks. Docker builds run independently.
-
-| Exit code | Significance |
-|---|---|
-| 0 | Passed all seven tests, complete tool versions and the same clean git stand before and after the run. |
-| 1 | At least one test failed. Check the affected step and console output. |
-| 2 | Acceptance incomplete, such as missing tools, skipped tests or unknown commit. Also invalid call parameters lead to code 2, Then, without a new report. |
+| Web build | Flutter builds the dashboard and the status page. |
+| HTTP | A temporary Shelf server delivers the pages and files. The test compares SHA-256 with the list from the build, reads the public measurements and expects HTTP 401 without a session. |
+| Chromium, Firefox, WebKit | Every named browser check must pass. Skipped or missing results prevent acceptance. |
+| Docker · AMD64 and ARM64 | Buildx creates a local image for each architecture and a temporary container runs the storage test. The container and the test tag are removed afterwards. |
 
 ## Read report in web or Windows
 
@@ -127,4 +73,4 @@ For images without an embedded SHA, the bundled web build version can provide a 
 
 ## Evidence and limits
 
-The Python tests, which have since been removed from the repository, checked the complete success case with simulated Docker calls, missing Docker, deviating commits, roles and a deliberately corrupted JavaScript file via a real HTTP server. The [browser tests](../packages/factory_browser/test/reference/acceptance.dart) and the [Desktop-Test](../apps/factory_dashboard/test/acceptance_panel_test.dart) Check the operation. A successful emulation replaces the hardware removal from Phase 44 not.
+The [runner tests](../tools/test/web_acceptance_test.dart) use simulated Docker calls. The [HTTP tests](../tools/test/web_smoke_test.dart) deliver a deliberately damaged file. The [browser test](../packages/factory_browser/test/flutter_planning_test.dart) and the [dashboard test](../apps/factory_dashboard/test/acceptance_panel_test.dart) check the import. Reports of the earlier Python and React version (v1) can still be read. A successful emulation replaces the hardware removal from Phase 44 not.

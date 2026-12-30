@@ -145,9 +145,6 @@ void main() {
     for (final input in [
       'config/rehearsal.lock.json',
       'config/reference-projects.json',
-      'scripts/extensions/starter_storage.py',
-      'scripts/feature_kit.py',
-      'scripts/scheduling.py',
     ]) {
       final file = File('${temp.path}/$input');
       file.parent.createSync(recursive: true);
@@ -162,7 +159,9 @@ void main() {
       rehearsalInputs(temp, legacy: true)[retired],
       '24d95c4c33f2dd3e551622adb3e38bed6a52c9efa5cf3263f08716bb52775766',
     );
-    File('${temp.path}/$retired').writeAsStringSync('changed');
+    File('${temp.path}/$retired')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('changed');
     expect(() => rehearsalInputs(temp, legacy: true), throwsA(isA<Denied>()));
     expect(
       rehearsalInputs(root).keys,

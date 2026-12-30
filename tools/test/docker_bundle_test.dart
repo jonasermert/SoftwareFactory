@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
-import 'package:factory_server/factory_server.dart' show requiredWebFiles;
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -94,22 +93,12 @@ void main() {
       'campaigns/ci-observation.json',
       'campaigns/pilot-observation.json',
       'factory/workers/qa/worker.md',
-      'requirements-dev.txt',
-      'scripts/docker_start.py',
-      'scripts/dashboard.py',
-      'scripts/extensions/p120.py',
-      'scripts/extensions/lab/b221.py',
-      'scripts/acceptance/readiness.py',
-      'infrastructure/Dockerfile',
-      'infrastructure/Dockerfile.dockerignore',
       'infrastructure/Dockerfile.dart',
       'infrastructure/Dockerfile.dart.dockerignore',
     ]) {
       write(name, 'tracked');
     }
-    for (final name in ['compose.reference.yaml', 'compose.dart.yaml']) {
-      write(name, File(name).readAsStringSync());
-    }
+    write('compose.dart.yaml', File('compose.dart.yaml').readAsStringSync());
     for (final name in [
       'compose.n8n.yaml',
       'compose.n8n-cloud.yaml',
@@ -324,45 +313,6 @@ void main() {
   );
 
   test(
-    'reference archive contains only tracked modules and hashed client assets',
-    () async {
-      final hashes = <String, String>{};
-      for (final path in requiredWebFiles.where(
-        (name) => name != 'version.json',
-      )) {
-        write('${base}web/$path', 'file');
-        hashes[path] = sha256.convert(utf8.encode('file')).toString();
-      }
-      write(
-        '${base}web/version.json',
-        jsonEncode({'version': version, 'hashes': hashes}),
-      );
-      write('${base}web/private.map', 'private');
-      write('${base}web/factory.js', 'edited');
-      await expectLater(build('reference'), throwsFormatException);
-      expect(output.existsSync(), isFalse);
-      write('${base}web/factory.js', 'file');
-      await build('reference');
-      final entries = unpack();
-      final service = jsonDecode(
-        utf8.decode(entries['compose.yaml']!.content),
-      )['services']['dashboard'];
-      expect(entries.containsKey('compose.dart.yaml'), false);
-      expect(entries.keys.where((name) => name.contains('n8n')), isEmpty);
-      expect(service['build']['args'], {'WEB_SOURCE': 'bundled'});
-      expect(entries, contains('scripts/extensions/p120.py'));
-      expect(entries, contains('scripts/extensions/lab/b221.py'));
-      expect(entries, contains('scripts/acceptance/readiness.py'));
-      expect(
-        entries.keys.where(
-          (name) => name.contains('private') || name.contains('secret'),
-        ),
-        isEmpty,
-      );
-    },
-  );
-
-  test(
     'reject a linked parent even when all assets have the expected hash',
     () async {
       await native();
@@ -421,14 +371,6 @@ void main() {
         expect(output.existsSync(), isFalse);
         write(name, original);
       }
-      final ref = file('compose.reference.yaml').readAsStringSync();
-      expect(
-        () => bundleCompose(
-          ref.replaceFirst('context: .', 'context: ..'),
-          'reference',
-        ),
-        throwsFormatException,
-      );
     },
   );
 

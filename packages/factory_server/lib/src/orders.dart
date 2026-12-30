@@ -28,7 +28,7 @@ RowData readOrderFile(
   String path, {
   required bool plan,
   required bool board,
-  bool? dartFactory,
+  bool factoryOnly = false,
 }) {
   final projects = parseProjectRegistry(
     File(p.join(root.path, 'config', 'projects.yaml')).readAsStringSync(),
@@ -64,18 +64,13 @@ RowData readOrderFile(
       db.close();
     }
   }
-  if (dartFactory == true)
+  if (factoryOnly)
     _require(plan && projects[doc['project']]!['type'] == 'warp-factory');
   if (!plan) return doc;
   final blueprint = loadYaml(
     File(p.join(root.path, 'factory', 'factory.yaml')).readAsStringSync(),
   )['blueprint'];
-  return simulateOrder(
-    doc,
-    projects[doc['project']]!,
-    blueprint,
-    dartFactory: dartFactory,
-  );
+  return simulateOrder(doc, projects[doc['project']]!, blueprint);
 }
 
 Future<String> _inspectGit(
@@ -275,12 +270,7 @@ extension WorkOrders on Dashboard {
         return {
           'document': doc,
           'changes': _changes(await versionAt(task, version - 1), doc),
-          ...simulateOrder(
-            doc,
-            profile,
-            blueprint,
-            dartFactory: dartFactory && profile['type'] == 'warp-factory',
-          ),
+          ...simulateOrder(doc, profile, blueprint),
         };
       }
       if (data['revision'] is! int || data['revision'] != row['revision'])

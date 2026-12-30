@@ -492,46 +492,14 @@ void main() {
     ) as List;
     for (final item in cases) {
       final args = (item['args'] as List).cast<String>();
-      final local = args.first.startsWith('examples/');
-      final result = await Process.run(
-        Platform.resolvedExecutable,
-        [
-          'packages/factory_cli/bin/factory.dart',
-          'plan',
-          if (local) '--local',
-          ...args,
-          if (args.first == 'softwarefactory') '--reference',
-        ],
-        workingDirectory: '../..',
-        environment: {'FACTORY_PYTHON': '<python>'},
-      );
+      final result = await Process.run(Platform.resolvedExecutable, [
+        'packages/factory_cli/bin/factory.dart',
+        'plan',
+        '--local',
+        ...args,
+      ], workingDirectory: '../..');
       expect(result.exitCode, item['exit'], reason: '$args ${result.stderr}');
       final output = jsonDecode(result.stdout);
-      if (!local && output['head'] != null) {
-        expect(
-          output['head'],
-          (await checkoutGit(Directory.current, ['rev-parse', 'HEAD'])),
-        );
-        output['head'] = item['output']['head'];
-        if (item['output']['type'] == 'warp-factory') {
-          // The historical snapshot includes tests subsequently moved to
-          // Dart. Check the current inventory, then compare the pinned output.
-          final files = Directory('../../tests')
-              .listSync(followLinks: false)
-              .whereType<File>()
-              .where(
-                (file) =>
-                    RegExp(r'^test_.*\.py$')
-                        .hasMatch(file.uri.pathSegments.last),
-              );
-          expect(
-            output['tests'],
-            files.length,
-            reason: 'Factory test inventory',
-          );
-          output['tests'] = item['output']['tests'];
-        }
-      }
       final expected = Map<String, dynamic>.from(item['output'] as Map);
       if (args.first == 'examples/adaptive_form' &&
           expected.containsKey('dependencies')) {

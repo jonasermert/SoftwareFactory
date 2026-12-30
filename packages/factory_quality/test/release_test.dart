@@ -93,7 +93,7 @@ void main() {
     () {
       const factory = 'softwarefactory';
       final entry = catalog[factory]!;
-      final steps = profilePlan(entry, dartFactory: true)
+      final steps = profilePlan(entry)
           .map((cmd) => {...cmd.toJson(), 'status': 'passed', 'exit_code': 0})
           .toList();
       final data = <String, dynamic>{
@@ -111,16 +111,13 @@ void main() {
         entry,
       );
       check({});
-      final offline = profilePlan(entry, dartFactory: true, offline: true)
+      final offline = profilePlan(entry, offline: true)
           .map((cmd) => {...cmd.toJson(), 'status': 'passed', 'exit_code': 0})
           .toList();
       check({'offline': true, 'steps': offline});
       expect(() => check({'steps': offline}), throwsFormatException);
       expect(() => check({'offline': true}), throwsFormatException);
-      expect(
-        () => profilePlan(entry, dartFactory: false, offline: true),
-        throwsFormatException,
-      );
+      expect(() => profilePlan(profile, offline: true), throwsFormatException);
       expect(
         profilePlan(entry, offline: true).first.argv,
         contains('--offline'),
@@ -153,26 +150,6 @@ void main() {
       expect(() => check({}), throwsFormatException);
     },
   );
-  test('factory regression checks accept alternate virtualenv paths only for Python', () {
-    const factory = 'softwarefactory';
-    final entry = catalog[factory]!;
-    final steps =
-        profilePlan(entry, dartFactory: false, python: '/env/bin/python3.12')
-            .map((cmd) => {...cmd.toJson(), 'status': 'passed', 'exit_code': 0})
-            .toList();
-    final data = {
-      'project': factory,
-      'repository': entry['repository'],
-      'head': 'abc',
-      'status': 'passed',
-      'steps': steps,
-    };
-    void check() =>
-        requireReleaseEvidence(data, factory, {...entry, 'head': 'abc'}, entry);
-    check();
-    steps.first['argv'] = ['other', ...(steps.first['argv'] as List).skip(1)];
-    expect(check, throwsFormatException);
-  });
   test(
     'replay legacy draft with applicable patch and protect the checkout',
     () async {

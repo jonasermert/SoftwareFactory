@@ -1,4 +1,4 @@
-// Build and verify a local Flutter candidate or a reference v1 bundle. No release, tag or remote update.
+// Build and verify a local Flutter candidate. No release, tag or remote update.
 import 'dart:io';
 
 import 'package:args/args.dart';
@@ -8,24 +8,14 @@ import 'package:path/path.dart' as p;
 import 'dart_distribution.dart' show run, dashboard, server;
 import 'host.dart';
 
-Future<void> pack(
-  Directory output, {
-  bool offline = false,
-  bool reference = false,
-}) async {
+Future<void> pack(Directory output, {bool offline = false}) async {
   final root = Directory.current.resolveSymbolicLinksSync();
   const cli = 'packages/factory_cli';
-  const web = 'apps/web';
   final flutter = Platform.isWindows ? 'flutter.bat' : 'flutter';
-  final npm = Platform.isWindows ? 'npm.cmd' : 'npm';
-  final python =
-      Platform.environment['FACTORY_PYTHON'] ??
-      (Platform.isWindows ? 'python' : 'python3');
   final dart = Platform.resolvedExecutable;
   await buildLocalCandidate(
     Directory(root),
     output,
-    flutterWeb: !reference,
     binaryName: 'factory-${hostSystem.toLowerCase()}-$hostArchitecture',
     platform:
         '$hostSystem-${Platform.operatingSystemVersion}-$hostArchitecture',
@@ -36,9 +26,6 @@ Future<void> pack(
         '--enforce-lockfile',
         if (offline) '--offline',
       ]);
-      // Retain the Python regression gate for the reference service.
-      if (reference)
-        await run(python, ['-m', 'unittest', 'discover', '-s', 'tests']);
       for (final pkg in [cli, dashboard]) {
         await run(dart, [
           'format',
@@ -60,9 +47,7 @@ Future<void> pack(
       final env = {
         'FACTORY_ROOT': root,
         'FACTORY_BINARY': binary.path,
-        if (reference) 'FACTORY_PYTHON': python,
-        'FACTORY_REFERENCE_TEST': reference ? '1' : '0',
-        if (!reference) 'FACTORY_DART_SELF_CHECK': '1',
+        'FACTORY_DART_SELF_CHECK': '1',
       };
       final result = await Process.run(binary.path, [
         '--version',
@@ -85,24 +70,14 @@ Future<void> pack(
         cwd: dashboard,
         env: env,
       );
-      if (!reference) {
-        await run(flutter, [
-          'build',
-          'web',
-          '--release',
-          '--no-pub',
-          '--no-web-resources-cdn',
-          '--output=${p.join(temp.path, 'build', 'web')}',
-        ], cwd: dashboard);
-        return;
-      }
-      await run(npm, [
-        'ci',
-        '--no-audit',
-        '--no-fund',
-        if (offline) '--offline',
-      ], cwd: web);
-      await run(npm, ['run', 'build'], cwd: web);
+      await run(flutter, [
+        'build',
+        'web',
+        '--release',
+        '--no-pub',
+        '--no-web-resources-cdn',
+        '--output=${p.join(temp.path, 'build', 'web')}',
+      ], cwd: dashboard);
     },
   );
 }
@@ -114,12 +89,7 @@ Future<void> main(List<String> args) async {
       mandatory: true,
       help: 'New directory outside the checkout',
     )
-    ..addFlag(
-      'reference',
-      negatable: false,
-      help: 'Build the Python and Vite v1 comparison',
-    )
-    ..addFlag('offline', negatable: false, help: 'Use local Pub and npm caches')
+    ..addFlag('offline', negatable: false, help: 'Use the local Pub cache')
     ..addFlag('help', abbr: 'h', negatable: false);
   if (args.contains('--help') || args.contains('-h')) {
     stdout.writeln(parser.usage);
@@ -130,11 +100,7 @@ Future<void> main(List<String> args) async {
     final path = options.option('out')!;
     if (path.trim().isEmpty || options.rest.isNotEmpty)
       throw FormatException(parser.usage);
-    await pack(
-      Directory(path),
-      offline: options.flag('offline'),
-      reference: options.flag('reference'),
-    );
+    await pack(Directory(path), offline: options.flag('offline'));
   } on Exception catch (error) {
     stderr.writeln('No candidate created. $error');
     exitCode = 1;

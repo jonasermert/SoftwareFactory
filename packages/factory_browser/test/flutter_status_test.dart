@@ -58,7 +58,6 @@ void main() {
           folder,
           web: Directory('../../apps/factory_dashboard/build/dart-web')
               .absolute,
-          dartFactory: true,
         );
         addTearDown(app.close);
         final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);

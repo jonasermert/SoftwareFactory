@@ -4,13 +4,14 @@ This page shows what is planned after [2.0.0](docs/releases/2.0.0.md). The steps
 
 | Step | Goal | Done when |
 |---|---|---|
-| 2.1 · Agent runs with the real API | Test [agent runs](docs/agent-runs.md) with the real Anthropic API and fix what breaks. Then add a guided setup for your own GitHub App with write access, a choice of model and a queue for several orders. | A real issue leads to a draft pull request, and the reported cost matches the bill from Anthropic. |
-| 2.2 · Remove the old version | Remove the Python and React version and decide which experiments stay. | The checks in the [migration plan](docs/pure-dart-migration.md) have passed and the repository no longer needs the old code. |
+| 2.1 · Remove the old version | Remove the Python and React version. | The repository no longer contains or needs the old code, and existing boards can still be [taken over](docs/pure-dart-migration.md#take-over-an-old-board). |
+| 2.2 · Local model for the agent | Find out whether [agent runs](docs/agent-runs.md) can work with a model on your own computer. This step only evaluates it. | A short report shows with examples what works, what does not and whether it is worth building. |
 
 ## Not planned for now
 
 These topics wait until someone needs them:
 
+- a test of agent runs with the real Anthropic API, and the steps that build on it: a guided setup for your own GitHub App with write access, a choice of model and a queue for several orders
 - a Windows installer
 - a test on a physical Raspberry Pi
 - a test of n8n Cloud with a real account

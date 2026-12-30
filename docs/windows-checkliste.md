@@ -36,7 +36,6 @@ Installiere diese Programme. Windows fragt dabei nach dem Admin-Passwort.
 | [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows) | Alle Befehle unten laufen in PowerShell 7, nicht in „Windows PowerShell“ |
 | [Visual Studio](https://visualstudio.microsoft.com/downloads/) | Auswahl **Desktopentwicklung mit C++** |
 | [Inno Setup 6](https://jrsoftware.org/isdl.php) | Für alle Benutzer installieren, also im Standardordner |
-| [Node.js](https://nodejs.org/) | Nur für Teil 10 |
 | [Flutter 3.50.4](https://docs.flutter.dev/install/archive) | Im Testkonto in den Benutzerordner entpacken und `flutter\bin` in den PATH eintragen |
 
 Schalte in den Windows-Einstellungen den **Entwicklermodus** ein. Flutter braucht ihn für Verknüpfungen beim Bauen. Schalte ihn nach der Prüfung wieder aus, wenn du ihn sonst nicht nutzt.
@@ -299,24 +298,16 @@ Der zweite Block prüft Speicher, Antwortzeit und die Wiederherstellung nach ein
 
 ## Teil 10: Vergleich mit der Web-Ansicht
 
-Der Test verweigert die Arbeit, solange Factory-Einstellungen gesetzt sind. Die erste Zeile entfernt eine eigene Client ID nur für dieses Fenster.
+Der frühere automatische Vergleich lief mit der React-Ansicht, die es nicht mehr gibt. Vergleiche die Desktop-App deshalb von Hand mit der Web-Ansicht. Starte die Web-Ansicht mit einem eigenen Testprofil.
 
 ```powershell
-Remove-Item Env:FACTORY_GITHUB_CLIENT_ID -ErrorAction SilentlyContinue
-Set-Location "$HOME\factory\apps\web"
-npm ci
-npm run build
-Set-Location "$HOME\factory\packages\factory_browser"
-dart run playwright install chromium firefox webkit
-$env:DART_TEST_DESKTOP_BINARY = "$HOME\test\neu\engine\bin\factory_server.exe"
-foreach ($browser in 'chromium', 'firefox', 'webkit') {
-  $env:FACTORY_BROWSER = $browser
-  dart test -r expanded test/desktop_comparison_test.dart
-}
-Remove-Item Env:FACTORY_BROWSER, Env:DART_TEST_DESKTOP_BINARY
+Set-Location "$HOME\factory"
+dart tools/start.dart --state "$HOME\test\web"
 ```
 
-**Erwartet:** Dreimal `All tests passed!`.
+Lege in beiden Ansichten zwei Karten an, von denen eine auf die andere wartet. Verschiebe und archiviere sie und speichere eine persönliche Startansicht. Starte danach beide neu.
+
+**Erwartet:** Beide Ansichten verhalten sich gleich und zeigen nach dem Neustart denselben Stand wie vorher.
 
 Für #703 fehlt danach noch ein sichtbarer Unterschied zwischen beiden Plattformen. Notiere mindestens einen aus den Teilen 2 bis 7, zum Beispiel **Fenster und Start**, das es nur unter Windows gibt.
 

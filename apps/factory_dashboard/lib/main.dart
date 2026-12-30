@@ -16,7 +16,6 @@ import 'account.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'design.dart';
-import 'engine_config.dart';
 import 'window_settings.dart';
 import 'updates.dart';
 import 'checkouts.dart';
@@ -822,9 +821,7 @@ class _BoardState extends State<Board> with WidgetsBindingObserver {
             'Project overview',
             'Quality',
             if (data?["user"]?["role"] == "admin") "Monitoring",
-            if (data?["user"]?["role"] == "admin" &&
-                (!widget.desktopSetup || useDartEngine))
-              "Automation",
+            if (data?["user"]?["role"] == "admin") "Automation",
             if (data?["user"]?["role"] == "admin") "Packages",
             if (data?["user"]?["role"] == "admin") "Security",
             if (data?["user"]?["role"] == "admin") "Releases",

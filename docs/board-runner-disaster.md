@@ -1,6 +1,6 @@
 # Restart test
 
-From the factory root, run `python -m unittest discover -s tests -p test_board_runner_disaster.py`. The sample uses only temporary data.
+From `packages/factory_server`, run `dart test test/runner_journal_test.dart test/orders_test.dart`. The sample uses only temporary data.
 
 The first audit secures the Board with two tasks and, after a restoration, checks the validity of the decisions. The separate runner journal is preserved. Only the expired reservation will be reassigned. Late delivery must remain in quarantine.
 

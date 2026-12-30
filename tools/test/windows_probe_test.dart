@@ -235,10 +235,8 @@ void main() {
     });
   }
   if (!Platform.isWindows) {
-    test('both installers refuse to run outside Windows', () async {
-      for (final trial in [true, false]) {
-        await expectLater(checkWindows(trial: trial), throwsStateError);
-      }
+    test('the installer check refuses to run outside Windows', () async {
+      await expectLater(checkWindows(), throwsStateError);
     });
   }
 }

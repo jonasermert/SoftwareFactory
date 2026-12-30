@@ -1,6 +1,6 @@
 # Software Factory · Flutter web and Windows
 
-The same Flutter widgets run in the browser and in the native Windows host. The React client in [apps/web](../web/README.md) is a separate reference build. See the [English](../../README.md#english) and [German](../../README.md#deutsch) guides for setup.
+The same Flutter widgets run in the browser and in the native Windows host. See the [English](../../README.md#english) and [German](../../README.md#deutsch) guides for setup.
 
 Resolve dependencies at the repository root with Flutter 3.50.4 and Dart 3.14.4.
 
@@ -93,7 +93,7 @@ Administrators [switch the search on](../../docs/project-overview.md#search-proj
 
 Use Flutter 3.50.4. Resolve the root Pub workspace, then run `flutter build web --release --no-pub --no-web-resources-cdn` here. The dashboard uses the same widgets and fonts in a browser and in the Windows host. The web transport uses same-origin API requests, HTTP-only cookies, session headers, ETags and a checked download path. See the [server trial](../../docs/pure-dart-progress.md) for the subset available on Shelf.
 
-The launcher, preferences and administrator automation menu now share `FACTORY_DART_ENGINE`, enabled by default. A reference build must set `--dart-define=FACTORY_DART_ENGINE=false`. The Windows Dart build uses the adjacent `engine/bin/factory_server.exe` bundle and a separate SoftwareFactory-Dart profile by default. Existing Windows packages continue to select their original engine until acceptance. Set `FACTORY_DART_BINARY` to an absolute executable path to include the native pipe contract in `flutter test test/desktop_test.dart`.
+The Windows build uses the adjacent `engine/bin/factory_server.exe` bundle and a separate SoftwareFactory-Dart profile by default. Set `FACTORY_DART_BINARY` to an absolute executable path to include the native pipe contract in `flutter test test/desktop_test.dart`.
 
 ## Protected task links
 

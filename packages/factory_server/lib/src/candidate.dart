@@ -54,7 +54,6 @@ Future<void> buildLocalCandidate(
   Directory output, {
   required String binaryName,
   required String platform,
-  bool flutterWeb = false,
   required Future<void> Function(Directory temp, File binary, String version)
   build,
 }) async {
@@ -104,26 +103,22 @@ Future<void> buildLocalCandidate(
       'Linked build artifact',
     );
     executable.renameSync(file(binaryName).path);
-    if (flutterWeb) {
-      // Only package this run's private output, never a previous Vite build.
-      final web = Directory(p.join(temp.path, 'build', 'web'));
-      _verify(_unlinked(web), 'Linked web build');
-      final metadata = await webManifest(web, head, version);
-      (metadata['hashes'] as Map).removeWhere(
-        (name, _) => name.endsWith('.map'),
-      );
-      final versionFile = File(p.join(web.path, 'version.json'));
-      // Replace the directory entry instead of following a hard link.
-      versionFile.deleteSync();
-      versionFile.createSync(exclusive: true);
-      versionFile.writeAsStringSync(jsonEncode(metadata));
-    }
+    // Only package this run's private output, never a previous build.
+    final web = Directory(p.join(temp.path, 'build', 'web'));
+    _verify(_unlinked(web), 'Linked web build');
+    final metadata = await webManifest(web, head, version);
+    (metadata['hashes'] as Map).removeWhere((name, _) => name.endsWith('.map'));
+    final versionFile = File(p.join(web.path, 'version.json'));
+    // Replace the directory entry instead of following a hard link.
+    versionFile.deleteSync();
+    versionFile.createSync(exclusive: true);
+    versionFile.writeAsStringSync(jsonEncode(metadata));
     _packRelease(
-      flutterWeb ? temp : dashboard,
+      temp,
       'web',
       file('dashboard-$version.zip'),
       candidate: true,
-      omitMaps: flutterWeb,
+      omitMaps: true,
     );
     release.copySync(file('RELEASE.md').path);
     file('manifest.json').writeAsStringSync(
@@ -133,7 +128,7 @@ Future<void> buildLocalCandidate(
         'platform': platform,
         'binary': binaryName,
         'status': 'candidate',
-        if (flutterWeb) 'schema': 'factory.candidate.v2',
+        'schema': 'factory.candidate.v2',
       }),
     );
     final sums = StringBuffer();

@@ -12,7 +12,7 @@ The optional n8n service owns schedules and HTTP credentials. The Dart Shelf ser
 | Dart server and n8n on the same host | Change each HTTP URL from `dashboard` to `127.0.0.1`. Trusted checkouts, GitHub access and Flutter tools are opt-in. |
 | Windows Dart desktop | The same Flutter panel evaluates local evidence over its private session. There is no HTTP listener. To schedule jobs, run a separate Dart web service with its own profile. |
 
-The reference Python dashboard has no automation endpoint. Keep its profile separate. A local n8n administrator can edit requests and credentials. Only grant editor access to trusted operators.
+A local n8n administrator can edit requests and credentials. Only grant editor access to trusted operators.
 
 ## Test persistence without touching the live board
 

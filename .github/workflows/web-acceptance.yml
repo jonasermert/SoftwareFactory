@@ -6,9 +6,7 @@ name: Web acceptance
     paths:
       - 'packages/factory_core/**'
       - 'packages/factory_quality/**'
-      - 'tools/reference_browsers.dart'
       - 'packages/factory_browser/**'
-      - 'docs/contracts/browsers.json'
       - 'pubspec.lock'
       - 'apps/factory_dashboard/**'
       - 'packages/factory_server/**'

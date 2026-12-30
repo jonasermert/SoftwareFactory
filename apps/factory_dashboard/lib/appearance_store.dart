@@ -1,14 +1,10 @@
 import 'dart:io';
 
-import 'engine_config.dart';
-
 // Preferences follow the Windows user even when switching board folders.
 File? get _settings {
   final base = Platform.environment['LOCALAPPDATA'];
   if (!Platform.isWindows || base == null || base.isEmpty) return null;
-  final dir = Directory(
-    '${base}/SoftwareFactory${useDartEngine ? "-Dart" : ""}',
-  );
+  final dir = Directory('$base/SoftwareFactory-Dart');
   if (FileSystemEntity.isLinkSync(dir.path)) return null;
   return File('${dir.path}/appearance-v1.txt');
 }

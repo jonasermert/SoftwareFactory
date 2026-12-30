@@ -254,7 +254,7 @@ Future<void> _exerciseImage({
         await measure(first ? 'status' : 'statusAfter', () async {
           final anonymous = WebProbe(port);
           try {
-            await anonymous.smoke(flutter: true, expectedManifest: manifest);
+            await anonymous.smoke(expectedManifest: manifest);
           } finally {
             anonymous.close();
           }
