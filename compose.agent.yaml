@@ -1,5 +1,5 @@
 # Lets the dashboard hand a work order to Claude Code. The agent sees only a
-# copy of the project. The key stays in the gateway, which counts the cost.
+# copy of the project. Keys stay in the gateway, which counts the cost.
 x-job: &job
   image: softwarefactory-agent:2.1.358
   pull_policy: never
@@ -27,6 +27,9 @@ services:
   dashboard:
     environment:
       FACTORY_AGENT: "1"
+      # Only tells whether .env has a key. Administrators can also connect
+      # their own key in the profile.
+      FACTORY_AGENT_SERVER_KEY: ${ANTHROPIC_API_KEY:+1}
     volumes:
       - agent-job:/agent/job
       - agent-check:/agent/check
@@ -54,7 +57,7 @@ services:
     init: true
     entrypoint: ["dart", "/opt/agent/gateway.dart"]
     environment:
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     networks: [agent, agent-check, agent-out]
     volumes:
       - agent-control:/control

@@ -1,4 +1,5 @@
-// The only way out for the agent container. It holds the API key, forwards
+// The only way out for the agent container. It holds the API key of the server
+// and gets a personal key only for the length of one run. It forwards
 // model requests to Anthropic, counts their cost and stops at the limit. The
 // agent only gets a token that is worthless outside this gateway.
 //
@@ -122,8 +123,17 @@ class UsageReader {
 }
 
 class Run {
-  Run(this.token, this.limit, this.report);
-  final String token;
+  Run(
+    this.token,
+    this.limit,
+    this.report, {
+    required this.key,
+    this.own = false,
+  });
+  final String token, key;
+
+  /// The key belongs to the person who started the run.
+  final bool own;
   final double limit;
   final void Function(Map<String, dynamic>) report;
   double spent = 0;
@@ -135,6 +145,7 @@ class Run {
   void publish() => report({
     'spent': spent,
     'requests': requests,
+    'own': own,
     if (exhausted) 'exhausted': true,
   });
 }
@@ -198,7 +209,8 @@ class Gateway {
         if (mine != null) break;
         final data = jsonDecode(line);
         final token = data['token'], limit = data['limit'];
-        if (key.isEmpty) {
+        final own = data['key'];
+        if (own == null && key.isEmpty) {
           send({'error': 'key'});
         } else if (run != null) {
           send({'error': 'busy'});
@@ -206,10 +218,17 @@ class Gateway {
             token.length < 32 ||
             limit is! num ||
             limit <= 0 ||
-            limit > 100) {
+            limit > 100 ||
+            own != null && (own is! String || own.isEmpty)) {
           send({'error': 'invalid'});
         } else {
-          run = mine = Run(token, limit.toDouble(), send);
+          run = mine = Run(
+            token,
+            limit.toDouble(),
+            send,
+            key: own as String? ?? key,
+            own: own != null,
+          );
           mine.publish();
           continue;
         }
@@ -305,7 +324,7 @@ class Gateway {
     if (counting) {
       if (body is! Map<String, dynamic> || body['model'] != model)
         return _refuse(request, 400, 'This run only uses $model');
-      return _forward(request, body, null);
+      return _forward(request, body, current.key, null);
     }
     final before = current.turn, mine = Completer<void>();
     current.turn = mine.future;
@@ -325,7 +344,7 @@ class Gateway {
       }
       if (ready.refusal case final text?)
         return await _refuse(request, 400, text);
-      await _forward(request, ready.body!, current);
+      await _forward(request, ready.body!, current.key, current);
     } finally {
       mine.complete();
     }
@@ -334,6 +353,7 @@ class Gateway {
   Future<void> _forward(
     HttpRequest request,
     Map<String, dynamic> body,
+    String key,
     Run? charged,
   ) async {
     final out = await _client.postUrl(

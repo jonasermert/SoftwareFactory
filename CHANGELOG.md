@@ -1,10 +1,12 @@
 # Change course
 
-## Not yet published
+## Unreleased
 
 - **Breaking** · The earlier Python and React version is removed. `--reference`, `-Reference`, `compose.reference.yaml` and the `.pyz` file no longer exist. Boards and backups from that version can still be [taken over](docs/pure-dart-migration.md#take-over-an-old-board). To run the old version itself, use the source of 2.0.0.
-
 - `factory release prepare softwarefactory` now stops with an error. It only accepted reports of the Python checks, and a self-check of the factory cannot approve its own release. Releases of other projects work as before.
+- Let a [local AI model draft work from new GitHub issues](docs/n8n-local-model.md). The n8n example runs with Ollama on your own computer, needs no API key and leaves every decision to you.
+- Administrators can [connect their own Anthropic API key](docs/agent-runs.md#connect-your-own-key) in their profile and choose for every agent run whether it or the key of the server pays. The key is stored encrypted and never shown again. `ANTHROPIC_API_KEY` in `.env` is now optional. Rebuild the agent image when you update. This was tested with a simulated Anthropic API.
+- The [README](README.md) explains in English and German what the factory does, what has been tested, where AI is used and how to run n8n day to day.
 
 ## 2.0.0 · Docker
 
@@ -18,7 +20,7 @@
 
 - The container check no longer fails at random because of a generated image name. The new [roadmap](ROADMAP.md) shows only what is planned next.
 
-- Published images can carry a version tag. Start the image workflow on the release tag, then select the version with `FACTORY_TAG`.
+- The image workflow can publish a version tag when it is started on a release tag. No image has been published for 2.0.0. Use the Docker packages of the release.
 
 - The Raspberry Pi tools now also set private file permissions when they run on macOS. The browser checks, the Windows packaging check and the ARM64 image build run in GitHub Actions again.
 

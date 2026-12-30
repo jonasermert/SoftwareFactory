@@ -58,7 +58,13 @@ void main() {
     await t.pump();
   }
 
-  Map<String, dynamic> reply(List runs, {bool enabled = true}) => {
+  Map<String, dynamic> reply(
+    List runs, {
+    bool enabled = true,
+    bool own = false,
+    bool server = true,
+  }) => {
+    'keys': {'own': own, 'server': server},
     'enabled': enabled,
     'model': 'claude-opus-5-6',
     'attempts': 3,
@@ -101,6 +107,7 @@ void main() {
       'version': 3,
       'sha256': 'a' * 64,
       'cents': 250,
+      'key': 'server',
     });
     expect(find.text('The agent is writing · attempt 1 of 3'), findsOneWidget);
     expect(find.text('Cost · 0.42 of 2.50 US dollars'), findsOneWidget);
@@ -136,6 +143,38 @@ void main() {
     expect(calls.last['id'], 'run1');
     await t.tap(find.text('Open draft pull request #7 ↗'));
     expect(opened, ['https://github.com/sample_apps/demo/pull/7']);
+  });
+
+  testWidgets('the person sees and chooses whose key pays', (t) async {
+    answer = (_) => reply([], server: false);
+    await show(t);
+    await t.pump();
+    final start = find.widgetWithText(FilledButton, 'Start agent');
+    expect(t.widget<FilledButton>(start).onPressed, isNull);
+    expect(find.textContaining('No Anthropic key yet'), findsOneWidget);
+
+    await t.pumpWidget(const SizedBox());
+    answer = (_) => reply([
+      run('passed', {'key': 'own', 'by': 'mira'}),
+    ], own: true);
+    await show(t);
+    await t.pump();
+    expect(find.text('Paid with the personal key of mira'), findsOneWidget);
+    // An own key comes first, the other one needs a choice.
+    await t.tap(start);
+    await t.pumpAndSettle();
+    expect(find.textContaining('Your own Anthropic key pays'), findsOneWidget);
+    await t.tap(find.text(r'Start for up to $5.00'));
+    await t.pumpAndSettle();
+    expect(calls.last['key'], 'own');
+    await t.tap(find.text('Server key'));
+    await t.pumpAndSettle();
+    await t.tap(start);
+    await t.pumpAndSettle();
+    expect(find.textContaining('not yours'), findsOneWidget);
+    await t.tap(find.text(r'Start for up to $5.00'));
+    await t.pumpAndSettle();
+    expect(calls.last['key'], 'server');
   });
 
   testWidgets('without the containers nothing can start', (t) async {
