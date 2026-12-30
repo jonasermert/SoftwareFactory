@@ -1,3 +1,4 @@
+import 'anthropic_connection.dart';
 import 'appearance.dart';
 import 'service_status.dart';
 
@@ -535,7 +536,7 @@ class _AccountState extends State<AccountScreen> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                if (page == 'Profile')
+                if (page == 'Profile') ...[
                   _panel(context, [
                     Text(me['display'], style: geist(22, weight: 650)),
                     Text(
@@ -578,6 +579,8 @@ class _AccountState extends State<AccountScreen> {
                       ],
                     ),
                   ]),
+                  AnthropicConnectionPanel(request: widget.request),
+                ],
                 if (page == 'Meetings')
                   for (final row in data!['sessions'])
                     _panel(context, [
