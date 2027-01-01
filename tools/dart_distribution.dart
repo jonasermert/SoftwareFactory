@@ -5,11 +5,11 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 
-import 'container_inputs.dart';
-import 'web_manifest.dart';
-import 'windows_archive.dart';
-import 'windows_probe.dart' show checkWindow;
-import 'windows_resources.dart';
+import 'containers/container_inputs.dart';
+import 'web/web_manifest.dart';
+import 'windows/windows_archive.dart';
+import 'windows/windows_probe.dart' show checkWindow;
+import 'windows/windows_resources.dart';
 
 const dashboard = 'apps/factory_dashboard';
 const windows = 'apps/factory_windows';
@@ -258,7 +258,7 @@ Future<void> packageWindows({
     for (final name in ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
       File(name).copySync(p.join(stage.path, name));
     }
-    File('docs/pure-dart-progress.md')
+    File('docs/architecture/pure-dart-progress.md')
         .copySync(p.join(stage.path, 'README.md'));
     await verifyDesktop(stage);
     if (testWindow) await checkWindow(stage);

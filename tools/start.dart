@@ -94,7 +94,7 @@ Future<void> main(List<String> input) async {
           throw const FormatException('Flutter workspace unavailable');
         }
         final result = await execute(Platform.resolvedExecutable, [
-          'tools/build_portable.dart',
+          'tools/release/build_portable.dart',
           work.absolute.path,
         ]);
         if (result != 0) {

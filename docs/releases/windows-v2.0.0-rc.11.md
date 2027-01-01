@@ -10,4 +10,4 @@ If Windows reports a missing Visual C++ library, install the [Microsoft x64 runt
 
 The default profile is `%LOCALAPPDATA%\SoftwareFactory-Dart`. Keep your previous profile separate and test restoration on a copy. An explicit `FACTORY_STATE` overrides the default. Set an administrator password on first launch. Optional GitHub synchronization is under Projects.
 
-[Setup, backup and troubleshooting](../windows.md)
+[Setup, backup and troubleshooting](../platforms/windows.md)

@@ -1520,7 +1520,7 @@ Future<Map> _orderHistory(Page page, String origin, Map first) async {
       await _readable(page, 'implementer');
       await _readable(page, 'Order · ${doc["sha256"]}');
       await text('Profile · softwarefactory · warp-factory').waitFor();
-      await text('dart run tools/check_dart_desktop.dart').waitFor();
+      await text('dart run tools/checks/check_dart_desktop.dart').waitFor();
       expect(await text('python -m unittest').count(), 0);
     } else {
       await expectLocator(text('Test run · v1')).toHaveCount(0);

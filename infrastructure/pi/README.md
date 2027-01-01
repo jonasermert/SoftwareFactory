@@ -33,7 +33,7 @@ Beide Architekturausgaben sollten `aarch64` oder `arm64` zeigen. Arbeite immer i
 
 `start` erzeugt lokal einen zufälligen 32-Byte-Schlüssel in `factory-token.txt` und schreibt dessen SHA-256-Wert in `.env`. n8n verschlüsselt das Header-Credential in seiner eigenen Datenbank. Das Dashboard bekommt nur den Hash. Der Starter importiert die acht inaktiven Workflows einmal und führt „Local notifications“ aus. Dieser Test liest den lokalen Benachrichtigungsstand. Danach prüft er beide HTTP-Dienste. Wenn der Import unterbrochen wurde, behebe die Ursache und wiederhole `./pi start`. Die IDs und der letzte abgeschlossene Schritt stehen in `.pi/state.json`.
 
-Öffne danach das Dashboard und melde dich [mit GitHub an](../../docs/github-login.md). Wer sich zuerst anmeldet, wird Administrator dieser Installation. Richte anschließend das separate n8n-Konto ein.
+Öffne danach das Dashboard und melde dich [mit GitHub an](../../docs/projects/github-login.md). Wer sich zuerst anmeldet, wird Administrator dieser Installation. Richte anschließend das separate n8n-Konto ein.
 
 ## 2b. Vorhandenes Paket übernehmen
 
@@ -90,7 +90,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8765:127.0.0.1:8765 -L 127.0.0.1
 | Dependency monitoring | täglich um 08 Uhr | Prüft Paketversionen im Flutter-Projekt. |
 | Release verification | stündlich | Prüft einen vorhandenen Release-Kandidaten mit passender Revision und den erforderlichen Nachweisen. |
 
-Zeitzone ist Europe/Berlin. `blocked` bedeutet, dass eine Voraussetzung fehlt. Prüfe den Grund im Dashboard. Eine erfolgreiche HTTP-Anfrage allein bestätigt keine erfolgreiche Fachprüfung. Es gibt keine automatischen Merges, Veröffentlichungen oder externen KI-Zugänge. Die [Workflow-Beschreibung](../../docs/n8n.md) erklärt die Prüfungen im Detail. Ihre manuellen Importbefehle gelten für den allgemeinen Compose-Stack.
+Zeitzone ist Europe/Berlin. `blocked` bedeutet, dass eine Voraussetzung fehlt. Prüfe den Grund im Dashboard. Eine erfolgreiche HTTP-Anfrage allein bestätigt keine erfolgreiche Fachprüfung. Es gibt keine automatischen Merges, Veröffentlichungen oder externen KI-Zugänge. Die [Workflow-Beschreibung](../../docs/automation/n8n.md) erklärt die Prüfungen im Detail. Ihre manuellen Importbefehle gelten für den allgemeinen Compose-Stack.
 
 ### Optionaler GitHub-Lesezugriff
 

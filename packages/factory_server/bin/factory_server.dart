@@ -1,7 +1,7 @@
 import 'package:factory_server/container.dart';
 import 'package:factory_server/journey_runners.dart';
-import 'package:factory_server/src/session_worker.dart' as session_worker;
-import 'package:factory_server/src/profile_worker.dart' as drill;
+import 'package:factory_server/src/automation/session_worker.dart' as session_worker;
+import 'package:factory_server/src/flutter/profile_worker.dart' as drill;
 
 import 'dart:async';
 import 'dart:convert';
@@ -1298,6 +1298,7 @@ Future<void> main(List<String> args) async {
           'factory_server',
           'lib',
           'src',
+          'automation',
           'container_worker.dart',
         ),
       );

@@ -14,12 +14,12 @@ name: Windows Desktop
       - 'apps/factory_windows/**'
       - 'apps/factory_dashboard/**'
       - 'scripts/**'
-      - 'tools/windows_*.dart'
+      - 'tools/windows/windows_*.dart'
       - 'tools/dart_distribution.dart'
-      - 'tools/check_distribution.dart'
+      - 'tools/checks/check_distribution.dart'
       - 'pubspec.*'
       - 'packages/**'
-      - 'tools/check_dart_desktop.dart'
+      - 'tools/checks/check_dart_desktop.dart'
       - 'config/**'
       - "docs/releases/windows-*.md"
 permissions:
@@ -40,9 +40,9 @@ jobs:
           flutter-version: '3.50.4'
           cache: true
       - run: flutter pub get --enforce-lockfile
-      - run: dart run tools/check_dart_desktop.dart --full
+      - run: dart run tools/checks/check_dart_desktop.dart --full
       - working-directory: packages/factory_server
-        run: dart test test/desktop_updates_test.dart test/desktop_checkouts_test.dart test/catalog_test.dart test/checks_test.dart
+        run: dart test test/desktop/desktop_updates_test.dart test/desktop/desktop_checkouts_test.dart test/operations/catalog_test.dart test/tooling/checks_test.dart
       - name: Install missing packaging tools
         shell: pwsh
         run: |
@@ -54,8 +54,8 @@ jobs:
       - name: Check setup, reinstall and removal on a fresh runner
         env:
           FACTORY_CI_ENVIRONMENT: ${{ runner.environment }}
-        run: dart run tools/check_distribution.dart windows
-      - run: dart run tools/windows_stage.dart
+        run: dart run tools/checks/check_distribution.dart windows
+      - run: dart run tools/windows/windows_stage.dart
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -101,4 +101,4 @@ jobs:
       - name: Verify and publish Windows prerelease
         env:
           GH_TOKEN: ${{ github.token }}
-        run: dart tools/windows_release.dart publish-hosted
+        run: dart tools/windows/windows_release.dart publish-hosted

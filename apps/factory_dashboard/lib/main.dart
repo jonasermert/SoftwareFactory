@@ -1,45 +1,45 @@
-import 'appearance.dart';
+import 'appearance/appearance.dart';
 
 import 'dart:convert';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 
-import 'activity.dart';
-import 'project_terminal.dart';
-import 'acceptance_panel.dart';
-import 'backup_panel.dart';
-import 'setup_check_panel.dart';
-import 'setup_guide.dart';
-import 'account.dart';
+import 'automation/activity.dart';
+import 'projects/project_terminal.dart';
+import 'quality/acceptance_panel.dart';
+import 'setup/backup_panel.dart';
+import 'setup/setup_check_panel.dart';
+import 'setup/setup_guide.dart';
+import 'projects/account.dart';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'design.dart';
-import 'window_settings.dart';
-import 'updates.dart';
-import 'checkouts.dart';
-import 'checks.dart';
-import 'project_overview.dart';
-import 'quality_dashboard.dart';
-import 'service_status.dart';
-import 'dependency_manager.dart';
-import 'security_center.dart';
-import 'release_manager.dart';
-import 'monitoring.dart';
-import 'automation.dart';
-import 'storage_panel.dart';
-import 'project_picker.dart';
-import 'history.dart';
-import 'pilots.dart';
-import 'knowledge.dart';
-import 'analytics.dart';
-import 'github.dart';
-import 'github_sync.dart';
-import 'tasks.dart';
-import 'work_order.dart';
-import 'approvals.dart';
-import 'stub.dart';
+import 'appearance/design.dart';
+import 'appearance/window_settings.dart';
+import 'platform/updates.dart';
+import 'projects/checkouts.dart';
+import 'quality/checks.dart';
+import 'projects/project_overview.dart';
+import 'quality/quality_dashboard.dart';
+import 'automation/service_status.dart';
+import 'setup/dependency_manager.dart';
+import 'setup/security_center.dart';
+import 'platform/release_manager.dart';
+import 'automation/monitoring.dart';
+import 'automation/automation.dart';
+import 'setup/storage_panel.dart';
+import 'projects/project_picker.dart';
+import 'quality/history.dart';
+import 'quality/pilots.dart';
+import 'knowledge/knowledge.dart';
+import 'quality/analytics.dart';
+import 'projects/github.dart';
+import 'projects/github_sync.dart';
+import 'board/tasks.dart';
+import 'board/work_order.dart';
+import 'board/approvals.dart';
+import 'platform/stub.dart';
 
 typedef Json = Map<String, dynamic>;
 typedef Transport = Future<String> Function(String, String);

@@ -62,133 +62,133 @@
     "tests": {
       "py": 280
     },
-    "tools/layout_probe.dart": {
+    "tools/web/layout_probe.dart": {
       "dart": 1
     }
   },
   "files": [
     {
-      "path": "apps/factory_dashboard/lib/acceptance_panel.dart",
+      "path": "apps/factory_dashboard/lib/quality/acceptance_panel.dart",
       "sha": "77ab9ac5e637651d72878ff579428571bd202630",
       "size": 7866
     },
     {
-      "path": "apps/factory_dashboard/lib/account.dart",
+      "path": "apps/factory_dashboard/lib/projects/account.dart",
       "sha": "1f8b8b9328176349d679189b1c734dad37f24cee",
       "size": 21677
     },
     {
-      "path": "apps/factory_dashboard/lib/activity.dart",
+      "path": "apps/factory_dashboard/lib/automation/activity.dart",
       "sha": "ef8af261ef80cbc890ccb33539a45d77495648cd",
       "size": 9617
     },
     {
-      "path": "apps/factory_dashboard/lib/analytics.dart",
+      "path": "apps/factory_dashboard/lib/quality/analytics.dart",
       "sha": "8e7c9929a53e512e0d20b0f1a91cc6c998c7534b",
       "size": 13910
     },
     {
-      "path": "apps/factory_dashboard/lib/approvals.dart",
+      "path": "apps/factory_dashboard/lib/board/approvals.dart",
       "sha": "24838dc11cc995979510df235a85271155c75fb8",
       "size": 9305
     },
     {
-      "path": "apps/factory_dashboard/lib/backup_panel.dart",
+      "path": "apps/factory_dashboard/lib/setup/backup_panel.dart",
       "sha": "00a66eea83810705dc88e669f23680c933618a3b",
       "size": 4720
     },
     {
-      "path": "apps/factory_dashboard/lib/bench_save.dart",
+      "path": "apps/factory_dashboard/lib/quality/bench_save.dart",
       "sha": "0c4d0f8577522e636e2d3d600e91ab7928d7482c",
       "size": 518
     },
     {
-      "path": "apps/factory_dashboard/lib/bench_series.dart",
+      "path": "apps/factory_dashboard/lib/quality/bench_series.dart",
       "sha": "faeaaba8b1410307cc778ca78519f62d893ffa3d",
       "size": 2846
     },
     {
-      "path": "apps/factory_dashboard/lib/benchmark_center.dart",
+      "path": "apps/factory_dashboard/lib/quality/benchmark_center.dart",
       "sha": "771f804e269b499f3a02502aa5d5b6e28ed8306a",
       "size": 17779
     },
     {
-      "path": "apps/factory_dashboard/lib/board_views.dart",
+      "path": "apps/factory_dashboard/lib/board/board_views.dart",
       "sha": "7f4d9b2027db43daefb08c43ab87335af45c49b7",
       "size": 8007
     },
     {
-      "path": "apps/factory_dashboard/lib/checkouts.dart",
+      "path": "apps/factory_dashboard/lib/projects/checkouts.dart",
       "sha": "5fee8292872af27c90f68723d5f517b971ba81ad",
       "size": 11281
     },
     {
-      "path": "apps/factory_dashboard/lib/checks.dart",
+      "path": "apps/factory_dashboard/lib/quality/checks.dart",
       "sha": "46f4699829fd9d80392d311c59f64212ca5c6350",
       "size": 22563
     },
     {
-      "path": "apps/factory_dashboard/lib/dependency_manager.dart",
+      "path": "apps/factory_dashboard/lib/setup/dependency_manager.dart",
       "sha": "75daaa80dd0329aa13d0a62f6cf9997be4a5281b",
       "size": 14119
     },
     {
-      "path": "apps/factory_dashboard/lib/design.dart",
+      "path": "apps/factory_dashboard/lib/appearance/design.dart",
       "sha": "e6b7c041f7ed7e9c3fb30f2c1648d0ec6fdda53d",
       "size": 5330
     },
     {
-      "path": "apps/factory_dashboard/lib/desktop_engine.dart",
+      "path": "apps/factory_dashboard/lib/platform/desktop_engine.dart",
       "sha": "fcd79afbdeb8efd4000152f01f430cb3268f8645",
       "size": 2810
     },
     {
-      "path": "apps/factory_dashboard/lib/desktop_host.dart",
+      "path": "apps/factory_dashboard/lib/platform/desktop_host.dart",
       "sha": "c282efb6d178f1d89b8bce6636ed0ac00adf17d6",
       "size": 2456
     },
     {
-      "path": "apps/factory_dashboard/lib/desktop_runtime.dart",
+      "path": "apps/factory_dashboard/lib/platform/desktop_runtime.dart",
       "sha": "5bc9f68f0c00e98e8e917774d7be37b341f6cc7d",
       "size": 3580
     },
     {
-      "path": "apps/factory_dashboard/lib/diagnostics.dart",
+      "path": "apps/factory_dashboard/lib/quality/diagnostics.dart",
       "sha": "2b5794a3607087e4202c680c7c421e84b3cfa371",
       "size": 5326
     },
     {
-      "path": "apps/factory_dashboard/lib/factory_bench.dart",
+      "path": "apps/factory_dashboard/lib/quality/factory_bench.dart",
       "sha": "741c7b23e7b70dc0d5eab46eeef4b38df16a8583",
       "size": 15313
     },
     {
-      "path": "apps/factory_dashboard/lib/flutter_bench.dart",
+      "path": "apps/factory_dashboard/lib/quality/flutter_bench.dart",
       "sha": "a0995d3c4e9d650c8b6f2a1b4b2269c0f81092b9",
       "size": 9893
     },
     {
-      "path": "apps/factory_dashboard/lib/github.dart",
+      "path": "apps/factory_dashboard/lib/projects/github.dart",
       "sha": "1debbe6940adef97fc15461eb44da095722d6093",
       "size": 13133
     },
     {
-      "path": "apps/factory_dashboard/lib/github_sync.dart",
+      "path": "apps/factory_dashboard/lib/projects/github_sync.dart",
       "sha": "5a5b4323b8c74cc091929f76a063c06f4a2d5225",
       "size": 10239
     },
     {
-      "path": "apps/factory_dashboard/lib/history.dart",
+      "path": "apps/factory_dashboard/lib/quality/history.dart",
       "sha": "54d8ae33ac5cef7878a77b298047271de42e2774",
       "size": 8831
     },
     {
-      "path": "apps/factory_dashboard/lib/project_terminal.dart",
+      "path": "apps/factory_dashboard/lib/projects/project_terminal.dart",
       "sha": "ac72fcec21ffc7bd7734b6c60da46b97ad6d1b1b",
       "size": 9581
     },
     {
-      "path": "apps/factory_dashboard/lib/knowledge.dart",
+      "path": "apps/factory_dashboard/lib/knowledge/knowledge.dart",
       "sha": "18c1f49d0113de72f2f7492ac67f26ac6481af48",
       "size": 9159
     },
@@ -198,102 +198,102 @@
       "size": 36322
     },
     {
-      "path": "apps/factory_dashboard/lib/milestones.dart",
+      "path": "apps/factory_dashboard/lib/board/milestones.dart",
       "sha": "e21ac431a19739417098333df517553d67110411",
       "size": 10133
     },
     {
-      "path": "apps/factory_dashboard/lib/monitoring.dart",
+      "path": "apps/factory_dashboard/lib/automation/monitoring.dart",
       "sha": "57eff6f1f59036a35ddcb9c97c2a7017afdc7ee3",
       "size": 18759
     },
     {
-      "path": "apps/factory_dashboard/lib/operations.dart",
+      "path": "apps/factory_dashboard/lib/automation/operations.dart",
       "sha": "1662ba90f22d7d6be40c25061d05c07b2712e072",
       "size": 8857
     },
     {
-      "path": "apps/factory_dashboard/lib/pilots.dart",
+      "path": "apps/factory_dashboard/lib/quality/pilots.dart",
       "sha": "f01249d36dc7c56d4b192efc6a0ee1f7b55fd295",
       "size": 10495
     },
     {
-      "path": "apps/factory_dashboard/lib/project_overview.dart",
+      "path": "apps/factory_dashboard/lib/projects/project_overview.dart",
       "sha": "f0126f1dd2cec1ad42bc69c41602baac604ad904",
       "size": 15151
     },
     {
-      "path": "apps/factory_dashboard/lib/project_picker.dart",
+      "path": "apps/factory_dashboard/lib/projects/project_picker.dart",
       "sha": "a07f414475dc4a0af2dcf5dccfa7f1055379368a",
       "size": 4066
     },
     {
-      "path": "apps/factory_dashboard/lib/quality_dashboard.dart",
+      "path": "apps/factory_dashboard/lib/quality/quality_dashboard.dart",
       "sha": "2d43c8c5d222d776ed9d8df7c9aa3327880fae59",
       "size": 16776
     },
     {
-      "path": "apps/factory_dashboard/lib/release_links.dart",
+      "path": "apps/factory_dashboard/lib/platform/release_links.dart",
       "sha": "4b532878023eee0b3400051eee708aa7098ba621",
       "size": 478
     },
     {
-      "path": "apps/factory_dashboard/lib/release_manager.dart",
+      "path": "apps/factory_dashboard/lib/platform/release_manager.dart",
       "sha": "5a26b4253c0d868a1db7bc8bcc56360c9c162edf",
       "size": 18608
     },
     {
-      "path": "apps/factory_dashboard/lib/repair.dart",
+      "path": "apps/factory_dashboard/lib/quality/repair.dart",
       "sha": "d0b823fa571440e6417743a517efd8e773f09557",
       "size": 5395
     },
     {
-      "path": "apps/factory_dashboard/lib/security_center.dart",
+      "path": "apps/factory_dashboard/lib/setup/security_center.dart",
       "sha": "dcb0ac6ba4b7a2692de501ab53d66cf3a47dbfd0",
       "size": 10609
     },
     {
-      "path": "apps/factory_dashboard/lib/service_status.dart",
+      "path": "apps/factory_dashboard/lib/automation/service_status.dart",
       "sha": "9416dcffb456d8708651022244c83d8938ba0264",
       "size": 10943
     },
     {
-      "path": "apps/factory_dashboard/lib/setup_check_panel.dart",
+      "path": "apps/factory_dashboard/lib/setup/setup_check_panel.dart",
       "sha": "1b373787e3e0abd964723bb6849239e582ce32a5",
       "size": 3900
     },
     {
-      "path": "apps/factory_dashboard/lib/storage_panel.dart",
+      "path": "apps/factory_dashboard/lib/setup/storage_panel.dart",
       "sha": "bd6220041f22c758ca3792a1acf34f45e6f698f9",
       "size": 9339
     },
     {
-      "path": "apps/factory_dashboard/lib/stub.dart",
+      "path": "apps/factory_dashboard/lib/platform/stub.dart",
       "sha": "e11bdd24bc4413c029430b0b4bdde0df6a8ac839",
       "size": 384
     },
     {
-      "path": "apps/factory_dashboard/lib/task_editor.dart",
+      "path": "apps/factory_dashboard/lib/board/task_editor.dart",
       "sha": "9ec241107bb0727f8288a6f747b25e2d41b3c64d",
       "size": 12479
     },
     {
-      "path": "apps/factory_dashboard/lib/tasks.dart",
+      "path": "apps/factory_dashboard/lib/board/tasks.dart",
       "sha": "b39fb87b5a5539a2e0b77bc9b7132c76d8aba5c4",
       "size": 17709
     },
     {
-      "path": "apps/factory_dashboard/lib/updates.dart",
+      "path": "apps/factory_dashboard/lib/platform/updates.dart",
       "sha": "afe0b51bb65caed3a9202a9f158aadd9c67f2de8",
       "size": 7075
     },
     {
-      "path": "apps/factory_dashboard/lib/window_settings.dart",
+      "path": "apps/factory_dashboard/lib/appearance/window_settings.dart",
       "sha": "c8a47eedde78ee8f69955ec405a9a348caaa6555",
       "size": 4550
     },
     {
-      "path": "apps/factory_dashboard/lib/work_order.dart",
+      "path": "apps/factory_dashboard/lib/board/work_order.dart",
       "sha": "2f0403d6036d27c4c5ec549280c45e94ed0e8819",
       "size": 9714
     },
@@ -303,217 +303,217 @@
       "size": 554
     },
     {
-      "path": "apps/factory_dashboard/test/acceptance_panel_test.dart",
+      "path": "apps/factory_dashboard/test/quality/acceptance_panel_test.dart",
       "sha": "32a59526b0f003f12152bdf3c4a200e255d137f4",
       "size": 2753
     },
     {
-      "path": "apps/factory_dashboard/test/account_test.dart",
+      "path": "apps/factory_dashboard/test/projects/account_test.dart",
       "sha": "fc5c55b78d1980d0ce8ebdf877d379e9c9398933",
       "size": 3766
     },
     {
-      "path": "apps/factory_dashboard/test/activity_test.dart",
+      "path": "apps/factory_dashboard/test/automation/activity_test.dart",
       "sha": "a3b3591df9c309c2255e3af3632361af38f5af41",
       "size": 6301
     },
     {
-      "path": "apps/factory_dashboard/test/analytics_fixture.dart",
+      "path": "apps/factory_dashboard/test/quality/analytics_fixture.dart",
       "sha": "7a7948013ea52634444fd73f67345dbfe4b330a8",
       "size": 1075
     },
     {
-      "path": "apps/factory_dashboard/test/analytics_test.dart",
+      "path": "apps/factory_dashboard/test/quality/analytics_test.dart",
       "sha": "292b029118f384a6c158500fb815cb704032c50f",
       "size": 2587
     },
     {
-      "path": "apps/factory_dashboard/test/approvals_test.dart",
+      "path": "apps/factory_dashboard/test/board/approvals_test.dart",
       "sha": "046a6c1cdff107909bf1e16d7e58aa35afe50a0a",
       "size": 2800
     },
     {
-      "path": "apps/factory_dashboard/test/backup_panel_test.dart",
+      "path": "apps/factory_dashboard/test/setup/backup_panel_test.dart",
       "sha": "016f969df6b8011a97cc7e1796fc9492d3dea5eb",
       "size": 1802
     },
     {
-      "path": "apps/factory_dashboard/test/benchmark_center_test.dart",
+      "path": "apps/factory_dashboard/test/quality/benchmark_center_test.dart",
       "sha": "885c6772a4ab6780c672bbe5b89734e50f4c23c2",
       "size": 4727
     },
     {
-      "path": "apps/factory_dashboard/test/board_test.dart",
+      "path": "apps/factory_dashboard/test/board/board_test.dart",
       "sha": "2180bff28ec8c2b915b552803cf1ce2b5996a0c0",
       "size": 2429
     },
     {
-      "path": "apps/factory_dashboard/test/board_views_test.dart",
+      "path": "apps/factory_dashboard/test/board/board_views_test.dart",
       "sha": "0a7cd5c254265daeb487374188eabb5edfe306a9",
       "size": 3672
     },
     {
-      "path": "apps/factory_dashboard/test/checkouts_test.dart",
+      "path": "apps/factory_dashboard/test/projects/checkouts_test.dart",
       "sha": "61cc69edec6f26ba039a71ce2d0ecbe8f84ea346",
       "size": 7018
     },
     {
-      "path": "apps/factory_dashboard/test/checks_test.dart",
+      "path": "apps/factory_dashboard/test/quality/checks_test.dart",
       "sha": "c3bd3282fe494df6991fafbf1e859431cf3df20b",
       "size": 5572
     },
     {
-      "path": "apps/factory_dashboard/test/desktop_test.dart",
+      "path": "apps/factory_dashboard/test/platform/desktop_test.dart",
       "sha": "70fd26734c27883d7696a6d655742c4deea4b9a6",
       "size": 3353
     },
     {
-      "path": "apps/factory_dashboard/test/diagnostics_test.dart",
+      "path": "apps/factory_dashboard/test/quality/diagnostics_test.dart",
       "sha": "519a923f8f6e5d808b10ecaf9e810dadfa9420ee",
       "size": 3846
     },
     {
-      "path": "apps/factory_dashboard/test/factory_bench_test.dart",
+      "path": "apps/factory_dashboard/test/quality/factory_bench_test.dart",
       "sha": "e6949af3b26e8afe6dab934cc8298695a4d10b0e",
       "size": 5250
     },
     {
-      "path": "apps/factory_dashboard/test/github_sync_test.dart",
+      "path": "apps/factory_dashboard/test/projects/github_sync_test.dart",
       "sha": "78d3b97a8cd1f75b4afd374c7696953d4055b342",
       "size": 5725
     },
     {
-      "path": "apps/factory_dashboard/test/github_test.dart",
+      "path": "apps/factory_dashboard/test/projects/github_test.dart",
       "sha": "59c41ddd78f116cd26f2355efa18d83222b92770",
       "size": 2994
     },
     {
-      "path": "apps/factory_dashboard/test/history_test.dart",
+      "path": "apps/factory_dashboard/test/quality/history_test.dart",
       "sha": "d1ef1ce18d6bba837368ba0e89c2ae69a2759302",
       "size": 2593
     },
     {
-      "path": "apps/factory_dashboard/test/issue_links_test.dart",
+      "path": "apps/factory_dashboard/test/board/issue_links_test.dart",
       "sha": "5c2266843d53903c2dc3f82c1af45410110e5cf3",
       "size": 4126
     },
     {
-      "path": "apps/factory_dashboard/test/project_terminal_test.dart",
+      "path": "apps/factory_dashboard/test/projects/project_terminal_test.dart",
       "sha": "b15ec6b5add07964f7cd153c4f12acc098fd2bf1",
       "size": 1681
     },
     {
-      "path": "apps/factory_dashboard/test/knowledge_fixture.dart",
+      "path": "apps/factory_dashboard/test/knowledge/knowledge_fixture.dart",
       "sha": "526a4fdfcfaec43a542795836b76587e7fd7bd5a",
       "size": 1141
     },
     {
-      "path": "apps/factory_dashboard/test/knowledge_test.dart",
+      "path": "apps/factory_dashboard/test/knowledge/knowledge_test.dart",
       "sha": "e8945cee6052d0397b02317939f45d0f2d72ae89",
       "size": 2613
     },
     {
-      "path": "apps/factory_dashboard/test/milestones_test.dart",
+      "path": "apps/factory_dashboard/test/board/milestones_test.dart",
       "sha": "a38c880a1fbd66f3b40dd4b613d92b5204f26a80",
       "size": 3835
     },
     {
-      "path": "apps/factory_dashboard/test/monitoring_test.dart",
+      "path": "apps/factory_dashboard/test/automation/monitoring_test.dart",
       "sha": "66fccf916856cff807561c490ca0e99a15551133",
       "size": 6018
     },
     {
-      "path": "apps/factory_dashboard/test/operations_test.dart",
+      "path": "apps/factory_dashboard/test/automation/operations_test.dart",
       "sha": "5f785c0fae4e952f1adf53f4dc4182c7d297f114",
       "size": 1575
     },
     {
-      "path": "apps/factory_dashboard/test/phase32_test.dart",
+      "path": "apps/factory_dashboard/test/quality/phase32_test.dart",
       "sha": "a5b6d0d18bbe7cd52e5d62dcca7ca5b64479375b",
       "size": 5694
     },
     {
-      "path": "apps/factory_dashboard/test/phase36_test.dart",
+      "path": "apps/factory_dashboard/test/quality/phase36_test.dart",
       "sha": "581c2d93384f04c9ebd1fb6da4fe4137b3a8246d",
       "size": 7818
     },
     {
-      "path": "apps/factory_dashboard/test/pilot_fixture.dart",
+      "path": "apps/factory_dashboard/test/quality/pilot_fixture.dart",
       "sha": "49ba413c5b0a1db705cab198c906a1513e0e61c8",
       "size": 1649
     },
     {
-      "path": "apps/factory_dashboard/test/pilots_test.dart",
+      "path": "apps/factory_dashboard/test/quality/pilots_test.dart",
       "sha": "33d371055db4269f93819edb62ee41f5c2cac94d",
       "size": 2609
     },
     {
-      "path": "apps/factory_dashboard/test/platform_acceptance_test.dart",
+      "path": "apps/factory_dashboard/test/quality/platform_acceptance_test.dart",
       "sha": "e2bba1d520171d0ed2c5c8d78402856ad4b84929",
       "size": 1896
     },
     {
-      "path": "apps/factory_dashboard/test/preview_test.dart",
+      "path": "apps/factory_dashboard/test/quality/preview_test.dart",
       "sha": "a1326a86c71670341c21ce796420d42a2ff48beb",
       "size": 10426
     },
     {
-      "path": "apps/factory_dashboard/test/project_overview_test.dart",
+      "path": "apps/factory_dashboard/test/projects/project_overview_test.dart",
       "sha": "14153e4becf44fdd76460648d626a9ce98fccb1a",
       "size": 7245
     },
     {
-      "path": "apps/factory_dashboard/test/project_picker_test.dart",
+      "path": "apps/factory_dashboard/test/projects/project_picker_test.dart",
       "sha": "de4e90f183abe9e676a04eb463340e97758a81f5",
       "size": 1832
     },
     {
-      "path": "apps/factory_dashboard/test/quality_dashboard_test.dart",
+      "path": "apps/factory_dashboard/test/quality/quality_dashboard_test.dart",
       "sha": "ef83dbed745ce391561f78aa4deb70b65067257d",
       "size": 4542
     },
     {
-      "path": "apps/factory_dashboard/test/release_manager_test.dart",
+      "path": "apps/factory_dashboard/test/platform/release_manager_test.dart",
       "sha": "f2e9b34b0357de672791554fc22203f9f066c36b",
       "size": 5528
     },
     {
-      "path": "apps/factory_dashboard/test/security_center_test.dart",
+      "path": "apps/factory_dashboard/test/setup/security_center_test.dart",
       "sha": "01bc44c1cbb2caaf3d8c82e300f9760895e2b5da",
       "size": 4402
     },
     {
-      "path": "apps/factory_dashboard/test/setup_check_panel_test.dart",
+      "path": "apps/factory_dashboard/test/setup/setup_check_panel_test.dart",
       "sha": "05213acb476dd91ccb307f0af7056f4d184e113b",
       "size": 2869
     },
     {
-      "path": "apps/factory_dashboard/test/storage_panel_test.dart",
+      "path": "apps/factory_dashboard/test/setup/storage_panel_test.dart",
       "sha": "6f3baf939e6141c2223e30bffd537529c0d5c6a9",
       "size": 7066
     },
     {
-      "path": "apps/factory_dashboard/test/task_dependencies_test.dart",
+      "path": "apps/factory_dashboard/test/board/task_dependencies_test.dart",
       "sha": "4ef9a88a27121c906530dfa08148858a302290cc",
       "size": 3344
     },
     {
-      "path": "apps/factory_dashboard/test/tasks_test.dart",
+      "path": "apps/factory_dashboard/test/board/tasks_test.dart",
       "sha": "0f495ffa9a9305f7a9ab4c3b3dda00128ac426b9",
       "size": 3113
     },
     {
-      "path": "apps/factory_dashboard/test/updates_test.dart",
+      "path": "apps/factory_dashboard/test/platform/updates_test.dart",
       "sha": "1a7c18c24b01bc7aa71ef51c57c1cd3959e4d620",
       "size": 5411
     },
     {
-      "path": "apps/factory_dashboard/test/window_settings_test.dart",
+      "path": "apps/factory_dashboard/test/appearance/window_settings_test.dart",
       "sha": "4f62e3e067b7779ccc683a01f0663bb9af27431a",
       "size": 4727
     },
     {
-      "path": "apps/factory_dashboard/test/work_order_test.dart",
+      "path": "apps/factory_dashboard/test/board/work_order_test.dart",
       "sha": "199adb7db7a4e561cad59985c4ec5939def1ec5f",
       "size": 5275
     },
@@ -4143,7 +4143,7 @@
       "size": 1227
     },
     {
-      "path": "tools/layout_probe.dart",
+      "path": "tools/web/layout_probe.dart",
       "sha": "04ec51f4f2b48c783f3496e611cfde6c2bcdffb5",
       "size": 2025
     }

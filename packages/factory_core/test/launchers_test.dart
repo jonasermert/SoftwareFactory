@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
-import '../../../tools/mac_check.dart' show applePlan;
+import '../../../tools/checks/mac_check.dart' show applePlan;
 
 void main() {
   test('Apple runner only builds the selected debug target after tests', () {

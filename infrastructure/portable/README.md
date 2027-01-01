@@ -6,7 +6,7 @@ Use Flutter 3.50.4 and Dart 3.14.4 on the build host. From the repository root, 
 
 ```sh
 sh start.sh --rebuild --build-only
-dart tools/check_portable.dart
+dart tools/checks/check_portable.dart
 sh start.sh --offline --no-browser --port 8790
 ```
 
@@ -22,7 +22,7 @@ Every build uses a fresh Flutter output directory. Use `--rebuild` for changes s
 
 - Before the first change, stop the old server and back up the data folder. Only one server per database.
 - The start detects checkouts in the current directory, under FACTORY_ROOT, ~/IdeaProjects/softwarefactory, ~/IdeaProjects/SoftwareFactory and ~/softwarefactory. For several databases, the folder explicitly with `--state /pfad/zur/.factory` Selection. This parameter takes precedence over FACTORY_STATE and the automatic search.
-- [Sign in with GitHub](../../docs/github-login.md) in the dashboard. The first person on an empty profile becomes its administrator. Link an existing password account in the terminal first.
+- [Sign in with GitHub](../../docs/projects/github-login.md) in the dashboard. The first person on an empty profile becomes its administrator. Link an existing password account in the terminal first.
 - With registered GitHub CLI, the pilot stand is called up in the background at the start. `--offline` skips this call. No releases are given, warp orders are started or PRs merged.
 - `--no-browser` suppresses the browser launch. With `--port 8790` Choose another port. Ctrl+C terminates the server.
 - The startup file contains the dashboard. For development commands such as `factory run` the following shall apply [CLI instructions](../../README.md).
@@ -31,4 +31,4 @@ Every build uses a fresh Flutter output directory. Use `--rebuild` for changes s
 
 Run `sh start.sh` from the checkout with Git and Flutter. The launcher caches the build per Git revision. For shared accounts and tasks, leave the original server running and use the printed SSH tunnel command on the client. The host must accept SSH connections.
 
-Back up your data before switching versions. Use `--state PATH` to select an existing data directory. New installations use [GitHub sign-in](../../docs/github-login.md). Use `--offline` to skip the optional GitHub pilot refresh and `--no-browser` for headless operation.
+Back up your data before switching versions. Use `--state PATH` to select an existing data directory. New installations use [GitHub sign-in](../../docs/projects/github-login.md). Use `--offline` to skip the optional GitHub pilot refresh and `--no-browser` for headless operation.

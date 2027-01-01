@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
-import 'package:factory_dashboard/desktop_host.dart';
-import 'package:factory_dashboard/storage_panel.dart';
-import 'package:factory_dashboard/stub.dart' as desktop;
+import 'package:factory_dashboard/platform/desktop_host.dart';
+import 'package:factory_dashboard/setup/storage_panel.dart';
+import 'package:factory_dashboard/platform/stub.dart' as desktop;
 import 'package:file_selector/file_selector.dart';
 
 import 'desktop_start.dart';

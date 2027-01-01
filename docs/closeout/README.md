@@ -58,4 +58,4 @@ The report lists missing issues, mismatched closure reasons, unexpected numberin
 
 ## Resuming work
 
-Open the appropriate entry in the partial report and reuse the linked GitHub process. Before a new acceptance, record the current commit, the affected target system and the missing observation. An earlier `not_planned` is not a test result. The [evidence overview](../evidence-overview.md) and the [candidate review](../release-review.md) support this.
+Open the appropriate entry in the partial report and reuse the linked GitHub process. Before a new acceptance, record the current commit, the affected target system and the missing observation. An earlier `not_planned` is not a test result. The [evidence overview](../delivery/evidence-overview.md) and the [candidate review](../delivery/release-review.md) support this.

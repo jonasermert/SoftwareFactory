@@ -44,4 +44,4 @@ jobs:
         working-directory: apps/factory_dashboard
         env:
           CHROME_EXECUTABLE: /usr/bin/google-chrome
-        run: flutter test --no-pub --platform chrome test/browser_contracts.dart
+        run: flutter test --no-pub --platform chrome test/platform/browser_contracts.dart

@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:factory_dashboard/desktop_engine.dart';
-import 'package:factory_dashboard/export_name.dart';
+import 'package:factory_dashboard/platform/desktop_engine.dart';
+import 'package:factory_dashboard/platform/export_name.dart';
 import 'package:ffi/ffi.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:win32/win32.dart';
