@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:factory_dashboard/platform/desktop_runtime.dart';
+import 'package:factory_windows/dashboard/platform/desktop_runtime.dart';
 
 /// Explains to the person why the app cannot open its data folder.
 class StartProblem implements Exception {
