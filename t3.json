@@ -19,7 +19,7 @@
     },
     {
       "name": "Build web dashboard",
-      "command": "cd apps/factory_dashboard && flutter build web --output=build/dart-web --no-pub --no-web-resources-cdn --release",
+      "command": "dart run tools/web/build_dashboard.dart",
       "icon": "build"
     },
     {
@@ -28,8 +28,13 @@
       "icon": "test"
     },
     {
-      "name": "Test Flutter dashboard",
-      "command": "cd apps/factory_dashboard && flutter test --no-pub",
+      "name": "Test web dashboard",
+      "command": "cd apps/factory_dashboard && dart test",
+      "icon": "test"
+    },
+    {
+      "name": "Test Windows app",
+      "command": "cd apps/factory_windows && flutter test --no-pub",
       "icon": "test"
     }
   ]

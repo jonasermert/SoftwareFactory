@@ -23,6 +23,7 @@ on:
       - 'tools/release/candidate.dart'
       - 'tools/host.dart'
       - 'tools/checks/migration_audit.dart'
+      - 'tools/web/build_dashboard.dart'
       - 'tools/web/web_*.dart'
       - 'tools/windows/windows_*.dart'
       - 'tools/test/**'
@@ -70,7 +71,7 @@ jobs:
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: dart analyze extensions packages tools/containers/container_inputs.dart tools/checks/check_linux_transfer.dart tools/containers/docker_bundle.dart tools/start.dart tools/release/build_portable.dart tools/checks/check_portable.dart tools/check_quality.dart tools/checks/mac_check.dart tools/dart_distribution.dart tools/checks/check_distribution.dart tools/containers/container_acceptance.dart tools/release/candidate.dart tools/host.dart tools/web/web_acceptance.dart tools/checks/migration_audit.dart tools/web/web_manifest.dart tools/web/web_smoke.dart tools/windows/windows_archive.dart tools/windows/windows_resources.dart tools/windows/windows_stage.dart tools/windows/windows_bundle.dart tools/windows/windows_distribution.dart tools/windows/windows_launcher.dart tools/windows/windows_probe.dart tools/windows/windows_acceptance.dart tools/windows/windows_release.dart tools/test tools/release/engine_loop.dart tools/release/desktop_recovery.dart tools/checks/check_flutter_engine.dart tools/checks/check_flutter_schedule.dart tools/checks/check_dart_desktop.dart tools/checks/check_review_commands.dart tools/checks/verify_roadmap.dart
-      - run: dart analyze tools/web/build_layers.dart tools/web/layers_web.dart tools/checks/module_rules.dart tools/docs/readme_diagrams.dart
+      - run: dart analyze tools/web/build_dashboard.dart tools/web/build_layers.dart tools/web/layers_web.dart tools/checks/module_rules.dart tools/docs/readme_diagrams.dart
       - run: dart analyze tools/release/bundle_archive.dart tools/pi/pi_backup.dart tools/pi/pi_bundle.dart tools/pi/pi_config.dart tools/pi/pi_control.dart
       - if: runner.os == 'Linux'
         run: dart run tools/web/build_layers.dart --check
@@ -100,11 +101,10 @@ jobs:
       - name: Replay local report contracts through the compiled CLI and server
         run: dart run tools/checks/check_review_commands.dart .factory/factory.exe .factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
       - run: dart run packages/factory_cli/bin/factory.dart projects list
-      - name: Test Flutter dashboard with native Dart pipes
+      - run: dart analyze apps/factory_dashboard
+      - name: Test the components of the web dashboard
         working-directory: apps/factory_dashboard
-        env:
-          FACTORY_DART_BINARY: ${{ github.workspace }}/.factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
-        run: flutter test --no-pub
+        run: dart test
       - name: Undo and redo a restore through the compiled desktop engine
         env:
           FACTORY_DART_BINARY: ${{ github.workspace }}/.factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
@@ -121,16 +121,15 @@ jobs:
       - name: Replay one Flutter schedule and reopen without an SDK
         run: dart run tools/checks/check_flutter_schedule.dart .factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
       - run: dart analyze apps/factory_windows
-      - name: Test start and end of the Windows app
+      - name: Test the Windows app with native Dart pipes
         working-directory: apps/factory_windows
         env:
           FACTORY_DART_BINARY: ${{ github.workspace }}/.factory/server/bundle/bin/factory_server${{ runner.os == 'Windows' && '.exe' || '' }}
         run: flutter test --no-pub
-      - name: Build Flutter web with local renderer
+      - name: Build the web dashboard
         if: runner.os == 'Linux'
-        working-directory: apps/factory_dashboard
-        run: flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn
-      - name: Verify two fresh browser profiles on the Flutter dashboard
+        run: dart run tools/web/build_dashboard.dart
+      - name: Verify two fresh browser profiles on the web dashboard
         if: runner.os == 'Linux'
         env:
           FACTORY_CHROMIUM: /usr/bin/google-chrome
@@ -191,8 +190,7 @@ jobs:
           flutter-version: '3.50.4'
           cache: true
       - run: flutter pub get --enforce-lockfile
-      - working-directory: apps/factory_dashboard
-        run: flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn
+      - run: dart run tools/web/build_dashboard.dart
       - run: dart run tools/dart_distribution.dart container arm64
       - run: dart run tools/containers/docker_bundle.dart arm64
       - name: Assemble the Pi stack from the prepared ARM64 inputs
