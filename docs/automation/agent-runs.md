@@ -12,12 +12,12 @@ You need the [Docker installation](../projects/project-overview.md), a connected
 Build both images and start:
 
 ```sh
-docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build flutter
-docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build
-docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml up -d --wait
+docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml build flutter
+docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml build
+docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml up -d --wait
 ```
 
-In a checkout of this repository, use `compose.dart.yaml` in place of `compose.yaml`. Name all files in every later command. The first build downloads Flutter and Claude Code. The images need about 3 GB. Each run may use up to 6 GB of memory.
+In a checkout of this repository, use `compose/compose.dart.yaml` in place of `compose/compose.yaml`. Name all files in every later command. The first build downloads Flutter and Claude Code. The images need about 3 GB. Each run may use up to 6 GB of memory.
 
 With a key, the run uses `claude-opus-5-6`. This model needs an Anthropic organization with 30 days of data retention.
 
@@ -41,7 +41,7 @@ Whoever controls the server or Docker can reach both parts and could read the ke
 
 ## Set a key for the server
 
-This is optional. Every administrator can then start runs that the owner of this key pays for. Put it into a file named `.env` next to the Compose file and run `up -d --wait` again:
+This is optional. Every administrator can then start runs that the owner of this key pays for. Put it into a file named `.env` in the directory where you run Docker Compose and run `up -d --wait` again:
 
 ```sh
 ANTHROPIC_API_KEY=YOUR_KEY
@@ -63,7 +63,7 @@ You need a model server with the Anthropic Messages API, such as [Ollama](https:
    ```
 
 3. Raise the context length to 64000 in the settings of Ollama, or start it with `OLLAMA_CONTEXT_LENGTH=64000 ollama serve`. The [default is often 4,000 tokens](https://docs.ollama.com/context-length). That is too little, because Claude Code already needs about 6,000 before it reads a file. `ollama ps` shows the value in use.
-4. Add the name of the model to `.env` next to the Compose file and run `up -d --wait` again:
+4. Add the name of the model to `.env` in the directory where you run Docker Compose and run `up -d --wait` again:
 
    ```sh
    AGENT_LOCAL_MODEL=qwen3.5:9b
@@ -92,7 +92,7 @@ All four successful runs needed one attempt. Six runs are too few for a success 
 - Long orders can exceed the context of the model. It then forgets the beginning.
 - With a graphics chip, runs should be much faster. This was not measured.
 
-The first runs exposed the hang that is fixed now. Only the last two Qwen runs used the finished gateway. The agent and the checks ran without Docker, so the new settings in `compose.agent.yaml` have only been checked as configuration.
+The first runs exposed the hang that is fixed now. Only the last two Qwen runs used the finished gateway. The agent and the checks ran without Docker, so the new settings in `compose/compose.agent.yaml` have only been checked as configuration.
 
 ## Run an order
 

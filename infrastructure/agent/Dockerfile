@@ -1,5 +1,5 @@
 # Workplace for the agent, its checks and the gateway. Flutter comes from the
-# image that compose.flutter.yaml builds.
+# image that compose/compose.flutter.yaml builds.
 FROM softwarefactory-flutter:3.50.4
 ARG TARGETARCH
 ARG CLAUDE_VERSION=2.1.358

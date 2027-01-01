@@ -10,7 +10,7 @@ typedef _Row = Map<String, dynamic>;
 
 const _keysPage = 'https://platform.claude.com/settings/keys';
 const _errors = {
-  'disabled': 'Start Docker Compose with compose.agent.yaml first.',
+  'disabled': 'Start Docker Compose with compose/compose.agent.yaml first.',
   'key-format': 'This is not an Anthropic API key. It starts with sk-ant-. Admin keys do not work.',
   'key-invalid': 'Anthropic does not accept this key.',
   'key-billing': 'Anthropic reports a billing problem for this key.',

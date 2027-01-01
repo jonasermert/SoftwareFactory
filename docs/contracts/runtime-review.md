@@ -9,7 +9,7 @@ Review of the paths that `dart tools/checks/migration_audit.dart` reports after 
 | Stored history | [packages/factory_core/lib/src/history.dart](../../packages/factory_core/lib/src/history.dart), [packages/factory_server/lib/src/tooling/rehearsal.dart](../../packages/factory_server/lib/src/tooling/rehearsal.dart), [packages/factory_server/lib/src/runtime/soak.dart](../../packages/factory_server/lib/src/runtime/soak.dart) | Old command names, file digests and memory units identify historical data. |
 | File recognition | [packages/factory_server/lib/src/tooling/portable.dart](../../packages/factory_server/lib/src/tooling/portable.dart), [packages/factory_server/lib/src/knowledge/retrieval.dart](../../packages/factory_server/lib/src/knowledge/retrieval.dart) | Finds the data folder of an old checkout and indexes source files of connected projects. |
 | Environment filtering | [packages/factory_core/lib/src/process.dart](../../packages/factory_core/lib/src/process.dart) | Removes interpreter settings from child processes. |
-| n8n storage | [compose.n8n.yaml](../../compose.n8n.yaml), [infrastructure/pi/compose.yaml](../../infrastructure/pi/compose.yaml) | The matched name is part of the data path of the n8n container. |
+| n8n storage | [compose/compose.n8n.yaml](../../compose/compose.n8n.yaml), [infrastructure/pi/compose.yaml](../../infrastructure/pi/compose.yaml) | The matched name is part of the data path of the n8n container. |
 
 ## How to verify a change
 

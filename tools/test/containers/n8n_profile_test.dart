@@ -4,12 +4,15 @@ import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
 void main() {
-  final compose = loadYaml(File('compose.n8n.yaml').readAsStringSync()) as Map;
+  final compose =
+      loadYaml(File('compose/compose.n8n.yaml').readAsStringSync()) as Map;
   final services = compose['services'] as Map;
   final n8n = services['n8n'] as Map;
 
   test('automation is opt-in and its editor remains local', () {
-    final defaults = loadYaml(File('compose.dart.yaml').readAsStringSync());
+    final defaults = loadYaml(
+      File('compose/compose.dart.yaml').readAsStringSync(),
+    );
     expect(defaults['services'], isNot(contains('n8n')));
     expect(services.keys, unorderedEquals(['dashboard', 'n8n']));
     expect(n8n['profiles'], ['automation']);
@@ -22,15 +25,16 @@ void main() {
       n8n['volumes'],
       unorderedEquals([
         'n8n_data:/home/node/.n8n',
-        './infrastructure/n8n/workflows:/workflows:ro',
+        '../infrastructure/n8n/workflows:/workflows:ro',
       ]),
     );
     expect(compose['volumes'], contains('n8n_data'));
   });
 
   test('n8n Cloud adds a private tunnel without opening a port', () {
-    final cloud =
-        loadYaml(File('compose.n8n-cloud.yaml').readAsStringSync()) as Map;
+    final cloud = loadYaml(
+      File('compose/compose.n8n-cloud.yaml').readAsStringSync(),
+    ) as Map;
     final tunnel = cloud['services']['tunnel'] as Map;
     expect(cloud['services'].keys, unorderedEquals(['dashboard', 'tunnel']));
     expect(cloud['services']['dashboard'].keys, ['environment']);

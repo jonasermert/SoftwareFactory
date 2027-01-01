@@ -7,7 +7,8 @@ ARG TARGETARCH
 WORKDIR /app
 COPY .factory/server-${TARGETARCH}/bundle/lib/libdartaotfactory_server.so .factory/server-${TARGETARCH}/bundle/lib/libsqlite3.so lib/
 COPY .factory/server-${TARGETARCH}/factory-commit.txt ./
-COPY LICENSE THIRD_PARTY_NOTICES.md ./
+COPY LICENSE ./
+COPY docs/THIRD_PARTY_NOTICES.md docs/
 COPY config/projects.yaml config/settings.yaml config/github_ids.json config/
 COPY campaigns/regression-pilot.yaml campaigns/ci-observation.json campaigns/pilot-observation.json campaigns/
 COPY factory/factory.yaml factory/
@@ -22,7 +23,7 @@ RUN test -z "$(find . ! -type d ! -type f -print -quit)" \
 FROM dart:3.14.4 AS runtime
 FROM debian:bookworm-slim
 # Connecting and cloning projects needs Git. Flutter is left out on purpose.
-# compose.flutter.yaml adds it as a separate container and puts this forwarder
+# compose/compose.flutter.yaml adds it as a separate container and puts this forwarder
 # on the PATH.
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
     && rm -rf /var/lib/apt/lists/* && mkdir -p /opt/flutter-remote/bin \
@@ -33,7 +34,7 @@ COPY --from=directories --chown=10001:10001 /writable/ /
 COPY --from=runtime --chmod=0555 /usr/lib/dart/bin/dartcliruntime /app/bin/factory_server
 COPY --from=verified --chmod=0555 /app/lib/ /app/lib/
 COPY --from=verified --chmod=0444 /app/factory-commit.txt /app/factory-commit.txt
-COPY --from=verified --chmod=0444 /app/LICENSE /app/THIRD_PARTY_NOTICES.md /app/
+COPY --from=verified --chmod=0444 /app/LICENSE /app/docs/THIRD_PARTY_NOTICES.md /app/
 COPY --from=verified --chown=10001:10001 /app/config/ /app/config/
 COPY --from=verified --chown=10001:10001 /app/campaigns/ /app/campaigns/
 COPY --from=verified --chown=10001:10001 /app/factory/ /app/factory/

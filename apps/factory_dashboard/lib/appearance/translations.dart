@@ -592,7 +592,7 @@ const germanMessages = <String, String>{
   "Just start this test": "Nur diesen Test starten",
   "Create task": "Aufgabe erstellen",
   "This folder belongs to another user account, so Git refuses to read it. Give it to the account that runs Software Factory. With Docker this is user 10001.": "Dieser Ordner gehört einem anderen Benutzerkonto, deshalb liest Git ihn nicht. Übergib ihn dem Konto, unter dem die Software Factory läuft. Bei Docker ist das Benutzer 10001.",
-  "This Docker image has no Flutter and cannot run checks. If you trust your projects, add compose.flutter.yaml when you start Docker Compose. Flutter then runs in its own container.": "Dieses Docker-Image enthält kein Flutter und kann nicht prüfen. Wenn du deinen Projekten vertraust, starte Docker Compose zusätzlich mit compose.flutter.yaml. Flutter läuft dann in einem eigenen Container.",
+  "This Docker image has no Flutter and cannot run checks. If you trust your projects, add compose/compose.flutter.yaml when you start Docker Compose. Flutter then runs in its own container.": "Dieses Docker-Image enthält kein Flutter und kann nicht prüfen. Wenn du deinen Projekten vertraust, starte Docker Compose zusätzlich mit compose/compose.flutter.yaml. Flutter läuft dann in einem eigenen Container.",
   "The folders are on the server. This Docker image has no Flutter, so checks cannot run here.": "Die Ordner liegen auf dem Server. Dieses Docker-Image enthält kein Flutter, deshalb sind hier keine Prüfungen möglich.",
   "Checks run code from the project, so they are off by default. If you trust {0}, set FACTORY_WEB_TOOLS to 1 for the dashboard service in your Compose file and recreate the container.": "Prüfungen führen Code aus dem Projekt aus und sind deshalb zunächst ausgeschaltet. Wenn du {0} vertraust, setze FACTORY_WEB_TOOLS in deiner Compose-Datei beim Dienst dashboard auf 1 und erstelle den Container neu.",
   "Write down what you want to change as a task. Then open its factory job.": "Halte als Aufgabe fest, was du ändern möchtest. Öffne danach ihren Factory-Auftrag.",
@@ -1532,8 +1532,8 @@ const germanMessages = <String, String>{
   "Testing the change in a fresh container":
       "Änderung wird in einem frischen Container geprüft",
   "Saving the branch": "Branch wird gespeichert",
-  "Start Docker Compose with compose.agent.yaml first.":
-      "Starte Docker Compose zuerst mit compose.agent.yaml.",
+  "Start Docker Compose with compose/compose.agent.yaml first.":
+      "Starte Docker Compose zuerst mit compose/compose.agent.yaml.",
   "Another run is active.": "Es läuft bereits ein anderer Lauf.",
   "Enter a limit between 0.50 and 100 US dollars.":
       "Gib ein Limit zwischen 0,50 und 100 US-Dollar ein.",
@@ -1547,8 +1547,7 @@ const germanMessages = <String, String>{
       "Der Commit des Auftrags fehlt im Projektordner.",
   "The project limit in US dollars is exhausted.":
       "Das Projektlimit in US-Dollar ist ausgeschöpft.",
-  "The agent containers do not answer. Check them with docker compose ps.":
-      "Die Agenten-Container antworten nicht. Prüfe sie mit docker compose ps.",
+  "The agent containers do not answer. Check them with docker compose -f compose/compose.dart.yaml ps.": "Die Agenten-Container antworten nicht. Prüfe sie mit docker compose -f compose/compose.dart.yaml ps.",
   "Claude Code ended with an error. The output below shows the reason.":
       "Claude Code endete mit einem Fehler. Die Ausgabe unten nennt den Grund.",
   "The container stopped before it was finished.":
@@ -1591,12 +1590,14 @@ const germanMessages = <String, String>{
   "The server has no API key. Set ANTHROPIC_API_KEY or connect your own key in your profile.": "Der Server hat keinen API-Schlüssel. Setze ANTHROPIC_API_KEY oder verbinde deinen eigenen Schlüssel im Profil.",
   "Your Anthropic key is missing. Connect it again in your profile.":
       "Dein Anthropic-Schlüssel fehlt. Verbinde ihn im Profil neu.",
-  "The gateway is too old for this choice. Rebuild the agent image.": "Das Gateway ist zu alt für diese Auswahl. Baue das Agenten-Image neu.",
+  "The gateway is too old for this choice. Rebuild the agent image.":
+      "Das Gateway ist zu alt für diese Auswahl. Baue das Agenten-Image neu.",
   "The local model does not answer. Start its server and check AGENT_LOCAL_URL and AGENT_LOCAL_MODEL.": "Das lokale Modell antwortet nicht. Starte seinen Server und prüfe AGENT_LOCAL_URL und AGENT_LOCAL_MODEL.",
   "The agent gets a copy of the project at the commit of this order. What it reads goes to the local model {0}, not to Anthropic. The run costs nothing and can take an hour or more. Your files and GitHub stay unchanged.": "Der Agent bekommt eine Kopie des Projekts zum Commit dieses Auftrags. Was er liest, geht an das lokale Modell {0}, nicht an Anthropic. Der Lauf kostet nichts und kann eine Stunde oder länger dauern. Deine Dateien und GitHub bleiben unverändert.",
   "Start with the local model": "Mit lokalem Modell starten",
   "Local model {0} · no cost": "Lokales Modell {0} · keine Kosten",
-  "The local model {0} does the work. It costs nothing.": "Das lokale Modell {0} erledigt die Arbeit. Es kostet nichts.",
+  "The local model {0} does the work. It costs nothing.":
+      "Das lokale Modell {0} erledigt die Arbeit. Es kostet nichts.",
   "Local model · free": "Lokales Modell · kostenlos",
   "Your own Anthropic key pays for this run.":
       "Diesen Lauf bezahlt dein eigener Anthropic-Schlüssel.",

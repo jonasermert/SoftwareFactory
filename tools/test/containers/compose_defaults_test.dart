@@ -9,12 +9,12 @@ Map<String, dynamic> readCompose(String path) =>
         as Map<String, dynamic>;
 
 void main() {
-  for (final directory in ['', 'infrastructure/']) {
-    final context = directory.isEmpty ? '.' : '..';
+  for (final directory in ['compose/', 'infrastructure/']) {
+    const context = '..';
     test(
       '${directory}compose.yaml builds the Dart service with isolated state',
       () {
-        final expected = readCompose('compose.dart.yaml');
+        final expected = readCompose('compose/compose.dart.yaml');
         final defaults = readCompose('${directory}compose.yaml');
         final service = defaults['services']['dashboard'] as Map;
         expect(service.remove('build'), {

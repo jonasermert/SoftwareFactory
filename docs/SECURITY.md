@@ -28,7 +28,7 @@ Only the latest release receives fixes. Versions with `-rc` in their name are re
 
 ### Known limits
 
-- The server accepts connections from its own computer only. Operating it as a public service is not supported. See the [current limits](docs/projects/github-login.md#current-limits).
+- The server accepts connections from its own computer only. Operating it as a public service is not supported. See the [current limits](projects/github-login.md#current-limits).
 - Flutter checks run code from the checked project. Connect only projects you trust.
 - Problems in Flutter, Dart, n8n or other dependencies belong to those projects. Tell us as well if Software Factory makes them exploitable.
 
@@ -58,6 +58,6 @@ Nur die neueste Version erhält Korrekturen. Versionen mit `-rc` im Namen sind V
 
 ### Bekannte Grenzen
 
-- Der Server nimmt nur Verbindungen vom eigenen Computer an. Ein öffentlicher Betrieb wird nicht unterstützt. Siehe [aktuelle Grenzen](docs/projects/github-login.md#current-limits).
+- Der Server nimmt nur Verbindungen vom eigenen Computer an. Ein öffentlicher Betrieb wird nicht unterstützt. Siehe [aktuelle Grenzen](projects/github-login.md#current-limits).
 - Flutter-Prüfungen führen Code des geprüften Projekts aus. Verbinde nur Projekte, denen du vertraust.
 - Fehler in Flutter, Dart, n8n oder anderen Abhängigkeiten gehören zu den jeweiligen Projekten. Melde sie zusätzlich hier, wenn sie durch die Software Factory ausnutzbar werden.

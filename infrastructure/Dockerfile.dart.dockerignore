@@ -1,6 +1,8 @@
 **
 !LICENSE
-!THIRD_PARTY_NOTICES.md
+!docs/
+docs/**
+!docs/THIRD_PARTY_NOTICES.md
 !.factory/
 !.factory/server-*/
 !.factory/server-*/factory-commit.txt

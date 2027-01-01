@@ -12,7 +12,7 @@ on:
       - 'config/**'
       - 'factory/**'
       - 'campaigns/**'
-      - 'compose.dart.yaml'
+      - 'compose/**'
       - 'tools/**/*distribution.dart'
       - 'tools/containers/docker_bundle.dart'
       - 'tools/release/bundle_archive.dart'
@@ -138,7 +138,7 @@ jobs:
       - name: Test native Linux x64 image
         if: runner.os == 'Linux'
         run: |
-          docker compose -f compose.dart.yaml config --quiet
+          docker compose -f compose/compose.dart.yaml config --quiet
           dart run tools/containers/container_acceptance.dart web-amd64 --mode vm
           dart run tools/checks/check_distribution.dart container amd64
           dart run tools/containers/docker_bundle.dart amd64

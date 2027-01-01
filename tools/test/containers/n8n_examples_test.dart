@@ -79,7 +79,7 @@ void main() {
 
   test('the model service is opt-in and publishes no port', () {
     final compose =
-        loadYaml(File('compose.ollama.yaml').readAsStringSync()) as Map;
+        loadYaml(File('compose/compose.ollama.yaml').readAsStringSync()) as Map;
     expect(compose['services'].keys, ['ollama']);
     final model = compose['services']['ollama'] as Map;
     expect(model['profiles'], ['automation']);

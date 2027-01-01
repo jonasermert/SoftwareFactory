@@ -72,9 +72,9 @@ To test the search in a real image, run `dart run tools/containers/container_kno
 
 ### Projects in Docker
 
-The Docker image contains Git and keeps projects in the `projects` volume, which appears as `/projects`. The folder dialog opens there. Cloned projects survive a restart and an update of the image. `docker compose down -v` deletes them.
+The Docker image contains Git and keeps projects in the `projects` volume, which appears as `/projects`. The folder dialog opens there. Cloned projects survive a restart and an update of the image. `docker compose -f compose/compose.yaml down -v` deletes them.
 
-To use a folder of the host instead, save this as `projects.yaml` next to the Compose file and insert your path:
+To use a folder of the host instead, save this as `projects.yaml` in the directory where you run Docker Compose and insert your path:
 
 ```yaml
 services:
@@ -84,7 +84,7 @@ services:
 ```
 
 ```sh
-docker compose -f compose.yaml -f projects.yaml up -d --wait
+docker compose -f compose/compose.yaml -f projects.yaml up -d --wait
 ```
 
 Software Factory runs as user 10001 in the container. On Linux, the project folders must belong to this user. Otherwise Git refuses to read them and the dashboard names the reason. Use separate copies of your projects for this, because `sudo chown -R 10001:10001 /srv/projects` takes away your own write access.
@@ -96,11 +96,11 @@ The image does not contain Flutter. Checks are therefore off and the [setup guid
 Checks run code from your projects. Add the Flutter container only if you trust them. Run this in the folder with the Compose file:
 
 ```sh
-docker compose -f compose.yaml -f compose.flutter.yaml build
-docker compose -f compose.yaml -f compose.flutter.yaml up -d --wait
+docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml build
+docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml up -d --wait
 ```
 
-In a checkout of this repository, use `compose.dart.yaml` in place of `compose.yaml`. The first build downloads Flutter 3.50.4 and takes a few minutes. The image needs about 2 GB. Name both files in every later command. If you start without `compose.flutter.yaml`, checks are off again.
+In a checkout of this repository, use `compose/compose.dart.yaml` in place of `compose/compose.yaml`. The first build downloads Flutter 3.50.4 and takes a few minutes. The image needs about 2 GB. Name both files in every later command. If you start without `compose/compose.flutter.yaml`, checks are off again.
 
 **Analyze**, **Test**, **Coverage** and the package check then work as they do outside Docker. Cloning installs the packages. For a folder you connected yourself, the setup guide shows the command.
 
@@ -134,7 +134,7 @@ services:
 
 | Problem | Solution |
 |---|---|
-| The check says that the Flutter container does not answer | Run `docker compose -f compose.yaml -f compose.flutter.yaml ps` and start the service again. |
+| The check says that the Flutter container does not answer | Run `docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml ps` and start the service again. |
 | The check says that the container cannot read the folder | Mount the same folder for both services. |
 | The SDK does not match your project | Set `FLUTTER_VERSION` and `FLUTTER_REVISION` in [the Dockerfile](../../infrastructure/flutter/Dockerfile) and build again. |
 

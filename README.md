@@ -38,19 +38,20 @@ Mit Docker Compose v2 kannst du das [fertige Paket starten](docs/manual.md#ferti
 
 | Topic | English | Deutsch |
 | --- | --- | --- |
+| Docker | [Compose setup](infrastructure/README.md#dart-compose) | [Docker Compose unter Linux](docs/manual.md#docker-compose-unter-linux) |
 | Dashboard | [First review](docs/manual.md#review-walkthrough) | [Erster Auftrag](docs/manual.md#erster-auftrag) |
 | Architecture | [Architecture and diagrams](docs/manual.md#architecture) | [Architektur und Diagramme](docs/manual.md#architektur) |
 | Automation | [n8n workflows](docs/manual.md#n8n-automation) | [Automatisierung mit n8n](docs/manual.md#automatisierung-mit-n8n) |
 | Help | [Troubleshooting](docs/manual.md#troubleshooting) | [Fehlerhilfe](docs/manual.md#fehlerhilfe) |
 | Reference | [Full guide](docs/manual.md#english) | [Handbuch](docs/manual.md#deutsch) |
 
-[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Project history and attribution](docs/manual.md#project-history-and-attribution--herkunft-und-beiträge)
+[Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Contributing](docs/CONTRIBUTING.md) · [Security](docs/SECURITY.md) · [Project history and attribution](docs/manual.md#project-history-and-attribution--herkunft-und-beiträge)
 
 ## Contributors ✨
 
-Jonas Ermert directs the project. OpenAI Codex is an AI coding assistant. The [All Contributors key](https://allcontributors.org/emoji-key/) explains the roles below. Read [how to contribute](CONTRIBUTING.md) and [how to report a vulnerability](SECURITY.md).
+Jonas Ermert directs the project. OpenAI Codex is an AI coding assistant. The [All Contributors key](https://allcontributors.org/emoji-key/) explains the roles below. Read [how to contribute](docs/CONTRIBUTING.md) and [how to report a vulnerability](docs/SECURITY.md).
 
-Jonas Ermert leitet das Projekt. OpenAI Codex unterstützt als KI-Assistent bei Entwicklung, Tests und Dokumentation. Der [Rollenschlüssel](https://allcontributors.org/emoji-key/) erklärt die Beiträge. Lies vorher, [wie du mitmachen](CONTRIBUTING.md#deutsch) und [eine Sicherheitslücke melden](SECURITY.md#deutsch) kannst.
+Jonas Ermert leitet das Projekt. OpenAI Codex unterstützt als KI-Assistent bei Entwicklung, Tests und Dokumentation. Der [Rollenschlüssel](https://allcontributors.org/emoji-key/) erklärt die Beiträge. Lies vorher, [wie du mitmachen](docs/CONTRIBUTING.md#deutsch) und [eine Sicherheitslücke melden](docs/SECURITY.md#deutsch) kannst.
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
@@ -71,6 +72,6 @@ Jonas Ermert leitet das Projekt. OpenAI Codex unterstützt als KI-Assistent bei 
 
 ## License · Lizenz
 
-Copyright 2026 Jonas Ermert. Software Factory is available under the [Apache License 2.0](LICENSE). You may use, change and share it, including commercially, if you keep the license and mark your changes. Material from other projects keeps its own terms, listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
+Copyright 2026 Jonas Ermert. Software Factory is available under the [Apache License 2.0](LICENSE). You may use, change and share it, including commercially, if you keep the license and mark your changes. Material from other projects keeps its own terms, listed in the [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
-Die Software Factory steht unter der [Apache-Lizenz 2.0](LICENSE). Du darfst sie nutzen, ändern und weitergeben, auch kommerziell, wenn du die Lizenz beilegst und Änderungen kennzeichnest. Für Teile aus anderen Projekten gelten die Bedingungen in den [Hinweisen zu Drittanbietern](THIRD_PARTY_NOTICES.md). Verbindlich ist der englische Lizenztext.
+Die Software Factory steht unter der [Apache-Lizenz 2.0](LICENSE). Du darfst sie nutzen, ändern und weitergeben, auch kommerziell, wenn du die Lizenz beilegst und Änderungen kennzeichnest. Für Teile aus anderen Projekten gelten die Bedingungen in den [Hinweisen zu Drittanbietern](docs/THIRD_PARTY_NOTICES.md). Verbindlich ist der englische Lizenztext.

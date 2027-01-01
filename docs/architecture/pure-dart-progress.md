@@ -591,7 +591,7 @@ The Shelf dashboard caches immutable summaries per report directory. File identi
 
 ## Dart Compose and local health checks (#1466)
 
-The root `compose.dart.yaml` selects the local `factory-migration` image using `FACTORY_ARCH`. It keeps a dedicated volume, mounts reports read-only and binds loopback. `factory_server health` checks the local API with no redirects, proxy or profile access. Container startup only prompts for the first administrator on a terminal. See [the Compose trial instructions](../../infrastructure/README.md#dart-compose) for initialization and rollback.
+The file `compose/compose.dart.yaml` selects the local `factory-migration` image using `FACTORY_ARCH`. It keeps a dedicated volume, mounts reports read-only and binds loopback. `factory_server health` checks the local API with no redirects, proxy or profile access. Container startup only prompts for the first administrator on a terminal. See [the Compose trial instructions](../../infrastructure/README.md#dart-compose) for initialization and rollback.
 
 ## Unattended startup with a fresh Docker volume (#1466)
 

@@ -107,9 +107,9 @@ Future<void> checkSidecar(String image, {Compose compose = _compose}) async {
     '-p',
     name,
     '-f',
-    'compose.dart.yaml',
+    'compose/compose.dart.yaml',
     '-f',
-    'compose.n8n.yaml',
+    'compose/compose.n8n.yaml',
     '-f',
     'isolate.yaml',
     '--profile',
@@ -127,7 +127,11 @@ Future<void> checkSidecar(String image, {Compose compose = _compose}) async {
     ...args,
   ]);
   try {
-    for (final file in ['compose.dart.yaml', 'compose.n8n.yaml']) {
+    Directory('${root.path}/compose').createSync();
+    for (final file in [
+      'compose/compose.dart.yaml',
+      'compose/compose.n8n.yaml',
+    ]) {
       File(file).copySync('${root.path}/$file');
     }
     File('${root.path}/isolate.yaml').writeAsStringSync('''

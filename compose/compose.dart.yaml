@@ -9,7 +9,7 @@ services:
     volumes:
       - dart-board:/data
       - projects:/projects
-      - ./.factory/runs:/reports:ro
+      - ../.factory/runs:/reports:ro
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

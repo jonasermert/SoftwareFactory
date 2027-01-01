@@ -146,7 +146,7 @@ exit 7
 
   test('the overlay keeps project code away from the dashboard', () {
     final config = loadYaml(
-      File('../../compose.flutter.yaml').readAsStringSync(),
+      File('../../compose/compose.flutter.yaml').readAsStringSync(),
     );
     final flutter = config['services']['flutter'];
     expect(flutter['volumes'], [

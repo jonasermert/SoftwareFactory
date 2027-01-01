@@ -26,7 +26,7 @@ Future<void> containerAccount(
   if (!await access.empty) return;
   if (!interactive) {
     show(
-      'Set up the first account with docker compose -f compose.dart.yaml exec dashboard /app/bin/factory_server access init-admin admin',
+      'Set up the first account with docker compose -f compose/compose.dart.yaml exec dashboard /app/bin/factory_server access init-admin admin',
     );
     return;
   }

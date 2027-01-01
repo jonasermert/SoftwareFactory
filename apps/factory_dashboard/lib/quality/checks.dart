@@ -26,7 +26,7 @@ const _commands = {
 String _error(String? code) => switch (code) {
   'sdk' =>
     'Flutter missing in the PATH. Set up the SDK and restart the factory.',
-  'image' => 'This Docker image has no Flutter and cannot run checks. If you trust your projects, add compose.flutter.yaml when you start Docker Compose. Flutter then runs in its own container.',
+  'image' => 'This Docker image has no Flutter and cannot run checks. If you trust your projects, add compose/compose.flutter.yaml when you start Docker Compose. Flutter then runs in its own container.',
   'origin' ||
   'manifest' ||
   'missing' ||

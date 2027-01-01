@@ -80,7 +80,7 @@ void main() {
     output = file('out.zip');
     for (final name in [
       'LICENSE',
-      'THIRD_PARTY_NOTICES.md',
+      'docs/THIRD_PARTY_NOTICES.md',
       'infrastructure/README.md',
       'docs/projects/project-overview.md',
       'docs/platforms/windows.md',
@@ -98,16 +98,19 @@ void main() {
     ]) {
       write(name, 'tracked');
     }
-    write('compose.dart.yaml', File('compose.dart.yaml').readAsStringSync());
+    write(
+      'compose/compose.dart.yaml',
+      File('compose/compose.dart.yaml').readAsStringSync(),
+    );
     for (final name in [
-      'compose.n8n.yaml',
-      'compose.n8n-cloud.yaml',
-      'compose.ollama.yaml',
-      'compose.flutter.yaml',
+      'compose/compose.n8n.yaml',
+      'compose/compose.n8n-cloud.yaml',
+      'compose/compose.ollama.yaml',
+      'compose/compose.flutter.yaml',
       'infrastructure/flutter/Dockerfile',
       'infrastructure/flutter/Dockerfile.dockerignore',
       'infrastructure/flutter/runner.dart',
-      'compose.agent.yaml',
+      'compose/compose.agent.yaml',
       'infrastructure/agent/Dockerfile',
       'infrastructure/agent/Dockerfile.dockerignore',
       'infrastructure/agent/gateway.dart',
@@ -163,7 +166,7 @@ void main() {
   );
 
   for (final name in [
-    'compose.ollama.yaml',
+    'compose/compose.ollama.yaml',
     'infrastructure/n8n/examples/issue-drafts.json',
   ]) {
     test('rejects an unreviewed $name', () async {
@@ -227,18 +230,41 @@ void main() {
     await build();
     final entries = unpack();
     final service = jsonDecode(
+      utf8.decode(entries['compose/compose.yaml']!.content),
+    )['services']['dashboard'];
+    expect(
+      entries['compose/compose.dart.yaml']!.content,
+      entries['compose/compose.yaml']!.content,
+    );
+    expect(service['platform'], 'linux/amd64');
+    expect(service['build']['context'], '..');
+    expect(service['volumes'], contains('../.factory/runs:/reports:ro'));
+    final rootService = jsonDecode(
       utf8.decode(entries['compose.yaml']!.content),
     )['services']['dashboard'];
     expect(
       entries['compose.dart.yaml']!.content,
       entries['compose.yaml']!.content,
     );
-    expect(service['platform'], 'linux/amd64');
+    expect(rootService['build']['context'], '.');
+    expect(rootService['volumes'], contains('./.factory/runs:/reports:ro'));
+    for (final name in ['compose.agent.yaml', 'compose.flutter.yaml']) {
+      expect(utf8.decode(entries[name]!.content), contains('context: .\n'));
+      expect(
+        utf8.decode(entries['compose/$name']!.content),
+        contains('context: ..\n'),
+      );
+    }
+    expect(
+      utf8.decode(entries['compose.n8n.yaml']!.content),
+      contains('- ./infrastructure/n8n/workflows:/workflows:ro'),
+    );
+    expect(entries, contains('docs/THIRD_PARTY_NOTICES.md'));
     expect(service['build']['dockerfile'], 'infrastructure/Dockerfile.dart');
     expect(service['volumes'], contains('dart-board:/data'));
     expect(service['ports'], ['127.0.0.1:8765:8765']);
     expect(entries, contains('${stamp}bundle/lib/libsqlite3.so'));
-    expect(entries, contains('compose.n8n.yaml'));
+    expect(entries, contains('compose/compose.n8n.yaml'));
     final sums = utf8.decode(entries['${stamp}inputs-amd64.sha256']!.content);
     final staged = {
       for (final name in containerConfiguration) name: name,
@@ -259,14 +285,14 @@ void main() {
     );
     expect(entries, contains('docs/automation/n8n.md'));
     expect(entries, contains('docs/automation/n8n-cloud.md'));
-    expect(entries, contains('compose.n8n-cloud.yaml'));
-    expect(entries, contains('compose.ollama.yaml'));
+    expect(entries, contains('compose/compose.n8n-cloud.yaml'));
+    expect(entries, contains('compose/compose.ollama.yaml'));
     expect(entries, contains('docs/automation/n8n-local-model.md'));
     expect(entries, contains('infrastructure/n8n/examples/issue-drafts.json'));
-    expect(entries, contains('compose.flutter.yaml'));
+    expect(entries, contains('compose/compose.flutter.yaml'));
     expect(entries, contains('infrastructure/flutter/Dockerfile'));
     expect(entries, contains('infrastructure/flutter/runner.dart'));
-    expect(entries, contains('compose.agent.yaml'));
+    expect(entries, contains('compose/compose.agent.yaml'));
     expect(entries, contains('infrastructure/agent/gateway.dart'));
     expect(
       entries.keys.where((name) => name.startsWith('infrastructure/n8n/')),
@@ -350,25 +376,33 @@ void main() {
     () async {
       await native();
       for (final (name, before, after) in [
-        ('compose.dart.yaml', 'dart-board:/data', 'board:/data'),
+        ('compose/compose.dart.yaml', 'dart-board:/data', 'board:/data'),
         (
-          'compose.dart.yaml',
+          'compose/compose.dart.yaml',
           'read_only: true',
           'read_only: true\n    privileged: true',
         ),
-        ('compose.dart.yaml', ':/reports:ro', ':/reports:rw'),
-        ('compose.n8n.yaml', '127.0.0.1:', '0.0.0.0:'),
-        ('compose.n8n-cloud.yaml', 'cap_drop: [ALL]', 'privileged: true'),
-        ('compose.flutter.yaml', 'projects:/projects', 'dart-board:/data'),
+        ('compose/compose.dart.yaml', ':/reports:ro', ':/reports:rw'),
+        ('compose/compose.n8n.yaml', '127.0.0.1:', '0.0.0.0:'),
+        (
+          'compose/compose.n8n-cloud.yaml',
+          'cap_drop: [ALL]',
+          'privileged: true',
+        ),
+        (
+          'compose/compose.flutter.yaml',
+          'projects:/projects',
+          'dart-board:/data',
+        ),
         (
           'infrastructure/n8n/cloud/factory-cloud.json',
           'factory.example.com',
           'example.invalid',
         ),
-        ('compose.n8n.yaml', ':/workflows:ro', ':/workflows:rw'),
-        ('compose.n8n.yaml', 'n8n_data:/home', '/:/home'),
+        ('compose/compose.n8n.yaml', ':/workflows:ro', ':/workflows:rw'),
+        ('compose/compose.n8n.yaml', 'n8n_data:/home', '/:/home'),
         (
-          'compose.n8n.yaml',
+          'compose/compose.n8n.yaml',
           'environment:',
           'command: override\n    environment:',
         ),
@@ -394,18 +428,21 @@ void main() {
 
   test('reviewed templates package on Windows with CRLF', () async {
     await native();
-    for (final name in ['compose.dart.yaml', 'compose.n8n.yaml']) {
+    for (final name in [
+      'compose/compose.dart.yaml',
+      'compose/compose.n8n.yaml',
+    ]) {
       write(name, file(name).readAsLinesSync().join('\r\n') + '\r\n');
     }
     await build();
-    expect(unpack(), contains('compose.n8n.yaml'));
+    expect(unpack(), contains('compose/compose.n8n.yaml'));
   });
 
   test('arm64 and amd64 are not interchangeable, unsafe Compose fails', () {
     checkDockerLibrary(elf(183), 'arm64');
     expect(() => checkDockerLibrary(elf(62), 'arm64'), throwsFormatException);
     expect(() => checkDockerLibrary([], 'amd64'), throwsFormatException);
-    final source = File('compose.dart.yaml').readAsStringSync();
+    final source = File('compose/compose.dart.yaml').readAsStringSync();
     expect(
       () => bundleCompose(source.replaceFirst('127.0.0.1', '0.0.0.0'), 'arm64'),
       throwsFormatException,

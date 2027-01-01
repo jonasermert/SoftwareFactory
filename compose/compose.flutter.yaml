@@ -13,7 +13,7 @@ services:
     image: softwarefactory-flutter:3.50.4
     pull_policy: never
     build:
-      context: .
+      context: ..
       dockerfile: infrastructure/flutter/Dockerfile
     init: true
     # Project code runs here. This service gets no board, keys or reports, and

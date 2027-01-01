@@ -8,7 +8,7 @@ const containerLibraries = ['libdartaotfactory_server.so', 'libsqlite3.so'];
 
 const containerConfiguration = {
   'LICENSE',
-  'THIRD_PARTY_NOTICES.md',
+  'docs/THIRD_PARTY_NOTICES.md',
   'factory/factory.yaml',
   'config/projects.yaml',
   'config/settings.yaml',

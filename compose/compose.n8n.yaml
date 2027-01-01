@@ -25,7 +25,7 @@ services:
       GENERIC_TIMEZONE: Europe/Berlin
     volumes:
       - n8n_data:/home/node/.n8n
-      - ./infrastructure/n8n/workflows:/workflows:ro
+      - ../infrastructure/n8n/workflows:/workflows:ro
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped

@@ -38,7 +38,7 @@ dart test tools/test
 (cd apps/factory_dashboard && flutter test --no-pub)
 ```
 
-The README lists [all checks](docs/manual.md#check-the-dart-workspace). If your shell sets `FACTORY_ROOT`, unset it first. Use a disposable profile and never test against your own board data.
+The README lists [all checks](manual.md#check-the-dart-workspace). If your shell sets `FACTORY_ROOT`, unset it first. Use a disposable profile and never test against your own board data.
 
 ### Open a pull request
 
@@ -48,9 +48,9 @@ The README lists [all checks](docs/manual.md#check-the-dart-workspace). If your 
 4. Fill in the pull request template. Say what you did not test.
 5. Use invented names and data in tests, screenshots and logs. Commits must not contain keys, private project names or personal paths.
 
-AI assistants are welcome. You remain responsible for the result, so read and test it yourself. Codex contributions carry the trailer from [AGENTS.md](AGENTS.md).
+AI assistants are welcome. You remain responsible for the result, so read and test it yourself. Codex contributions carry the trailer from [AGENTS.md](../AGENTS.md).
 
-Unless you state otherwise, your contribution is licensed under the [Apache License 2.0](LICENSE), like the rest of the project. Name the source and license of any code you did not write.
+Unless you state otherwise, your contribution is licensed under the [Apache License 2.0](../LICENSE), like the rest of the project. Name the source and license of any code you did not write.
 
 A maintainer reviews and merges. Green checks alone do not approve a release.
 
@@ -90,7 +90,7 @@ dart test tools/test
 (cd apps/factory_dashboard && flutter test --no-pub)
 ```
 
-In der README stehen [alle Prüfungen](docs/manual.md#dart-workspace-prüfen). Setzt deine Shell `FACTORY_ROOT`, entferne die Variable vorher. Verwende ein Testprofil und niemals deine eigenen Board-Daten.
+In der README stehen [alle Prüfungen](manual.md#dart-workspace-prüfen). Setzt deine Shell `FACTORY_ROOT`, entferne die Variable vorher. Verwende ein Testprofil und niemals deine eigenen Board-Daten.
 
 ### Pull Request öffnen
 
@@ -100,8 +100,8 @@ In der README stehen [alle Prüfungen](docs/manual.md#dart-workspace-prüfen). S
 4. Fülle die Vorlage aus. Schreibe auch, was du nicht getestet hast.
 5. Verwende in Tests, Bildern und Protokollen erfundene Namen und Daten. Commits dürfen keine Schlüssel, privaten Projektnamen oder persönlichen Pfade enthalten.
 
-KI-Assistenten sind willkommen. Verantwortlich bleibst du, also lies und teste das Ergebnis selbst. Beiträge von Codex erhalten die Zeile aus [AGENTS.md](AGENTS.md).
+KI-Assistenten sind willkommen. Verantwortlich bleibst du, also lies und teste das Ergebnis selbst. Beiträge von Codex erhalten die Zeile aus [AGENTS.md](../AGENTS.md).
 
-Ohne anderen Hinweis steht dein Beitrag wie das übrige Projekt unter der [Apache-Lizenz 2.0](LICENSE). Nenne Quelle und Lizenz von Code, den du nicht selbst geschrieben hast.
+Ohne anderen Hinweis steht dein Beitrag wie das übrige Projekt unter der [Apache-Lizenz 2.0](../LICENSE). Nenne Quelle und Lizenz von Code, den du nicht selbst geschrieben hast.
 
 Ein Betreuer prüft und mergt. Grüne Prüfungen allein sind keine Freigabe für ein Release.

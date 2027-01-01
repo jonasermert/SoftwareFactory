@@ -41,7 +41,9 @@ Future<void> stagePortablePayload(
 }
 
 Map<String, File> portablePayload(String web) {
-  final payload = <String, File>{};
+  final payload = <String, File>{
+    'THIRD_PARTY_NOTICES.md': regular('docs/THIRD_PARTY_NOTICES.md'),
+  };
   for (final path in [
     'config/projects.yaml',
     'config/github_ids.json',
@@ -51,7 +53,6 @@ Map<String, File> portablePayload(String web) {
     'campaigns/ci-observation.json',
     'campaigns/pilot-observation.json',
     'LICENSE',
-    'THIRD_PARTY_NOTICES.md',
     'VERSION',
     for (final worker in Directory(
       'factory/workers',

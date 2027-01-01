@@ -26,14 +26,16 @@ void main() {
     }
   });
   test('test_root_compose and test_compose keep dashboard restrictions with a separate trial volume', () {
-    final config = loadYaml(File('../../compose.dart.yaml').readAsStringSync());
+    final config = loadYaml(
+      File('../../compose/compose.dart.yaml').readAsStringSync(),
+    );
     expect(config['name'], 'softwarefactory-dart');
     final app = config['services']['dashboard'];
     expect(app['ports'], ['127.0.0.1:8765:8765']);
     expect(app['volumes'], [
       'dart-board:/data',
       'projects:/projects',
-      './.factory/runs:/reports:ro',
+      '../.factory/runs:/reports:ro',
     ]);
     expect(config['volumes'].keys, ['dart-board', 'projects']);
     // Connecting and cloning projects needs both in the image.

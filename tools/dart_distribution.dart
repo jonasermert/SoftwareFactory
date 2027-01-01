@@ -256,7 +256,8 @@ Future<void> packageWindows({
       revision,
     );
     for (final name in ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
-      File(name).copySync(p.join(stage.path, name));
+      File(name == 'LICENSE' ? name : 'docs/$name')
+          .copySync(p.join(stage.path, name));
     }
     File('docs/architecture/pure-dart-progress.md')
         .copySync(p.join(stage.path, 'README.md'));

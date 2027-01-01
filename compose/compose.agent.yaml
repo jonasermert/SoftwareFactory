@@ -42,7 +42,7 @@ services:
   agent:
     <<: *job
     build:
-      context: .
+      context: ..
       dockerfile: infrastructure/agent/Dockerfile
     networks: [agent]
     volumes:

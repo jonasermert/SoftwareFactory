@@ -104,9 +104,9 @@
      - [Operation](#operating-problems)
 
 9. **Follow the project**
-   - [Roadmap](../ROADMAP.md)
-   - [Changelog](../CHANGELOG.md)
-   - [Change log](../CHANGELOG.md)
+   - [Roadmap](ROADMAP.md)
+   - [Changelog](CHANGELOG.md)
+   - [Change log](CHANGELOG.md)
    - [Contributors](../README.md#contributors-)
    - [License](../README.md#license--lizenz)
    - [Project history and attribution](#project-history-and-attribution--herkunft-und-beiträge)
@@ -372,12 +372,12 @@ flowchart LR
   P --> M["You review and merge"]
 ```
 
-1. Build and start the additional containers. In a checkout, use `compose.dart.yaml` in place of `compose.yaml`.
+1. Build and start the additional containers. In a checkout, use `compose/compose.dart.yaml` in place of `compose/compose.yaml`.
 
    ```sh
-   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build flutter
-   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build
-   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml up -d --wait
+   docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml build flutter
+   docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml build
+   docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml up -d --wait
    ```
 
 2. Connect a key. Each administrator can store their own under **My account → Profile → Anthropic API**. The operator can also set one `ANTHROPIC_API_KEY` in `.env` for the whole server. Both are optional. Without a key, a run needs a [local model](automation/agent-runs.md#use-a-local-model). It costs nothing and only suits small orders.
@@ -433,7 +433,7 @@ flowchart TD
   Health -->|"No"| Logs["Check container logs"]
 ```
 
-The `container` command in the [build tool](../tools/dart_distribution.dart) prepares the server and builds the [Docker image](../infrastructure/Dockerfile.dart). [compose.dart.yaml](../compose.dart.yaml) uses that local image. Keep the same Git revision throughout the build.
+The `container` command in the [build tool](../tools/dart_distribution.dart) prepares the server and builds the [Docker image](../infrastructure/Dockerfile.dart). [compose/compose.dart.yaml](../compose/compose.dart.yaml) uses that local image. Keep the same Git revision throughout the build.
 
 Start in a clean Linux checkout with Docker Compose v2 and Buildx. Free port 8765 first. Set `arm64` on ARM64. Then open the dashboard and [sign in with GitHub](#github-sign-in). To use your own GitHub App, add the [client ID override](projects/github-login.md#docker-compose) to the `up` command.
 
@@ -442,25 +442,25 @@ export FACTORY_ARCH=amd64
 flutter pub get --enforce-lockfile
 (cd apps/factory_dashboard && flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn)
 dart run tools/dart_distribution.dart container "$FACTORY_ARCH"
-docker compose -f compose.dart.yaml config --quiet
-docker compose -f compose.dart.yaml up -d --wait
-docker compose -f compose.dart.yaml ps
+docker compose -f compose/compose.dart.yaml config --quiet
+docker compose -f compose/compose.dart.yaml up -d --wait
+docker compose -f compose/compose.dart.yaml ps
 ```
 
-If the service stays unhealthy, inspect recent messages with `docker compose -f compose.dart.yaml logs --tail=50 dashboard`.
+If the service stays unhealthy, inspect recent messages with `docker compose -f compose/compose.dart.yaml logs --tail=50 dashboard`.
 
 The image contains Git but no Flutter. To run `flutter analyze` and `flutter test` for projects you trust, [add the Flutter container](projects/project-overview.md#flutter-checks-in-docker). It sees your projects but not the board, keys or sign-ins.
 
 **Other ways to get the image**
 
 - **Download a package** · The [ready-made package](#ready-made-docker-package) contains the compiled server and the web app. You need no Flutter.
-- **Build with Compose** · Replace `container` with `prepare-container` and run `docker compose build dashboard`. Both the [root configuration](../compose.yaml) and the [infrastructure variant](../infrastructure/compose.yaml) include the build step.
+- **Build with Compose** · Replace `container` with `prepare-container` and run `docker compose -f compose/compose.yaml build dashboard`. Both the [Compose configuration](../compose/compose.yaml) and the [infrastructure variant](../infrastructure/compose.yaml) include the build step.
 - **Transfer a ZIP to another Linux machine** · After `prepare-container`, run `dart run tools/containers/docker_bundle.dart "$FACTORY_ARCH"` to create the [transfer package](../infrastructure/README.md#dart-compose-zip). Docker builds the image on the destination host.
-- **Use a published image** · Use [compose.ghcr.yaml](../compose.ghcr.yaml) with a [verified Dart tag](../infrastructure/README.md#github-container-registry) or the default `latest`. `latest` still contains 2.0.0-rc.15. For 2.1.0, use the ready-made package. Start it from a checkout with `docker compose -f compose.ghcr.yaml up -d --wait`. The image supports AMD64 and ARM64 and needs neither a build nor a sign-in to GitHub's registry. This variant omits the local reports mount.
+- **Use a published image** · Use [compose/compose.ghcr.yaml](../compose/compose.ghcr.yaml) with a [verified Dart tag](../infrastructure/README.md#github-container-registry) or the default `latest`. `latest` still contains 2.0.0-rc.15. For 2.1.0, use the ready-made package. Start it from a checkout with `docker compose -f compose/compose.ghcr.yaml up -d --wait`. The image supports AMD64 and ARM64 and needs neither a build nor a sign-in to GitHub's registry. This variant omits the local reports mount.
 
 ### Compose networking and ports
 
-The dashboard alone needs port `8765`. The [n8n overlay](../compose.n8n.yaml) adds the editor on port `5678` with the `automation` profile. Both published ports bind to loopback on the Docker host.
+The dashboard alone needs port `8765`. The [n8n overlay](../compose/compose.n8n.yaml) adds the editor on port `5678` with the `automation` profile. Both published ports bind to loopback on the Docker host.
 
 ```mermaid
 flowchart TD
@@ -481,7 +481,7 @@ flowchart TD
 
 ### Volumes and backups
 
-This diagram shows the local combination of `compose.dart.yaml` and `compose.n8n.yaml`. The arrows distinguish writable Docker volumes from folders the containers can only read.
+This diagram shows the local combination of `compose/compose.dart.yaml` and `compose/compose.n8n.yaml`. The arrows distinguish writable Docker volumes from folders the containers can only read.
 
 ```mermaid
 flowchart TD
@@ -492,7 +492,7 @@ flowchart TD
   N <-->|"/home/node/.n8n"| State[("n8n_data · workflows and credentials")]
 ```
 
-- **Stop** · `docker compose -f compose.dart.yaml down` retains the board. With n8n enabled, use `docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation down`. Omit `-v` to preserve managed volumes.
+- **Stop** · `docker compose -f compose/compose.dart.yaml down` retains the board. With n8n enabled, use `docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation down`. Omit `-v` to preserve managed volumes.
 - **Projects** · The image contains Git. [Clone or connect projects](projects/project-overview.md#projects-in-docker) in the dashboard. Flutter checks need the additional [Flutter container](projects/project-overview.md#flutter-checks-in-docker).
 - **Back up** · Save `dart-board` and `n8n_data` and keep `N8N_ENCRYPTION_KEY` separately. Edits made in the n8n editor live in the n8n volume. The JSON templates in the repository stay unchanged. See [Run n8n day to day](#run-n8n-day-to-day).
 - **Raspberry Pi** · The [Pi bundle](../infrastructure/pi/compose.yaml) uses external volumes and `./reports`. Follow the [backup and adoption guide](../infrastructure/pi/README.md) before switching. For an older Python board, see [how to take over an old board](architecture/pure-dart-migration.md#take-over-an-old-board).
@@ -573,8 +573,8 @@ The optional [eight workflow templates](../infrastructure/n8n/workflows) ship in
 2. Run the following commands in the same project directory.
 
 ```sh
-docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation config --quiet
-docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation up -d --wait
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation config --quiet
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation up -d --wait
 ```
 
 3. Create the owner at [localhost:5678](http://localhost:5678). Import [factory-health.json](../infrastructure/n8n/workflows/factory-health.json). Run **Manual Trigger** and expect HTTP 200 with `{"status":"ok"}`.
@@ -759,8 +759,8 @@ It needs no API key and costs nothing per run. The issue text goes to your model
 
    ```sh
    export OLLAMA_IMAGE=ollama/ollama:0.40.26
-   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation up -d --wait
-   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation exec ollama ollama pull qwen3:4b-instruct
+   docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml -f compose/compose.ollama.yaml --profile automation up -d --wait
+   docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml -f compose/compose.ollama.yaml --profile automation exec ollama ollama pull qwen3:4b-instruct
    ```
 
 2. Import [issue-drafts.json](../infrastructure/n8n/examples/issue-drafts.json) and fill in **Your settings**: `repository` as `owner/name`, `language` and `chatWebhook`. Keep `limit` at 5 on a slow computer.
@@ -796,7 +796,7 @@ Missing: App version; platform
 
 ### Workflow catalogue
 
-Each link opens an importable JSON file. The exports are **inactive**. Both triggers feed the same HTTP Request node. The schedule runs only after publication. The [Compose overlay](../compose.n8n.yaml) sets `Europe/Berlin`.
+Each link opens an importable JSON file. The exports are **inactive**. Both triggers feed the same HTTP Request node. The schedule runs only after publication. The [Compose overlay](../compose/compose.n8n.yaml) sets `Europe/Berlin`.
 
 | Template | Schedule | HTTP request | Purpose |
 | --- | --- | --- | --- |
@@ -1339,7 +1339,7 @@ No. Board, checks, search and the n8n checks work without AI. The [issue drafts]
 
 **Does it work for projects without Flutter?**
 
-The project overview, the checks and the agent runs are made for Flutter and Dart. Agent runs for other projects are [not planned](../ROADMAP.md) at the moment.
+The project overview, the checks and the agent runs are made for Flutter and Dart. Agent runs for other projects are [not planned](ROADMAP.md) at the moment.
 
 **Can n8n or the AI change my code?**
 
@@ -1363,7 +1363,7 @@ The native window uses a private engine connection. Run a separate [web service]
 | --- | --- |
 | `dart` or `flutter` not found | In the terminal you use to launch the app, run `flutter --version` and `dart --version`. Add the Flutter SDK’s `bin` directory to `PATH`, open a new terminal and compare both versions with the [quick start](#quick-start). |
 | `Flutter workspace unavailable` | From the repository root, run `flutter pub get --enforce-lockfile` with network access. Check the first package error and confirm that the SDK and committed lockfile match the checkout. Keep the lockfile. |
-| Compose cannot find `factory-migration` | [compose.dart.yaml](../compose.dart.yaml) only uses a local image. Run `docker image ls factory-migration`. Match the tag to `FACTORY_ARCH` (`amd64` or `arm64`) and repeat the [image build](#docker-compose) on the Docker host. |
+| Compose cannot find `factory-migration` | [compose/compose.dart.yaml](../compose/compose.dart.yaml) only uses a local image. Run `docker image ls factory-migration`. Match the tag to `FACTORY_ARCH` (`amd64` or `arm64`) and repeat the [image build](#docker-compose) on the Docker host. |
 | Windows reports a missing DLL | Extract the entire ZIP. Keep the executable, DLLs, `data` and `engine` together. For a missing Visual C++ runtime, follow the [Windows guide](platforms/windows.md). |
 
 ### Startup problems
@@ -1378,7 +1378,7 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
 
 | Symptom | What to do |
 | --- | --- |
-| Connection refused or container unhealthy | Check the launch terminal for a build error. For Compose, run `docker compose -f compose.dart.yaml ps` and `docker compose -f compose.dart.yaml logs --tail=50 dashboard`. For the Pi bundle, run `./pi status` on the Pi. |
+| Connection refused or container unhealthy | Check the launch terminal for a build error. For Compose, run `docker compose -f compose/compose.dart.yaml ps` and `docker compose -f compose/compose.dart.yaml logs --tail=50 dashboard`. For the Pi bundle, run `./pi status` on the Pi. |
 | `Address already in use` | Check whether the existing service is the one you need. For a separate local trial, add `--ephemeral` to the [quick start](#quick-start) launcher command and use a separate state directory. Open the printed URL. Omit `--port` when using this flag. |
 | `Multiple databases found` or an unexpectedly empty board | Stop the launcher. Locate the intended directory containing `board.sqlite3`. Pass that directory to `--state`, which takes precedence over `FACTORY_STATE`. For Compose, verify the project and volume before initializing any accounts. |
 | API responds but the page is blank or outdated | Open the exact URL printed at startup and reload. For local source edits, stop the launcher and repeat the same command with `--rebuild`. For access from another machine, check the [SSH tunnel](#raspberry-pi-access). |
@@ -1402,7 +1402,7 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
 
 **Still stuck?** Include the OS, architecture, deployment method, version or commit, first error and health check result in your issue. Remove passwords, tokens, cookies and private paths from logs.
 
-[Back to contents](#table-of-contents) · [Roadmap](../ROADMAP.md) · [Contributors](../README.md#contributors-) · [Change history](../CHANGELOG.md)
+[Back to contents](#table-of-contents) · [Roadmap](ROADMAP.md) · [Contributors](../README.md#contributors-) · [Change history](CHANGELOG.md)
 
 ---
 
@@ -1506,9 +1506,9 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
      - [Betrieb](#probleme-im-betrieb)
 
 9. **Projektverlauf und Mitwirkende**
-   - [Roadmap](../ROADMAP.md)
-   - [Änderungsprotokoll](../CHANGELOG.md)
-   - [Änderungsprotokoll](../CHANGELOG.md)
+   - [Roadmap](ROADMAP.md)
+   - [Änderungsprotokoll](CHANGELOG.md)
+   - [Änderungsprotokoll](CHANGELOG.md)
    - [Mitwirkende](../README.md#contributors-)
    - [Lizenz](../README.md#license--lizenz)
    - [Herkunft und Beiträge](#project-history-and-attribution--herkunft-und-beiträge)
@@ -1771,12 +1771,12 @@ flowchart LR
   P --> M["Du prüfst und mergst"]
 ```
 
-1. Baue und starte die zusätzlichen Container. Im geklonten Repository nimmst du `compose.dart.yaml` statt `compose.yaml`.
+1. Baue und starte die zusätzlichen Container. Im geklonten Repository nimmst du `compose/compose.dart.yaml` statt `compose/compose.yaml`.
 
    ```sh
-   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build flutter
-   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml build
-   docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml up -d --wait
+   docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml build flutter
+   docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml build
+   docker compose -f compose/compose.yaml -f compose/compose.flutter.yaml -f compose/compose.agent.yaml up -d --wait
    ```
 
 2. Verbinde einen Schlüssel. Jeder Administrator kann unter **Mein Konto → Profil → Anthropic-API** seinen eigenen hinterlegen. Der Betreiber kann außerdem in `.env` einen `ANTHROPIC_API_KEY` für den ganzen Server setzen. Beides ist freiwillig. Ohne Schlüssel braucht ein Lauf ein [lokales Modell](automation/agent-runs.md#use-a-local-model). Es kostet nichts und eignet sich nur für kleine Aufträge.
@@ -1832,7 +1832,7 @@ flowchart TD
   Health -->|"Nein"| Logs["Container-Logs prüfen"]
 ```
 
-Der Befehl `container` im [Build-Skript](../tools/dart_distribution.dart) bereitet den Server vor und baut das [Docker-Image](../infrastructure/Dockerfile.dart). [compose.dart.yaml](../compose.dart.yaml) verwendet dieses lokale Image. Bleibe für alle Schritte beim selben Git-Stand.
+Der Befehl `container` im [Build-Skript](../tools/dart_distribution.dart) bereitet den Server vor und baut das [Docker-Image](../infrastructure/Dockerfile.dart). [compose/compose.dart.yaml](../compose/compose.dart.yaml) verwendet dieses lokale Image. Bleibe für alle Schritte beim selben Git-Stand.
 
 Starte mit einem sauberen Git-Arbeitsverzeichnis, Docker Compose v2 und Buildx. Port 8765 muss frei sein. Verwende auf ARM64 den Wert `arm64`. Öffne danach das Dashboard und [melde dich mit GitHub an](#anmeldung-mit-github). Für eine eigene GitHub App ergänzt du den Befehl `up` um die [Zusatzdatei mit der Client-ID](projects/github-login.md#docker-compose).
 
@@ -1841,25 +1841,25 @@ export FACTORY_ARCH=amd64
 flutter pub get --enforce-lockfile
 (cd apps/factory_dashboard && flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn)
 dart run tools/dart_distribution.dart container "$FACTORY_ARCH"
-docker compose -f compose.dart.yaml config --quiet
-docker compose -f compose.dart.yaml up -d --wait
-docker compose -f compose.dart.yaml ps
+docker compose -f compose/compose.dart.yaml config --quiet
+docker compose -f compose/compose.dart.yaml up -d --wait
+docker compose -f compose/compose.dart.yaml ps
 ```
 
-Wenn der Dienst nicht bereit wird, prüfe die letzten Meldungen mit `docker compose -f compose.dart.yaml logs --tail=50 dashboard`.
+Wenn der Dienst nicht bereit wird, prüfe die letzten Meldungen mit `docker compose -f compose/compose.dart.yaml logs --tail=50 dashboard`.
 
 Das Image enthält Git, aber kein Flutter. Möchtest du `flutter analyze` und `flutter test` für Projekte ausführen, denen du vertraust, [ergänze den Flutter-Container](projects/project-overview.md#flutter-checks-in-docker) (Englisch). Er sieht deine Projekte, aber weder Board noch Schlüssel oder Anmeldungen.
 
 **Weitere Wege zum Image**
 
 - **Paket herunterladen** · Das [fertige Paket](#fertiges-docker-paket) enthält den kompilierten Server und die Web-App. Du brauchst dafür kein Flutter.
-- **Lokal mit Compose bauen** · Ersetze `container` durch `prepare-container` und führe `docker compose build dashboard` aus. Die [Standarddatei](../compose.yaml) und die [Variante unter infrastructure](../infrastructure/compose.yaml) enthalten den Build-Schritt.
+- **Lokal mit Compose bauen** · Ersetze `container` durch `prepare-container` und führe `docker compose -f compose/compose.yaml build dashboard` aus. Die [Standarddatei](../compose/compose.yaml) und die [Variante unter infrastructure](../infrastructure/compose.yaml) enthalten den Build-Schritt.
 - **ZIP für einen anderen Linux-Rechner** · Nach `prepare-container` erstellt `dart run tools/containers/docker_bundle.dart "$FACTORY_ARCH"` das [Übertragungspaket](../infrastructure/README.md#dart-compose-zip). Docker baut das Image auf dem Zielrechner.
-- **Veröffentlichtes Image** · Verwende [compose.ghcr.yaml](../compose.ghcr.yaml) mit einem [geprüften Dart-Tag](../infrastructure/README.md#github-container-registry) oder mit der Vorgabe `latest`. `latest` enthält noch 2.0.0-rc.15. Für 2.1.0 nimm das fertige Paket. Starte es im geklonten Repository mit `docker compose -f compose.ghcr.yaml up -d --wait`. Das Image läuft auf AMD64 und ARM64. Du musst nichts bauen und dich nicht bei der GitHub-Registry anmelden. Diese Variante bindet keinen lokalen Berichtsordner ein.
+- **Veröffentlichtes Image** · Verwende [compose/compose.ghcr.yaml](../compose/compose.ghcr.yaml) mit einem [geprüften Dart-Tag](../infrastructure/README.md#github-container-registry) oder mit der Vorgabe `latest`. `latest` enthält noch 2.0.0-rc.15. Für 2.1.0 nimm das fertige Paket. Starte es im geklonten Repository mit `docker compose -f compose/compose.ghcr.yaml up -d --wait`. Das Image läuft auf AMD64 und ARM64. Du musst nichts bauen und dich nicht bei der GitHub-Registry anmelden. Diese Variante bindet keinen lokalen Berichtsordner ein.
 
 ### Compose-Netzwerk und Ports
 
-Für das Dashboard allein genügt Port `8765`. Die [n8n-Erweiterung](../compose.n8n.yaml) ergänzt mit dem Profil `automation` den Editor auf Port `5678`. Beide Ports sind auf dem Docker-Rechner nur lokal erreichbar.
+Für das Dashboard allein genügt Port `8765`. Die [n8n-Erweiterung](../compose/compose.n8n.yaml) ergänzt mit dem Profil `automation` den Editor auf Port `5678`. Beide Ports sind auf dem Docker-Rechner nur lokal erreichbar.
 
 ```mermaid
 flowchart TD
@@ -1880,7 +1880,7 @@ flowchart TD
 
 ### Volumes und Datensicherung
 
-Das Diagramm zeigt die lokale Kombination aus `compose.dart.yaml` und `compose.n8n.yaml`. Die Pfeile unterscheiden beschreibbare Docker-Volumes von Ordnern, die Container nur lesen dürfen.
+Das Diagramm zeigt die lokale Kombination aus `compose/compose.dart.yaml` und `compose/compose.n8n.yaml`. Die Pfeile unterscheiden beschreibbare Docker-Volumes von Ordnern, die Container nur lesen dürfen.
 
 ```mermaid
 flowchart TD
@@ -1891,7 +1891,7 @@ flowchart TD
   N <-->|"/home/node/.n8n"| State[("n8n_data · Workflows und Zugangsdaten")]
 ```
 
-- **Stoppen** · `docker compose -f compose.dart.yaml down` behält das Board. Läuft auch n8n, verwende `docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation down`. Lasse `-v` weg, damit die verwalteten Volumes erhalten bleiben.
+- **Stoppen** · `docker compose -f compose/compose.dart.yaml down` behält das Board. Läuft auch n8n, verwende `docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation down`. Lasse `-v` weg, damit die verwalteten Volumes erhalten bleiben.
 - **Projekte** · Das Image enthält Git. [Klone oder verbinde Projekte](projects/project-overview.md#projects-in-docker) im Dashboard. Für Flutter-Prüfungen brauchst du zusätzlich den [Flutter-Container](projects/project-overview.md#flutter-checks-in-docker).
 - **Sichern** · Sichere `dart-board` und `n8n_data` und verwahre `N8N_ENCRYPTION_KEY` separat. Änderungen im n8n-Editor liegen im n8n-Volume. Die JSON-Vorlagen im Repository bleiben unverändert. Mehr dazu unter [n8n im Alltag](#n8n-im-alltag).
 - **Raspberry Pi** · Das [Pi-Paket](../infrastructure/pi/compose.yaml) verwendet externe Volumes und `./reports`. Folge vor einem Wechsel der [Anleitung zur Sicherung und Übernahme](../infrastructure/pi/README.md). Für ein älteres Python-Board gibt es eine [Anleitung zur Übernahme](architecture/pure-dart-migration.md#take-over-an-old-board).
@@ -1972,8 +1972,8 @@ Die [acht optionalen Workflow-Vorlagen](../infrastructure/n8n/workflows) sind zu
 2. Führe diese Befehle im selben Projektverzeichnis aus.
 
 ```sh
-docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation config --quiet
-docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation up -d --wait
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation config --quiet
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation up -d --wait
 ```
 
 3. Lege unter [localhost:5678](http://localhost:5678) das Besitzerkonto an. Importiere [factory-health.json](../infrastructure/n8n/workflows/factory-health.json). Starte **Manual Trigger**. Erwartet werden HTTP 200 und `{"status":"ok"}`.
@@ -2158,8 +2158,8 @@ Du brauchst keinen API-Schlüssel, und für einen Lauf fallen keine API-Kosten a
 
    ```sh
    export OLLAMA_IMAGE=ollama/ollama:0.40.26
-   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation up -d --wait
-   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation exec ollama ollama pull qwen3:4b-instruct
+   docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml -f compose/compose.ollama.yaml --profile automation up -d --wait
+   docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml -f compose/compose.ollama.yaml --profile automation exec ollama ollama pull qwen3:4b-instruct
    ```
 
 2. Importiere [issue-drafts.json](../infrastructure/n8n/examples/issue-drafts.json) und fülle **Your settings** aus: `repository` als `besitzer/name`, `chatWebhook` und für deutsche Entwürfe `language` mit dem Wert `German`. Lass `limit` auf einem langsamen Rechner bei 5.
@@ -2195,7 +2195,7 @@ Missing: App-Version; Plattform
 
 ### Workflow-Katalog
 
-Jeder Link öffnet eine importierbare JSON-Datei. Alle Vorlagen sind **inaktiv**. Manueller Start und Zeitplan führen zum selben HTTP-Knoten. Erst nach der Veröffentlichung läuft der Zeitplan. Die [Compose-Erweiterung](../compose.n8n.yaml) verwendet `Europe/Berlin`.
+Jeder Link öffnet eine importierbare JSON-Datei. Alle Vorlagen sind **inaktiv**. Manueller Start und Zeitplan führen zum selben HTTP-Knoten. Erst nach der Veröffentlichung läuft der Zeitplan. Die [Compose-Erweiterung](../compose/compose.n8n.yaml) verwendet `Europe/Berlin`.
 
 | Vorlage | Zeitplan | HTTP-Anfrage | Aufgabe |
 | --- | --- | --- | --- |
@@ -2738,7 +2738,7 @@ Nein. Board, Prüfungen, Suche und die Prüfungen über n8n funktionieren ohne K
 
 **Geht das auch mit Projekten ohne Flutter?**
 
-Projektübersicht, Prüfungen und Agentenläufe sind für Flutter und Dart gemacht. Agentenläufe für andere Projekte sind [derzeit nicht geplant](../ROADMAP.md).
+Projektübersicht, Prüfungen und Agentenläufe sind für Flutter und Dart gemacht. Agentenläufe für andere Projekte sind [derzeit nicht geplant](ROADMAP.md).
 
 **Können n8n oder die KI meinen Code ändern?**
 
@@ -2762,7 +2762,7 @@ Die native App kommuniziert über eine private Verbindung mit der Engine. Starte
 | --- | --- |
 | `dart` oder `flutter` wird nicht gefunden | Prüfe im Terminal `flutter --version` und `dart --version`. Ergänze den Ordner `bin` des Flutter SDK im `PATH`, öffne ein neues Terminal und vergleiche beide Versionen mit dem [Schnellstart](#schnellstart). |
 | `Flutter workspace unavailable` | Führe im Stammverzeichnis des Repositorys mit Internetzugang `flutter pub get --enforce-lockfile` aus. Lies den ersten Paketfehler und prüfe, ob SDK und eingecheckte Lockdatei zum Projektstand passen. Behalte die Lockdatei bei. |
-| Compose findet `factory-migration` nicht | [compose.dart.yaml](../compose.dart.yaml) verwendet ausschließlich ein lokales Image. Prüfe mit `docker image ls factory-migration`, ob der Tag zu `FACTORY_ARCH` (`amd64` oder `arm64`) passt. Wiederhole den [Image-Build](#docker-compose-unter-linux) auf dem Docker-Host. |
+| Compose findet `factory-migration` nicht | [compose/compose.dart.yaml](../compose/compose.dart.yaml) verwendet ausschließlich ein lokales Image. Prüfe mit `docker image ls factory-migration`, ob der Tag zu `FACTORY_ARCH` (`amd64` oder `arm64`) passt. Wiederhole den [Image-Build](#docker-compose-unter-linux) auf dem Docker-Host. |
 | Windows meldet eine fehlende DLL | Entpacke das gesamte ZIP. Lass die EXE, die DLLs und die Ordner `data` und `engine` zusammen. Fehlt die Visual-C++-Laufzeit, folge der [Windows-Anleitung](platforms/windows.md). |
 
 ### Probleme beim Start
@@ -2777,7 +2777,7 @@ Die Antwort `{"status":"ok"}` bestätigt, dass die API erreichbar ist. Bleibt di
 
 | Symptom | So gehst du vor |
 | --- | --- |
-| Verbindung abgelehnt oder Container meldet `unhealthy` | Prüfe im Terminal, ob der Build abgebrochen ist. Nutze bei Compose `docker compose -f compose.dart.yaml ps` und `docker compose -f compose.dart.yaml logs --tail=50 dashboard`. Beim Pi-Paket hilft `./pi status` auf dem Pi. |
+| Verbindung abgelehnt oder Container meldet `unhealthy` | Prüfe im Terminal, ob der Build abgebrochen ist. Nutze bei Compose `docker compose -f compose/compose.dart.yaml ps` und `docker compose -f compose/compose.dart.yaml logs --tail=50 dashboard`. Beim Pi-Paket hilft `./pi status` auf dem Pi. |
 | `Address already in use` | Prüfe, ob der gewünschte Dienst bereits läuft. Für einen getrennten Test ergänze den Startbefehl aus dem [Schnellstart](#schnellstart) um `--ephemeral` und wähle ein eigenes Datenverzeichnis. Öffne die angezeigte Adresse. Lass dabei `--port` weg. |
 | `Multiple databases found` oder unerwartet leeres Board | Stoppe den Starter. Suche den gewünschten Ordner mit `board.sqlite3` und übergib ihn mit `--state`. Diese Option hat Vorrang vor `FACTORY_STATE`. Prüfe bei Compose Projekt und Volume, bevor du Konten anlegst. |
 | Die API antwortet, aber die Seite bleibt leer oder veraltet | Öffne die beim Start angezeigte Adresse und lade die Seite neu. Stoppe nach lokalen Quellcodeänderungen den Starter und ergänze denselben Befehl um `--rebuild`. Prüfe beim Zugriff von einem anderen Rechner den [SSH-Tunnel](#zugriff-auf-den-raspberry-pi). |
@@ -2801,7 +2801,7 @@ Die Antwort `{"status":"ok"}` bestätigt, dass die API erreichbar ist. Bleibt di
 
 **Problem noch offen?** Nenne im Issue Betriebssystem, Architektur, Installationsart, Version oder Commit, die erste Fehlermeldung und das Ergebnis der API-Prüfung. Entferne Passwörter, Tokens, Cookies und private Pfade aus den Protokollen.
 
-[Zum Inhaltsverzeichnis](#inhaltsverzeichnis) · [Roadmap](../ROADMAP.md) · [Mitwirkende](../README.md#contributors-) · [Änderungsprotokoll](../CHANGELOG.md)
+[Zum Inhaltsverzeichnis](#inhaltsverzeichnis) · [Roadmap](ROADMAP.md) · [Mitwirkende](../README.md#contributors-) · [Änderungsprotokoll](CHANGELOG.md)
 
 ---
 
@@ -2809,10 +2809,10 @@ Die Antwort `{"status":"ok"}` bestätigt, dass die API erreichbar ist. Bleibt di
 
 Jonas Ermert directs the project and makes release decisions. [OpenAI Codex](https://github.com/codex) contributed code, tests and documentation, including the Pure Dart migration, the LCOV consistency checks, the account refresh fix and the English migration.
 
-The [closeout report](closeout/2026-12-20.md) distinguishes completed objectives from deferred work. Review the [changelog](../CHANGELOG.md) for later changes. A closed issue alone does not authorize a release.
+The [closeout report](closeout/2026-12-20.md) distinguishes completed objectives from deferred work. Review the [changelog](CHANGELOG.md) for later changes. A closed issue alone does not authorize a release.
 
-Software Factory builds on [Warp Factory Examples](https://github.com/warpdotdev/warp-factory-examples), particularly [Product Change Implementation](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/product-change-implementation) and [SDLC Issue to PR](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr). See the [third-party notices](../THIRD_PARTY_NOTICES.md).
+Software Factory builds on [Warp Factory Examples](https://github.com/warpdotdev/warp-factory-examples), particularly [Product Change Implementation](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/product-change-implementation) and [SDLC Issue to PR](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr). See the [third-party notices](THIRD_PARTY_NOTICES.md).
 
-Jonas Ermert entscheidet über Veröffentlichungen. Codex hat unter anderem an Dart-Migration, LCOV-Prüfungen, Kontoaktualisierung und Sprachunterstützung mitgewirkt. Der [Abschlussbericht](closeout/2026-12-20.md) und das [Änderungsprotokoll](../CHANGELOG.md) dokumentieren Ergebnisse und offene Punkte. Ein geschlossenes Issue ist keine Release-Freigabe. Grundlage sind die oben verlinkten Warp-Beispiele. Beachte die [Hinweise zu Drittanbietern](../THIRD_PARTY_NOTICES.md).
+Jonas Ermert entscheidet über Veröffentlichungen. Codex hat unter anderem an Dart-Migration, LCOV-Prüfungen, Kontoaktualisierung und Sprachunterstützung mitgewirkt. Der [Abschlussbericht](closeout/2026-12-20.md) und das [Änderungsprotokoll](CHANGELOG.md) dokumentieren Ergebnisse und offene Punkte. Ein geschlossenes Issue ist keine Release-Freigabe. Grundlage sind die oben verlinkten Warp-Beispiele. Beachte die [Hinweise zu Drittanbietern](THIRD_PARTY_NOTICES.md).
 
 [Nach oben](#software-factory) · [Back to top](#software-factory) · [Local status](http://127.0.0.1:8765/status) · [Status guide](status.md)
