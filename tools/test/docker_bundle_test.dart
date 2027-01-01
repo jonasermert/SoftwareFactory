@@ -102,6 +102,7 @@ void main() {
     for (final name in [
       'compose.n8n.yaml',
       'compose.n8n-cloud.yaml',
+      'compose.ollama.yaml',
       'compose.flutter.yaml',
       'infrastructure/flutter/Dockerfile',
       'infrastructure/flutter/Dockerfile.dockerignore',
@@ -114,6 +115,8 @@ void main() {
       'docs/agent-runs.md',
       'docs/n8n.md',
       'docs/n8n-cloud.md',
+      'docs/n8n-local-model.md',
+      'infrastructure/n8n/examples/issue-drafts.json',
       'infrastructure/n8n/cloud/factory-cloud.json',
       for (final file in Directory(
         'infrastructure/n8n/workflows',
@@ -158,6 +161,18 @@ void main() {
       expect(output.existsSync(), isFalse);
     },
   );
+
+  for (final name in [
+    'compose.ollama.yaml',
+    'infrastructure/n8n/examples/issue-drafts.json',
+  ]) {
+    test('rejects an unreviewed $name', () async {
+      await native();
+      write(name, file(name).readAsStringSync() + '\n');
+      await expectLater(build(), throwsFormatException);
+      expect(output.existsSync(), isFalse);
+    });
+  }
 
   for (final name in [
     'factory/factory.yaml',
@@ -245,6 +260,9 @@ void main() {
     expect(entries, contains('docs/n8n.md'));
     expect(entries, contains('docs/n8n-cloud.md'));
     expect(entries, contains('compose.n8n-cloud.yaml'));
+    expect(entries, contains('compose.ollama.yaml'));
+    expect(entries, contains('docs/n8n-local-model.md'));
+    expect(entries, contains('infrastructure/n8n/examples/issue-drafts.json'));
     expect(entries, contains('compose.flutter.yaml'));
     expect(entries, contains('infrastructure/flutter/Dockerfile'));
     expect(entries, contains('infrastructure/flutter/runner.dart'));
@@ -252,7 +270,7 @@ void main() {
     expect(entries, contains('infrastructure/agent/gateway.dart'));
     expect(
       entries.keys.where((name) => name.startsWith('infrastructure/n8n/')),
-      hasLength(9),
+      hasLength(10),
     );
     expect(entries, isNot(contains('infrastructure/n8n/workflows/local.json')));
     expect(entries, contains('${base}dart-web/main.dart.js'));
