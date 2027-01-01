@@ -14,7 +14,7 @@ flutter test
 
 ## Android
 
-Build two versions of `demo` and one of `live`. Copy each APK before the next build and continue with the [Android rehearsal](../../docs/android-rehearsal.md).
+Build two versions of `demo` and one of `live`. Copy each APK before the next build and continue with the [Android rehearsal](../../docs/platforms/android-rehearsal.md).
 
 ```sh
 flutter build apk --debug --flavor demo --build-name 1.0.0 --build-number 1 --dart-define=PRODUCT_NAME=CardsDemo --dart-define=API_BASE=https://demo.invalid/v1
@@ -22,7 +22,7 @@ flutter build apk --debug --flavor demo --build-name 1.0.0 --build-number 1 --da
 
 ## iPhone and iPad
 
-Run the integration test on a [temporary simulator](../../docs/apple-probe.md) with the scheme `Demo` or `Live` from the factory root.
+Run the integration test on a [temporary simulator](../../docs/platforms/apple-probe.md) with the scheme `Demo` or `Live` from the factory root.
 
 ```sh
 dart run packages/factory_cli/bin/factory.dart apple-probe examples/device_cards "$RUNTIME" "$DEVICE_TYPE" --scheme Demo --test integration_test/cards_test.dart

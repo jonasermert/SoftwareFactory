@@ -1,6 +1,6 @@
 # Chart sources
 
-After editing these Mermaid diagrams, run `dart run tools/readme_diagrams.dart` from the repository root with Dart and Graphviz installed. This rebuilds the SVG flowcharts, sequence diagrams and schedules.
+After editing these Mermaid diagrams, run `dart run tools/docs/readme_diagrams.dart` from the repository root with Dart and Graphviz installed. This rebuilds the SVG flowcharts, sequence diagrams and schedules.
 
 ## 01 · From issue to release
 

@@ -4,12 +4,12 @@ on:
     branches: [main]
   pull_request:
     paths:
-      - 'tools/web_acceptance.dart'
-      - 'tools/test/web_acceptance_test.dart'
+      - 'tools/web/web_acceptance.dart'
+      - 'tools/test/release/web_acceptance_test.dart'
       - 'packages/factory_browser/**'
       - 'apps/factory_dashboard/**'
-      - 'tools/container_acceptance.dart'
-      - 'packages/factory_server/lib/src/acceptance.dart'
+      - 'tools/containers/container_acceptance.dart'
+      - 'packages/factory_server/lib/src/operations/acceptance.dart'
       - '.github/workflows/dart-web-report.yml'
   workflow_dispatch:
 permissions:
@@ -42,7 +42,7 @@ jobs:
       - run: dart run playwright install --with-deps chromium firefox webkit
         working-directory: packages/factory_browser
       - name: Run Flutter journeys against Shelf and verify both native Docker images
-        run: dart run tools/web_acceptance.dart --out "$RUNNER_TEMP/web-acceptance.json"
+        run: dart run tools/web/web_acceptance.dart --out "$RUNNER_TEMP/web-acceptance.json"
       - name: Keep the seven check outcomes including failures
         if: always()
         uses: actions/upload-artifact@v7

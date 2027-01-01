@@ -4,10 +4,10 @@ import 'dart:js_interop';
 
 import 'package:factory_core/analytics_export.dart';
 import 'package:factory_core/orders.dart';
-import 'package:factory_dashboard/approval_response.dart';
-import 'package:factory_dashboard/browser_download.dart';
-import 'package:factory_dashboard/browser_transport.dart';
-import 'package:factory_dashboard/release_links.dart';
+import 'package:factory_dashboard/board/approval_response.dart';
+import 'package:factory_dashboard/platform/browser_download.dart';
+import 'package:factory_dashboard/platform/browser_transport.dart';
+import 'package:factory_dashboard/platform/release_links.dart';
 import 'package:web/web.dart' as web;
 
 // Browser entry point compiled from Dart by the loopback integration suite.

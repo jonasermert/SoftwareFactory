@@ -30,7 +30,7 @@ services:
       # Only tells whether .env has a key. Administrators can also connect
       # their own key in the profile.
       FACTORY_AGENT_SERVER_KEY: ${ANTHROPIC_API_KEY:+1}
-      # Offers a model on your own computer. docs/agent-runs.md explains it.
+      # Offers a model on your own computer. docs/automation/agent-runs.md explains it.
       FACTORY_AGENT_LOCAL_MODEL: ${AGENT_LOCAL_MODEL:-}
     volumes:
       - agent-job:/agent/job

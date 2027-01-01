@@ -113,7 +113,7 @@ List<Command> profilePlan(
       Command('.', ['dart', 'test', 'tools/test']),
       for (final member in factoryDartTestPackages)
         Command(member, ['dart', 'test']),
-      Command('.', ['dart', 'run', 'tools/check_dart_desktop.dart']),
+      Command('.', ['dart', 'run', 'tools/checks/check_dart_desktop.dart']),
     ];
   }
   if (!['dart', 'flutter'].contains(sdk))

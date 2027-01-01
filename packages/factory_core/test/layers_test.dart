@@ -103,7 +103,7 @@ void main() {
       for (final expected in [1, 0, 2]) {
         file.writeAsStringSync(expected == 2 ? '{}' : jsonEncode(data));
         final result = await Process.run(Platform.resolvedExecutable, [
-          '../../tools/module_rules.dart',
+          '../../tools/checks/module_rules.dart',
           file.path,
           '--check',
         ]);

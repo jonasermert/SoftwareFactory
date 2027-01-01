@@ -1,2 +1,2 @@
-& dart "$PSScriptRoot/../tools/windows_launcher.dart" build @args
+& dart "$PSScriptRoot/../tools/windows/windows_launcher.dart" build @args
 exit $LASTEXITCODE

@@ -10,11 +10,11 @@
     "packages/factory_browser/lib/dart_contracts.dart",
     "packages/factory_cli/lib/operator.dart",
     "packages/factory_quality/test/factory_plan_test.dart",
-    "packages/factory_server/lib/src/checks.dart",
-    "tools/check_dart_desktop.dart",
-    "tools/check_linux_transfer.dart",
+    "packages/factory_server/lib/src/tooling/checks.dart",
+    "tools/checks/check_dart_desktop.dart",
+    "tools/checks/check_linux_transfer.dart",
     "tools/check_quality.dart",
-    "tools/verify_roadmap.dart"
+    "tools/checks/verify_roadmap.dart"
   ],
   "workspaceDirectDependents": [
     ".",
@@ -62,11 +62,11 @@
           "packages/factory_browser/lib/dart_contracts.dart",
           "packages/factory_cli/lib/operator.dart",
           "packages/factory_quality/test/factory_plan_test.dart",
-          "packages/factory_server/lib/src/checks.dart",
-          "tools/check_dart_desktop.dart",
-          "tools/check_linux_transfer.dart",
+          "packages/factory_server/lib/src/tooling/checks.dart",
+          "tools/checks/check_dart_desktop.dart",
+          "tools/checks/check_linux_transfer.dart",
           "tools/check_quality.dart",
-          "tools/verify_roadmap.dart"
+          "tools/checks/verify_roadmap.dart"
         ]
       },
       "adapted": {
@@ -99,11 +99,11 @@
           "packages/factory_browser/lib/dart_contracts.dart",
           "packages/factory_cli/lib/operator.dart",
           "packages/factory_quality/test/factory_plan_test.dart",
-          "packages/factory_server/lib/src/checks.dart",
-          "tools/check_dart_desktop.dart",
-          "tools/check_linux_transfer.dart",
+          "packages/factory_server/lib/src/tooling/checks.dart",
+          "tools/checks/check_dart_desktop.dart",
+          "tools/checks/check_linux_transfer.dart",
           "tools/check_quality.dart",
-          "tools/verify_roadmap.dart"
+          "tools/checks/verify_roadmap.dart"
         ]
       },
       "adapted": {

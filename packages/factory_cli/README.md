@@ -32,32 +32,32 @@ Resolve the workspace once with the pinned Flutter SDK. Run `dart run packages/f
 
 | Subject | Commands |
 | --- | --- |
-| API and journeys | `api-compatibility`, `journey-criteria`, [`journey-demo`](../../docs/journey-criteria.md), [`journey-run`](../../docs/journey-parity.md), `journey-parity`, `route-replay` |
+| API and journeys | `api-compatibility`, `journey-criteria`, [`journey-demo`](../../docs/flutter/journey-criteria.md), [`journey-run`](../../docs/flutter/journey-parity.md), `journey-parity`, `route-replay` |
 | Design and performance | `frame-budgets`, `semantics-review`, `theme-tokens` |
 | Project operations | `component-status`, `error-groups`, `github-review-state`, `integration-waves`, `worker-scope` |
 | Testing and rollout | `device-reservations`, `flutter-selection`, `golden-regions`, `layout-session`, `library-map`, `staged-distribution`, `suite-stability` |
 
-For each former `scripts.module_name` in this table the command name uses hyphens in place of underscores. The input schema is unchanged. For example, use the `request` of `api_compatibility` in [the API fixture](../../extensions/factory_reports/test/api_cases.json) as the file contents for `factory api-compatibility FILE.json`.
+For each former `scripts.module_name` in this table the command name uses hyphens in place of underscores. The input schema is unchanged. For example, use the `request` of `api_compatibility` in [the API fixture](../../extensions/factory_reports/test/fixtures/api_cases.json) as the file contents for `factory api-compatibility FILE.json`.
 
-A separate [worker bundle command](../../docs/worker-bundle.md) stages committed files in a new directory. Check the revision and the full plan before approving its digest.
+A separate [worker bundle command](../../docs/automation/worker-bundle.md) stages committed files in a new directory. Check the revision and the full plan before approving its digest.
 
 ## Diagnostics, storage and planning
 
-`factory android-rehearsal PLAN --avd NAME --trusted [--rounds N] [--port NUMBER]` is new in Dart. See the [Android rehearsal](../../docs/android-rehearsal.md).
+`factory android-rehearsal PLAN --avd NAME --trusted [--rounds N] [--port NUMBER]` is new in Dart. See the [Android rehearsal](../../docs/platforms/android-rehearsal.md).
 
 | Previous Python module under `scripts` | Dart invocation |
 | --- | --- |
-| `adb_profile` | [`factory device adb-profile --approved-test-device SERIAL --screen compact`](../../docs/adb-profile.md) |
+| `adb_profile` | [`factory device adb-profile --approved-test-device SERIAL --screen compact`](../../docs/platforms/adb-profile.md) |
 | `analyzer_diff` | `factory analyzer-diff BASE.json HEAD.json` |
 | `arb_review` | `factory arb-review FILE` |
-| `automation_costs` | [`factory automation-costs EXPORT`](../../docs/automation-costs.md) |
+| `automation_costs` | [`factory automation-costs EXPORT`](../../docs/automation/automation-costs.md) |
 | `git_pages` | `factory git-pages ROOT [--cursor CURSOR] [--limit N]` |
-| `order_sizes` | [`factory order-sizes BOARD`](../../docs/profile-drill.md) |
-| `patch_cost` | [`factory patch-cost FOLDER OBSERVATIONS`](../../docs/pilot-cost-report.md) |
-| `phase_queue` | [`factory phase-queue EXPORT`](../../docs/phase-queue.md) |
-| `portfolio_plan` | [`factory portfolio-plan SNAPSHOT ROLE PLATFORM`](../../docs/portfolio-plan.md) |
-| `profile_drill` | [`factory profile-drill BACKUP SHA256 [--live BOARD]`](../../docs/profile-drill.md) |
-| `sqlite_reader_probe` | [`factory sqlite-reader DATABASE PLAN`](../../docs/sqlite-reader.md) |
+| `order_sizes` | [`factory order-sizes BOARD`](../../docs/flutter/profile-drill.md) |
+| `patch_cost` | [`factory patch-cost FOLDER OBSERVATIONS`](../../docs/automation/pilot-cost-report.md) |
+| `phase_queue` | [`factory phase-queue EXPORT`](../../docs/projects/phase-queue.md) |
+| `portfolio_plan` | [`factory portfolio-plan SNAPSHOT ROLE PLATFORM`](../../docs/projects/portfolio-plan.md) |
+| `profile_drill` | [`factory profile-drill BACKUP SHA256 [--live BOARD]`](../../docs/flutter/profile-drill.md) |
+| `sqlite_reader_probe` | [`factory sqlite-reader DATABASE PLAN`](../../docs/architecture/sqlite-reader.md) |
 | `verify_closeout` | [`factory verify-closeout EXPORT [--register CSV]`](../../docs/closeout/README.md) |
 
 Use only an explicitly approved test device. Preserve the existing local key when comparing aliases. Check a backup against its independently recorded digest before rehearsal. Keep the original profile untouched.
@@ -71,7 +71,7 @@ Use trusted checkouts for builds and tests. The Flutter isolation commands requi
 | `apple_evidence` | `factory apple-evidence resolve ROOT [--scheme NAME]`<br>`factory apple-evidence failures TREE MAPPING` |
 | `apple_probe` | `factory apple-probe ROOT RUNTIME DEVICE [--scheme NAME] [--language CODE] [--region CODE] [--test PATH]` |
 | `archive_cache` | `factory archive-cache CACHE ENTRY [--allow-host HOST]` |
-| `browser_journey` | [`dart run packages/factory_browser/bin/journey.dart BEFORE AFTER PLAN`](../../docs/browser-journey.md) |
+| `browser_journey` | [`dart run packages/factory_browser/bin/journey.dart BEFORE AFTER PLAN`](../../docs/platforms/browser-journey.md) |
 | `candidate_clones` | `factory candidate-clones ROOT BASE HEAD... [--test]` |
 | `dev_cycle` | `factory dev-cycle ROOT [--run FLUTTER_SDK] [--debounce-ms N]` |
 | `emulator_test` | `factory emulator-test ROOT --avd NAME --snapshot NAME --test PATH [--port NUMBER]` |

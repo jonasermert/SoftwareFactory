@@ -6,7 +6,7 @@ on:
     paths:
       - 'packages/factory_browser/**'
       - 'docs/tools/layers.html'
-      - 'tools/*layers*'
+      - 'tools/**/*layers*'
       - 'packages/factory_core/lib/layers.dart'
       - '.github/workflows/dart-browser.yml'
       - 'pubspec.lock'

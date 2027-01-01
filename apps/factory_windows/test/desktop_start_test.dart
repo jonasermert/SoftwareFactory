@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:factory_dashboard/desktop_host.dart';
-import 'package:factory_dashboard/desktop_runtime.dart';
-import 'package:factory_dashboard/storage_panel.dart';
+import 'package:factory_dashboard/platform/desktop_host.dart';
+import 'package:factory_dashboard/platform/desktop_runtime.dart';
+import 'package:factory_dashboard/setup/storage_panel.dart';
 import 'package:factory_windows/desktop_start.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

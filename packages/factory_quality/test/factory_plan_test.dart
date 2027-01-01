@@ -82,7 +82,7 @@ void main() {
     expect(commands.last.argv, [
       'dart',
       'run',
-      'tools/check_dart_desktop.dart',
+      'tools/checks/check_dart_desktop.dart',
     ]);
     expect(
       commands.where((cmd) => cmd.argv.contains('test')).map((cmd) => cmd.cwd),

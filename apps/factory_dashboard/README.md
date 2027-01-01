@@ -1,13 +1,13 @@
 # Software Factory · Flutter web and Windows
 
-The same Flutter widgets run in the browser and in the native Windows host. See the [English](../../README.md#english) and [German](../../README.md#deutsch) guides for setup.
+The same Flutter widgets run in the browser and in the native Windows host. See the [English](../../docs/manual.md#english) and [German](../../docs/manual.md#deutsch) guides for setup.
 
 Resolve dependencies at the repository root with Flutter 3.50.4 and Dart 3.14.4.
 
 ```sh
 flutter pub get --enforce-lockfile
 cd apps/factory_dashboard
-dart analyze lib test/appearance_test.dart
+dart analyze lib test/appearance/appearance_test.dart
 flutter test --no-pub
 ```
 
@@ -15,14 +15,14 @@ flutter test --no-pub
 
 Use **DE** or **EN** next to the sun or moon on the login, setup, status and dashboard views. English and the light palette are the defaults. The controls update the existing Flutter tree. Browser preferences use local storage and Windows preferences use the current user's local application data. Clearing board data is unnecessary when changing the language.
 
-Use [context.tr](lib/translations.dart) for UI text. Pass runtime values as arguments to numbered slots such as `{0}`. Keep identifiers, API fields, user content and command strings unchanged. Use `context.colors` for adaptive colors. The [appearance tests](test/appearance_test.dart) check placeholder parity, form state, storage errors and layout. Generate the light English and dark German examples at 320, 390 and 1440 pixels from the app directory with the following commands.
+Use [context.tr](lib/appearance/translations.dart) for UI text. Pass runtime values as arguments to numbered slots such as `{0}`. Keep identifiers, API fields, user content and command strings unchanged. Use `context.colors` for adaptive colors. The [appearance tests](test/appearance/appearance_test.dart) check placeholder parity, form state, storage errors and layout. Generate the light English and dark German examples at 320, 390 and 1440 pixels from the app directory with the following commands.
 
 ```sh
 mkdir -p build/languages
-FACTORY_LANGUAGE_PREVIEWS="$PWD/build/languages" flutter test --no-pub test/appearance_test.dart
+FACTORY_LANGUAGE_PREVIEWS="$PWD/build/languages" flutter test --no-pub test/appearance/appearance_test.dart
 ```
 
-The same test writes `board-` previews at each width and `runs-` and `analysis-` previews at 1440 pixels. For example, `runs-de-dark-1440.png` shows the two failed checks. The [README gallery](../../README.md#wireframes-and-ui-mockups) pairs the 1440-pixel captures with SVG wireframes and shows the overview and task filters at 390 pixels. Copy only those gallery PNGs into [docs/wireframes](../../docs/wireframes) after reviewing the fixtures.
+The same test writes `board-` previews at each width and `runs-` and `analysis-` previews at 1440 pixels. For example, `runs-de-dark-1440.png` shows the two failed checks. The [README gallery](../../docs/manual.md#wireframes-and-ui-mockups) pairs the 1440-pixel captures with SVG wireframes and shows the overview and task filters at 390 pixels. Copy only those gallery PNGs into [docs/wireframes](../../docs/wireframes) after reviewing the fixtures.
 
 [English light](../../docs/screenshots/dashboard-en-light.png) · [Deutsch dunkel](../../docs/screenshots/dashboard-de-dark.png)
 
@@ -36,7 +36,7 @@ The figures show test data. For own recordings from the app directory:
 
 ```bash
 mkdir -p build/previews
-FACTORY_PREVIEWS="$PWD/build/previews" flutter test test/preview_test.dart
+FACTORY_PREVIEWS="$PWD/build/previews" flutter test test/quality/preview_test.dart
 ```
 
 ## Run analysis
@@ -79,7 +79,7 @@ Initialize the first administrator in the same profile as the server. Open **My 
 
 ![Knowledge search with test data](../../docs/previews/knowledge.png)
 
-Administrators [switch the search on](../../docs/project-overview.md#search-project-sources) for connected projects on this page. For a fixed server setup, [build a local index](../../README.md#knowledge-and-integrations) and enable `FACTORY_KNOWLEDGE=softwarefactory` on the server. Check which source excerpts project users can read. Hybrid search includes related terms. Literal search compares words directly. Follow links to the indexed revision or export results as unverified JSON context. Indexes from the terminal have to be rebuilt there after HEAD changes.
+Administrators [switch the search on](../../docs/projects/project-overview.md#search-project-sources) for connected projects on this page. For a fixed server setup, [build a local index](../../docs/manual.md#knowledge-and-integrations) and enable `FACTORY_KNOWLEDGE=softwarefactory` on the server. Check which source excerpts project users can read. Hybrid search includes related terms. Literal search compares words directly. Follow links to the indexed revision or export results as unverified JSON context. Indexes from the terminal have to be rebuilt there after HEAD changes.
 
 ## Pilot acceptance
 
@@ -91,9 +91,9 @@ Administrators [switch the search on](../../docs/project-overview.md#search-proj
 
 ## Dart migration build
 
-Use Flutter 3.50.4. Resolve the root Pub workspace, then run `flutter build web --release --no-pub --no-web-resources-cdn` here. The dashboard uses the same widgets and fonts in a browser and in the Windows host. The web transport uses same-origin API requests, HTTP-only cookies, session headers, ETags and a checked download path. See the [server trial](../../docs/pure-dart-progress.md) for the subset available on Shelf.
+Use Flutter 3.50.4. Resolve the root Pub workspace, then run `flutter build web --release --no-pub --no-web-resources-cdn` here. The dashboard uses the same widgets and fonts in a browser and in the Windows host. The web transport uses same-origin API requests, HTTP-only cookies, session headers, ETags and a checked download path. See the [server trial](../../docs/architecture/pure-dart-progress.md) for the subset available on Shelf.
 
-The Windows build uses the adjacent `engine/bin/factory_server.exe` bundle and a separate SoftwareFactory-Dart profile by default. Set `FACTORY_DART_BINARY` to an absolute executable path to include the native pipe contract in `flutter test test/desktop_test.dart`.
+The Windows build uses the adjacent `engine/bin/factory_server.exe` bundle and a separate SoftwareFactory-Dart profile by default. Set `FACTORY_DART_BINARY` to an absolute executable path to include the native pipe contract in `flutter test test/platform/desktop_test.dart`.
 
 ## Protected task links
 

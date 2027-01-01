@@ -38,7 +38,7 @@ dart test tools/test
 (cd apps/factory_dashboard && flutter test --no-pub)
 ```
 
-The README lists [all checks](README.md#check-the-dart-workspace). If your shell sets `FACTORY_ROOT`, unset it first. Use a disposable profile and never test against your own board data.
+The README lists [all checks](docs/manual.md#check-the-dart-workspace). If your shell sets `FACTORY_ROOT`, unset it first. Use a disposable profile and never test against your own board data.
 
 ### Open a pull request
 
@@ -90,7 +90,7 @@ dart test tools/test
 (cd apps/factory_dashboard && flutter test --no-pub)
 ```
 
-In der README stehen [alle Prüfungen](README.md#dart-workspace-prüfen). Setzt deine Shell `FACTORY_ROOT`, entferne die Variable vorher. Verwende ein Testprofil und niemals deine eigenen Board-Daten.
+In der README stehen [alle Prüfungen](docs/manual.md#dart-workspace-prüfen). Setzt deine Shell `FACTORY_ROOT`, entferne die Variable vorher. Verwende ein Testprofil und niemals deine eigenen Board-Daten.
 
 ### Pull Request öffnen
 
