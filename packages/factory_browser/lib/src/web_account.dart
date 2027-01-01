@@ -19,13 +19,14 @@ Future<void> _viewer(
   Future<void> see(String text) => page
       .locator('[aria-label*="$text"]')
       .or(page.getByText(text))
+      .filter(visible: true)
       .first
       .waitFor();
-  await _reloadFlutter(page);
+  await _reload(page);
   await click('Tasks');
   if (checkViews) {
     await see('Milestone completed.');
-    await _button(page, '★ First sprint').waitFor();
+    await page.locator(dropdown('★ First sprint')).waitFor();
   } else {
     await click('Managing views');
     await _field(page, 'View name', 'Private admin view');
@@ -95,11 +96,14 @@ Future<void> _viewer(
     }
   }
   await click('Tasks');
-  await _button(page, 'Standard view').waitFor();
+  await page.locator(dropdown('Standard view')).waitFor();
   await see('Sprint Two · softwarefactory');
+  for (final name in ['★ Private admin view', '★ First sprint']) {
+    if (await page.getByRole('option', name: name).count() != 0) {
+      throw StateError('View of another account visible: $name');
+    }
+  }
   await hidden([
-    '★ Private admin view',
-    '★ First sprint',
     'New task',
     'New milestone',
     'Edit',
@@ -160,7 +164,7 @@ Future<Map> _accountReply(
   return await reply.json() as Map;
 }
 
-/// Use the actual Flutter controls and verify the saved project scope.
+/// Use the actual controls and verify the saved project scope.
 /// Both browser checks call this on a disposable board at 1360 x 850.
 Future<void> createScopedViewer(
   Page page,
@@ -175,6 +179,7 @@ Future<void> createScopedViewer(
   Future<void> see(String text) => page
       .locator('[aria-label*="$text"]')
       .or(page.getByText(text))
+      .filter(visible: true)
       .first
       .waitFor();
   const originalDisplay =
@@ -197,7 +202,10 @@ Future<void> createScopedViewer(
     _button(page, 'Save'),
     status: 400,
   );
-  await page.getByRole('alert', name: RegExp('Amendment rejected')).waitFor();
+  await page
+      .getByRole('alert')
+      .filter(hasText: RegExp('Amendment rejected'))
+      .waitFor();
   if (await page.locator('[aria-label*="Unsaved name"]').count() != 0) {
     throw StateError('Rejected profile was published');
   }
@@ -214,15 +222,15 @@ Future<void> createScopedViewer(
   await check('User').click();
   await click('Create Users');
   await _field(page, 'Username', name);
-  await _button(page, 'Viewer').waitFor();
+  await page.locator(dropdown('Viewer')).waitFor();
   await check(project).click();
   await page
       .getByRole('checkbox', name: project, exact: true, checked: true)
       .waitFor();
-  // Offscreen Flutter semantics can exist long before a field is tappable.
+  // Offscreen fields can exist long before a field is tappable.
   // Wait for the bottom field to enter the visible part of the dialog.
   await page.mouse.move(670, 425);
-  await revealFlutterControl(() async {
+  await revealControl(() async {
     final box = await page
         .getByRole('textbox', name: 'Repeat the password', exact: true)
         .boundingBox();
@@ -256,26 +264,24 @@ Future<void> _personalView(Page page) async {
   Future<void> click(String label) => button(label).click();
   Future<Map> submit(String label, String action) =>
       _taskReply(page, button(label), action);
+  Locator shown(String option) => page.locator(dropdown(option));
   Future<void> choose(String label, String item) async {
-    await click(label);
-    final option = page.getByRole('menuitem', name: item, exact: true);
-    await option.click();
-    await option.waitFor(state: WaitForSelectorState.detached);
+    await page.locator(dropdown(label)).selectOption(item);
   }
 
   Future<void> narrowBoard() async {
     await page.mouse.move(165, 425);
-    await revealFlutterControl(
-      () => button('All priorities').isVisible(),
+    await revealControl(
+      () => shown('All priorities').isVisible(),
       () => page.mouse.wheel(0, 130),
     );
   }
 
   Future<void> filtered() async {
     await _checkBoardWidth(page);
-    await button('★ My blockades').waitFor();
-    await button('Duration date').waitFor();
-    await button('Critical').waitFor();
+    await shown('★ My blockades').waitFor();
+    await shown('Duration date').waitFor();
+    await shown('Critical').waitFor();
     await page.getByRole('checkbox', name: 'Blocked', checked: true).waitFor();
     await page
         .getByText('No tasks for this view.')
@@ -300,7 +306,7 @@ Future<void> _personalView(Page page) async {
   }
 
   await page.setViewportSize(390, 844);
-  await page.getByRole('tab', name: 'Tasks', exact: true).waitFor();
+  await page.getByRole('button', name: 'Tasks', exact: true).waitFor();
   await choose('Latest first', 'Duration date');
   await narrowBoard();
   await choose('All priorities', 'Critical');
@@ -310,8 +316,8 @@ Future<void> _personalView(Page page) async {
   final saved = await submit('Newly save', 'saveView');
   verify(saved, 'My blockades', false);
   final id = saved['views'].single['id'];
-  // The HTTP response arrives before Flutter replaces its active view.
-  await button('My blockades').waitFor();
+  // The HTTP response arrives before the page replaces its active view.
+  await shown('My blockades').waitFor();
   final pin = page.getByRole(
     'button',
     name: 'As a start view',
@@ -326,10 +332,9 @@ Future<void> _personalView(Page page) async {
   await filtered();
 
   await page.reload(waitUntil: WaitUntilState.domcontentloaded);
-  await page.locator('flt-semantics-placeholder').dispatchEvent('click');
   final opened = await _taskReply(
     page,
-    page.getByRole('tab', name: 'Tasks', exact: true),
+    page.getByRole('button', name: 'Tasks', exact: true),
     'openView',
   );
   verify(opened, 'My blockades', true);
@@ -342,22 +347,22 @@ Future<void> _personalView(Page page) async {
   verify(renamed, 'Current', true);
   if (renamed['views'].single['id'] != id)
     throw StateError('View identity changed');
-  await button('★ Current').waitFor();
+  await shown('★ Current').waitFor();
   await click('Reset');
-  await button('Latest first').waitFor();
-  await click('Standard view');
+  await shown('Latest first').waitFor();
   final selected = await _taskReply(
     page,
-    page.getByRole('menuitem', name: '★ Current', exact: true),
+    shown('Standard view'),
     'openView',
+    option: '★ Current',
   );
   verify(selected, 'Current', true);
-  await button('★ Current').waitFor();
+  await shown('★ Current').waitFor();
   // Opening a view replaces the controls with a progress indicator.
   await click('Managing views');
   await click('Delete view');
   final deleted = await submit('Delete', 'deleteView');
   if ((deleted['views'] as List).isNotEmpty)
     throw StateError('Deleted viewer filter survived');
-  await button('Standard view').waitFor();
+  await shown('Standard view').waitFor();
 }

@@ -10,10 +10,10 @@ import 'package:shelf/shelf_io.dart' as io;
 
 import 'editor.dart';
 
-part 'src/flutter_tasks.dart';
-part 'src/flutter_planning.dart';
-part 'src/flutter_exports.dart';
-part 'src/flutter_account.dart';
+part 'src/web_tasks.dart';
+part 'src/web_planning.dart';
+part 'src/web_exports.dart';
+part 'src/web_account.dart';
 
 /// Use a disposable profile and a credential valid only for this process.
 /// Never accept an outside URL, port, account or password.
@@ -96,9 +96,6 @@ Future<Map<String, dynamic>> freshProfile(
                 origin,
                 waitUntil: WaitUntilState.domcontentloaded,
               );
-              final semantics = page.locator('flt-semantics-placeholder');
-              await semantics.waitFor(state: WaitForSelectorState.attached);
-              await semantics.dispatchEvent('click');
               for (final (label, value) in [
                 ('Username', 'admin'),
                 ('Password', password),
@@ -111,7 +108,7 @@ Future<Map<String, dynamic>> freshProfile(
                 try {
                   await fillEditor(value, editor.fill, editor.inputValue);
                 } on StateError {
-                  stderr.writeln('Flutter editor check failed for $label');
+                  stderr.writeln('Editor check failed for $label');
                   rethrow;
                 }
               }
@@ -149,11 +146,8 @@ Future<Map<String, dynamic>> freshProfile(
                 throw StateError('Stale login form after authentication');
               }
               await page.getByRole('button', name: 'Check setup').click();
-              await page
-                  .locator('[aria-label*="Task database"]')
-                  .first
-                  .waitFor();
-              await page.locator('[aria-label*="File export"]').first.waitFor();
+              await page.getByText('Task database').first.waitFor();
+              await page.getByText('File export').first.waitFor();
               if (checkAdmin && width == 390) await _setupDownload(page);
               if (checkAdmin && width == 1360)
                 await _adminChecks(page, root, temp);
@@ -346,10 +340,7 @@ Future<void> _publicRoutes(Browser browser, String origin) async {
         '$origin$path',
         waitUntil: WaitUntilState.domcontentloaded,
       );
-      final semantics = page.locator('flt-semantics-placeholder');
-      await semantics.waitFor(state: WaitForSelectorState.attached);
-      await semantics.dispatchEvent('click');
-      await page.locator('[aria-label*="Factory API"]').first.waitFor();
+      await page.getByRole('heading', name: 'Factory API').waitFor();
       if (calls.length != 1 || calls.first != '/api/status')
         throw StateError('Unexpected public request');
       unavailable = true;

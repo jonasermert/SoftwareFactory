@@ -116,7 +116,7 @@ int checkNamedEvents(Set<String> names, Iterable<String> lines) {
   return names.length;
 }
 
-Future<int> runFlutterContracts(Directory root, String browser) async {
+Future<int> runWebContracts(Directory root, String browser) async {
   if (!browsers.contains(browser))
     throw const FormatException('Unknown browser');
   final expected = {
@@ -127,7 +127,7 @@ Future<int> runFlutterContracts(Directory root, String browser) async {
     '$browser · scoped run history and report downloads',
     '$browser · touch board, task dependencies and conflicting edits',
     '$browser · private sprint and viewer filters across sign-in and reload',
-    '$browser · compiled Flutter sprint, order, evidence replacement and release approval',
+    '$browser · compiled dashboard sprint, order, evidence replacement and release approval',
     '$browser · direct task link, authenticated reload and logout with isolated profiles',
   };
   final env = <String, String>{
@@ -160,13 +160,13 @@ Future<int> runFlutterContracts(Directory root, String browser) async {
         '1',
         '--file-reporter',
         'json:${report.path}',
-        'test/flutter_transport_test.dart',
-        'test/flutter_status_test.dart',
-        'test/flutter_issues_test.dart',
-        'test/flutter_terminal_test.dart',
-        'test/flutter_reports_test.dart',
-        'test/flutter_board_test.dart',
-        'test/flutter_planning_test.dart',
+        'test/web_transport_test.dart',
+        'test/web_status_test.dart',
+        'test/web_issues_test.dart',
+        'test/web_terminal_test.dart',
+        'test/web_reports_test.dart',
+        'test/web_board_test.dart',
+        'test/web_planning_test.dart',
         'test/task_entry_test.dart',
       ]),
       Directory(p.join(root.path, 'packages', 'factory_browser')),
@@ -185,7 +185,7 @@ Future<int> runFlutterContracts(Directory root, String browser) async {
   }
 }
 
-Future<T> withFlutterBoard<T>(
+Future<T> withWebBoard<T>(
   Directory root,
   Future<T> Function(int) exercise,
 ) async {

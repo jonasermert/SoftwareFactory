@@ -4,7 +4,7 @@ import 'package:factory_browser/fresh_profile.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 void main() {
   final env = Platform.environment;
@@ -62,7 +62,7 @@ void main() {
         },
         skip: full
             ? false
-            : 'Requires compiled Flutter and an installed browser',
+            : 'Requires compiled dashboard and an installed browser',
         timeout: const Timeout(Duration(minutes: 5)),
       );
     }

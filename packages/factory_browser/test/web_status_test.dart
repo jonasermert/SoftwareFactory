@@ -1,12 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:factory_browser/editor.dart';
 import 'package:factory_server/factory_server.dart';
 import 'package:playwright/playwright.dart';
 import 'package:shelf/shelf_io.dart' as io;
 import 'package:test/test.dart';
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 String fixture(String at) {
   final today = DateTime.parse(at).millisecondsSinceEpoch ~/ 1000;
@@ -97,9 +98,6 @@ void main() {
         });
         final page = await context.newPage();
         await page.goto('$origin/status');
-        final semantics = page.locator('flt-semantics-placeholder');
-        await semantics.waitFor(state: WaitForSelectorState.attached);
-        await semantics.dispatchEvent('click');
         await page
             .getByRole('heading', name: 'System status', exact: true, level: 1)
             .waitFor();
@@ -114,7 +112,7 @@ void main() {
         await days.nth(89).waitFor(state: WaitForSelectorState.attached);
         expect(await days.count(), 90);
         await page
-            .locator('[aria-label*="60.00 %"]')
+            .getByText(RegExp('60.00 %'))
             .first
             .waitFor(
               state: WaitForSelectorState.attached,
@@ -131,7 +129,7 @@ void main() {
             );
         expect(await days.count(), 7);
         await page
-            .locator('[aria-label*="75.00 %"]')
+            .getByText(RegExp('75.00 %'))
             .first
             .waitFor(
               state: WaitForSelectorState.attached,
@@ -164,29 +162,19 @@ void main() {
         // scroll the page away before Tab reaches the date selector.
         const short = Duration(seconds: 6);
         final date = page.getByRole(
-          'button',
-          name: 'Factory API · Date 2026-12-19',
+          'combobox',
+          name: 'Factory API · Date',
           exact: true,
         );
-        await date.waitFor(
-          state: WaitForSelectorState.attached,
-          timeout: short,
-        );
+        expect(await date.inputValue(), '0');
         await page.keyboard.press('Tab');
         await page
-            .locator('[role="button"]:focus:has-text("Factory API · Date")')
+            .locator('select[aria-label="Factory API · Date"]:focus')
             .waitFor(state: WaitForSelectorState.attached, timeout: short);
-        await page.keyboard.press('Enter');
-        await page
-            .getByRole('menuitem', name: '2026-12-16', exact: true)
-            .click(timeout: short);
+        await date.selectOption('2026-12-16', timeout: short);
         await expectDay(16);
         await page
-            .getByRole(
-              'button',
-              name: 'Factory API · Date 2026-12-16',
-              exact: true,
-            )
+            .locator(dropdown('2026-12-16'))
             .waitFor(state: WaitForSelectorState.attached, timeout: short);
         await strip
             .locator('[aria-current="true"]:has-text("No measurement")')
@@ -219,11 +207,8 @@ void main() {
         );
         expect(await open.count(), 1);
         await page
-            .getByRole('button', name: RegExp('Component.*All components'))
-            .click(timeout: short);
-        await page
-            .getByRole('menuitem', name: 'Factory API', exact: true)
-            .click(timeout: short);
+            .getByRole('combobox', name: 'Component', exact: true)
+            .selectOption('Factory API', timeout: short);
         final empty = page.getByText('No disturbances in the covered period.');
         await empty.waitFor(timeout: short);
         expect(await open.count(), 0);
@@ -240,8 +225,6 @@ void main() {
         // A bookmark from the old dashboard must never start a private session.
         final beforeHash = requests.length;
         await page.goto('$origin/#/status');
-        await semantics.waitFor(state: WaitForSelectorState.attached);
-        await semantics.dispatchEvent('click');
         final revision = page.getByText(RegExp('Revision .*2026-12-19'));
         await revision.waitFor(timeout: const Duration(seconds: 8));
         expect(requests.length, greaterThan(beforeHash));
@@ -253,7 +236,7 @@ void main() {
             .getByText(RegExp('Last known state .*2026-12-19 13:00'))
             .waitFor(timeout: short);
         await page
-            .locator('[aria-label*="60.00 %"]')
+            .getByText(RegExp('60.00 %'))
             .first
             .waitFor(state: WaitForSelectorState.attached, timeout: short);
         corrupt = false;
@@ -267,7 +250,7 @@ void main() {
             .getByText(RegExp('Last known state .*2026-12-19 13:01'))
             .waitFor(timeout: const Duration(seconds: 8));
         await page
-            .locator('[aria-label*="60.00 %"]')
+            .getByText(RegExp('60.00 %'))
             .first
             .waitFor(
               state: WaitForSelectorState.attached,

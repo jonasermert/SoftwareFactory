@@ -7,7 +7,7 @@ import 'package:factory_server/factory_server.dart';
 import 'package:playwright_test/playwright_test.dart';
 import 'package:shelf/shelf_io.dart' as shelf;
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 void main() {
   final env = Platform.environment;
@@ -105,9 +105,6 @@ void main() {
         }
 
         await page.goto('/', waitUntil: WaitUntilState.domcontentloaded);
-        final semantics = page.locator('flt-semantics-placeholder');
-        await semantics.waitFor(state: WaitForSelectorState.attached);
-        await semantics.dispatchEvent('click');
         for (final (label, value) in [
           ('Username', 'admin'),
           ('Password', password),
@@ -176,7 +173,9 @@ void main() {
         await text('3 OF 3 RUNS').waitFor();
         await text(other).waitFor();
       },
-      skip: full ? false : 'Requires compiled Flutter and an installed browser',
+      skip: full
+          ? false
+          : 'Requires compiled dashboard and an installed browser',
       timeout: const Timeout(Duration(minutes: 4)),
     );
   }

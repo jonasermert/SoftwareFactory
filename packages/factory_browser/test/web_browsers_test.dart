@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 void main() {
   test(

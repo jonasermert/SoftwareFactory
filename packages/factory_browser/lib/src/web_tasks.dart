@@ -1,6 +1,6 @@
 part of '../fresh_profile.dart';
 
-/// Use the actual Flutter semantics tree and Shelf snapshot. The profile is
+/// Use the actual controls and the Shelf snapshot. The profile is
 /// disposable and contains two demonstration cards on entry.
 Future<void> _mobileTasks(Page page) async {
   const title = 'Web test';
@@ -33,7 +33,7 @@ Future<void> _mobileTasks(Page page) async {
 
   Future<void> reveal(List<Locator> controls, {bool up = false}) async {
     await page.mouse.move(180, 430);
-    await revealFlutterControl(() async {
+    await revealControl(() async {
       for (final control in controls) {
         if (!await control.isVisible()) return false;
       }
@@ -43,12 +43,12 @@ Future<void> _mobileTasks(Page page) async {
 
   int? id;
   var revision = 0;
-  Future<Map> change(Locator control, String kind) async {
+  Future<Map> change(Locator control, String kind, {String? option}) async {
     final (reply, _) = await (
       page.waitForResponse(
         predicate: (r) => Uri.parse(r.url()).path == '/api/tasks',
       ),
-      control.tap(),
+      option == null ? control.tap() : control.selectOption(option),
     ).wait;
     if (reply.status() != 200)
       throw StateError('Task $kind failed (${reply.status()})');
@@ -68,11 +68,11 @@ Future<void> _mobileTasks(Page page) async {
     return card;
   }
 
-  await role('tab', 'Tasks').tap();
+  await role('button', 'Tasks').tap();
   await button('New task').tap();
   await fill('Title', title);
   // Follow the visual field order. An input value alone does not establish
-  // that Flutter rendered the Markdown before the checklist changes layout.
+  // that the page rendered the Markdown before the checklist changes layout.
   await fill('Description · Markdown', markdown);
   await page
       .getByText('Important')
@@ -118,18 +118,14 @@ Future<void> _mobileTasks(Page page) async {
   if (renamed['checklist'].single['done'] != true) {
     throw StateError('Renaming the checklist item cleared its progress');
   }
-  await reveal([cardButton('Open')]);
-  await cardButton('Open').tap();
-  final moved = await change(role('menuitem', 'In work'), 'moved');
+  Locator shown(String state) => group.locator(dropdown(state));
+  await reveal([shown('Open')]);
+  final moved = await change(shown('Open'), 'moved', option: 'In work');
   if (moved['state'] != 'doing') throw StateError('Move did not persist');
   // Narrow boards stack the lanes vertically. A move can place the
-  // destination below the visible Flutter semantics viewport.
-  await role(
-    'menuitem',
-    'In work',
-  ).waitFor(state: WaitForSelectorState.detached);
-  await cardButton('Open').waitFor(state: WaitForSelectorState.detached);
-  await reveal([cardButton('In work'), cardButton('0')]);
+  // destination below the visible part of the board.
+  await shown('Open').waitFor(state: WaitForSelectorState.detached);
+  await reveal([shown('In work'), cardButton('0')]);
   await cardButton('0').tap();
   await fill('Comments', 'Verified');
   final commented = await change(button('Commentary'), 'comment');
@@ -174,12 +170,11 @@ Future<void> _checkBoardWidth(Page page) async {
 }
 
 /// A real prerequisite chain, followed by two edits of the same revision in
-/// separate Flutter tabs. Keep both records visible through the title filter.
+/// separate tabs. Keep both records visible through the title filter.
 Future<void> _desktopTasks(Page page, String origin) async {
   const prefix = 'Acceptance step';
   const first = '$prefix one', second = '$prefix two';
   const renamed = '$prefix updated', stale = '$prefix stale';
-  // Flutter can include the tooltip twice while a pointer hovers the icon.
   Locator icon(String label, {Locator? within}) {
     final text = RegExp.escape(label);
     final name = RegExp('^$text(?: $text)?' + r'$');
@@ -243,14 +238,10 @@ Future<void> _desktopTasks(Page page, String origin) async {
       .singleWhere((row) => row['title'] == title);
   Future<Map> move(Locator from, String to) async {
     // With a sprint progress row the last card's title and menu can be
-    // visible while its state control is still outside Flutter's viewport.
+    // visible while its state control is still outside the viewport.
     await page.mouse.move(640, 430);
-    await revealFlutterControl(from.isVisible, () => page.mouse.wheel(0, 160));
-    await from.click();
-    await item(to).hover();
-    final data = await _taskReply(page, item(to), null, step: 'move to $to');
-    await item(to).waitFor(state: WaitForSelectorState.detached);
-    return data;
+    await revealControl(from.isVisible, () => page.mouse.wheel(0, 160));
+    return _taskReply(page, from, null, step: 'move to $to', option: to);
   }
 
   Future<void> onlyOurCards(Page tab) async {
@@ -271,7 +262,7 @@ Future<void> _desktopTasks(Page page, String origin) async {
   }
 
   // Start without any in-memory selection left by the sprint rehearsal.
-  await _reloadFlutter(page);
+  await _reload(page);
   await onlyOurCards(page);
   await click('New task');
   await _field(page, 'Title', first);
@@ -279,8 +270,7 @@ Future<void> _desktopTasks(Page page, String origin) async {
   await button(first).waitFor();
   await click('New task');
   await _field(page, 'Title', second);
-  await click('Add prerequisite');
-  await item('#$id $first').click();
+  await page.locator(dropdown('Add prerequisite')).selectOption('#$id $first');
   final removeDependency = icon('Remove prerequisite #$id');
   await removeDependency.waitFor();
   final linked = await save('create dependent');
@@ -308,40 +298,30 @@ Future<void> _desktopTasks(Page page, String origin) async {
   await filter.click();
   await button(first).waitFor(state: WaitForSelectorState.detached);
   await button(second).waitFor();
-  await childCard.getByRole('button', name: 'Open', exact: true).click();
-  await item('Open').waitFor();
-  if (await page.getByRole('menuitem').count() != 1) {
+  if (await childCard.locator('${dropdown('Open')} option').count() != 1) {
     throw StateError('Blocked card offered another state');
   }
-  await dismissMenu();
   await filter.click();
   await button(first).waitFor();
   await openCardMenu(parentCard, locked: true);
   await dismissMenu();
-  final done = await move(
-    parentCard.getByRole('button', name: 'Open', exact: true),
-    'Done',
-  );
+  final done = await move(parentCard.locator(dropdown('Open')), 'Done');
   if (task(done, second)['blocked'] != false ||
       task(done, first)['state'] != 'done') {
     throw StateError('Completing prerequisite did not unblock work');
   }
   await waiting.waitFor(state: WaitForSelectorState.detached);
-  await move(
-    childCard.getByRole('button', name: 'Open', exact: true),
-    'In work',
-  );
-  final reopened = await move(
-    parentCard.getByRole('button', name: 'Done', exact: true),
-    'Open',
-  );
+  await move(childCard.locator(dropdown('Open')), 'In work');
+  final reopened = await move(parentCard.locator(dropdown('Done')), 'Open');
   if (task(reopened, second)['state'] != 'doing' ||
       task(reopened, second)['blocked'] != true) {
     throw StateError('Reopening lost active dependent work');
   }
   await waiting.waitFor();
-  await button('In work').waitFor();
-  await button('Done').waitFor(state: WaitForSelectorState.detached);
+  await childCard.locator(dropdown('In work')).waitFor();
+  await page
+      .locator(dropdown('Done'))
+      .waitFor(state: WaitForSelectorState.detached);
   await click(second);
   await page.getByRole('alertdialog').waitFor();
   await removeDependency.click();
@@ -361,16 +341,12 @@ Future<void> _desktopTasks(Page page, String origin) async {
   late final int written;
   try {
     await other.goto(origin, waitUntil: WaitUntilState.domcontentloaded);
-    await other.locator('flt-semantics-placeholder').dispatchEvent('click');
     await _button(other, 'Tasks').click();
     final title = other
         .getByRole('group', name: 'Task #$id', exact: true)
         .getByRole('button', name: first, exact: true);
     await other.mouse.move(640, 430);
-    await revealFlutterControl(
-      title.isVisible,
-      () => other.mouse.wheel(0, 160),
-    );
+    await revealControl(title.isVisible, () => other.mouse.wheel(0, 160));
     await title.click();
     await _field(other, 'Title', renamed, previous: first);
     final updated = await _taskReply(
@@ -392,10 +368,9 @@ Future<void> _desktopTasks(Page page, String origin) async {
   ).wait;
   if (reply.status() != 409) throw StateError('Stale edit accepted');
   await page
-      .getByRole(
-        'alert',
-        name: 'This card has since been changed. The current status has been loaded.',
-        exact: true,
+      .getByRole('alert')
+      .filter(
+        hasText: 'This card has since been changed. The current status has been loaded.',
       )
       .waitFor();
   await button(renamed).waitFor();

@@ -9,12 +9,13 @@ Future<void> _field(
   String value, {
   String? previous,
 }) async {
-  await page.getByRole('textbox', name: name, exact: true).click();
+  // A dialog can lie above another one with a field of the same name.
+  await page.getByRole('textbox', name: name, exact: true).last.click();
   final input = page.locator(
     'input[aria-label="$name"]:focus,textarea[aria-label="$name"]:focus',
   );
   await input.waitFor(state: WaitForSelectorState.attached);
-  // WebKit can attach an empty editor before Flutter seeds its saved value.
+  // WebKit can attach an empty editor before the page seeds its saved value.
   if (previous != null) {
     final deadline = Stopwatch()..start();
     while (await input.inputValue() != previous) {
@@ -33,6 +34,7 @@ Future<Map> _taskReply(
   String? action, {
   String? step,
   bool keyboard = false,
+  String? option,
 }) async {
   late Response reply;
   try {
@@ -44,7 +46,11 @@ Future<Map> _taskReply(
           return data is Map && data['action'] == action;
         },
       ),
-      keyboard ? control.press('Enter') : control.click(),
+      switch (option) {
+        final option? => control.selectOption(option),
+        null when keyboard => control.press('Enter'),
+        null => control.click(),
+      },
     ).wait;
   } on ParallelWaitError catch (error) {
     // Surface the failed step without logging response or form contents.
@@ -58,11 +64,8 @@ Future<Map> _taskReply(
   return await reply.json() as Map;
 }
 
-Future<void> _reloadFlutter(Page page) async {
+Future<void> _reload(Page page) async {
   await page.reload(waitUntil: WaitUntilState.domcontentloaded);
-  final semantics = page.locator('flt-semantics-placeholder');
-  await semantics.waitFor(state: WaitForSelectorState.attached);
-  await semantics.dispatchEvent('click');
   await _button(page, 'Tasks').waitFor();
 }
 
@@ -73,15 +76,13 @@ Future<void> _planning(Page page, {bool keepClosed = false}) async {
   Future<Map> submit(String label, String action) =>
       _taskReply(page, button(label), action);
   Future<void> choose(String label, String item) async {
-    await click(label);
-    final option = page.getByRole('menuitem', name: item, exact: true);
-    await option.click();
-    await option.waitFor(state: WaitForSelectorState.detached);
+    await page.locator(dropdown(label)).selectOption(item);
   }
 
   Future<void> see(String text) => page
       .locator('[aria-label*="$text"]')
       .or(page.getByText(text))
+      .filter(visible: true)
       .first
       .waitFor();
   Map card(Map data) => (data['tasks'] as List).whereType<Map>().singleWhere(
@@ -101,9 +102,7 @@ Future<void> _planning(Page page, {bool keepClosed = false}) async {
     await _field(page, 'Starting date · JJJJ-MM-TT', date);
     if (goal == 'Sprint One') {
       await _field(page, 'End date · JJJJ-MM-TT', '2028-02-28');
-      await page
-          .getByRole('alert', name: 'Check period', exact: true)
-          .waitFor();
+      await page.getByRole('alert').filter(hasText: 'Check period').waitFor();
       await page
           .getByRole('button', name: 'Save planning', disabled: true)
           .waitFor();
@@ -116,7 +115,8 @@ Future<void> _planning(Page page, {bool keepClosed = false}) async {
       previous: goal == 'Sprint One' ? '2028-02-28' : null,
     );
     await page
-        .getByRole('alert', name: 'Check period', exact: true)
+        .getByRole('alert')
+        .filter(hasText: 'Check period')
         .waitFor(state: WaitForSelectorState.detached);
     final data = await submit('Save planning', 'saveMilestone');
     final plan = sprint(data, goal);
@@ -169,7 +169,7 @@ Future<void> _planning(Page page, {bool keepClosed = false}) async {
       throw StateError('Closed view leaked its filters');
     }
     await see('Milestone completed.');
-    await button('★ First sprint').waitFor();
+    await page.locator(dropdown('★ First sprint')).waitFor();
     if (await button(title).count() != 0 ||
         await button('Check completion').count() != 0 ||
         await button('New task').count() != 0) {
@@ -178,7 +178,7 @@ Future<void> _planning(Page page, {bool keepClosed = false}) async {
   }
 
   await unavailable(closed);
-  await _reloadFlutter(page);
+  await _reload(page);
   await unavailable(await submit('Tasks', 'openView'));
   if (keepClosed) {
     await click('Overview');
@@ -190,7 +190,7 @@ Future<void> _planning(Page page, {bool keepClosed = false}) async {
   if ((cleared['views'] as List).isNotEmpty) {
     throw StateError('Stale startup view after deletion');
   }
-  await button('Standard view').waitFor();
+  await page.locator(dropdown('Standard view')).waitFor();
   await choose('All cards', 'Sprint Two · softwarefactory #2');
   await see('0 of 1 done');
   await button(title).waitFor();

@@ -8,7 +8,7 @@ import 'package:factory_server/factory_server.dart';
 import 'package:playwright_test/playwright_test.dart';
 import 'package:shelf/shelf_io.dart' as shelf;
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 void main() {
   final env = Platform.environment;
@@ -120,8 +120,11 @@ void main() {
         page.setDefaultTimeout(const Duration(seconds: 30));
         Locator button(String label) =>
             page.getByRole('button', name: label, exact: true);
-        Locator visible(String label) =>
-            page.getByText(label).or(page.getByLabel(label)).first;
+        Locator visible(String label) => page
+            .getByText(label)
+            .or(page.getByLabel(label))
+            .filter(visible: true)
+            .first;
         Future<Response> action(String op, [String? project]) =>
             page.waitForResponse(
               predicate: (r) {
@@ -135,7 +138,6 @@ void main() {
             );
 
         await page.goto('/');
-        await page.locator('flt-semantics-placeholder').dispatchEvent('click');
         for (final field in {
           'Username': 'admin',
           'Password': password,
@@ -148,7 +150,7 @@ void main() {
         await button('Terminal').click();
         const first = 'demobutton', second = 'demoexpenses';
         await visible('Start-up ready').waitFor();
-        await button(first).waitFor();
+        await page.locator(dropdown(first)).waitFor();
         await page
             .getByRole('textbox', name: 'CLI command', exact: true)
             .click();
@@ -179,21 +181,22 @@ void main() {
         expect(outcome['output'], contains('[redacted]'));
         expect(outcome['output'], isNot(contains('fixture-secret')));
         await visible('Cancelled').waitFor();
-        await button(first).click();
         final (changed, _) = await (
           action('list', second),
-          page.getByRole('menuitem', name: second, exact: true).click(),
+          page.locator(dropdown(first)).selectOption(second),
         ).wait;
         expect(changed.status(), 200);
         final ready = await changed.json() as Map;
         expect(ready['readiness']['ready'], isTrue);
         expect(ready['jobs'], isEmpty);
-        await button(second).waitFor();
+        await page.locator(dropdown(second)).waitFor();
         await visible('Inspecting fixture assets')
             .waitFor(state: WaitForSelectorState.detached);
         expect(await button('Cancel').count(), 0);
       },
-      skip: full ? false : 'Requires compiled Flutter and an installed browser',
+      skip: full
+          ? false
+          : 'Requires compiled dashboard and an installed browser',
       timeout: const Timeout(Duration(minutes: 4)),
     );
   }

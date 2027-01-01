@@ -15,7 +15,7 @@ import 'package:factory_browser/editor.dart';
 import 'package:factory_browser/fresh_profile.dart' show createScopedViewer;
 import 'package:test/test.dart';
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 /// Use a disposable profile and a credential valid only for this process.
 /// Never accept an outside URL, port, account or password.
@@ -156,9 +156,6 @@ Future<Map<String, dynamic>> freshProfile(
                 } else {
                   await page.goto(oldAssets ? origin : link);
                 }
-                final semantics = page.locator('flt-semantics-placeholder');
-                await semantics.waitFor(state: WaitForSelectorState.attached);
-                await semantics.dispatchEvent('click');
               }
 
               final title = page.getByRole('textbox', name: 'Title');
@@ -209,7 +206,7 @@ Future<Map<String, dynamic>> freshProfile(
                   try {
                     await fillEditor(value, editor.fill, editor.inputValue);
                   } on StateError {
-                    stderr.writeln('Flutter editor check failed for $label');
+                    stderr.writeln('Editor check failed for $label');
                     rethrow;
                   }
                 }
@@ -219,11 +216,8 @@ Future<Map<String, dynamic>> freshProfile(
               await authenticate('admin', password);
               if (width == 390) {
                 await page
-                    .getByRole(
-                      'alert',
-                      name: 'Servers not available.',
-                      exact: true,
-                    )
+                    .getByRole('alert')
+                    .filter(hasText: 'Servers not available.')
                     .waitFor();
                 expect(interrupt, isFalse);
                 expect(
@@ -294,10 +288,9 @@ Future<Map<String, dynamic>> freshProfile(
                       .locator('[aria-modal="true"]')
                       .waitFor(state: WaitForSelectorState.detached);
                   await page
-                      .getByRole(
-                        'alert',
-                        name: 'This card has since been changed. The current status has been loaded.',
-                        exact: true,
+                      .getByRole('alert')
+                      .filter(
+                        hasText: 'This card has since been changed. The current status has been loaded.',
                       )
                       .waitFor();
                 }
@@ -400,7 +393,7 @@ Future<Map<String, dynamic>> freshProfile(
                     .getByRole('button', name: 'Projects', exact: true)
                     .click();
                 await page
-                    .getByLabel('Repositories', exact: true)
+                    .getByRole('checkbox', name: 'Repositories', exact: true)
                     .first
                     .waitFor();
                 for (final label in [
@@ -411,14 +404,16 @@ Future<Map<String, dynamic>> freshProfile(
                   'Acceptance',
                 ]) {
                   expect(
-                    await page.getByLabel(label, exact: true).count(),
+                    await page
+                        .getByRole('checkbox', name: label, exact: true)
+                        .count(),
                     0,
                     reason: label,
                   );
                 }
                 await page.getByRole('button', name: 'My account').click();
                 await page
-                    .getByLabel(RegExp('Projects · softwarefactory'))
+                    .getByText(RegExp('Projects · softwarefactory'))
                     .first
                     .waitFor();
                 expect(
@@ -427,7 +422,9 @@ Future<Map<String, dynamic>> freshProfile(
                 );
                 for (final label in ['User', 'Audit-Log']) {
                   expect(
-                    await page.getByLabel(label, exact: true).count(),
+                    await page
+                        .getByRole('checkbox', name: label, exact: true)
+                        .count(),
                     0,
                     reason: label,
                   );

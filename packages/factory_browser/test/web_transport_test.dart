@@ -10,7 +10,7 @@ import 'package:playwright/playwright.dart';
 import 'package:shelf/shelf_io.dart' as io;
 import 'package:test/test.dart';
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 void main() {
   final engines = Platform.environment['FACTORY_WEB_ACCEPTANCE'] == '1'

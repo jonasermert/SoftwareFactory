@@ -2,7 +2,7 @@ import 'package:factory_browser/editor.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('restore only if Flutter resets the controlled field', () async {
+  test('restore only if the page resets the controlled field', () async {
     final writes = <String>[];
     final reads = ['', '', '', 'input', '', 'input', 'input', 'input'];
     await fillEditor(
@@ -72,13 +72,9 @@ void main() {
   for (final pending in [0, 1, 4, 10, 11]) {
     test('wait for mobile controls after $pending unapplied frames', () async {
       var scrolls = 0;
-      final task = revealFlutterControl(
-        () async => scrolls >= pending,
-        () async {
-          scrolls++;
-        },
-        interval: Duration.zero,
-      );
+      final task = revealControl(() async => scrolls >= pending, () async {
+        scrolls++;
+      }, interval: Duration.zero);
       if (pending <= 10) {
         await task;
         expect(scrolls, pending);

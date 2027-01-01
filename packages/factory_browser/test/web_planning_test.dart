@@ -11,7 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:playwright_test/playwright_test.dart';
 import 'package:shelf/shelf_io.dart' as io;
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 void main() {
   final env = Platform.environment;
@@ -20,7 +20,7 @@ void main() {
   for (final entry in selected.entries) {
     final engine = entry.key;
     test(
-      '$engine · compiled Flutter sprint, order, evidence replacement and release approval',
+      '$engine · compiled dashboard sprint, order, evidence replacement and release approval',
       () async {
         if ((env['FACTORY_GITHUB'] ?? '').isNotEmpty ||
             (env['FACTORY_WEB_CHECKOUTS'] ?? '').isNotEmpty) {
@@ -107,17 +107,14 @@ void main() {
         final page = await context.newPage();
         await page.setViewportSize(1440, 1600);
         page.setDefaultTimeout(const Duration(seconds: 25));
-        Future<void> click(String text) =>
-            page.getByText(text, exact: true).first.click();
         await page.goto('/');
-        await page.locator('flt-semantics-placeholder').dispatchEvent('click');
         await page.getByRole('textbox', name: 'Username').click();
         Future<void> type(String label, String value) async {
           final input = page.locator(
             'input[aria-label="$label"]:focus,textarea[aria-label="$label"]:focus',
           );
           await input.waitFor(state: WaitForSelectorState.attached);
-          // WebKit can attach an empty editor before Flutter restores the
+          // WebKit can attach an empty editor before the page restores the
           // project boundary. Confirm its initial value before replacing it.
           if (label == 'Boundaries') {
             await expectLocator(input)
@@ -139,8 +136,7 @@ void main() {
         // Cancel first to prove that opening the preview performs no write.
         await page.getByRole('button', name: 'New milestone').waitFor();
         await page
-            .getByLabel(RegExp('Sprint 1 · softwarefactory'))
-            .first
+            .getByRole('button', name: RegExp('Sprint 1 · softwarefactory'))
             .click();
         await page.getByRole('button', name: 'Check completion').click();
         await page.getByText('#1 Review', exact: true).waitFor();
@@ -151,8 +147,9 @@ void main() {
         expect(writes, isEmpty);
         expect(await app.board.read(actor), original);
         await page.getByRole('button', name: 'Check completion').click();
-        await click('Back to the backlog');
-        await page.getByLabel(RegExp('Sprint 2 · 2028-02-01 #2')).last.click();
+        await page
+            .locator(dropdown('Back to the backlog'))
+            .selectOption('Sprint 2 · 2028-02-01 #2');
         final pending = page.waitForResponse(
           predicate: (r) => r.url() == '$origin/api/tasks',
         );
@@ -181,9 +178,6 @@ void main() {
         );
         Future<void> reopen() async {
           await page.reload();
-          await page
-              .locator('flt-semantics-placeholder')
-              .dispatchEvent('click');
           await page.getByRole('button', name: 'Open board').waitFor();
         }
 
@@ -278,7 +272,7 @@ void main() {
           await page.getByRole('button', name: 'Projects', exact: true).click();
           final (response, _) = await (
             _overviewAction(page, origin, 'acceptance'),
-            page.getByLabel('Acceptance', exact: true).click(),
+            page.getByRole('checkbox', name: 'Acceptance', exact: true).click(),
           ).wait;
           return await response.json() as Map;
         }
@@ -359,7 +353,7 @@ void main() {
         await reopen();
         expect((await acceptance())['report'], sample);
         print('$engine · original report retained');
-        // Use the real Flutter file picker and the disposable Shelf store.
+        // Use the real file picker and the disposable Shelf store.
         // A successful emulated Pi run must never satisfy the hardware gate.
         final commits = ['1' * 40, '2' * 40];
         Future<Map> importPlatform(String commit, int ms) async {
@@ -399,10 +393,7 @@ void main() {
           expect(run['passed'], isTrue);
         }
         await page
-            .getByRole(
-              'group',
-              name: 'Open to the installed commit · Raspberry Pi',
-            )
+            .getByText('Open to the installed commit · Raspberry Pi')
             .waitFor();
         final entries = page.getByRole(
           'button',
@@ -453,7 +444,7 @@ Future<void> _backupRehearsal(
     }
   });
   try {
-    await page.getByLabel('Backups', exact: true).click();
+    await page.getByRole('checkbox', name: 'Backups', exact: true).click();
     final create = button('Creating a secure');
     await expectLocator(create).toBeEnabled();
     final (saved, _) = await (
@@ -504,13 +495,13 @@ Future<void> _backupRehearsal(
       start.click(),
     ).wait;
     expect(await rejected.json(), {'error': 'backup-invalid'});
-    final alert = page.getByRole(
-      'alert',
-      name: 'Trial rejected. Check the checksum, schema and contents.',
-      exact: true,
-    );
+    final alert = page
+        .getByRole('alert')
+        .filter(
+          hasText: 'Trial rejected. Check the checksum, schema and contents.',
+        );
     await alert.waitFor();
-    expect(await page.getByLabel('Trial passed').count(), 0);
+    expect(await page.getByText('Trial passed').count(), 0);
     expect(await app.board.read(actor), live);
     expect(await journal.readAsString(), 'synthetic pending changes');
     await journal.delete();
@@ -563,7 +554,7 @@ Future<Response> _overviewAction(Page page, String origin, String action) =>
 Future<void> _setupDiagnostics(Page page, String origin) async {
   await page.setViewportSize(390, 844);
   try {
-    await page.getByLabel('Setup', exact: true).click();
+    await page.getByRole('checkbox', name: 'Setup', exact: true).click();
     final refresh = page.getByRole('button', name: 'Check again', exact: true);
     await expectLocator(refresh).toBeEnabled();
     final (response, _) = await (
@@ -667,7 +658,7 @@ Future<void> _releaseGate(Page page, String origin) async {
   });
   Locator button(String label) =>
       page.getByRole('button', name: label, exact: true);
-  await page.getByLabel('Releases', exact: true).click();
+  await page.getByRole('checkbox', name: 'Releases', exact: true).click();
   await button('Prepare build').click();
   await button('Starting the build').click();
   final approve = button('Approve GitHub release');
@@ -750,8 +741,11 @@ Future<void> _filteredReports(Page page, String origin) async {
   final snapshot = '$origin/api/snapshot', knowledge = '$origin/api/knowledge';
   Locator button(String label) =>
       page.getByRole('button', name: label, exact: true);
-  Locator text(String label) =>
-      page.getByText(label).or(page.locator('[aria-label*="$label"]')).first;
+  Locator text(String label) => page
+      .getByText(label)
+      .or(page.locator('[aria-label*="$label"]'))
+      .filter(visible: true)
+      .first;
   await page.route(snapshot, (route) async {
     final response = await route.fetch(
       headers: {...route.request().headers(), 'if-none-match': 'none'},
@@ -833,7 +827,7 @@ Future<void> _filteredReports(Page page, String origin) async {
   await button('Open board').waitFor();
 }
 
-/// Drive the compiled Flutter controls and compare both downloaded files with
+/// Drive the compiled dashboard controls and compare both downloaded files with
 /// the same authenticated Shelf response before any provider routes are added.
 Future<void> _analyticsExport(Page page, String origin) async {
   Locator button(String label) =>
@@ -910,12 +904,15 @@ Future<void> _terminalScope(Page page, String origin) async {
   });
   Locator button(String label) =>
       page.getByRole('button', name: label, exact: true);
-  Locator text(String label) =>
-      page.getByText(label).or(page.locator('[aria-label*="$label"]')).first;
+  Locator text(String label) => page
+      .getByText(label)
+      .or(page.locator('[aria-label*="$label"]'))
+      .filter(visible: true)
+      .first;
   await button('Terminal').click();
   await text('Start-up ready').waitFor();
   await page.getByRole('textbox', name: 'CLI command').click();
-  // The browser attaches an empty editor before Flutter fills in the command.
+  // The browser attaches an empty editor before the page fills in the command.
   await expectLocator(
     page.locator(
       'input[aria-label="CLI command"]:focus,textarea[aria-label="CLI command"]:focus',
@@ -925,8 +922,7 @@ Future<void> _terminalScope(Page page, String origin) async {
   await text(output).waitFor();
   await button('Cancel').click();
   await text('Cancelled').waitFor();
-  await button(demo).click();
-  await text(other).click();
+  await page.locator(dropdown(demo)).selectOption(other);
   await text('Checking origin').waitFor();
   await text(output).waitFor(state: WaitForSelectorState.detached);
   await text('Start-up ready').waitFor(state: WaitForSelectorState.detached);
@@ -1010,7 +1006,7 @@ Future<void> _securityPreview(Page page, String origin) async {
   });
   Locator button(String label) =>
       page.getByRole('button', name: label, exact: true);
-  await page.getByLabel('Security', exact: true).click();
+  await page.getByRole('checkbox', name: 'Security', exact: true).click();
   final update = button('Checking security update');
   await expectLocator(update).toBeDisabled();
   await button('Refresh OSV').click();
@@ -1038,11 +1034,8 @@ Future<void> _securityPreview(Page page, String origin) async {
   // A malformed refresh must clear prior actions and expose the retry alert.
   await button('Refresh OSV').click();
   await page
-      .getByRole(
-        'alert',
-        name: 'Test not achievable. Please try again.',
-        exact: true,
-      )
+      .getByRole('alert')
+      .filter(hasText: 'Test not achievable. Please try again.')
       .waitFor();
   expect(await update.count(), 0);
   expect(calls.length, 5);
@@ -1060,8 +1053,11 @@ Future<void> _independentReview(
 ) async {
   Locator button(Page p, String label) =>
       p.getByRole('button', name: label, exact: true);
-  Locator text(Page p, String label) =>
-      p.getByText(label).or(p.locator('[aria-label*="$label"]')).first;
+  Locator text(Page p, String label) => p
+      .getByText(label)
+      .or(p.locator('[aria-label*="$label"]'))
+      .filter(visible: true)
+      .first;
   Future<Map> open(Page p) async {
     final (reply, _) = await (
       _overviewAction(p, origin, 'approvals'),
@@ -1105,7 +1101,6 @@ Future<void> _independentReview(
     await peer.setViewportSize(1440, 1600);
     peer.setDefaultTimeout(const Duration(seconds: 25));
     await peer.goto('/');
-    await peer.locator('flt-semantics-placeholder').dispatchEvent('click');
     Future<void> type(String label, String value) async {
       await peer.getByRole('textbox', name: label).click();
       final input = peer.locator(
@@ -1169,12 +1164,15 @@ Future<void> _independentReview(
 Future<void> _queueReport(Page peer, String origin, Map document) async {
   Locator button(String label) =>
       peer.getByRole('button', name: label, exact: true);
-  Locator text(String label) =>
-      peer.getByText(label).or(peer.locator('[aria-label*="$label"]')).first;
-  Future<Map> send(Locator control, [String? op]) async {
+  Locator text(String label) => peer
+      .getByText(label)
+      .or(peer.locator('[aria-label*="$label"]'))
+      .filter(visible: true)
+      .first;
+  Future<Map> send(Locator control, [String? op, String? option]) async {
     final (response, _) = await (
       _overviewAction(peer, origin, 'operations'),
-      control.click(),
+      option == null ? control.click() : control.selectOption(option),
     ).wait;
     final body = response.request().postDataJSON();
     expect(body['op'], op);
@@ -1196,8 +1194,7 @@ Future<void> _queueReport(Page peer, String origin, Map document) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
   }
   await passed.waitFor();
-  await text('Queue').click();
-  final events = await send(text('Timeline'));
+  final events = await send(peer.locator(dropdown('Queue')), null, 'Timeline');
   await text('qa · tree').waitFor();
   final cursor = events['cursor'];
   expect(cursor, greaterThan(0));
@@ -1226,8 +1223,11 @@ Future<void> _queueReport(Page peer, String origin, Map document) async {
 Future<void> _mobileOperations(Page page, String origin) async {
   Locator button(String label) =>
       page.getByRole('button', name: label, exact: true);
-  Locator text(String label) =>
-      page.getByText(label).or(page.locator('[aria-label*="$label"]')).first;
+  Locator text(String label) => page
+      .getByText(label)
+      .or(page.locator('[aria-label*="$label"]'))
+      .filter(visible: true)
+      .first;
   Future<void> type(String label, String value) async {
     await page.getByRole('textbox', name: label, exact: true).click();
     final editor = page.locator(
@@ -1267,8 +1267,7 @@ Future<void> _mobileOperations(Page page, String origin) async {
     expect(budgets['sections'].length, greaterThan(20));
     final save = button('Save limit');
     await expectLocator(save).toBeDisabled();
-    await button('Currency').click();
-    await page.getByRole('menuitem', name: 'USD', exact: true).click();
+    await page.getByLabel('Currency', exact: true).selectOption('USD');
     const values = {'Seconds': '75', 'Cent': '100', 'Warning off %': '70'};
     for (final e in values.entries) {
       await type(e.key, e.value);
@@ -1315,11 +1314,12 @@ Future<void> _mobileOperations(Page page, String origin) async {
   }
 }
 
-// Match a whole value exposed by Flutter semantics. A hash present only
+// Match a whole value exposed by the page. A hash present only
 // in the response, or hidden in an unnamed editor, is not reviewable.
 Future<void> _readable(Page page, String value) => page
     .getByText(value, exact: true)
     .or(page.getByLabel(value, exact: true))
+    .filter(visible: true)
     .first
     .waitFor();
 
@@ -1364,13 +1364,15 @@ Future<void> _missingSdk(Page page, String origin) async {
     );
   });
   try {
-    await page.getByLabel('Packages', exact: true).click();
+    await page.getByRole('checkbox', name: 'Packages', exact: true).click();
     await button('Opening the package check').click();
     final launch = button('flutter test');
-    final refresh = button('Refresh');
+    final refresh = page
+        .getByRole('dialog')
+        .getByRole('button', name: 'Refresh', exact: true);
     final alert = page.getByRole('alert');
     for (final reason in ['Flutter missing', 'profile folders']) {
-      await page.getByRole('alert', name: RegExp(reason)).waitFor();
+      await page.getByRole('alert').filter(hasText: RegExp(reason)).waitFor();
       await _readable(page, 'Previous test run');
       await expectLocator(launch).toBeDisabled();
       await refresh.click();
@@ -1411,7 +1413,10 @@ Future<void> _closedStartup(
   final request = {'action': 'openView', 'view': id};
   try {
     await button('Open board').click();
-    await page.getByRole('alert', name: RegExp('View not available')).waitFor();
+    await page
+        .getByRole('alert')
+        .filter(hasText: RegExp('View not available'))
+        .waitFor();
     expect(attempts, [request]);
     await expectLocator(button('New task')).toHaveCount(0);
     await expectLocator(button('Work order')).toHaveCount(0);
@@ -1427,12 +1432,18 @@ Future<void> _closedStartup(
   final body = await reply.json();
   expect(body['views'].single['reason'], 'closed');
   expect(body['tasks'].single['milestone'], 2);
-  await page.getByRole('alert', name: RegExp('Milestone completed')).waitFor();
+  await page
+      .getByRole('alert')
+      .filter(hasText: RegExp('Milestone completed'))
+      .waitFor();
   await expectLocator(button('Work order')).toHaveCount(0);
   await expectLocator(button('New task')).toHaveCount(0);
   await repair(body['views'].single['revision']);
   await button('Refresh').press('Enter');
-  await page.getByRole('alert', name: RegExp('Saved view changed')).waitFor();
+  await page
+      .getByRole('alert')
+      .filter(hasText: RegExp('Saved view changed'))
+      .waitFor();
   await expectLocator(button('New task')).toHaveCount(0);
   await expectLocator(button('Work order')).toHaveCount(0);
   final (updated, _) = await (
@@ -1454,8 +1465,11 @@ Future<void> _closedStartup(
 Future<Map> _orderHistory(Page page, String origin, Map first) async {
   Locator button(String label) =>
       page.getByRole('button', name: label, exact: true);
-  Locator text(String label) =>
-      page.getByText(label).or(page.locator('[aria-label*="$label"]')).first;
+  Locator text(String label) => page
+      .getByText(label)
+      .or(page.locator('[aria-label*="$label"]'))
+      .filter(visible: true)
+      .first;
   Future<void> open(Map doc) async {
     final hash = doc['sha256'].substring(0, 8);
     final (reply, _) = await (
@@ -1501,19 +1515,19 @@ Future<Map> _orderHistory(Page page, String origin, Map first) async {
   var selected = 'Design process';
   for (final doc in [first, next]) {
     final version = doc['version'];
-    await button(selected).click();
+    final shown = page.locator(dropdown(selected));
     selected = 'Version $version';
     final (response, _) = await (
       _overviewAction(page, origin, 'orderRead'),
-      page.getByRole('menuitem', name: selected, exact: true).click(),
+      shown.selectOption(selected),
     ).wait;
     expect(response.request().postDataJSON()['version'], version);
     final body = await response.json();
     expect(body['document'], doc);
     await text('Test run · v$version').waitFor();
     await expectLocator(export).toHaveCount(0);
-    await expectLocator(tests).toHaveCount(0);
-    await _readable(page, 'Required tests · ${doc["tests"]}');
+    await expectLocator(tests).toHaveValue(doc['tests']);
+    await expectLocator(tests).not.toBeEditable();
     await _readable(page, 'v$version · SHA-256 ${doc["sha256"]}');
     if (version == 1) {
       await text('Test run · v1').click();

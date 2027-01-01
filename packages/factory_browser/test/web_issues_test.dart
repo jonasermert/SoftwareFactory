@@ -9,7 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:playwright_test/playwright_test.dart';
 import 'package:shelf/shelf_io.dart' as io;
 
-import 'flutter_browsers.dart';
+import 'web_browsers.dart';
 
 void main() {
   final env = Platform.environment;
@@ -87,9 +87,6 @@ void main() {
             if (payload['action'] != null) imports.add(payload);
           });
           await page.goto('/');
-          await page
-              .locator('flt-semantics-placeholder')
-              .dispatchEvent('click');
           for (final field in {'Username': user, 'Password': secret}.entries) {
             await page.getByRole('textbox', name: field.key).click();
             final input = page.locator('input:focus,textarea:focus');
@@ -156,7 +153,10 @@ void main() {
           'title': 'Test order 78',
         });
         const source = 'Source · $repository #78 ↗';
-        await button(author, source).waitFor();
+        await author
+            .getByRole('alertdialog')
+            .getByRole('button', name: source, exact: true)
+            .waitFor();
         await button(author, 'Cancel').click();
         final saved = await app.board.read(actor);
         final card = (saved['tasks'] as List).single;
@@ -164,7 +164,10 @@ void main() {
         expect(card['title'], 'Test order 78');
         await issues(author);
         await button(author, 'Task #1 Open').click();
-        await button(author, source).waitFor();
+        await author
+            .getByRole('alertdialog')
+            .getByRole('button', name: source, exact: true)
+            .waitFor();
         await button(author, 'Cancel').click();
 
         final reader = await signIn('reader', viewerPassword);
@@ -173,14 +176,19 @@ void main() {
           reader.getByRole('button', name: RegExp('^Taking on a task')),
         ).toHaveCount(0);
         await button(reader, 'Task #1 Open').click();
-        await button(reader, source).waitFor();
+        await reader
+            .getByRole('alertdialog')
+            .getByRole('button', name: source, exact: true)
+            .waitFor();
         await text(reader, 'Comments and progress').waitFor();
         await expectLocator(button(reader, 'Save')).toHaveCount(0);
         await button(reader, 'Close').click();
         expect(imports, hasLength(1));
         expect(await app.board.read(actor), saved);
       },
-      skip: full ? false : 'Requires compiled Flutter and an installed browser',
+      skip: full
+          ? false
+          : 'Requires compiled dashboard and an installed browser',
       timeout: const Timeout(Duration(minutes: 3)),
     );
   }

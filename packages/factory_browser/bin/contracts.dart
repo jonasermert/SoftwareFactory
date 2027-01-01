@@ -4,7 +4,7 @@ import 'package:factory_browser/browser_names.dart';
 import 'package:factory_browser/dart_contracts.dart';
 
 Future<void> main(List<String> args) async {
-  // The flag stays valid for existing commands. Flutter is the only client.
+  // The flag stays valid for existing commands. The web dashboard is the only client.
   if (args.firstOrNull == '--flutter') args = args.skip(1).toList();
   if (args.length > 1 || args.isNotEmpty && !browsers.contains(args.single)) {
     stderr.writeln('contracts.dart [--flutter] [chromium|firefox|webkit]');
@@ -14,7 +14,7 @@ Future<void> main(List<String> args) async {
   final root = File.fromUri(Platform.script).parent.parent.parent.parent;
   for (final engine in args.isEmpty ? browsers : args) {
     try {
-      final count = await runFlutterContracts(root, engine);
+      final count = await runWebContracts(root, engine);
       // A count is returned only after every named event was verified.
       stdout.writeln('$engine passed · $count browser contracts');
     } on BrowserUnavailable catch (error) {
