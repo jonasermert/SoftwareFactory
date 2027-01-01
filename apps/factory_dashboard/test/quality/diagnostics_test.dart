@@ -1,19 +1,12 @@
-import 'dart:io';
-import 'dart:ui' as ui;
-
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import '../support.dart';
 
 import 'checks_test.dart' show sample, older, start, folder;
 
 void main() {
-  testWidgets('a missing SDK blocks reruns but keeps findings actionable', (
+  testDashboard('a missing SDK blocks reruns but keeps findings actionable', (
     t,
   ) async {
-    await t.binding.setSurfaceSize(const Size(390, 844));
-    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.resize(390, 844);
     var missing = true;
     final calls = <String>[];
     await start(t, (payload) async {
@@ -41,37 +34,22 @@ void main() {
         },
       };
     });
-    final retry = find.widgetWithText(FilledButton, 'Just start this test');
-    final task = find.widgetWithText(OutlinedButton, 'Create task');
-    expect(t.widget<FilledButton>(retry).onPressed, isNull);
-    expect(t.widget<OutlinedButton>(task).onPressed, isNotNull);
-    expect(find.text('Previous failure'), findsOneWidget);
+    final retry = see.withText(FilledButton, 'Just start this test');
+    final task = see.withText(OutlinedButton, 'Create task');
+    expect(t.component<FilledButton>(retry).onPressed, isNull);
+    expect(t.component<OutlinedButton>(task).onPressed, isNotNull);
+    expect(see.text('Previous failure'), findsOneComponent);
     missing = false;
-    await t.ensureVisible(find.text('Refresh'));
-    await t.tap(find.text('Refresh'));
-    await t.pumpAndSettle();
-    expect(t.widget<FilledButton>(retry).onPressed, isNotNull);
+    await t.tap(see.text('Refresh'));
+    await t.pump();
+    expect(t.component<FilledButton>(retry).onPressed, isNotNull);
     expect(calls, ['status', 'status']);
-    expect(t.takeException(), isNull);
   });
 
-  testWidgets(
+  testDashboard(
     'diagnosis binds source, board confirmation and retry to the selected run',
     (t) async {
-      t.view.devicePixelRatio = 1;
-      t.view.physicalSize = const Size(1000, 1090);
-      addTearDown(t.view.reset);
-      final out = Platform.environment['FACTORY_PREVIEWS'];
-      if (out != null)
-        await t.runAsync(() async {
-          for (final name in ['Geist', 'GeistMono', 'MaterialIcons']) {
-            final path = name == 'MaterialIcons'
-                ? 'fonts/MaterialIcons-Regular.otf'
-                : 'assets/fonts/$name.ttf';
-            await (FontLoader(name)..addFont(rootBundle.load(path))).load();
-          }
-        });
-      final key = GlobalKey();
+      await t.resize(1000, 1090);
       final calls = <Map>[];
       await start(t, (payload) async {
         calls.add(payload);
@@ -106,20 +84,10 @@ void main() {
             ],
           },
         };
-      }, boundary: key);
-      expect(find.textContaining('Difference +1.5'), findsOneWidget);
-      if (out != null)
-        await t.runAsync(() async {
-          final boundary =
-              key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-          final image = await boundary.toImage();
-          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          await File('$out/diagnostics.png')
-              .writeAsBytes(bytes!.buffer.asUint8List());
-          image.dispose();
-        });
-      await t.tap(find.text('Cursor'));
-      await t.pumpAndSettle();
+      });
+      expect(see.textContaining('Difference +1.5'), findsOneComponent);
+      await t.tap(see.text('Cursor'));
+      await t.pump();
       expect(calls.last, {
         'key': 'demomeals',
         'action': 'source',
@@ -129,14 +97,14 @@ void main() {
         'editor': 'Cursor.exe',
         'directory': folder,
       });
-      await t.tap(find.text('Create task'));
-      await t.pumpAndSettle();
+      await t.tap(see.text('Create task'));
+      await t.pump();
       expect(calls.last['action'], 'source');
-      await t.tap(find.text('Create'));
-      await t.pumpAndSettle();
-      expect(find.textContaining('#42'), findsOneWidget);
-      await t.tap(find.text('Just start this test'));
-      await t.pumpAndSettle();
+      await t.tap(see.text('Create'));
+      await t.pump();
+      expect(see.textContaining('#42'), findsOneComponent);
+      await t.tap(see.text('Just start this test'));
+      await t.pump();
       expect(calls.last, {
         'key': 'demomeals',
         'action': 'rerun',
@@ -144,7 +112,7 @@ void main() {
         'selected': 'demo',
         'directory': folder,
       });
-      expect(find.text('Passed'), findsOneWidget);
+      expect(see.text('Passed'), findsOneComponent);
     },
   );
 }

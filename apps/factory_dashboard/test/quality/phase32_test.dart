@@ -1,87 +1,49 @@
-import 'dart:io';
-import 'dart:ui' as ui;
+import '../support.dart';
 
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:factory_dashboard/appearance/design.dart';
-import 'package:factory_dashboard/platform/desktop_engine.dart';
+import 'package:factory_dashboard/platform/release_links.dart';
+
+import 'package:factory_dashboard/platform/no_browser.dart';
 import 'package:factory_dashboard/quality/flutter_bench.dart';
-import 'package:factory_dashboard/platform/stub.dart';
 
 import 'checks_test.dart' show start, sample;
 
-Future<void> setup(WidgetTester t) async {
-  t.view.devicePixelRatio = 1;
-  t.view.physicalSize = const Size(1100, 900);
-  addTearDown(t.view.reset);
-  if (Platform.environment['FACTORY_PREVIEWS'] != null)
-    await t.runAsync(() async {
-      for (final name in ['Geist', 'GeistMono', 'MaterialIcons']) {
-        final path = name == 'MaterialIcons'
-            ? 'fonts/MaterialIcons-Regular.otf'
-            : 'assets/fonts/$name.ttf';
-        await (FontLoader(name)..addFont(rootBundle.load(path))).load();
-      }
-    });
-}
-
-Future<void> capture(WidgetTester t, GlobalKey key, String name) async {
-  final dir = Platform.environment['FACTORY_PREVIEWS'];
-  if (dir != null)
-    await t.runAsync(() async {
-      final b = key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-      final img = await b.toImage();
-      final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-      await File('$dir/$name.png').writeAsBytes(bytes!.buffer.asUint8List());
-      img.dispose();
-    });
+Future<void> setup(Tester t) async {
+  await t.resize(1100, 900);
 }
 
 void main() {
-  testWidgets(
+  testDashboard(
     'Bench filters models, ranks by cost and only opens fixed Flutter links',
     (t) async {
       await setup(t);
-      final key = GlobalKey();
       String? url;
       launchLink = (s) => url = s;
       addTearDown(() => launchLink = null);
-      await t.pumpWidget(
-        RepaintBoundary(
-          key: key,
-          child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-            theme: factoryTheme(),
-            home: const Scaffold(body: FlutterBench()),
-          ),
-        ),
-      );
-      await t.pumpAndSettle();
-      await capture(t, key, 'flutter-bench');
-      expect(find.textContaining('22 OF 22'), findsOneWidget);
-      await t.tap(find.widgetWithText(ChoiceChip, 'Costs'));
-      await t.pumpAndSettle();
+      await t.show(TestApp(home: FlutterBench()));
+      await t.pump();
+      expect(see.textContaining('22 OF 22'), findsOneComponent);
+      await t.tap(see.withText(ChoiceChip, 'Costs'));
+      await t.pump();
+      final order = t.texts();
       expect(
-        t.getTopLeft(find.text('GPT-6 Luna medium')).dy,
-        lessThan(t.getTopLeft(find.text('GPT-6 Luna max')).dy),
+        order.indexOf('GPT-6 Luna medium'),
+        lessThan(order.indexOf('GPT-6 Luna max')),
       );
-      await t.enterText(find.byType(TextField), 'Astra');
-      await t.pumpAndSettle();
-      expect(find.textContaining('2 OF 22'), findsOneWidget);
-      await t.tap(find.text('Methodology'));
+      await t.enterText(see.byType(TextField), 'Astra');
+      await t.pump();
+      expect(see.textContaining('2 OF 22'), findsOneComponent);
+      await t.tap(see.text('Methodology'));
       expect(url, 'https://flutter.dev/flutterbench/methodology');
       expect(allowedGithubLink(url!), isTrue);
       expect(allowedGithubLink('$url?redirect=example.com'), isFalse);
-      t.view.physicalSize = const Size(380, 740);
-      await t.pumpAndSettle();
-      expect(t.takeException(), isNull);
+      await t.resize(380, 740);
+      await t.pump();
     },
   );
-  testWidgets('repair preview can be dismissed, applied and undone', (t) async {
+  testDashboard('repair preview can be dismissed, applied and undone', (
+    t,
+  ) async {
     await setup(t);
-    final key = GlobalKey();
     final calls = <Map>[];
     bool applied = false;
     await start(t, (p) async {
@@ -139,18 +101,17 @@ void main() {
           ],
         },
       };
-    }, boundary: key);
+    });
     Future<void> tap(String value) async {
-      await t.tap(find.text(value));
-      await t.pumpAndSettle();
+      await t.tap(see.text(value));
+      await t.pump();
     }
 
     await tap('Checking for repairs');
-    await capture(t, key, 'repair');
     await tap('Changes since aa123456');
-    expect(find.textContaining('-  return saved.length;'), findsOneWidget);
-    await t.tap(find.byTooltip('Close').last);
-    await t.pumpAndSettle();
+    expect(see.textContaining('-  return saved.length;'), findsOneComponent);
+    await t.tap(see.byTooltip('Close').last);
+    await t.pump();
     expect(calls.last['action'], 'repairPreview');
     await tap('Checking for repairs');
     await tap('Apply and check');
@@ -158,6 +119,6 @@ void main() {
     await tap('Repair reversed');
     await tap('Reset');
     expect(calls[calls.length - 2]['token'], 'undo');
-    expect(find.text('Reset repairs.'), findsOneWidget);
+    expect(see.text('Reset repairs.'), findsOneComponent);
   });
 }

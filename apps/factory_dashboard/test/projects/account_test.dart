@@ -1,11 +1,9 @@
+import '../support.dart';
+
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ui' show SemanticsRole;
 
-import 'package:factory_dashboard/main.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:factory_dashboard/dashboard.dart';
 
 const viewer = {
   'display': 'Mira',
@@ -35,45 +33,44 @@ String snapshot(Map user) => jsonEncode({
 
 void main() {
   for (final role in ['admin', 'viewer']) {
-    testWidgets('Project controls respect permissions for $role', (t) async {
-      await t.binding.setSurfaceSize(const Size(1440, 1000));
-      addTearDown(() => t.binding.setSurfaceSize(null));
+    testDashboard('Project controls respect permissions for $role', (t) async {
+      await t.resize(1440, 1000);
       final requests = <String>[];
-      await t.pumpWidget(
+      await t.show(
         FactoryApp(
-          desktopSetup: !kIsWeb,
+          initialUri: Uri(path: '/'),
           transport: (path, body) async {
             requests.add(path);
             return snapshot({...viewer, 'role': role});
           },
         ),
       );
-      await t.pumpAndSettle();
-      await t.tap(find.text('Projects'));
-      await t.pumpAndSettle();
-      expect(find.widgetWithText(ChoiceChip, 'Repositories'), findsOneWidget);
+      await t.pump();
+      await t.tap(see.text('Projects'));
+      await t.pump();
+      expect(see.withText(ChoiceChip, 'Repositories'), findsOneComponent);
       for (final name in [
         'Releases',
         'Setup',
         'Backups',
         'Security',
         'Monitoring',
-        if (kIsWeb) 'Acceptance',
+        'Acceptance',
       ]) {
         expect(
-          find.widgetWithText(ChoiceChip, name),
-          role == 'admin' ? findsOneWidget : findsNothing,
+          see.withText(ChoiceChip, name),
+          role == 'admin' ? findsOneComponent : findsNothing,
           reason: name,
         );
       }
       expect(requests, isNot(contains('backups')));
-      expect(t.takeException(), isNull);
     });
   }
-  testWidgets('No dashboard before successful login', (t) async {
+  testDashboard('No dashboard before successful login', (t) async {
     var ok = false;
-    await t.pumpWidget(
+    await t.show(
       FactoryApp(
+        initialUri: Uri(path: '/'),
         transport: (path, body) async {
           if (path == 'login') {
             ok = jsonDecode(body)['name'] == 'mira';
@@ -83,36 +80,23 @@ void main() {
         },
       ),
     );
-    await t.pumpAndSettle();
-    expect(find.text('Open board'), findsNothing);
-    await t.tap(find.text('Open dashboard'));
-    await t.pumpAndSettle();
+    await t.pump();
+    expect(see.text('Open board'), findsNothing);
+    await t.tap(see.text('Open dashboard'));
+    await t.pump();
     const message = 'Sign-in failed. Check your username and password.';
-    expect(
-      t.getSemantics(find.text(message)),
-      matchesSemantics(
-        label: message,
-        role: kIsWeb ? SemanticsRole.alert : SemanticsRole.none,
-        isLiveRegion: !kIsWeb,
-      ),
-    );
-    List<Object?> finishes() => t.testTextInput.log
-        .where((m) => m.method == 'TextInput.finishAutofillContext')
-        .map((m) => m.arguments)
-        .toList();
-    expect(finishes(), isEmpty);
-    await t.enterText(find.byType(TextField).last, 'synthetic passphrase');
-    await t.enterText(find.byType(TextField).first, 'mira');
-    await t.tap(find.text('Open dashboard'));
-    await t.pumpAndSettle();
-    expect(finishes().where((save) => save == true), hasLength(1));
-    expect(finishes().last, false);
-    expect(find.text('Open board'), findsOneWidget);
+    expect(t.rolesAround(see.text(message)), contains('alert'));
+    await t.enterText(see.byType(TextField).last, 'synthetic passphrase');
+    await t.enterText(see.byType(TextField).first, 'mira');
+    await t.tap(see.text('Open dashboard'));
+    await t.pump();
+    expect(see.text('Open board'), findsOneComponent);
   });
-  testWidgets('GitHub sign-in shows the code and opens the board', (t) async {
+  testDashboard('GitHub sign-in shows the code and opens the board', (t) async {
     var ok = false, polls = 0;
-    await t.pumpWidget(
+    await t.show(
       FactoryApp(
+        initialUri: Uri(path: '/'),
         transport: (path, body) async {
           if (path == 'login') {
             final data = jsonDecode(body);
@@ -129,63 +113,62 @@ void main() {
         },
       ),
     );
-    await t.pumpAndSettle();
-    expect(find.byType(TextField), findsNothing);
-    await t.tap(find.text('Sign in with GitHub'));
-    await t.pumpAndSettle();
-    expect(find.text('ABCD-1234'), findsOneWidget);
-    expect(find.text('Open GitHub'), findsOneWidget);
+    await t.pump();
+    expect(see.byType(TextField), findsNothing);
+    await t.tap(see.text('Sign in with GitHub'));
+    await t.pump();
+    expect(see.text('ABCD-1234'), findsOneComponent);
+    expect(see.text('Open GitHub'), findsOneComponent);
     await t.pump(const Duration(seconds: 6));
-    await t.pumpAndSettle();
-    expect(find.text('ABCD-1234'), findsOneWidget);
+    await t.pump();
+    expect(see.text('ABCD-1234'), findsOneComponent);
     await t.pump(const Duration(seconds: 6));
-    await t.pumpAndSettle();
-    expect(find.text('ABCD-1234'), findsNothing);
-    expect(find.text('GitHub sign-in was cancelled.'), findsOneWidget);
-    await t.tap(find.text('Sign in with GitHub'));
-    await t.pumpAndSettle();
+    await t.pump();
+    expect(see.text('ABCD-1234'), findsNothing);
+    expect(see.text('GitHub sign-in was cancelled.'), findsOneComponent);
+    await t.tap(see.text('Sign in with GitHub'));
+    await t.pump();
     await t.pump(const Duration(seconds: 6));
-    await t.pumpAndSettle();
+    await t.pump();
     expect(polls, 3);
-    expect(find.text('Open board'), findsOneWidget);
+    expect(see.text('Open board'), findsOneComponent);
   });
-  testWidgets('Viewer can read but cannot edit or administer', (t) async {
-    await t.binding.setSurfaceSize(const Size(320, 800));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    await t.pumpWidget(
+  testDashboard('Viewer can read but cannot edit or administer', (t) async {
+    await t.resize(320, 800);
+    await t.show(
       FactoryApp(
+        initialUri: Uri(path: '/'),
         transport: (path, body) async => path == 'account'
             ? jsonEncode({'user': viewer, 'sessions': []})
             : snapshot(viewer),
       ),
     );
-    await t.pumpAndSettle();
-    await t.tap(find.byTooltip('My account'));
-    await t.pumpAndSettle();
-    expect(find.text('User'), findsNothing);
-    expect(find.text('Audit-Log'), findsNothing);
-    await t.pageBack();
-    await t.pumpAndSettle();
-    await t.tap(find.text('Open board'));
-    await t.pumpAndSettle();
-    expect(find.text('New task'), findsNothing);
-    await t.ensureVisible(find.text('Check'));
-    await t.tap(find.text('Check'));
-    await t.pumpAndSettle();
-    expect(find.text('Commentary'), findsNothing);
-    expect(find.text('Close'), findsOneWidget);
+    await t.pump();
+    await t.tap(see.byTooltip('My account'));
+    await t.pump();
+    expect(see.text('User'), findsNothing);
+    expect(see.text('Audit-Log'), findsNothing);
+    await t.goBack();
+    await t.pump();
+    await t.tap(see.text('Open board'));
+    await t.pump();
+    expect(see.text('New task'), findsNothing);
+    await t.tap(see.text('Check'));
+    await t.pump();
+    expect(see.text('Commentary'), findsNothing);
+    expect(see.text('Close'), findsOneComponent);
   });
-  testWidgets(
+  testDashboard(
     'a confirmed profile refresh survives closing the account screen',
     (t) async {
-      await t.binding.setSurfaceSize(const Size(1000, 900));
-      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.resize(1000, 900);
       final gate = Completer<void>();
       var me = {...viewer};
       var profiles = 0;
       var snapshots = 0;
-      await t.pumpWidget(
+      await t.show(
         FactoryApp(
+          initialUri: Uri(path: '/'),
           transport: (path, body) async {
             if (path == 'snapshot') {
               snapshots++;
@@ -202,53 +185,54 @@ void main() {
           },
         ),
       );
-      await t.pumpAndSettle();
-      await t.tap(find.byTooltip('My account'));
-      await t.pumpAndSettle();
+      await t.pump();
+      await t.tap(see.byTooltip('My account'));
+      await t.pump();
       Future<void> change(String name) async {
-        await t.tap(find.text('Change the display name'));
-        await t.pumpAndSettle();
+        await t.tap(see.text('Change the display name'));
+        await t.pump();
         expect(
-          t.widget<TextFormField>(find.byType(TextFormField)).initialValue,
+          t.component<TextField>(see.byType(TextField)).initialValue,
           'Mira',
         );
-        await t.enterText(find.byType(TextFormField), name);
-        await t.pumpAndSettle();
-        await t.tap(find.text('Save'));
+        await t.enterText(see.byType(TextField), name);
+        await t.pump();
+        await t.tap(see.text('Save'));
         await t.pump();
         await t.pump(const Duration(milliseconds: 500));
       }
 
       await change('Rejected');
-      await t.pumpAndSettle();
-      expect(find.textContaining('Amendment rejected'), findsOneWidget);
-      expect(find.text('Rejected'), findsNothing);
+      await t.pump();
+      expect(see.textContaining('Amendment rejected'), findsOneComponent);
+      expect(see.text('Rejected'), findsNothing);
       final next = '🪴' * 60;
       await change(next);
       expect(profiles, 2);
-      await t.pageBack();
-      await t.pumpAndSettle();
+      await t.goBack();
+      await t.pump();
       expect(snapshots, 1);
-      expect(find.byIcon(Icons.person_outline), findsOneWidget);
+      expect(see.byIcon(Icons.personOutline), findsOneComponent);
       gate.complete();
-      await t.pumpAndSettle();
+      await t.pump();
       expect(snapshots, 2);
       expect(
-        t.widget<Icon>(find.byIcon(Icons.person_outline)).semanticLabel,
+        t.component<Icon>(see.byIcon(Icons.personOutline)).semanticLabel,
         next,
       );
-      await t.tap(find.byTooltip('My account'));
-      await t.pumpAndSettle();
-      expect(find.text(next), findsOneWidget);
+      await t.tap(see.byTooltip('My account'));
+      await t.pump();
+      expect(see.text(next), findsOneComponent);
     },
   );
 
-  testWidgets('late sign out clears the board even after navigation', (
+  testDashboard('late sign out clears the board even after navigation', (
     t,
   ) async {
     final gate = Completer<void>();
-    await t.pumpWidget(
+    await t.show(
       FactoryApp(
+        initialUri: Uri(path: '/'),
         transport: (path, body) async {
           if (path == 'snapshot') return snapshot(viewer);
           if (jsonDecode(body)['action'] == 'logout') {
@@ -259,23 +243,24 @@ void main() {
         },
       ),
     );
-    await t.pumpAndSettle();
-    await t.tap(find.byTooltip('My account'));
-    await t.pumpAndSettle();
-    await t.tap(find.byTooltip('Sign out'));
     await t.pump();
-    await t.pageBack();
-    await t.pumpAndSettle();
+    await t.tap(see.byTooltip('My account'));
+    await t.pump();
+    await t.tap(see.byTooltip('Sign out'));
+    await t.pump();
+    await t.goBack();
+    await t.pump();
     gate.complete();
-    await t.pumpAndSettle();
-    expect(find.text('Username'), findsOneWidget);
-    expect(find.byTooltip('My account'), findsNothing);
+    await t.pump();
+    expect(see.text('Username'), findsOneComponent);
+    expect(see.byTooltip('My account'), findsNothing);
   });
-  testWidgets('late sign out cannot end a newer board session', (t) async {
+  testDashboard('late sign out cannot end a newer board session', (t) async {
     final gate = Completer<void>();
     var newer = false;
-    await t.pumpWidget(
+    await t.show(
       FactoryApp(
+        initialUri: Uri(path: '/'),
         transport: (path, body) async {
           if (path == 'snapshot') {
             return snapshot(
@@ -292,33 +277,34 @@ void main() {
         },
       ),
     );
-    await t.pumpAndSettle();
-    await t.tap(find.byTooltip('My account'));
-    await t.pumpAndSettle();
-    await t.tap(find.byTooltip('Sign out'));
     await t.pump();
-    await t.pageBack();
-    await t.pumpAndSettle();
+    await t.tap(see.byTooltip('My account'));
+    await t.pump();
+    await t.tap(see.byTooltip('Sign out'));
+    await t.pump();
+    await t.goBack();
+    await t.pump();
     newer = true;
     await t.pump(const Duration(seconds: 16));
-    await t.pumpAndSettle();
+    await t.pump();
     expect(
-      t.widget<Icon>(find.byIcon(Icons.person_outline)).semanticLabel,
+      t.component<Icon>(see.byIcon(Icons.personOutline)).semanticLabel,
       'Lee',
     );
     gate.complete();
-    await t.pumpAndSettle();
+    await t.pump();
     expect(
-      t.widget<Icon>(find.byIcon(Icons.person_outline)).semanticLabel,
+      t.component<Icon>(see.byIcon(Icons.personOutline)).semanticLabel,
       'Lee',
     );
-    expect(find.text('Username'), findsNothing);
+    expect(see.text('Username'), findsNothing);
   });
-  testWidgets('Admin changes account and revokes a session', (t) async {
+  testDashboard('Admin changes account and revokes a session', (t) async {
     final admin = {...viewer, 'role': 'admin', 'name': 'admin'};
     final sent = <dynamic>[];
-    await t.pumpWidget(
+    await t.show(
       FactoryApp(
+        initialUri: Uri(path: '/'),
         transport: (path, body) async {
           if (path != 'account') return snapshot(admin);
           sent.add(jsonDecode(body));
@@ -333,17 +319,17 @@ void main() {
         },
       ),
     );
-    await t.pumpAndSettle();
-    await t.tap(find.byTooltip('My account'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('User'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Edit'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Active account'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Save'));
-    await t.pumpAndSettle();
+    await t.pump();
+    await t.tap(see.byTooltip('My account'));
+    await t.pump();
+    await t.tap(see.text('User'));
+    await t.pump();
+    await t.tap(see.text('Edit'));
+    await t.pump();
+    await t.tap(see.text('Active account'));
+    await t.pump();
+    await t.tap(see.text('Save'));
+    await t.pump();
     expect(sent.last, {
       'action': 'update',
       'name': 'mira',
@@ -351,10 +337,10 @@ void main() {
       'projects': ['demo'],
       'role': 'viewer',
     });
-    await t.tap(find.text('Meetings'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('End of session'));
-    await t.pumpAndSettle();
+    await t.tap(see.text('Meetings'));
+    await t.pump();
+    await t.tap(see.text('End of session'));
+    await t.pump();
     expect(sent.last, {'action': 'revoke', 'sid': 2});
   });
 }

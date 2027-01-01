@@ -1,6 +1,6 @@
+import '../support.dart';
+
 import 'package:factory_dashboard/projects/project_picker.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   final projects = [
@@ -23,33 +23,30 @@ void main() {
     expect(matchingProjects(projects, 'demobooks').single['key'], 'demobooks');
     expect(matchingProjects(projects, 'not-found'), isEmpty);
   });
-  testWidgets('filter many projects on a phone', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(360, 780));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+  testDashboard('filter many projects on a phone', (tester) async {
+    await tester.resize(360, 780);
     String? selected;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: ProjectPicker(
-            projects: projects,
-            selected: null,
-            allowAll: true,
-            onChanged: (value) => selected = value,
-          ),
+    await tester.show(
+      TestApp(
+        home: ProjectPicker(
+          projects: projects,
+          selected: null,
+          allowAll: true,
+          onChanged: (value) => selected = value,
         ),
       ),
     );
-    await tester.tap(find.text('All projects (68)'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'demo');
-    await tester.testTextInput.receiveAction(TextInputAction.search);
-    await tester.pumpAndSettle();
+    await tester.tap(see.text('All projects (68)'));
+    await tester.pump();
+    await tester.enterText(see.byType(TextField), 'demo');
+    await tester.submit();
+    await tester.pump();
     expect(selected, isNull);
-    expect(find.text('Find project'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'demobooks');
-    await tester.pumpAndSettle();
-    await tester.testTextInput.receiveAction(TextInputAction.search);
-    await tester.pumpAndSettle();
+    expect(see.text('Find project'), findsOneComponent);
+    await tester.enterText(see.byType(TextField), 'demobooks');
+    await tester.pump();
+    await tester.submit();
+    await tester.pump();
     expect(selected, 'demobooks');
   });
 }

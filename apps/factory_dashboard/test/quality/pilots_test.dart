@@ -1,69 +1,60 @@
+import '../support.dart';
+
 import 'dart:convert';
 
 import 'package:factory_dashboard/quality/pilots.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'pilot_fixture.dart';
 
 void main() {
   final calls = <dynamic>[];
-  Future<void> start(
-    WidgetTester t,
-    String role, {
-    bool conflict = false,
-  }) async {
+  Future<void> start(Tester t, String role, {bool conflict = false}) async {
     calls.clear();
-    await t.binding.setSurfaceSize(Size(role == 'viewer' ? 320 : 940, 1200));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: PilotPanel(
-              role: role,
-              request: (path, body) async {
-                expect(path, 'pilots');
-                calls.add(jsonDecode(body));
-                return conflict && calls.length > 1
-                    ? 'conflict'
-                    : pilotSnapshot;
-              },
-            ),
+    await t.resize(role == 'viewer' ? 320 : 940, 1200);
+    await t.show(
+      TestApp(
+        home: ScrollArea(
+          child: PilotPanel(
+            role: role,
+            request: (path, body) async {
+              expect(path, 'pilots');
+              calls.add(jsonDecode(body));
+              return conflict && calls.length > 1 ? 'conflict' : pilotSnapshot;
+            },
           ),
         ),
       ),
     );
-    await t.pumpAndSettle();
+    await t.pump();
   }
 
-  testWidgets('Viewer sees both projects without actions on a phone', (
+  testDashboard('Viewer sees both projects without actions on a phone', (
     t,
   ) async {
     await start(t, 'viewer');
-    expect(find.text('Decision-making'), findsNothing);
-    expect(find.text('Waiting for predecessors'), findsOneWidget);
-    expect(find.text('PR #4 ↗'), findsOneWidget);
+    expect(see.text('Decision-making'), findsNothing);
+    expect(see.text('Waiting for predecessors'), findsOneComponent);
+    expect(see.text('PR #4 ↗'), findsOneComponent);
   });
-  testWidgets(
+  testDashboard(
     'Only the first specification is actionable and reason is required',
     (t) async {
       await start(t, 'operator');
-      expect(find.text('Decision-making'), findsOneWidget);
-      await t.tap(find.text('Decision-making'));
-      await t.pumpAndSettle();
+      expect(see.text('Decision-making'), findsOneComponent);
+      await t.tap(see.text('Decision-making'));
+      await t.pump();
       expect(
         t
-            .widget<FilledButton>(
-              find.widgetWithText(FilledButton, 'Save decision'),
+            .component<FilledButton>(
+              see.withText(FilledButton, 'Save decision'),
             )
             .onPressed,
         isNull,
       );
-      await t.enterText(find.byType(TextField), 'Please add');
+      await t.enterText(see.byType(TextField), 'Please add');
       await t.pump();
-      await t.tap(find.text('Save decision'));
-      await t.pumpAndSettle();
+      await t.tap(see.text('Save decision'));
+      await t.pump();
       expect(calls.last, {
         'action': 'spec',
         'revision': 'test-only',
@@ -73,15 +64,15 @@ void main() {
       });
     },
   );
-  testWidgets('No replay after a conflicting decision', (t) async {
+  testDashboard('No replay after a conflicting decision', (t) async {
     await start(t, 'admin', conflict: true);
-    await t.tap(find.text('Decision-making'));
-    await t.pumpAndSettle();
-    await t.enterText(find.byType(TextField), 'Further tests');
+    await t.tap(see.text('Decision-making'));
     await t.pump();
-    await t.tap(find.text('Save decision'));
-    await t.pumpAndSettle();
+    await t.enterText(see.byType(TextField), 'Further tests');
+    await t.pump();
+    await t.tap(see.text('Save decision'));
+    await t.pump();
     expect(calls.length, 2);
-    expect(find.textContaining('The status has changed'), findsOneWidget);
+    expect(see.textContaining('The status has changed'), findsOneComponent);
   });
 }

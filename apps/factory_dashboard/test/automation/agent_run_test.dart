@@ -1,8 +1,8 @@
+import '../support.dart';
+
 import 'dart:convert';
 
 import 'package:factory_dashboard/automation/agent_run.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   final order = {
@@ -30,27 +30,24 @@ void main() {
   late Map<String, dynamic> Function(Map) answer;
   late List<String> opened;
 
-  Future<void> show(WidgetTester t) async {
+  Future<void> show(Tester t) async {
     calls = [];
     opened = [];
-    await t.binding.setSurfaceSize(const Size(430, 900));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: AgentRunPanel(
-              order: order,
-              open: opened.add,
-              request: (route, body) async {
-                expect(route, 'agent');
-                final data = jsonDecode(body) as Map;
-                expect(data['project'], 'demo');
-                expect(data['task'], 2);
-                calls.add(data);
-                return jsonEncode(answer(data));
-              },
-            ),
+    await t.resize(430, 900);
+    await t.show(
+      TestApp(
+        home: ScrollArea(
+          child: AgentRunPanel(
+            order: order,
+            open: opened.add,
+            request: (route, body) async {
+              expect(route, 'agent');
+              final data = jsonDecode(body) as Map;
+              expect(data['project'], 'demo');
+              expect(data['task'], 2);
+              calls.add(data);
+              return jsonEncode(answer(data));
+            },
           ),
         ),
       ),
@@ -74,32 +71,32 @@ void main() {
     'runs': runs,
   };
 
-  testWidgets('a run needs a limit and a confirmation, a draft its own', (
+  testDashboard('a run needs a limit and a confirmation, a draft its own', (
     t,
   ) async {
     var runs = <Map<String, dynamic>>[];
     answer = (_) => reply(runs);
     await show(t);
-    final start = find.widgetWithText(FilledButton, 'Start agent');
-    final field = find.byKey(const ValueKey('agent-limit'));
+    final start = see.withText(FilledButton, 'Start agent');
+    final field = see.byKey(const ValueKey('agent-limit'));
     await t.enterText(field, '0.1');
     await t.tap(start);
-    await t.pumpAndSettle();
-    expect(find.textContaining('between 0.50 and 100'), findsOneWidget);
+    await t.pump();
+    expect(see.textContaining('between 0.50 and 100'), findsOneComponent);
     expect(calls, hasLength(1));
 
     await t.enterText(field, '2,50');
     await t.tap(start);
-    await t.pumpAndSettle();
-    await t.tap(find.text('Cancel'));
-    await t.pumpAndSettle();
+    await t.pump();
+    await t.tap(see.text('Cancel'));
+    await t.pump();
     expect(calls, hasLength(1));
     runs = [
       run('running', {'step': 'agent'}),
     ];
     await t.tap(start);
-    await t.pumpAndSettle();
-    await t.tap(find.text(r'Start for up to $2.50'));
+    await t.pump();
+    await t.tap(see.text(r'Start for up to $2.50'));
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     expect(calls.last, {
@@ -111,10 +108,13 @@ void main() {
       'cents': 250,
       'key': 'server',
     });
-    expect(find.text('The agent is writing · attempt 1 of 3'), findsOneWidget);
-    expect(find.text('Cost · 0.42 of 2.50 US dollars'), findsOneWidget);
-    expect(t.widget<FilledButton>(start).onPressed, isNull);
-    expect(find.text('Stop the agent'), findsOneWidget);
+    expect(
+      see.text('The agent is writing · attempt 1 of 3'),
+      findsOneComponent,
+    );
+    expect(see.text('Cost · 0.42 of 2.50 US dollars'), findsOneComponent);
+    expect(t.component<FilledButton>(start).onPressed, isNull);
+    expect(see.text('Stop the agent'), findsOneComponent);
 
     // The panel follows the run by itself.
     runs = [
@@ -127,62 +127,65 @@ void main() {
       }),
     ];
     await t.pump(const Duration(seconds: 2));
-    await t.pumpAndSettle();
+    await t.pump();
     expect(calls.last['action'], 'status');
-    expect(find.text('✓ test'), findsOneWidget);
+    expect(see.text('✓ test'), findsOneComponent);
     runs = [
       run('passed', {'branch': 'factory/task-2-v3', 'pull': 7}),
     ];
-    await t.tap(find.text('Create draft pull request'));
-    await t.pumpAndSettle();
+    await t.tap(see.text('Create draft pull request'));
+    await t.pump();
     expect(
-      find.textContaining('factory/task-2-v3 to sample_apps/demo'),
-      findsOneWidget,
+      see.textContaining('factory/task-2-v3 to sample_apps/demo'),
+      findsOneComponent,
     );
-    await t.tap(find.text('Push and create draft'));
-    await t.pumpAndSettle();
+    await t.tap(see.text('Push and create draft'));
+    await t.pump();
     expect(calls.last['action'], 'draft');
     expect(calls.last['id'], 'run1');
-    await t.tap(find.text('Open draft pull request #7 ↗'));
+    await t.tap(see.text('Open draft pull request #7 ↗'));
     expect(opened, ['https://github.com/sample_apps/demo/pull/7']);
   });
 
-  testWidgets('the person sees and chooses whose key pays', (t) async {
+  testDashboard('the person sees and chooses whose key pays', (t) async {
     answer = (_) => reply([], server: false);
     await show(t);
     await t.pump();
-    final start = find.widgetWithText(FilledButton, 'Start agent');
-    expect(t.widget<FilledButton>(start).onPressed, isNull);
+    final start = see.withText(FilledButton, 'Start agent');
+    expect(t.component<FilledButton>(start).onPressed, isNull);
     expect(
-      find.textContaining('No Anthropic key and no local'),
-      findsOneWidget,
+      see.textContaining('No Anthropic key and no local'),
+      findsOneComponent,
     );
 
-    await t.pumpWidget(const SizedBox());
+    await t.show(const SizedBox());
     answer = (_) => reply([
       run('passed', {'key': 'own', 'by': 'mira'}),
     ], own: true);
     await show(t);
     await t.pump();
-    expect(find.text('Paid with the personal key of mira'), findsOneWidget);
+    expect(see.text('Paid with the personal key of mira'), findsOneComponent);
     // An own key comes first, the other one needs a choice.
     await t.tap(start);
-    await t.pumpAndSettle();
-    expect(find.textContaining('Your own Anthropic key pays'), findsOneWidget);
-    await t.tap(find.text(r'Start for up to $5.00'));
-    await t.pumpAndSettle();
+    await t.pump();
+    expect(
+      see.textContaining('Your own Anthropic key pays'),
+      findsOneComponent,
+    );
+    await t.tap(see.text(r'Start for up to $5.00'));
+    await t.pump();
     expect(calls.last['key'], 'own');
-    await t.tap(find.text('Server key'));
-    await t.pumpAndSettle();
+    await t.tap(see.text('Server key'));
+    await t.pump();
     await t.tap(start);
-    await t.pumpAndSettle();
-    expect(find.textContaining('not yours'), findsOneWidget);
-    await t.tap(find.text(r'Start for up to $5.00'));
-    await t.pumpAndSettle();
+    await t.pump();
+    expect(see.textContaining('not yours'), findsOneComponent);
+    await t.tap(see.text(r'Start for up to $5.00'));
+    await t.pump();
     expect(calls.last['key'], 'server');
   });
 
-  testWidgets('a local model needs no limit and shows no cost', (t) async {
+  testDashboard('a local model needs no limit and shows no cost', (t) async {
     answer = (_) => reply(
       [
         run('passed', {
@@ -197,53 +200,53 @@ void main() {
     );
     await show(t);
     await t.pump();
-    expect(find.text('Local model small:1b · no cost'), findsOneWidget);
-    expect(find.textContaining('US dollars'), findsNothing);
-    expect(find.textContaining('Paid with'), findsNothing);
-    await t.tap(find.text('Start agent'));
-    await t.pumpAndSettle();
-    expect(find.textContaining('not to Anthropic'), findsOneWidget);
-    await t.tap(find.text('Start with the local model'));
-    await t.pumpAndSettle();
+    expect(see.text('Local model small:1b · no cost'), findsOneComponent);
+    expect(see.textContaining('US dollars'), findsNothing);
+    expect(see.textContaining('Paid with'), findsNothing);
+    await t.tap(see.text('Start agent'));
+    await t.pump();
+    expect(see.textContaining('not to Anthropic'), findsOneComponent);
+    await t.tap(see.text('Start with the local model'));
+    await t.pump();
     expect(calls.last['key'], 'local');
     expect(calls.last['cents'], 0);
 
     // With a key as well, the paid choice stays first and visible.
-    await t.pumpWidget(const SizedBox());
+    await t.show(const SizedBox());
     answer = (_) => reply([], local: true);
     await show(t);
     await t.pump();
-    expect(find.byKey(const ValueKey('agent-limit')), findsOneWidget);
-    await t.tap(find.text('Local model · free'));
-    await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('agent-limit')), findsNothing);
+    expect(see.byKey(const ValueKey('agent-limit')), findsOneComponent);
+    await t.tap(see.text('Local model · free'));
+    await t.pump();
+    expect(see.byKey(const ValueKey('agent-limit')), findsNothing);
   });
 
-  testWidgets('without the containers nothing can start', (t) async {
+  testDashboard('without the containers nothing can start', (t) async {
     answer = (_) => reply([], enabled: false);
     await show(t);
     await t.pump();
-    expect(find.text('Start agent'), findsNothing);
-    expect(find.textContaining('Agent runs'), findsOneWidget);
+    expect(see.text('Start agent'), findsNothing);
+    expect(see.textContaining('Agent runs'), findsOneComponent);
   });
 
-  testWidgets('refusals are explained and foreign runs are not shown', (
+  testDashboard('refusals are explained and foreign runs are not shown', (
     t,
   ) async {
     answer = (data) =>
         data['action'] == 'start' ? {'error': 'budget'} : reply([]);
     await show(t);
     await t.pump();
-    await t.tap(find.text('Start agent'));
-    await t.pumpAndSettle();
-    await t.tap(find.text(r'Start for up to $5.00'));
-    await t.pumpAndSettle();
-    expect(find.textContaining('is exhausted'), findsOneWidget);
+    await t.tap(see.text('Start agent'));
+    await t.pump();
+    await t.tap(see.text(r'Start for up to $5.00'));
+    await t.pump();
+    expect(see.textContaining('is exhausted'), findsOneComponent);
     answer = (_) => reply([
       run('passed', {'project': 'other'}),
     ]);
     await show(t);
     await t.pump();
-    await t.pumpWidget(const SizedBox());
+    await t.show(const SizedBox());
   });
 }

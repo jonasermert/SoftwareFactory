@@ -1,92 +1,85 @@
+import '../support.dart';
+
 import 'package:factory_dashboard/board/tasks.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   final writes = <Map>[];
-  Future<void> start(WidgetTester t, {bool viewer = false}) async {
+  Future<void> start(Tester t, {bool viewer = false}) async {
     writes.clear();
-    await t.binding.setSurfaceSize(const Size(1100, 950));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: TaskPanel(
-              rows: [
-                for (var id = 1; id <= 3; id++)
-                  {
-                    'id': id,
-                    'project': id == 3 ? 'other' : 'demo',
-                    'state': 'todo',
-                    'revision': 7,
-                    'title': 'Task $id',
-                    'due': '',
-                    'archived': false,
-                    'labels': [],
-                    'priority': 'normal',
-                    'description': '',
-                    'category': '',
-                    'agent': '',
-                    'checklist': [],
-                    'dependsOn': <int>[if (id == 2) 1],
-                    'blockers': <int>[if (id == 2) 1],
-                    'blocked': id == 2,
-                    'successors': <int>[if (id == 1) 2],
-                    'archiveLocked': id == 1,
-                  },
-              ],
-              projects: const [
-                {'key': 'demo'},
-                {'key': 'other'},
-              ],
-              agents: const [],
-              project: null,
-              busy: false,
-              readOnly: viewer,
-              save: (v) async {
-                writes.add(v);
-              },
-            ),
+    await t.resize(1100, 950);
+    await t.show(
+      TestApp(
+        home: ScrollArea(
+          child: TaskPanel(
+            rows: [
+              for (var id = 1; id <= 3; id++)
+                {
+                  'id': id,
+                  'project': id == 3 ? 'other' : 'demo',
+                  'state': 'todo',
+                  'revision': 7,
+                  'title': 'Task $id',
+                  'due': '',
+                  'archived': false,
+                  'labels': [],
+                  'priority': 'normal',
+                  'description': '',
+                  'category': '',
+                  'agent': '',
+                  'checklist': [],
+                  'dependsOn': <int>[if (id == 2) 1],
+                  'blockers': <int>[if (id == 2) 1],
+                  'blocked': id == 2,
+                  'successors': <int>[if (id == 1) 2],
+                  'archiveLocked': id == 1,
+                },
+            ],
+            projects: const [
+              {'key': 'demo'},
+              {'key': 'other'},
+            ],
+            agents: const [],
+            project: null,
+            busy: false,
+            readOnly: viewer,
+            save: (v) async {
+              writes.add(v);
+            },
           ),
         ),
       ),
     );
-    await t.pumpAndSettle();
+    await t.pump();
   }
 
-  testWidgets('card labels stay with the visible task across filtering', (
+  testDashboard('card labels stay with the visible task across filtering', (
     t,
   ) async {
     await start(t);
     for (final id in [1, 2, 3]) {
-      expect(find.bySemanticsLabel('Task #$id'), findsOneWidget);
+      expect(see.byLabel('Task #$id'), findsOneComponent);
     }
-    await t.tap(find.text('Blocked'));
-    await t.pumpAndSettle();
-    expect(find.bySemanticsLabel('Task #1'), findsNothing);
-    expect(find.bySemanticsLabel('Task #2'), findsOneWidget);
-    expect(find.bySemanticsLabel('Task #3'), findsNothing);
+    await t.tap(see.text('Blocked'));
+    await t.pump();
+    expect(see.byLabel('Task #1'), findsNothing);
+    expect(see.byLabel('Task #2'), findsOneComponent);
+    expect(see.byLabel('Task #3'), findsNothing);
     expect(writes, isEmpty);
   });
-  testWidgets(
+  testDashboard(
     'Blocked card cannot be dragged to doing and dependencies can be cleared',
     (t) async {
       await start(t);
-      expect(find.text('Blocked · Wait for #1 Task 1'), findsOneWidget);
-      final from = t.getCenter(find.text('Task 2'));
-      await t.dragFrom(
-        from,
-        t.getCenter(find.byKey(const ValueKey('lane-doing'))) - from,
-      );
-      await t.pumpAndSettle();
+      expect(see.text('Blocked · Wait for #1 Task 1'), findsOneComponent);
+      await t.drag(see.text('Task 2'), see.byKey(const ValueKey('lane-doing')));
+      await t.pump();
       expect(writes, isEmpty);
-      await t.tap(find.text('Task 2'));
-      await t.pumpAndSettle();
-      await t.tap(find.byTooltip('Remove prerequisite #1'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Save'));
-      await t.pumpAndSettle();
+      await t.tap(see.text('Task 2'));
+      await t.pump();
+      await t.tap(see.byTooltip('Remove prerequisite #1'));
+      await t.pump();
+      await t.tap(see.text('Save'));
+      await t.pump();
       expect(writes.single, {
         'id': 2,
         'revision': 7,
@@ -94,24 +87,24 @@ void main() {
       });
     },
   );
-  testWidgets('Successors and foreign projects are excluded', (t) async {
+  testDashboard('Successors and foreign projects are excluded', (t) async {
     await start(t);
-    await t.tap(find.text('Task 1'));
-    await t.pumpAndSettle();
-    expect(find.text('No other card available'), findsOneWidget);
+    await t.tap(see.text('Task 1'));
+    await t.pump();
+    expect(see.text('No other card available'), findsOneComponent);
   });
-  testWidgets(
+  testDashboard(
     'Viewer sees only blocked cards after filtering and cannot edit',
     (t) async {
       await start(t, viewer: true);
-      await t.tap(find.text('Blocked'));
-      await t.pumpAndSettle();
-      expect(find.text('Task 1'), findsNothing);
-      expect(find.text('Task 2'), findsOneWidget);
-      await t.tap(find.text('Task 2'));
-      await t.pumpAndSettle();
-      expect(find.text('Save'), findsNothing);
-      expect(find.textContaining('Wait for #1 Task 1'), findsWidgets);
+      await t.tap(see.text('Blocked'));
+      await t.pump();
+      expect(see.text('Task 1'), findsNothing);
+      expect(see.text('Task 2'), findsOneComponent);
+      await t.tap(see.text('Task 2'));
+      await t.pump();
+      expect(see.text('Save'), findsNothing);
+      expect(see.textContaining('Wait for #1 Task 1'), findsComponents);
     },
   );
 }

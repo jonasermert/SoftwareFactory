@@ -1,8 +1,8 @@
+import '../support.dart';
+
 import 'dart:convert';
 
 import 'package:factory_dashboard/automation/anthropic_connection.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   const secret = 'sk-ant-api03-synthetic-personal-key';
@@ -22,32 +22,29 @@ void main() {
     'since': connected ? '2026-12-30T14:00:00Z' : null,
   };
 
-  Future<void> show(WidgetTester t) async {
+  Future<void> show(Tester t) async {
     calls = [];
-    await t.binding.setSurfaceSize(const Size(430, 900));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: AnthropicConnectionPanel(
-              key: UniqueKey(),
-              open: (_) {},
-              request: (route, body) async {
-                expect(route, 'agent');
-                final data = jsonDecode(body) as Map;
-                calls.add(data);
-                return jsonEncode(answer(data));
-              },
-            ),
+    await t.resize(430, 900);
+    await t.show(
+      TestApp(
+        home: ScrollArea(
+          child: AnthropicConnectionPanel(
+            key: UniqueKey(),
+            open: (_) {},
+            request: (route, body) async {
+              expect(route, 'agent');
+              final data = jsonDecode(body) as Map;
+              calls.add(data);
+              return jsonEncode(answer(data));
+            },
           ),
         ),
       ),
     );
-    await t.pumpAndSettle();
+    await t.pump();
   }
 
-  testWidgets('connect, replace and disconnect without showing the key', (
+  testDashboard('connect, replace and disconnect without showing the key', (
     t,
   ) async {
     var connected = false;
@@ -60,61 +57,61 @@ void main() {
       return state(connected: connected);
     };
     await show(t);
-    expect(find.text('Not connected'), findsOneWidget);
-    final field = find.byKey(const ValueKey('anthropic-key'));
+    expect(see.text('Not connected'), findsOneComponent);
+    final field = see.byKey(const ValueKey('anthropic-key'));
     for (final key in ['sk-ant-wrong', ' $secret ']) {
-      await t.tap(find.text('Connect Anthropic'));
-      await t.pumpAndSettle();
-      expect(t.widget<TextField>(field).obscureText, isTrue);
+      await t.tap(see.text('Connect Anthropic'));
+      await t.pump();
+      expect(t.component<TextField>(field).obscureText, isTrue);
       await t.enterText(field, key);
       await t.pump();
-      await t.tap(find.text('Check and connect'));
-      await t.pumpAndSettle();
+      await t.tap(see.text('Check and connect'));
+      await t.pump();
       if (key == 'sk-ant-wrong') {
         expect(
-          find.text('Anthropic does not accept this key.'),
-          findsOneWidget,
+          see.text('Anthropic does not accept this key.'),
+          findsOneComponent,
         );
       }
     }
     expect(calls.last, {'action': 'connect', 'key': secret});
-    expect(find.text('Connected since 2026-12-30'), findsOneWidget);
-    expect(find.textContaining('sk-ant'), findsNothing);
+    expect(see.text('Connected since 2026-12-30'), findsOneComponent);
+    expect(see.textContaining('sk-ant'), findsNothing);
 
     // The next dialog starts empty.
-    await t.tap(find.text('Replace key'));
-    await t.pumpAndSettle();
-    expect(t.widget<TextField>(field).controller!.text, isEmpty);
-    await t.tap(find.text('Cancel'));
-    await t.pumpAndSettle();
+    await t.tap(see.text('Replace key'));
+    await t.pump();
+    expect(t.component<TextField>(field).controller!.text, isEmpty);
+    await t.tap(see.text('Cancel'));
+    await t.pump();
 
-    await t.tap(find.text('Disconnect'));
-    await t.pumpAndSettle();
-    await t.tap(find.widgetWithText(FilledButton, 'Disconnect'));
-    await t.pumpAndSettle();
+    await t.tap(see.text('Disconnect'));
+    await t.pump();
+    await t.tap(see.withText(FilledButton, 'Disconnect'));
+    await t.pump();
     expect(calls.last, {'action': 'disconnect'});
-    expect(find.text('Not connected'), findsOneWidget);
+    expect(see.text('Not connected'), findsOneComponent);
   });
 
-  testWidgets('only offers what the account can use', (t) async {
+  testDashboard('only offers what the account can use', (t) async {
     answer = (_) => state(allowed: false);
     await show(t);
-    expect(find.text('Anthropic API'), findsNothing);
+    expect(see.text('Anthropic API'), findsNothing);
 
     // A former administrator can still remove the key.
     answer = (_) => state(allowed: false, connected: true);
     await show(t);
-    expect(find.text('Replace key'), findsNothing);
-    expect(find.text('Disconnect'), findsOneWidget);
+    expect(see.text('Replace key'), findsNothing);
+    expect(see.text('Disconnect'), findsOneComponent);
 
     answer = (_) => state(enabled: false);
     await show(t);
-    expect(find.text('Connect Anthropic'), findsNothing);
-    expect(find.textContaining('Agent runs are off'), findsOneWidget);
+    expect(see.text('Connect Anthropic'), findsNothing);
+    expect(see.textContaining('Agent runs are off'), findsOneComponent);
 
     answer = (_) => state(lost: true);
     await show(t);
-    expect(find.textContaining('can no longer be read'), findsOneWidget);
-    expect(find.text('Connect Anthropic'), findsOneWidget);
+    expect(see.textContaining('can no longer be read'), findsOneComponent);
+    expect(see.text('Connect Anthropic'), findsOneComponent);
   });
 }

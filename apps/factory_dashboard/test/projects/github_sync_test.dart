@@ -1,14 +1,11 @@
+import '../support.dart';
+
+import 'package:factory_dashboard/platform/release_links.dart';
+
 import 'dart:convert';
-import 'dart:io';
-import 'dart:ui' as ui;
 
 import 'package:factory_dashboard/projects/github_sync.dart';
-import 'package:factory_dashboard/main.dart';
-import 'package:factory_dashboard/platform/desktop_engine.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:factory_dashboard/dashboard.dart';
 
 import '../quality/preview_test.dart' show fixture;
 
@@ -44,134 +41,107 @@ void main() {
       },
     ],
   };
-  testWidgets(
+  testDashboard(
     'browser sign-in displays only user code and opens the fixed GitHub URL',
     (t) async {
       String? url;
-      await t.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: GithubSync(
-                open: (value) => url = value,
-                onUpdated: () async {},
-                request: (path, body) async {
-                  final action = jsonDecode(body)['action'];
-                  calls.add(action);
-                  return action == 'begin'
-                      ? '{"code":"ABCD-EFGH","interval":5}'
-                      : '{"mode":"off"}';
-                },
-              ),
+      await t.show(
+        TestApp(
+          home: ScrollArea(
+            child: GithubSync(
+              open: (value) => url = value,
+              onUpdated: () async {},
+              request: (path, body) async {
+                final action = jsonDecode(body)['action'];
+                calls.add(action);
+                return action == 'begin'
+                    ? '{"code":"ABCD-EFGH","interval":5}'
+                    : '{"mode":"off"}';
+              },
             ),
           ),
         ),
       );
-      await t.pumpAndSettle();
+      await t.pump();
       await t.tap(
-        find.textContaining('Sign in through the browser with your GitHub app'),
+        see.textContaining('Sign in through the browser with your GitHub app'),
       );
-      await t.pumpAndSettle();
-      await t.enterText(find.byType(TextField), 'Iv1.demoapp');
-      await t.tap(find.text('Start device sign-in'));
-      await t.pumpAndSettle();
+      await t.pump();
+      await t.enterText(see.byType(TextField), 'Iv1.demoapp');
+      await t.tap(see.text('Start device sign-in'));
+      await t.pump();
       expect(url, 'https://github.com/login/device');
       expect(allowedGithubLink(url!), isTrue);
       expect(allowedGithubLink('$url?redirect=example.org'), isFalse);
-      expect(find.text('ABCD-EFGH'), findsOneWidget);
-      await t.tap(find.text('Cancel sign-in'));
-      await t.pumpAndSettle();
+      expect(see.text('ABCD-EFGH'), findsOneComponent);
+      await t.tap(see.text('Cancel sign-in'));
+      await t.pump();
       await t.pump(const Duration(seconds: 7));
       expect(calls, ['status', 'begin', 'cancel']);
     },
   );
-  testWidgets(
+  testDashboard(
     'manual sync updates dashboard once after background completion',
     (t) async {
       var updated = 0;
-      await t.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: GithubSync(
-                onUpdated: () async {
-                  updated++;
-                },
-                request: (path, body) async {
-                  final action = jsonDecode(body)['action'];
-                  calls.add(action);
-                  if (action == 'sync')
-                    return jsonEncode({
-                      ...status,
-                      'running': true,
-                      'current': 8,
-                      'total': 10,
-                    });
-                  return jsonEncode(status);
-                },
-              ),
+      await t.show(
+        TestApp(
+          home: ScrollArea(
+            child: GithubSync(
+              onUpdated: () async {
+                updated++;
+              },
+              request: (path, body) async {
+                final action = jsonDecode(body)['action'];
+                calls.add(action);
+                if (action == 'sync')
+                  return jsonEncode({
+                    ...status,
+                    'running': true,
+                    'current': 8,
+                    'total': 10,
+                  });
+                return jsonEncode(status);
+              },
             ),
           ),
         ),
       );
-      await t.pumpAndSettle();
-      await t.tap(find.text('Now synchronize'));
+      await t.pump();
+      await t.tap(see.text('Now synchronize'));
       await t.pump(const Duration(milliseconds: 200));
-      expect(find.textContaining('8 of 10'), findsOneWidget);
+      expect(see.textContaining('8 of 10'), findsOneComponent);
       await t.pump(const Duration(seconds: 3));
-      await t.pumpAndSettle();
+      await t.pump();
       expect(updated, 1);
       expect(calls, ['status', 'sync', 'status']);
     },
   );
   for (final role in ['admin', 'viewer']) {
-    testWidgets('catalog tab for $role', (t) async {
-      t.view.devicePixelRatio = 1;
-      t.view.physicalSize = const Size(1360, 860);
-      addTearDown(t.view.reset);
-      final out = Platform.environment['FACTORY_PREVIEWS'];
-      if (out != null)
-        await t.runAsync(() async {
-          for (final name in ['Geist', 'GeistMono', 'MaterialIcons']) {
-            final path = name == 'MaterialIcons'
-                ? 'fonts/MaterialIcons-Regular.otf'
-                : 'assets/fonts/$name.ttf';
-            await (FontLoader(name)..addFont(rootBundle.load(path))).load();
-          }
-        });
-      final key = GlobalKey();
+    testDashboard('catalog tab for $role', (t) async {
+      await t.resize(1360, 860);
       final data = jsonDecode(await fixture('snapshot', ''));
       data['user']['role'] = role;
-      await t.pumpWidget(
-        RepaintBoundary(
-          key: key,
-          child: FactoryApp(
-            desktopSetup: true,
-            transport: (path, body) async =>
-                jsonEncode(path == 'catalog' ? status : data),
-          ),
+      if (role == 'admin') data['signIn'] = 'github';
+      await t.show(
+        FactoryApp(
+          initialUri: Uri(path: '/'),
+          transport: (path, body) async => jsonEncode(switch (path) {
+            'catalog' => status,
+            _ => data,
+          }),
         ),
       );
-      await t.pumpAndSettle();
-      await t.tap(find.text('Projects'));
-      await t.pumpAndSettle();
+      await t.pump();
+      await t.tap(see.text('Projects'));
+      await t.pump();
       if (role == 'viewer') {
-        expect(find.text('GitHub-Sync'), findsNothing);
+        expect(see.text('GitHub-Sync'), findsNothing);
         return;
       }
-      await t.tap(find.text('GitHub-Sync'));
-      await t.pumpAndSettle();
-      expect(find.textContaining('67 Flutter'), findsOneWidget);
-      if (out != null)
-        await t.runAsync(() async {
-          final boundary =
-              key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-          final image = await boundary.toImage();
-          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          await File('$out/windows-github-sync.png')
-              .writeAsBytes(bytes!.buffer.asUint8List());
-          image.dispose();
-        });
+      await t.tap(see.text('GitHub-Sync'));
+      await t.pump();
+      expect(see.textContaining('67 Flutter'), findsOneComponent);
     });
   }
 }
