@@ -161,7 +161,7 @@ Tests with sample data and simulated services are part of the repository. They d
 | GitHub sign-in | Automated tests with simulated GitHub responses | Private repositories and organizations with a real installation of the GitHub App |
 | Windows app | Built and tested automatically | Acceptance on a Windows computer. There is no installer for the current version. |
 
-The [release notes](docs/releases/2.0.0.md) and the [platform checks](docs/platform-acceptance.md) go into detail.
+The [release notes](docs/releases/2.1.0.md) and the [platform checks](docs/platform-acceptance.md) go into detail.
 
 ## Quick start
 
@@ -199,7 +199,7 @@ You need Docker with Compose v2 and a GitHub account, but no Flutter or Dart. Po
 
 4. Open [the dashboard](http://127.0.0.1:8765) and [sign in with GitHub](#github-sign-in).
 
-`docker compose down` stops the factory and keeps your data. Versions with `-rc` in their name are release candidates. There is no Windows installer for the current version yet. The [release notes](docs/releases/2.0.0.md) list what has only been tested with simulated services.
+`docker compose down` stops the factory and keeps your data. Versions with `-rc` in their name are release candidates. There is no Windows installer for the current version yet. The [release notes](docs/releases/2.1.0.md) list what has only been tested with simulated services.
 
 ### Update to a newer version
 
@@ -215,7 +215,7 @@ This applies to the ready-made package from 2.0.0-rc.13 on.
 3. Run `docker compose build dashboard` and `docker compose up -d --wait` there. The data volume has the same name and is used again.
 4. If you use the Flutter or agent container, build these images again too. Name the same Compose files as before.
 
-Accounts, cards and connected projects are kept. Everyone signs in again, because a restart ends all sessions. The [release notes](docs/releases/2.0.0.md) say what else changes.
+Accounts, cards and connected projects are kept. Everyone signs in again, because a restart ends all sessions. The [release notes](docs/releases/2.1.0.md) say what else changes.
 
 ### Language and theme
 
@@ -349,8 +349,6 @@ stateDiagram-v2
 
 AI is optional and appears in two separate places. Neither one merges, releases or changes the board by itself.
 
-> **Newer than 2.0.0** · Your own Anthropic key in the profile and the issue drafts are not in the 2.0.0 package. Until the next release, use a checkout of `main`. Agent runs with a key in `.env` work in 2.0.0.
-
 | | Agent runs | Issue drafts |
 | --- | --- | --- |
 | Purpose | Carries out a finished work order and returns a branch | Sorts new GitHub issues and drafts goal and checks |
@@ -460,7 +458,7 @@ The image contains Git but no Flutter. To run `flutter analyze` and `flutter tes
 - **Download a package** · The [ready-made package](#ready-made-docker-package) contains the compiled server and the web app. You need no Flutter.
 - **Build with Compose** · Replace `container` with `prepare-container` and run `docker compose build dashboard`. Both the [root configuration](compose.yaml) and the [infrastructure variant](infrastructure/compose.yaml) include the build step.
 - **Transfer a ZIP to another Linux machine** · After `prepare-container`, run `dart run tools/docker_bundle.dart "$FACTORY_ARCH"` to create the [transfer package](infrastructure/README.md#dart-compose-zip). Docker builds the image on the destination host.
-- **Use a published image** · Use [compose.ghcr.yaml](compose.ghcr.yaml) with a [verified Dart tag](infrastructure/README.md#github-container-registry) or the default `latest`. `latest` still contains 2.0.0-rc.15. For 2.0.0, use the ready-made package. Start it from a checkout with `docker compose -f compose.ghcr.yaml up -d --wait`. The image supports AMD64 and ARM64 and needs neither a build nor a sign-in to GitHub's registry. This variant omits the local reports mount.
+- **Use a published image** · Use [compose.ghcr.yaml](compose.ghcr.yaml) with a [verified Dart tag](infrastructure/README.md#github-container-registry) or the default `latest`. `latest` still contains 2.0.0-rc.15. For 2.1.0, use the ready-made package. Start it from a checkout with `docker compose -f compose.ghcr.yaml up -d --wait`. The image supports AMD64 and ARM64 and needs neither a build nor a sign-in to GitHub's registry. This variant omits the local reports mount.
 
 ### Compose networking and ports
 
@@ -1565,7 +1563,7 @@ Tests mit Beispieldaten und simulierten Diensten gehören zum Repository. Einen 
 | Anmeldung mit GitHub | Automatische Tests mit simulierten Antworten von GitHub | Private Repositories und Organisationen mit einer echten Installation der GitHub App |
 | Windows-App | Automatisch gebaut und getestet | Abnahme auf einem Windows-Rechner. Für die aktuelle Version gibt es keinen Installer. |
 
-Einzelheiten stehen in den [Release Notes](docs/releases/2.0.0.md) und den [Plattformprüfungen](docs/platform-acceptance.md) (Englisch).
+Einzelheiten stehen in den [Release Notes](docs/releases/2.1.0.md) und den [Plattformprüfungen](docs/platform-acceptance.md) (Englisch).
 
 ## Schnellstart
 
@@ -1603,7 +1601,7 @@ Du brauchst Docker mit Compose v2 und ein GitHub-Konto, aber weder Flutter noch 
 
 4. Öffne [das Dashboard](http://127.0.0.1:8765) und [melde dich mit GitHub an](#anmeldung-mit-github).
 
-`docker compose down` beendet die Factory und behält deine Daten. Versionen mit `-rc` im Namen sind Vorabversionen. Einen Windows-Installer für die aktuelle Version gibt es noch nicht. Was bisher nur mit simulierten Diensten getestet ist, steht in den [Release Notes](docs/releases/2.0.0.md) (Englisch).
+`docker compose down` beendet die Factory und behält deine Daten. Versionen mit `-rc` im Namen sind Vorabversionen. Einen Windows-Installer für die aktuelle Version gibt es noch nicht. Was bisher nur mit simulierten Diensten getestet ist, steht in den [Release Notes](docs/releases/2.1.0.md) (Englisch).
 
 ### Auf eine neue Version aktualisieren
 
@@ -1619,7 +1617,7 @@ Das gilt für das fertige Paket ab 2.0.0-rc.13.
 3. Führe dort `docker compose build dashboard` und `docker compose up -d --wait` aus. Das Datenvolume heißt gleich und wird weiterverwendet.
 4. Nutzt du den Flutter- oder den Agenten-Container, baue auch diese Images neu. Gib dabei dieselben Compose-Dateien an wie bisher.
 
-Konten, Karten und verbundene Projekte bleiben erhalten. Alle melden sich neu an, denn ein Neustart beendet jede Sitzung. Was sich sonst ändert, steht in den [Release Notes](docs/releases/2.0.0.md).
+Konten, Karten und verbundene Projekte bleiben erhalten. Alle melden sich neu an, denn ein Neustart beendet jede Sitzung. Was sich sonst ändert, steht in den [Release Notes](docs/releases/2.1.0.md).
 
 ### Sprache und Design
 
@@ -1750,8 +1748,6 @@ stateDiagram-v2
 
 KI ist freiwillig und kommt an zwei getrennten Stellen vor. Keine davon merged, veröffentlicht oder ändert das Board von selbst.
 
-> **Neuer als 2.0.0** · Der eigene Anthropic-Schlüssel im Profil und die Issue-Entwürfe fehlen im Paket 2.0.0. Bis zum nächsten Release brauchst du dafür das geklonte Repository auf dem Stand von `main`. Agentenläufe mit einem Schlüssel in `.env` gibt es schon in 2.0.0.
-
 | | Agentenläufe | Issue-Entwürfe |
 | --- | --- | --- |
 | Zweck | Erledigt einen fertigen Arbeitsauftrag und liefert einen Branch | Ordnet neue GitHub-Issues ein und entwirft Ziel und Prüfungen |
@@ -1861,7 +1857,7 @@ Das Image enthält Git, aber kein Flutter. Möchtest du `flutter analyze` und `f
 - **Paket herunterladen** · Das [fertige Paket](#fertiges-docker-paket) enthält den kompilierten Server und die Web-App. Du brauchst dafür kein Flutter.
 - **Lokal mit Compose bauen** · Ersetze `container` durch `prepare-container` und führe `docker compose build dashboard` aus. Die [Standarddatei](compose.yaml) und die [Variante unter infrastructure](infrastructure/compose.yaml) enthalten den Build-Schritt.
 - **ZIP für einen anderen Linux-Rechner** · Nach `prepare-container` erstellt `dart run tools/docker_bundle.dart "$FACTORY_ARCH"` das [Übertragungspaket](infrastructure/README.md#dart-compose-zip). Docker baut das Image auf dem Zielrechner.
-- **Veröffentlichtes Image** · Verwende [compose.ghcr.yaml](compose.ghcr.yaml) mit einem [geprüften Dart-Tag](infrastructure/README.md#github-container-registry) oder mit der Vorgabe `latest`. `latest` enthält noch 2.0.0-rc.15. Für 2.0.0 nimm das fertige Paket. Starte es im geklonten Repository mit `docker compose -f compose.ghcr.yaml up -d --wait`. Das Image läuft auf AMD64 und ARM64. Du musst nichts bauen und dich nicht bei der GitHub-Registry anmelden. Diese Variante bindet keinen lokalen Berichtsordner ein.
+- **Veröffentlichtes Image** · Verwende [compose.ghcr.yaml](compose.ghcr.yaml) mit einem [geprüften Dart-Tag](infrastructure/README.md#github-container-registry) oder mit der Vorgabe `latest`. `latest` enthält noch 2.0.0-rc.15. Für 2.1.0 nimm das fertige Paket. Starte es im geklonten Repository mit `docker compose -f compose.ghcr.yaml up -d --wait`. Das Image läuft auf AMD64 und ARM64. Du musst nichts bauen und dich nicht bei der GitHub-Registry anmelden. Diese Variante bindet keinen lokalen Berichtsordner ein.
 
 ### Compose-Netzwerk und Ports
 

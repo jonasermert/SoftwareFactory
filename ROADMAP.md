@@ -1,10 +1,9 @@
 # Roadmap
 
-This page shows what is planned after [2.0.0](docs/releases/2.0.0.md). The steps are listed in order. Version numbers are targets, and there are no dates. Finished work is in the [change log](CHANGELOG.md).
+This page shows what is planned after [2.1.0](docs/releases/2.1.0.md). The steps are listed in order. Version numbers are targets, and there are no dates. Finished work is in the [change log](CHANGELOG.md).
 
 | Step | Goal | Done when |
 |---|---|---|
-| 2.1 · Remove the old version | Remove the Python and React version. | The repository no longer contains or needs the old code, and existing boards can still be [taken over](docs/pure-dart-migration.md#take-over-an-old-board). |
 | 2.2 · Local model for the agent | Find out whether [agent runs](docs/agent-runs.md) can work with a model on your own computer. This step only evaluates it. | A short report shows with examples what works, what does not and whether it is worth building. |
 
 ## Not planned for now

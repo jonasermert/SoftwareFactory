@@ -28,6 +28,7 @@ const _web = 'apps/factory_dashboard/build/';
 const _automation = {
   'compose.n8n.yaml',
   'compose.n8n-cloud.yaml',
+  'compose.ollama.yaml',
   'compose.flutter.yaml',
   'infrastructure/flutter/Dockerfile',
   'infrastructure/flutter/Dockerfile.dockerignore',
@@ -40,6 +41,8 @@ const _automation = {
   'docs/agent-runs.md',
   'docs/n8n.md',
   'docs/n8n-cloud.md',
+  'docs/n8n-local-model.md',
+  'infrastructure/n8n/examples/issue-drafts.json',
   'infrastructure/n8n/cloud/factory-cloud.json',
   'infrastructure/n8n/workflows/factory-health.json',
   'infrastructure/n8n/workflows/factory-issues.json',
@@ -81,6 +84,10 @@ const _reviewedCompose = {
       '73b7b3833af415b70ce7658951846eac4a3cf21d6de4b9ca16a873f5c6067328',
   'compose.n8n-cloud.yaml':
       'b20fb0477fb139696be6c9f284e4e3ec9d1ab938da92b00dbb02c851538df06f',
+  'compose.ollama.yaml':
+      '3a9dd104a5453581acfddff0f8dcaba20c99c4bdf7dfda28c91f16bac3d90fef',
+  'infrastructure/n8n/examples/issue-drafts.json':
+      '6ffcc29002cbbdabf36dac77c9cbcc7c7ba8120036b4d564547ed56100c08816',
   'compose.flutter.yaml':
       'ef79b13fbbad4cb51021efb89c655d1e5285ff4c740e5b1e1ef60ed6ef2cc41a',
   'compose.agent.yaml':

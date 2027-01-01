@@ -1,7 +1,9 @@
 # Change course
 
-## Unreleased
+## 2.1.0 · Docker
 
+- [2.1.0 for Docker](docs/releases/2.1.0.md) contains the changes below. The notes list what has not been tested with real services.
+- The Docker packages now contain the n8n example for issue drafts, its guide and `compose.ollama.yaml`.
 - **Breaking** · The earlier Python and React version is removed. `--reference`, `-Reference`, `compose.reference.yaml` and the `.pyz` file no longer exist. Boards and backups from that version can still be [taken over](docs/pure-dart-migration.md#take-over-an-old-board). To run the old version itself, use the source of 2.0.0.
 - `factory release prepare softwarefactory` now stops with an error. It only accepted reports of the Python checks, and a self-check of the factory cannot approve its own release. Releases of other projects work as before.
 - Let a [local AI model draft work from new GitHub issues](docs/n8n-local-model.md). The n8n example runs with Ollama on your own computer, needs no API key and leaves every decision to you.

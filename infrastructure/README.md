@@ -52,7 +52,7 @@ The archive excludes operator data, reports, checkouts and private keys. Run `do
 
 The workflow builds Flutter web with local resources, then builds and starts the Dart server for Linux AMD64 and ARM64. Each smoke test uses temporary storage and checks authenticated boundaries, the health command and the web assets. The workflow runs only when it is started by hand. Started on main, it can publish the two tested image IDs. Started on a release tag that matches `VERSION`, it also assigns the version as a tag. A release does not start it. The Dart publisher checks their commit labels, architectures, uploaded digests and revision index before assigning `latest` and the version tag.
 
-Use a verified Dart tag from the package registry. For example, set `FACTORY_TAG` to `sha-` followed by the full commit hash of a published Dart build. Images built from a release tag also carry the version. There is no published image for 2.0.0. `latest` is the build that was published last. Earlier Python images do not implement the native entry point.
+Use a verified Dart tag from the package registry. For example, set `FACTORY_TAG` to `sha-` followed by the full commit hash of a published Dart build. Images built from a release tag also carry the version. There is no published image for 2.0.0 and 2.1.0. `latest` is the build that was published last. Earlier Python images do not implement the native entry point.
 
 ```sh
 docker compose -f compose.ghcr.yaml config --quiet
