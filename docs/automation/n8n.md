@@ -33,9 +33,9 @@ No credentials or workflow results are printed. A failure can indicate a missing
 3. From the repository root, validate the merged configuration and start both services.
 
 ```sh
-docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation config --quiet
-docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation up -d --wait
-docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation ps
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation config --quiet
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation up -d --wait
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation ps
 ```
 
 Open [n8n](http://localhost:5678) and finish local owner setup. Import [factory-health.json](../../infrastructure/n8n/workflows/factory-health.json) from disk. Run **Manual Trigger** and check for HTTP 200 and `{"status":"ok"}`. The overlay enables the internal Host header only for the health probe and the scoped routes. The editor and dashboard ports bind to loopback. Keep them private.
@@ -55,7 +55,7 @@ read -rsp 'Factory header key: ' key
 export FACTORY_N8N_SHA256="$(printf '%s' "$key" | openssl dgst -sha256 -r | cut -d' ' -f1)"
 unset key
 export FACTORY_N8N_PROJECT=softwarefactory
-docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation up -d --wait
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation up -d --wait
 ```
 
 ### Import the workflows
@@ -111,7 +111,7 @@ sequenceDiagram
 
 Machine POSTs have an empty body, no query string, no Origin or cookies and the header credential. The suffix is one of `issues`, `pulls`, `quality`, `dependencies`, `release`, `agents` or `notifications`. The caller cannot select a project, URL, command, path or revision. Concurrent requests for the same project and job return 409. An evaluation error returns 502. A successful response may report `blocked` or `review`. Inspect the dashboard before treating a green n8n execution as a passing check.
 
-A 403 usually means the wrong host, credential or digest. If the editor shows connection refused, check that the dashboard is listening before retrying. To revoke access, select **Disconnect n8n** under **Projects → Automation**. For a key set on the server, clear `FACTORY_N8N_SHA256` and restart the dashboard. Stop the optional editor with `docker compose -f compose.dart.yaml -f compose.n8n.yaml --profile automation stop n8n`. Back up the n8n volume and encryption key separately. Keep the Factory board backup independent.
+A 403 usually means the wrong host, credential or digest. If the editor shows connection refused, check that the dashboard is listening before retrying. To revoke access, select **Disconnect n8n** under **Projects → Automation**. For a key set on the server, clear `FACTORY_N8N_SHA256` and restart the dashboard. Stop the optional editor with `docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml --profile automation stop n8n`. Back up the n8n volume and encryption key separately. Keep the Factory board backup independent.
 
 ## Build the Raspberry Pi package
 

@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('the Warp notice keeps the upstream MIT heading', () {
-    final lines = File('THIRD_PARTY_NOTICES.md').readAsLinesSync();
+    final lines = File('docs/THIRD_PARTY_NOTICES.md').readAsLinesSync();
     final copyright = lines.indexWhere((line) => line.startsWith('Copyright'));
     expect(
       lines.sublist(0, copyright).where((line) => line.isNotEmpty).last,
@@ -28,14 +28,18 @@ void main() {
 
   for (final name in ['SECURITY.md', 'CONTRIBUTING.md']) {
     test('$name is linked from the README and has working file links', () {
-      expect(File('README.md').readAsStringSync(), contains(']($name)'));
+      expect(File('README.md').readAsStringSync(), contains('](docs/$name)'));
       final links = RegExp(r'\]\(([^)#:]+)(?:#[^)]*)?\)')
-          .allMatches(File(name).readAsStringSync())
+          .allMatches(File('docs/$name').readAsStringSync())
           .map((match) => match[1]!)
           .toSet();
       expect(links, isNotEmpty);
       for (final link in links) {
-        expect(File(p.normalize(link)).existsSync(), isTrue, reason: link);
+        expect(
+          File(p.normalize(p.join('docs', link))).existsSync(),
+          isTrue,
+          reason: link,
+        );
       }
     });
   }
@@ -45,7 +49,9 @@ void main() {
         .firstMatch(File('.github/workflows/pure-dart.yml').readAsStringSync())!
         .group(1)!;
     expect(
-      'Flutter $version'.allMatches(File('CONTRIBUTING.md').readAsStringSync()),
+      'Flutter $version'.allMatches(
+        File('docs/CONTRIBUTING.md').readAsStringSync(),
+      ),
       hasLength(2),
     );
   });

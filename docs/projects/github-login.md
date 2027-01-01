@@ -20,7 +20,7 @@ To ship a fork with your own app, change `publicGithubClient` in `packages/facto
 
 ### Docker Compose
 
-Save this as `github-client.yaml` next to the Compose file and insert your client ID:
+Save this as `github-client.yaml` in the directory where you run Docker Compose and insert your client ID:
 
 ```yaml
 services:
@@ -32,7 +32,7 @@ services:
 Pass both files when starting the service:
 
 ```bash
-docker compose -f compose.dart.yaml -f github-client.yaml up -d --wait
+docker compose -f compose/compose.dart.yaml -f github-client.yaml up -d --wait
 ```
 
 The Raspberry Pi bundle uses fixed templates. To use your own app there, change `publicGithubClient` before building it.

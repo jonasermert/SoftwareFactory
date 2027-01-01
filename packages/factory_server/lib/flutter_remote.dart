@@ -33,7 +33,7 @@ Future<int> remoteFlutter(
     );
   } on Exception {
     return fail(
-      'The Flutter container does not answer. Check docker compose ps.',
+      'The Flutter container does not answer. Check docker compose -f compose/compose.dart.yaml ps.',
     );
   }
   try {

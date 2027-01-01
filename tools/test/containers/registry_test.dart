@@ -105,7 +105,9 @@ void main() {
     }
   });
   test('pull-only stack keeps isolated data and invokes native health', () {
-    final stack = loadYaml(File('compose.ghcr.yaml').readAsStringSync());
+    final stack = loadYaml(
+      File('compose/compose.ghcr.yaml').readAsStringSync(),
+    );
     final service = stack['services']['dashboard'];
     expect(stack['name'], 'softwarefactory-dart');
     expect(service.containsKey('build'), isFalse);

@@ -4,7 +4,7 @@
 
 The full guide includes [architecture diagrams](manual.md#architecture), [dashboard mockups](manual.md#wireframes-and-ui-mockups) and [n8n workflows](manual.md#n8n-automation).
 
-Start with the [main README](../README.md). This page lists the guides by what you want to do. Labels in the dashboard may be shown in German, depending on your language. The [roadmap](../ROADMAP.md) shows what is planned next.
+Start with the [main README](../README.md). This page lists the guides by what you want to do. Labels in the dashboard may be shown in German, depending on your language. The [roadmap](ROADMAP.md) shows what is planned next.
 
 ## Get started
 
@@ -59,7 +59,7 @@ Numbers of issues and pull requests in these pages, in the change log and in the
 
 | Area | Pages |
 |---|---|
-| History | [Changes](../CHANGELOG.md) · [Closeout report](closeout/2026-12-20.md) |
+| History | [Changes](CHANGELOG.md) · [Closeout report](closeout/2026-12-20.md) |
 | Move to Dart | [Migration](architecture/pure-dart-migration.md) · [Evidence](architecture/pure-dart-progress.md) |
 | Features by phase | [Phases 52–70](history/phases/), for example [Assignments](history/phases/phase-68.md) |
 | Experiments | [Overview of phases 221–500](testing/lab-coverage.md) with [lab guides](history/labs/) and [case studies](history/cases/) · [Evidence overview](delivery/evidence-overview.md) |

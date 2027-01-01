@@ -64,7 +64,7 @@ const guides = <Guide>[
       body: [
         'Open Projects → Checkouts as an administrator. “Scan folders” finds Flutter projects on the computer that runs Software Factory. “Link checkout” connects one without changing the folder.',
         'If the project is only on GitHub, choose “Clone project”, select a folder and then “Clone here”.',
-        'In Docker, projects are kept in the volume “projects”, shown as /projects. They survive restarts and updates. The command “docker compose down -v” deletes them.',
+        'In Docker, projects are kept in the volume “projects”, shown as /projects. They survive restarts and updates. The command “docker compose -f compose/compose.yaml down -v” deletes them.',
       ],
     ),
     de: (
@@ -72,7 +72,7 @@ const guides = <Guide>[
       body: [
         'Öffne als Administrator Projekte → Checkouts. „Ordner durchsuchen“ findet Flutter-Projekte auf dem Rechner, auf dem die Software Factory läuft. „Checkout verknüpfen“ verbindet ein Projekt, ohne den Ordner zu ändern.',
         'Liegt das Projekt nur auf GitHub, wähle „Projekt klonen“, dann einen Ordner und „Hier klonen“.',
-        'In Docker liegen die Projekte im Volume „projects“, sichtbar als /projects. Sie bleiben bei Neustart und Update erhalten. Der Befehl „docker compose down -v“ löscht sie.',
+        'In Docker liegen die Projekte im Volume „projects“, sichtbar als /projects. Sie bleiben bei Neustart und Update erhalten. Der Befehl „docker compose -f compose/compose.yaml down -v“ löscht sie.',
       ],
     ),
   ),
@@ -262,7 +262,7 @@ const guides = <Guide>[
     en: (
       title: 'Flutter checks do not start',
       body: [
-        'The Docker image contains no Flutter. Add the Flutter container with compose.flutter.yaml and name both Compose files in every later command.',
+        'The Docker image contains no Flutter. Add the Flutter container with compose/compose.flutter.yaml and name both Compose files in every later command.',
         'Without Docker, Flutter must be on the PATH and the server must be started with FACTORY_WEB_TOOLS=1.',
         'A different repository, package or folder blocks the check. Compare the connection under Projects → Checkouts.',
       ],
@@ -270,7 +270,7 @@ const guides = <Guide>[
     de: (
       title: 'Flutter-Prüfungen starten nicht',
       body: [
-        'Das Docker-Image enthält kein Flutter. Ergänze den Flutter-Container mit compose.flutter.yaml und nenne beide Compose-Dateien in jedem weiteren Befehl.',
+        'Das Docker-Image enthält kein Flutter. Ergänze den Flutter-Container mit compose/compose.flutter.yaml und nenne beide Compose-Dateien in jedem weiteren Befehl.',
         'Ohne Docker muss Flutter im PATH liegen und der Server mit FACTORY_WEB_TOOLS=1 gestartet sein.',
         'Ein anderes Repository, Paket oder ein anderer Ordner blockiert die Prüfung. Vergleiche die Verbindung unter Projekte → Checkouts.',
       ],

@@ -185,7 +185,7 @@ class SetupGuidePanel extends StatelessWidget {
         [
           if (!checks)
             text(
-              "This Docker image has no Flutter and cannot run checks. If you trust your projects, add compose.flutter.yaml when you start Docker Compose. Flutter then runs in its own container.",
+              "This Docker image has no Flutter and cannot run checks. If you trust your projects, add compose/compose.flutter.yaml when you start Docker Compose. Flutter then runs in its own container.",
             ),
           if (!checks && !order)
             text(

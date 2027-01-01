@@ -380,7 +380,7 @@ String pushProblem(String output) {
 }
 
 /// Hands a work order to Claude Code. The agent and the tests of its change
-/// run in containers that `compose.agent.yaml` adds. The result is a branch.
+/// run in containers that `compose/compose.agent.yaml` adds. The result is a branch.
 /// Nothing reaches GitHub before a person asks for a draft.
 class AgentRuns {
   AgentRuns(

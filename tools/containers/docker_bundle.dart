@@ -26,14 +26,14 @@ const _web = 'apps/factory_dashboard/build/';
 // Only reviewed templates belong in a portable build. Operator exports may
 // include private endpoints, pinned data or credential references.
 const _automation = {
-  'compose.n8n.yaml',
-  'compose.n8n-cloud.yaml',
-  'compose.ollama.yaml',
-  'compose.flutter.yaml',
+  'compose/compose.n8n.yaml',
+  'compose/compose.n8n-cloud.yaml',
+  'compose/compose.ollama.yaml',
+  'compose/compose.flutter.yaml',
   'infrastructure/flutter/Dockerfile',
   'infrastructure/flutter/Dockerfile.dockerignore',
   'infrastructure/flutter/runner.dart',
-  'compose.agent.yaml',
+  'compose/compose.agent.yaml',
   'infrastructure/agent/Dockerfile',
   'infrastructure/agent/Dockerfile.dockerignore',
   'infrastructure/agent/gateway.dart',
@@ -56,7 +56,7 @@ const _automation = {
 const _fixed = {
   'VERSION',
   'LICENSE',
-  'THIRD_PARTY_NOTICES.md',
+  'docs/THIRD_PARTY_NOTICES.md',
   'infrastructure/README.md',
   'docs/projects/project-overview.md',
   'docs/platforms/windows.md',
@@ -78,20 +78,20 @@ bool bundledSource(String name) =>
 // the whole document, including the overlay copied verbatim into the ZIP.
 // A few selected YAML keys cannot rule out other services, mounts or commands.
 const _reviewedCompose = {
-  'compose.dart.yaml':
-      '0e3563eeecf76596294ff0a25b319675d047f9ed4d99d608e4c0ae31b4c4aec2',
-  'compose.n8n.yaml':
-      '73b7b3833af415b70ce7658951846eac4a3cf21d6de4b9ca16a873f5c6067328',
-  'compose.n8n-cloud.yaml':
+  'compose/compose.dart.yaml':
+      'a660686ec4f790bf7ace82f7f0f22a6a45f1d9e50e6ceb013617a23793f0ea07',
+  'compose/compose.n8n.yaml':
+      '0d2833f2b392e886ad6f44be9df75e42797dc78e9d8e0b168dec0bb464661ab9',
+  'compose/compose.n8n-cloud.yaml':
       'b20fb0477fb139696be6c9f284e4e3ec9d1ab938da92b00dbb02c851538df06f',
-  'compose.ollama.yaml':
+  'compose/compose.ollama.yaml':
       '3a9dd104a5453581acfddff0f8dcaba20c99c4bdf7dfda28c91f16bac3d90fef',
   'infrastructure/n8n/examples/issue-drafts.json':
       '6ffcc29002cbbdabf36dac77c9cbcc7c7ba8120036b4d564547ed56100c08816',
-  'compose.flutter.yaml':
-      'ef79b13fbbad4cb51021efb89c655d1e5285ff4c740e5b1e1ef60ed6ef2cc41a',
-  'compose.agent.yaml':
-      'f1d4500288e6253c2313314678f6b907802c8977d8e7d0eb184ec85b7ce36d06',
+  'compose/compose.flutter.yaml':
+      '01dd455aafee8e5437cd5801eb5b43a546d7ca6f448fe2fe34d036979dd95b7b',
+  'compose/compose.agent.yaml':
+      '4a5a8ec203db2c56f8d8531b3fbef214e3a7e13f0c9f31cbe34a3a4ff3e923bf',
   'infrastructure/n8n/cloud/factory-cloud.json':
       'f4c2268f3dde0ca3cb9786a8b1b26eaf89a2eb1d3334721062985e55ab0e0cf2',
 };
@@ -104,8 +104,19 @@ void _verifyTemplate(String name, String source) {
   );
 }
 
+// Keep the ZIP's original top-level entry points alongside the checkout layout.
+// Only relocate paths after validating the exact reviewed template.
+String _rootCompose(String source) => source
+    .replaceAll('"context": ".."', '"context": "."')
+    .replaceAll('context: ..', 'context: .')
+    .replaceAll('../.factory/runs:', './.factory/runs:')
+    .replaceAll(
+      '../infrastructure/n8n/workflows:',
+      './infrastructure/n8n/workflows:',
+    );
+
 Map<String, dynamic> bundleCompose(String source, String target) {
-  _verifyTemplate('compose.dart.yaml', source);
+  _verifyTemplate('compose/compose.dart.yaml', source);
   final compose =
       jsonDecode(jsonEncode(loadYaml(source))) as Map<String, dynamic>;
   final service = compose['services']['dashboard'] as Map;
@@ -120,7 +131,7 @@ Map<String, dynamic> bundleCompose(String source, String target) {
   service['platform'] = 'linux/$target';
   service['image'] = 'factory-migration:$target';
   service['build'] = {
-    'context': '.',
+    'context': '..',
     'dockerfile': 'infrastructure/Dockerfile.dart',
   };
   return compose;
@@ -249,7 +260,7 @@ Future<void> packageDocker(
   final tree = _Tree(Directory(directory.resolveSymbolicLinksSync()));
   final version = tree.version;
   final compose = bundleCompose(
-    tree.file('compose.dart.yaml').readAsStringSync(),
+    tree.file('compose/compose.dart.yaml').readAsStringSync(),
     target,
   );
   const recipe = 'infrastructure/Dockerfile.dart';
@@ -332,13 +343,23 @@ Future<void> packageDocker(
       // Keep the explicit filename in the server's first-account prompt
       // usable alongside the standard Compose entry point.
       final config = const JsonEncoder.withIndent('  ').convert(compose);
-      for (final name in ['compose.yaml', 'compose.dart.yaml']) {
+      for (final name in [
+        'compose/compose.yaml',
+        'compose/compose.dart.yaml',
+      ]) {
         add(name, utf8.encode(config));
+        add(p.posix.basename(name), utf8.encode(_rootCompose(config)));
       }
       for (final name in files.toList()..sort()) {
         final bytes = await tree.file(name).readAsBytes();
         if (_reviewedCompose.containsKey(name)) {
           _verifyTemplate(name, utf8.decode(bytes));
+          if (name.startsWith('compose/')) {
+            add(
+              p.posix.basename(name),
+              utf8.encode(_rootCompose(utf8.decode(bytes))),
+            );
+          }
         } else if (_automation.contains(name) && name.endsWith('.json')) {
           _checkWorkflow(name, bytes);
         }
@@ -356,7 +377,9 @@ Future<void> packageDocker(
 
 Future<void> main(List<String> args) async {
   if (args.length != 1 || !const ['amd64', 'arm64'].contains(args.single)) {
-    stderr.writeln('dart run tools/containers/docker_bundle.dart amd64 | arm64');
+    stderr.writeln(
+      'dart run tools/containers/docker_bundle.dart amd64 | arm64',
+    );
     exitCode = 64;
     return;
   }

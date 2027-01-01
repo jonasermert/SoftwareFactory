@@ -108,7 +108,7 @@ File? _packageConfig(String directory, String root) {
   }
 }
 
-/// Set by compose.flutter.yaml, where Flutter runs in its own container.
+/// Set by compose/compose.flutter.yaml, where Flutter runs in its own container.
 String? get _flutterContainer {
   final name = Platform.environment['FACTORY_FLUTTER_CONTAINER'] ?? '';
   return RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9_.-]*$').hasMatch(name) ? name : null;

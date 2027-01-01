@@ -23,13 +23,13 @@ You need no API key, and a run costs nothing except electricity.
 
    ```sh
    export OLLAMA_IMAGE=ollama/ollama:0.40.26
-   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation up -d --wait
+   docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml -f compose/compose.ollama.yaml --profile automation up -d --wait
    ```
 
 2. Download the model once:
 
    ```sh
-   docker compose -f compose.dart.yaml -f compose.n8n.yaml -f compose.ollama.yaml --profile automation exec ollama ollama pull qwen3:4b-instruct
+   docker compose -f compose/compose.dart.yaml -f compose/compose.n8n.yaml -f compose/compose.ollama.yaml --profile automation exec ollama ollama pull qwen3:4b-instruct
    ```
 
 3. Import `issue-drafts.json` in n8n and open **Your settings**.
@@ -45,7 +45,7 @@ You need no API key, and a run costs nothing except electricity.
 
 4. Run it by hand and compare the drafts with the issues. Then publish it.
 
-**Ollama without Docker** · With Docker Desktop, set `ollama` to `http://host.docker.internal:11434` and leave out `compose.ollama.yaml`. This also lets Ollama use the graphics chip of a Mac.
+**Ollama without Docker** · With Docker Desktop, set `ollama` to `http://host.docker.internal:11434` and leave out `compose/compose.ollama.yaml`. This also lets Ollama use the graphics chip of a Mac.
 
 **Private repository** · Create a fine-grained GitHub token that can only read issues of this repository. In **Read open issues**, choose **Generic Credential Type → Header Auth** with the name `Authorization` and the value `Bearer <token>`. Without a token, GitHub allows 60 requests an hour for each IP address.
 
@@ -74,4 +74,4 @@ On 30 December 2026 the workflow ran in n8n 2.50.22 with Ollama 0.40.26 and Qwen
 - An issue took about 14 seconds on four CPU cores without a graphics card. The model used about 4 GB of memory.
 - A published workflow was also tested with a chat that first rejected the messages. It sent both drafts in the next run and nothing in the run after that.
 
-GitHub and the chat were simulated. n8n and Ollama ran without Docker, so the containers from `compose.ollama.yaml` have only been checked as configuration. Real issues, private repositories and other models have not been tested.
+GitHub and the chat were simulated. n8n and Ollama ran without Docker, so the containers from `compose/compose.ollama.yaml` have only been checked as configuration. Real issues, private repositories and other models have not been tested.

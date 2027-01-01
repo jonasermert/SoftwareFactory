@@ -29,10 +29,10 @@ The computer, Software Factory and the tunnel must be running whenever n8n calls
 
 Software Factory stores only the SHA-256 digest of the key in `n8n.json` next to the board. Every project has its own key, so you can connect several projects. Each key starts the checks of its own project only.
 
-With Docker Compose, add the [Cloud overlay](../../compose.n8n-cloud.yaml) if the tunnel should run in a container too. It replaces `compose.n8n.yaml` and starts no n8n container:
+With Docker Compose, add the [Cloud overlay](../../compose/compose.n8n-cloud.yaml) if the tunnel should run in a container too. It replaces `compose/compose.n8n.yaml` and starts no n8n container:
 
 ```bash
-docker compose -f compose.dart.yaml -f compose.n8n-cloud.yaml up -d --wait
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n-cloud.yaml up -d --wait
 ```
 
 Add your `github-client.yaml` with another `-f` if you use one.
@@ -44,7 +44,7 @@ Add your `github-client.yaml` with another `-f` if you use one.
 **Cloudflare in Docker Compose.** Create the same tunnel, but use the service URL `http://dashboard:8765`. The installation command contains a long token. Set it as `CLOUDFLARE_TUNNEL_TOKEN` and start the prepared connector:
 
 ```bash
-docker compose -f compose.dart.yaml -f compose.n8n-cloud.yaml --profile cloudflare up -d --wait
+docker compose -f compose/compose.dart.yaml -f compose/compose.n8n-cloud.yaml --profile cloudflare up -d --wait
 ```
 
 **Tailscale.** On the computer that runs Software Factory:

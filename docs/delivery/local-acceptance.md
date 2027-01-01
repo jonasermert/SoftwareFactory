@@ -66,7 +66,7 @@ Per profile, the last imported report for admins remains. Web and desktop use se
 A git checkout delivers the local HEAD-SHA. Windows builds get a commit file when packaged. For self-built Docker images from a git checkout, the revision can be entered in the repository root.
 
 ```bash
-docker compose build --build-arg FACTORY_BUILD_SHA="$(git rev-parse HEAD)" dashboard
+docker compose -f compose/compose.yaml build --build-arg FACTORY_BUILD_SHA="$(git rev-parse HEAD)" dashboard
 ```
 
 For images without an embedded SHA, the bundled web build version can provide a commit ID. Without a busy status, the assignment remains open. The UI compares the commit, it does not prove an unchanged installation. Imported reports are unsigned information. Neither the import nor a successful result triggers a release release.

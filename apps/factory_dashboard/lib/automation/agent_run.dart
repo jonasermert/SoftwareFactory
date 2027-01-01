@@ -27,7 +27,7 @@ const _steps = {
   'branch': 'Saving the branch',
 };
 const _errors = {
-  'disabled': 'Start Docker Compose with compose.agent.yaml first.',
+  'disabled': 'Start Docker Compose with compose/compose.agent.yaml first.',
   'busy': 'Another run is active.',
   'limit': 'Enter a limit between 0.50 and 100 US dollars.',
   'project': 'Agent runs need an available Flutter project.',
@@ -37,8 +37,7 @@ const _errors = {
   'checkout': 'Connect the project folder first.',
   'commit': 'The commit of the order is missing in the project folder.',
   'budget': 'The project limit in US dollars is exhausted.',
-  'offline':
-      'The agent containers do not answer. Check them with docker compose ps.',
+  'offline': 'The agent containers do not answer. Check them with docker compose -f compose/compose.dart.yaml ps.',
   'key': 'The server has no API key. Set ANTHROPIC_API_KEY or connect your own key in your profile.',
   'connection':
       'Your Anthropic key is missing. Connect it again in your profile.',

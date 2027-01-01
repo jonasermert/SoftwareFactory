@@ -2,11 +2,13 @@
 
 ## Dart Compose
 
-The root and infrastructure defaults build the Dart image from prepared inputs. For a local Compose build, run the web build below, replace the `container` command with `dart run tools/dart_distribution.dart prepare-container "$FACTORY_ARCH"`, then run `docker compose build dashboard` at the root on the target architecture. The preparation step works without a Docker daemon. Use the same clean Git revision for the web build, preparation and packaging. Set `FACTORY_ARCH` to match the target. For another host, transfer the ZIP described below instead.
+Run the commands below from the repository root. The [Compose files](../compose/) use paths relative to their own directory. Keep local overrides and `.env` in the directory where you run the commands. The Docker ZIP also includes top-level Compose files for existing installations. Use one layout consistently when combining files.
+
+The defaults in `compose/` and `infrastructure/` build the Dart image from prepared inputs. For a local Compose build, run the web build below, replace the `container` command with `dart run tools/dart_distribution.dart prepare-container "$FACTORY_ARCH"`, then run `docker compose -f compose/compose.yaml build dashboard` at the root on the target architecture. The preparation step works without a Docker daemon. Use the same clean Git revision for the web build, preparation and packaging. Set `FACTORY_ARCH` to match the target. For another host, transfer the ZIP described below instead.
 
 ### Using a local image
 
-The [Dart Compose configuration](../compose.dart.yaml) uses the local native image and the separate `softwarefactory-dart` project. It exposes port 8765 on loopback only. Stop any previous listener on that port before starting the trial. Keep the existing board volume and take a verified backup before trying an upgrade.
+The [Dart Compose configuration](../compose/compose.dart.yaml) uses the local native image and the separate `softwarefactory-dart` project. It exposes port 8765 on loopback only. Stop any previous listener on that port before starting the trial. Keep the existing board volume and take a verified backup before trying an upgrade.
 
 Run from the root of a clean Linux checkout with Docker Compose v2, Buildx and Flutter 3.50.4 installed. On ARM64 use `arm64` in the export.
 
@@ -15,14 +17,14 @@ export FACTORY_ARCH=amd64
 flutter pub get --enforce-lockfile
 (cd apps/factory_dashboard && flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn)
 dart run tools/dart_distribution.dart container "$FACTORY_ARCH"
-docker compose -f compose.dart.yaml config --quiet
-docker compose -f compose.dart.yaml up -d --wait
-docker compose -f compose.dart.yaml ps
+docker compose -f compose/compose.dart.yaml config --quiet
+docker compose -f compose/compose.dart.yaml up -d --wait
+docker compose -f compose/compose.dart.yaml ps
 ```
 
 Open the dashboard and [sign in with GitHub](../docs/projects/github-login.md). The first person on an empty profile becomes its administrator.
 
-Visit [the local dashboard](http://127.0.0.1:8765). The health command checks only the loopback API and ignores proxy settings. The filesystem is read-only except for the board volume and the `projects` volume, which holds [cloned and connected projects](../docs/projects/project-overview.md#projects-in-docker). The existing report mount is read-only. When UID 10001 cannot list it, the dashboard still opens and displays no runs. Grant the service read access only to the intended reports. Check directory access with `docker compose -f compose.dart.yaml exec -T dashboard test -r /reports`. Stop with `docker compose -f compose.dart.yaml down` to retain trial data. To roll back, start the original service with its original Compose file and volume. Never attach both services to the same live database.
+Visit [the local dashboard](http://127.0.0.1:8765). The health command checks only the loopback API and ignores proxy settings. The filesystem is read-only except for the board volume and the `projects` volume, which holds [cloned and connected projects](../docs/projects/project-overview.md#projects-in-docker). The existing report mount is read-only. When UID 10001 cannot list it, the dashboard still opens and displays no runs. Grant the service read access only to the intended reports. Check directory access with `docker compose -f compose/compose.dart.yaml exec -T dashboard test -r /reports`. Stop with `docker compose -f compose/compose.dart.yaml down` to retain trial data. To roll back, start the original service with its original Compose file and volume. Never attach both services to the same live database.
 
 ### Dart Compose ZIP
 
@@ -46,7 +48,7 @@ The archive excludes operator data, reports, checkouts and private keys. Run `do
 
 ## GitHub Container Registry
 
-[Setting up and first launch](../README.md) · [Compose file without build](../compose.ghcr.yaml) · [Workflow](../.github/workflows/ghcr.yml)
+[Setting up and first launch](../README.md) · [Compose file without build](../compose/compose.ghcr.yaml) · [Workflow](../.github/workflows/ghcr.yml)
 
 ### Native images and version selection
 
@@ -55,17 +57,17 @@ The workflow builds Flutter web with local resources, then builds and starts the
 Use a verified Dart tag from the package registry. For example, set `FACTORY_TAG` to `sha-` followed by the full commit hash of a published Dart build. Images built from a release tag also carry the version. There is no published image for 2.0.0 and 2.1.0. `latest` is the build that was published last. Earlier Python images do not implement the native entry point.
 
 ```sh
-docker compose -f compose.ghcr.yaml config --quiet
-docker compose -f compose.ghcr.yaml pull
-docker compose -f compose.ghcr.yaml up -d --wait
-docker compose -f compose.ghcr.yaml ps
+docker compose -f compose/compose.ghcr.yaml config --quiet
+docker compose -f compose/compose.ghcr.yaml pull
+docker compose -f compose/compose.ghcr.yaml up -d --wait
+docker compose -f compose/compose.ghcr.yaml ps
 ```
 
 The pull-only stack shares the Dart project's `dart-board` volume with the local Dart deployment. Stop one service before switching. Back up the volume first. A previous Python deployment's `board` remains separate. Never mount that live database into this service. Import a [backup](../docs/architecture/pure-dart-migration.md#take-over-an-old-board) instead.
 
 ### Portainer and remote access
 
-For a private package, configure a registry for `ghcr.io` with package read permission. Use [compose.ghcr.yaml](../compose.ghcr.yaml) with the verified tag and a dedicated Dart project. The dashboard binds to loopback. Use an SSH tunnel to reach it remotely.
+For a private package, configure a registry for `ghcr.io` with package read permission. Use [compose/compose.ghcr.yaml](../compose/compose.ghcr.yaml) with the verified tag and a dedicated Dart project. The dashboard binds to loopback. Use an SSH tunnel to reach it remotely.
 
 | Symptom | Check |
 |---|---|
@@ -99,7 +101,7 @@ The script checks the registered checkout, platform directory and clean Git stan
 
 ## Project overview in the browser
 
-The dashboard shows below **Projects → Project overview** even without GitHub connection, the available test reports. For the optional GitHub numbers and the local Git status, read rights can be set up in a targeted manner. The default configuration remains without GitHub access data. Example of an additional file `compose.override.yaml` neben `compose.yaml` with a specially provided checkout.
+The dashboard shows below **Projects → Project overview** even without GitHub connection, the available test reports. For the optional GitHub numbers and the local Git status, read rights can be set up in a targeted manner. The default configuration remains without GitHub access data. Example of an additional file `compose.override.yaml` neben `compose/compose.yaml` with a specially provided checkout.
 
 ```yaml
 services:
