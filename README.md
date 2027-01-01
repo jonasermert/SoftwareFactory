@@ -352,12 +352,12 @@ AI is optional and appears in two separate places. Neither one merges, releases 
 | | Agent runs | Issue drafts |
 | --- | --- | --- |
 | Purpose | Carries out a finished work order and returns a branch | Sorts new GitHub issues and drafts goal and checks |
-| Model | Claude Code with `claude-opus-5-6` | A local model in Ollama, for example `qwen3:4b-instruct` |
+| Model | Claude Code with `claude-opus-5-6` or a [local model](docs/agent-runs.md#use-a-local-model) | A local model in Ollama, for example `qwen3:4b-instruct` |
 | Runs in | Docker containers next to the dashboard | Your own n8n |
-| Cost | Anthropic bills the owner of the API key | No API costs |
-| Your data | A copy of the project goes to Anthropic as far as the agent reads it | Issue texts go to your model and your chat |
+| Cost | Anthropic bills the owner of the API key. No API costs with a local model | No API costs |
+| Your data | What the agent reads of the project copy goes to Anthropic or to your local model | Issue texts go to your model and your chat |
 | You decide | Branch, draft pull request and merge | What becomes a card |
-| Tested | With a simulated API only | With 24 invented issues |
+| Tested | Anthropic: with a simulated API only. Local model: six runs, without Docker | With 24 invented issues |
 | Start here | [Agent runs](#agent-runs-with-claude-code) | [Issue drafts](#issue-drafts-with-a-local-model) |
 
 ### Agent runs with Claude Code
@@ -1337,7 +1337,7 @@ Software Factory is open source and has no fees. n8n on your own computer and th
 
 **Do I need an AI account?**
 
-No. Board, checks, search and the n8n checks work without AI. The [issue drafts](#issue-drafts-with-a-local-model) use a model on your own computer. Only [agent runs](#agent-runs-with-claude-code) need an Anthropic API key.
+No. Board, checks, search and the n8n checks work without AI. The [issue drafts](#issue-drafts-with-a-local-model) use a model on your own computer. Only [agent runs](#agent-runs-with-claude-code) need an Anthropic API key or, for small orders, a local model.
 
 **Does it work for projects without Flutter?**
 
@@ -1751,12 +1751,12 @@ KI ist freiwillig und kommt an zwei getrennten Stellen vor. Keine davon merged, 
 | | Agentenläufe | Issue-Entwürfe |
 | --- | --- | --- |
 | Zweck | Erledigt einen fertigen Arbeitsauftrag und liefert einen Branch | Ordnet neue GitHub-Issues ein und entwirft Ziel und Prüfungen |
-| Modell | Claude Code mit `claude-opus-5-6` | Ein lokales Modell in Ollama, zum Beispiel `qwen3:4b-instruct` |
+| Modell | Claude Code mit `claude-opus-5-6` oder einem [lokalen Modell](docs/agent-runs.md#use-a-local-model) | Ein lokales Modell in Ollama, zum Beispiel `qwen3:4b-instruct` |
 | Läuft in | Docker-Containern neben dem Dashboard | Deinem eigenen n8n |
-| Kosten | Anthropic rechnet mit dem Inhaber des API-Schlüssels ab | Keine API-Kosten |
-| Deine Daten | Was der Agent von der Projektkopie liest, geht an Anthropic | Issue-Texte gehen an dein Modell und deinen Chat |
+| Kosten | Anthropic rechnet mit dem Inhaber des API-Schlüssels ab. Mit lokalem Modell keine API-Kosten | Keine API-Kosten |
+| Deine Daten | Was der Agent von der Projektkopie liest, geht an Anthropic oder an dein lokales Modell | Issue-Texte gehen an dein Modell und deinen Chat |
 | Du entscheidest über | Branch, Pull-Request-Entwurf und Merge | Was zur Karte wird |
-| Getestet | Nur mit simulierter API | Mit 24 erfundenen Issues |
+| Getestet | Anthropic: nur mit simulierter API. Lokales Modell: sechs Läufe, ohne Docker | Mit 24 erfundenen Issues |
 | Hier geht es los | [Agentenläufe](#agentenläufe-mit-claude-code) | [Issue-Entwürfe](#issue-entwürfe-mit-lokalem-modell) |
 
 ### Agentenläufe mit Claude Code
@@ -2736,7 +2736,7 @@ Die Software Factory ist quelloffen und kostet nichts. Ein eigenes n8n und das l
 
 **Brauche ich ein KI-Konto?**
 
-Nein. Board, Prüfungen, Suche und die Prüfungen über n8n funktionieren ohne KI. Die [Issue-Entwürfe](#issue-entwürfe-mit-lokalem-modell) nutzen ein Modell auf deinem eigenen Rechner. Nur [Agentenläufe](#agentenläufe-mit-claude-code) brauchen einen API-Schlüssel von Anthropic.
+Nein. Board, Prüfungen, Suche und die Prüfungen über n8n funktionieren ohne KI. Die [Issue-Entwürfe](#issue-entwürfe-mit-lokalem-modell) nutzen ein Modell auf deinem eigenen Rechner. Nur [Agentenläufe](#agentenläufe-mit-claude-code) brauchen einen API-Schlüssel von Anthropic oder, für kleine Aufträge, ein lokales Modell.
 
 **Geht das auch mit Projekten ohne Flutter?**
 
