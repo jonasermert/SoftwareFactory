@@ -223,7 +223,7 @@ Future<Map<String, dynamic>> freshProfile(
 Future<void> _adminChecks(Page page, Directory root, Directory temp) async {
   Future<void> click(String name) =>
       (name == 'Backups' || name == 'Acceptance'
-              ? page.locator('[aria-label="$name"]')
+              ? page.getByRole('checkbox', name: name, exact: true)
               : page.getByRole('button', name: name))
           .first
           .click();

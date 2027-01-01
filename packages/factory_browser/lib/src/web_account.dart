@@ -206,7 +206,7 @@ Future<void> createScopedViewer(
       .getByRole('alert')
       .filter(hasText: RegExp('Amendment rejected'))
       .waitFor();
-  if (await page.locator('[aria-label*="Unsaved name"]').count() != 0) {
+  if (await page.getByText('Unsaved name').count() != 0) {
     throw StateError('Rejected profile was published');
   }
   await changeName('Admin Web');
