@@ -115,7 +115,7 @@
 
 ![English light dashboard with project filters, test history and language switch](screenshots/dashboard-en-light.png)
 
-*Flutter dashboard with sample data. [See the same projects in German and dark mode](#deutsch).*
+*Dashboard with sample data. [See the same projects in German and dark mode](#deutsch).*
 
 **From a change to a decision**
 
@@ -175,7 +175,7 @@ dart run packages/factory_cli/bin/factory.dart doctor
 sh start.sh --offline --state "$HOME/.softwarefactory-dart-trial"
 ```
 
-1. Allow the launcher to compile the native server and Flutter web app.
+1. Allow the launcher to compile the native server and the web dashboard.
 2. Open [the dashboard](http://127.0.0.1:8765) and choose [**Sign in with GitHub**](#github-sign-in). Enter the displayed code on GitHub. The separate [status page](http://127.0.0.1:8765/status) shows service history over 90 days. Use ← and → to move between days, Home and End to jump to the boundaries, and Tab to reach the date selector. [Read the status guide](status.md) for missing samples and incident filters.
 3. Choose **DE** or **EN** next to the sun or moon. The choice takes effect immediately, including on the sign-in and status screens. You can change the theme independently.
 4. Follow [**Set up Software Factory**](projects/setup-check.md#setup-guide) on the start page. It leads from your first project to the first check. Select **Connect project** and choose a folder on this computer. The factory recognizes your Flutter projects by their Git origin. If a project is only on GitHub, use [**Clone project**](projects/project-overview.md#clone-a-project). To run checks from the dashboard, [restart with `FACTORY_WEB_TOOLS=1`](projects/project-overview.md#allow-flutter-checks).
@@ -290,7 +290,7 @@ If the factory itself is off, it cannot record that. The n8n [watchdog](#watchdo
 
 ### Wireframes and UI mockups
 
-Each row pairs a simplified layout with the [Flutter widgets](../apps/factory_dashboard/test/appearance/appearance_test.dart) rendered at 1440 × 940 using sample data. Select an image to open it at full size. [See the German dark theme](#wireframes-und-ui-mockups).
+Each row pairs a simplified layout with the [Flutter widgets of the Windows app](../apps/factory_windows/test/dashboard/appearance/appearance_test.dart) rendered at 1440 × 940 using sample data. Select an image to open it at full size. [See the German dark theme](#wireframes-und-ui-mockups).
 
 | Wireframe | UI mockup · English · Light |
 | --- | --- |
@@ -395,7 +395,7 @@ Runs with a key have been tested with a simulated Anthropic API only. Start with
 
 | Deployment | Pick it when | Entry point |
 | --- | --- | --- |
-| Flutter web | You want a local browser session | [Quick start](#quick-start) · [Client](../apps/factory_dashboard/README.md) |
+| Web · Jaspr | You want a local browser session | [Quick start](#quick-start) · [Client](../apps/factory_dashboard/README.md) |
 | Portable bundle | You need a prebuilt server and web assets for a matching platform | [Build and transfer](../infrastructure/portable/README.md) |
 | Windows x64 | You want a native window and a private engine process | [Windows builds](platforms/windows.md#local-dart-builds) |
 | Docker Compose | You want an isolated service with a persistent board volume | [Dart Compose](../infrastructure/README.md#dart-compose) · [Transfer ZIP](../infrastructure/README.md#dart-compose-zip) |
@@ -418,11 +418,11 @@ Install Visual Studio with Desktop development with C++, the Windows SDK and Flu
 
 ### Docker Compose
 
-Docker packages Flutter Web and the Dart server into **one image**. Compose starts the `dashboard` service from that image. The browser loads the UI and calls the API on the same port.
+Docker packages the web dashboard and the Dart server into **one image**. Compose starts the `dashboard` service from that image. The browser loads the UI and calls the API on the same port.
 
 ```mermaid
 flowchart TD
-  Source["Reviewed Git revision"] --> Web["Flutter Web · release"]
+  Source["Reviewed Git revision"] --> Web["Web dashboard · release"]
   Source --> Server["Dart server · amd64 or arm64"]
   Web --> Build["Docker Buildx · Dockerfile.dart"]
   Server --> Build
@@ -440,7 +440,7 @@ Start in a clean Linux checkout with Docker Compose v2 and Buildx. Free port 876
 ```sh
 export FACTORY_ARCH=amd64
 flutter pub get --enforce-lockfile
-(cd apps/factory_dashboard && flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn)
+dart run tools/web/build_dashboard.dart
 dart run tools/dart_distribution.dart container "$FACTORY_ARCH"
 docker compose -f compose/compose.dart.yaml config --quiet
 docker compose -f compose/compose.dart.yaml up -d --wait
@@ -470,7 +470,7 @@ flowchart TD
   end
   subgraph Net["Shared Compose network"]
     N["n8n · optional"]
-    D["dashboard · Shelf and Flutter Web"]
+    D["dashboard · Shelf and web dashboard"]
     N -->|"HTTP to dashboard:8765"| D
   end
   Web -->|"Port 8765"| D
@@ -986,7 +986,7 @@ The diagrams cover selected parts of the system. Edit the class, state and seque
 
 ![Web and n8n use HTTP, Windows uses a JSON pipe, the CLI shares quality code.](diagrams/uml/components-en.svg)
 
-The [Flutter UI](../apps/factory_dashboard/lib) connects through the [browser adapter](../apps/factory_dashboard/lib/platform/browser_transport.dart) or the [Windows shell](../apps/factory_windows). Inspect the [server](../packages/factory_server), [core](../packages/factory_core), [quality runner](../packages/factory_quality/lib/src/runner.dart) and [browser checks](../packages/factory_browser) for implementation details. The [report extension](../extensions/factory_reports) handles offline evaluations.
+The web dashboard is written in Dart with [Jaspr](https://jaspr.site/). Its [components](../apps/factory_dashboard/lib) connect through the [browser adapter](../apps/factory_dashboard/lib/platform/browser_transport.dart). The [Windows app](../apps/factory_windows) has its own Flutter UI and talks to the same server. Inspect the [server](../packages/factory_server), [core](../packages/factory_core), [quality runner](../packages/factory_quality/lib/src/runner.dart) and [browser checks](../packages/factory_browser) for implementation details. The [report extension](../extensions/factory_reports) handles offline evaluations.
 
 #### Dashboard internals
 
@@ -1048,7 +1048,7 @@ classDiagram
 
 ```mermaid
 sequenceDiagram
-  participant A as Flutter Web
+  participant A as Web dashboard
   participant S as Shelf
   participant B as Board
   A->>S: GET /api/snapshot
@@ -1070,7 +1070,7 @@ sequenceDiagram
   end
 ```
 
-[Transport test](../packages/factory_browser/test/flutter_transport_test.dart) · [Task editor test](../packages/factory_browser/test/task_entry_test.dart) · [Back to contents](#table-of-contents)
+[Transport test](../packages/factory_browser/test/web_transport_test.dart) · [Task editor test](../packages/factory_browser/test/task_entry_test.dart) · [Back to contents](#table-of-contents)
 
 ## Operations and data
 
@@ -1281,10 +1281,11 @@ dart analyze packages
 dart tools/check_quality.dart
 dart run test:test -r expanded tools/test
 dart run packages/factory_cli/test/smoke.dart
-(cd apps/factory_dashboard && flutter test --no-pub)
+(cd apps/factory_dashboard && dart test)
+(cd apps/factory_windows && flutter test --no-pub)
 ```
 
-With Chrome installed, run `flutter test --no-pub --platform chrome test/platform/browser_contracts.dart` in `apps/factory_dashboard`. To test the compiled app with Shelf in three browsers, follow the [release checks](architecture/pure-dart-migration.md#compiled-dashboard-checks).
+The component tests of the web dashboard need no browser. To test the compiled app with Shelf in three browsers, follow the [release checks](architecture/pure-dart-migration.md#compiled-dashboard-checks).
 
 <details>
 <summary>Browser checks and migration records</summary>
@@ -1517,7 +1518,7 @@ A response of `{"status":"ok"}` confirms the API is reachable. If the browser st
 
 ![Deutsches Dashboard im dunklen Design mit Projektfiltern, Testverlauf und Sprachschalter](screenshots/dashboard-de-dark.png)
 
-*Flutter-Dashboard mit Beispieldaten. [Dieselben Projekte auf Englisch im hellen Design ansehen](#english).*
+*Dashboard mit Beispieldaten. [Dieselben Projekte auf Englisch im hellen Design ansehen](#english).*
 
 **Von der Änderung zur Entscheidung**
 
@@ -1577,7 +1578,7 @@ dart run packages/factory_cli/bin/factory.dart doctor
 sh start.sh --offline --state "$HOME/.softwarefactory-dart-trial"
 ```
 
-1. Beim ersten Start baut der Starter den nativen Server und die Flutter-Web-App.
+1. Beim ersten Start baut der Starter den nativen Server und das Web-Dashboard.
 2. Öffne [das Dashboard](http://127.0.0.1:8765) und wähle [**Mit GitHub anmelden**](#anmeldung-mit-github). Gib den angezeigten Code bei GitHub ein. Die separate [Statusseite](http://127.0.0.1:8765/status) zeigt den Dienstverlauf der letzten 90 Tage. Mit ← und → wechselst du den Tag, mit Pos1 und Ende springst du zum ersten oder letzten Tag. Tab führt zur Datumsauswahl. Der [Leitfaden zur Statusseite](status.md) erklärt Messlücken und Störungsfilter.
 3. Wähle **DE** oder **EN** neben der Sonne oder dem Mond. Die Sprache wechselt sofort, auch bei der Anmeldung und auf der Statusseite. Das Design lässt sich unabhängig davon umschalten.
 4. Folge [**Software Factory einrichten**](projects/setup-check.md#setup-guide) auf der Startseite. Die Hilfe führt vom ersten Projekt bis zur ersten Prüfung. Wähle **Projekt verbinden** und dann einen Ordner auf diesem Rechner. Die Factory erkennt deine Flutter-Projekte am Git-Origin. Liegt ein Projekt bisher nur auf GitHub, nutze [**Projekt klonen**](projects/project-overview.md#clone-a-project). Um Prüfungen aus dem Dashboard zu starten, [starte mit `FACTORY_WEB_TOOLS=1` neu](projects/project-overview.md#allow-flutter-checks).
@@ -1689,7 +1690,7 @@ Ist die Factory selbst aus, kann sie das nicht aufzeichnen. Diesen Fall deckt de
 
 ### Wireframes und UI-Mockups
 
-Jede Zeile zeigt links den vereinfachten Aufbau und rechts die [Flutter-Widgets](../apps/factory_dashboard/test/appearance/appearance_test.dart) mit Beispieldaten bei 1440 × 940 Pixeln. Ein Klick öffnet das Bild in voller Größe. [Zur englischen Ansicht im hellen Design](#wireframes-and-ui-mockups).
+Jede Zeile zeigt links den vereinfachten Aufbau und rechts die [Flutter-Widgets der Windows-App](../apps/factory_windows/test/dashboard/appearance/appearance_test.dart) mit Beispieldaten bei 1440 × 940 Pixeln. Ein Klick öffnet das Bild in voller Größe. [Zur englischen Ansicht im hellen Design](#wireframes-and-ui-mockups).
 
 | Wireframe | UI-Mockup · Deutsch · Dunkel |
 | --- | --- |
@@ -1794,7 +1795,7 @@ Läufe mit Schlüssel sind nur mit simulierter Anthropic-API getestet. Beginne m
 
 | Variante | Wofür sie sich eignet | Einstieg |
 | --- | --- | --- |
-| Flutter Web | Lokaler Betrieb im Browser | [Schnellstart](#schnellstart) · [Client](../apps/factory_dashboard/README.md) |
+| Web · Jaspr | Lokaler Betrieb im Browser | [Schnellstart](#schnellstart) · [Client](../apps/factory_dashboard/README.md) |
 | Portables Paket | Vorgebauter Server mit Webdateien für eine passende Plattform | [Bau und Übertragung](../infrastructure/portable/README.md) |
 | Windows x64 | Natives Fenster mit eigenem Hintergrundprozess | [Windows-Builds](platforms/windows.md#local-dart-builds) |
 | Docker Compose | Isolierter Dienst mit eigenem Datenvolume | [Dart Compose](../infrastructure/README.md#dart-compose) · [ZIP-Übertragung](../infrastructure/README.md#dart-compose-zip) |
@@ -1817,11 +1818,11 @@ Installiere Visual Studio mit „Desktopentwicklung mit C++“, das Windows SDK 
 
 ### Docker Compose unter Linux
 
-Docker verpackt die Flutter-Weboberfläche und den Dart-Server in **ein Image**. Compose startet daraus den Dienst `dashboard`. Der Browser lädt die Oberfläche und ruft die API über denselben Port auf.
+Docker verpackt das Web-Dashboard und den Dart-Server in **ein Image**. Compose startet daraus den Dienst `dashboard`. Der Browser lädt die Oberfläche und ruft die API über denselben Port auf.
 
 ```mermaid
 flowchart TD
-  Source["Geprüfter Git-Stand"] --> Web["Flutter Web · Release"]
+  Source["Geprüfter Git-Stand"] --> Web["Web-Dashboard · Release"]
   Source --> Server["Dart-Server · amd64 oder arm64"]
   Web --> Build["Docker Buildx · Dockerfile.dart"]
   Server --> Build
@@ -1839,7 +1840,7 @@ Starte mit einem sauberen Git-Arbeitsverzeichnis, Docker Compose v2 und Buildx. 
 ```sh
 export FACTORY_ARCH=amd64
 flutter pub get --enforce-lockfile
-(cd apps/factory_dashboard && flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn)
+dart run tools/web/build_dashboard.dart
 dart run tools/dart_distribution.dart container "$FACTORY_ARCH"
 docker compose -f compose/compose.dart.yaml config --quiet
 docker compose -f compose/compose.dart.yaml up -d --wait
@@ -1869,7 +1870,7 @@ flowchart TD
   end
   subgraph Net["Gemeinsames Compose-Netzwerk"]
     N["n8n · optional"]
-    D["dashboard · Shelf und Flutter Web"]
+    D["dashboard · Shelf und Web-Dashboard"]
     N -->|"HTTP an dashboard:8765"| D
   end
   Web -->|"Port 8765"| D
@@ -2385,7 +2386,7 @@ Die Diagramme zeigen ausgewählte Teile des Systems. Klassen-, Zustands- und Seq
 
 ![Web und n8n nutzen HTTP, Windows eine JSON-Pipe. Die CLI nutzt denselben Prüfcode.](diagrams/uml/components-de.svg)
 
-Die [Flutter-Oberfläche](../apps/factory_dashboard/lib) kommuniziert über den [Browser-Adapter](../apps/factory_dashboard/lib/platform/browser_transport.dart) oder den [Windows-Host](../apps/factory_windows). Details findest du im [Server](../packages/factory_server), im [Kern](../packages/factory_core), in der [Qualitätsprüfung](../packages/factory_quality/lib/src/runner.dart) und in den [Browsertests](../packages/factory_browser). Die [Berichtserweiterung](../extensions/factory_reports) wertet Daten offline aus.
+Das Web-Dashboard ist in Dart mit [Jaspr](https://jaspr.site/) geschrieben. Seine [Komponenten](../apps/factory_dashboard/lib) kommunizieren über den [Browser-Adapter](../apps/factory_dashboard/lib/platform/browser_transport.dart). Die [Windows-App](../apps/factory_windows) hat eine eigene Flutter-Oberfläche und spricht mit demselben Server. Details findest du im [Server](../packages/factory_server), im [Kern](../packages/factory_core), in der [Qualitätsprüfung](../packages/factory_quality/lib/src/runner.dart) und in den [Browsertests](../packages/factory_browser). Die [Berichtserweiterung](../extensions/factory_reports) wertet Daten offline aus.
 
 #### Innerer Aufbau des Dashboards
 
@@ -2447,7 +2448,7 @@ classDiagram
 
 ```mermaid
 sequenceDiagram
-  participant A as Flutter Web
+  participant A as Web dashboard
   participant S as Shelf
   participant B as Board
   A->>S: GET /api/snapshot
@@ -2469,7 +2470,7 @@ sequenceDiagram
   end
 ```
 
-[Transporttest](../packages/factory_browser/test/flutter_transport_test.dart) · [Test des Karteneditors](../packages/factory_browser/test/task_entry_test.dart) · [Zum Inhaltsverzeichnis](#inhaltsverzeichnis)
+[Transporttest](../packages/factory_browser/test/web_transport_test.dart) · [Test des Karteneditors](../packages/factory_browser/test/task_entry_test.dart) · [Zum Inhaltsverzeichnis](#inhaltsverzeichnis)
 
 ## Betrieb und Daten
 
@@ -2680,10 +2681,11 @@ dart analyze packages
 dart tools/check_quality.dart
 dart run test:test -r expanded tools/test
 dart run packages/factory_cli/test/smoke.dart
-(cd apps/factory_dashboard && flutter test --no-pub)
+(cd apps/factory_dashboard && dart test)
+(cd apps/factory_windows && flutter test --no-pub)
 ```
 
-Mit installiertem Chrome kannst du in `apps/factory_dashboard` die Widgets über `flutter test --no-pub --platform chrome test/platform/browser_contracts.dart` testen. Für die kompilierte App mit Shelf in drei Browsern gibt es die [Release-Prüfungen](architecture/pure-dart-migration.md#compiled-dashboard-checks).
+Die Komponententests des Web-Dashboards brauchen keinen Browser. Für die kompilierte App mit Shelf in drei Browsern gibt es die [Release-Prüfungen](architecture/pure-dart-migration.md#compiled-dashboard-checks).
 
 <details>
 <summary>Browserprüfungen und Unterlagen zur Migration</summary>

@@ -1,25 +1,34 @@
-# Software Factory · Flutter web and Windows
+# Software Factory · Web dashboard
 
-The same Flutter widgets run in the browser and in the native Windows host. See the [English](../../docs/manual.md#english) and [German](../../docs/manual.md#deutsch) guides for setup.
+The web dashboard is written in Dart with [Jaspr](https://jaspr.site/) and renders plain HTML and CSS in the browser. The [Windows app](../factory_windows/README.md) has its own Flutter UI and talks to the same server. A change that both should show has to be made in both. See the [English](../../docs/manual.md#english) and [German](../../docs/manual.md#deutsch) guides for setup.
 
 Resolve dependencies at the repository root with Flutter 3.50.4 and Dart 3.14.4.
 
 ```sh
 flutter pub get --enforce-lockfile
 cd apps/factory_dashboard
-dart analyze lib test/appearance/appearance_test.dart
-flutter test --no-pub
+dart analyze
+dart test
 ```
+
+From the repository root, `dart run tools/web/build_dashboard.dart` compiles the dashboard to `apps/factory_dashboard/build/dart-web`. It needs no Flutter tool, only Dart. The Flutter SDK is still required for `pub get`, because the workspace contains the Windows app.
+
+| Folder | Content |
+| --- | --- |
+| `lib/ui` | Buttons, fields, layout, dialogs and navigation. The names follow Flutter, the output is semantic HTML |
+| `lib/platform` | Everything that needs the browser, with a replacement for tests on the Dart VM |
+| `web/styles.css` | All colors, spacing and breakpoints |
+| `test/support.dart` | Runs components on the Dart VM with a controlled clock |
 
 ## Language and appearance
 
-Use **DE** or **EN** next to the sun or moon on the login, setup, status and dashboard views. English and the light palette are the defaults. The controls update the existing Flutter tree. Browser preferences use local storage and Windows preferences use the current user's local application data. Clearing board data is unnecessary when changing the language.
+Use **DE** or **EN** next to the sun or moon on the login, setup, status and dashboard views. English and the light palette are the defaults. The controls update the open page. The browser keeps the choice in local storage. Clearing board data is unnecessary when changing the language.
 
-Use [context.tr](lib/appearance/translations.dart) for UI text. Pass runtime values as arguments to numbered slots such as `{0}`. Keep identifiers, API fields, user content and command strings unchanged. Use `context.colors` for adaptive colors. The [appearance tests](test/appearance/appearance_test.dart) check placeholder parity, form state, storage errors and layout. Generate the light English and dark German examples at 320, 390 and 1440 pixels from the app directory with the following commands.
+Use [context.tr](lib/appearance/translations.dart) for UI text. Pass runtime values as arguments to numbered slots such as `{0}`. Keep identifiers, API fields, user content and command strings unchanged. Use `context.colors` for adaptive colors. The [appearance tests of the Windows app](../factory_windows/test/dashboard/appearance/appearance_test.dart) also generate the light English and dark German examples at 320, 390 and 1440 pixels. Run them in `apps/factory_windows`.
 
 ```sh
 mkdir -p build/languages
-FACTORY_LANGUAGE_PREVIEWS="$PWD/build/languages" flutter test --no-pub test/appearance/appearance_test.dart
+FACTORY_LANGUAGE_PREVIEWS="$PWD/build/languages" flutter test --no-pub test/dashboard/appearance/appearance_test.dart
 ```
 
 The same test writes `board-` previews at each width and `runs-` and `analysis-` previews at 1440 pixels. For example, `runs-de-dark-1440.png` shows the two failed checks. The [README gallery](../../docs/manual.md#wireframes-and-ui-mockups) pairs the 1440-pixel captures with SVG wireframes and shows the overview and task filters at 390 pixels. Copy only those gallery PNGs into [docs/wireframes](../../docs/wireframes) after reviewing the fixtures.
@@ -28,15 +37,15 @@ The same test writes `board-` previews at each width and `runs-` and `analysis-`
 
 ## Design
 
-The design is based on [AI Hero](https://www.aihero.dev/). Geist and Geist Mono are locally integrated as variable fonts. Both are from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/geist) and are under the [SIL Open Font License](assets/fonts/OFL.txt). The web client loads them without a third-party font service. The self-drawn stack shows up to three test results, the latest one above. Gray stands for missing data.
+The design is based on [AI Hero](https://www.aihero.dev/). Geist and Geist Mono are locally integrated as variable fonts. Both are from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/geist) and are under the [SIL Open Font License](web/fonts/OFL.txt). The web client loads them without a third-party font service. The self-drawn stack shows up to three test results, the latest one above. Gray stands for missing data.
 
 [Desktop Preview](../../docs/previews/dashboard-1280.png) · [Mobile Preview](../../docs/previews/dashboard-390.png)
 
-The figures show test data. For own recordings from the app directory:
+The figures show test data and come from the Windows app, which looks almost the same. For own recordings in `apps/factory_windows`:
 
 ```bash
 mkdir -p build/previews
-FACTORY_PREVIEWS="$PWD/build/previews" flutter test test/quality/preview_test.dart
+FACTORY_PREVIEWS="$PWD/build/previews" flutter test test/dashboard/quality/preview_test.dart
 ```
 
 ## Run analysis
@@ -89,21 +98,20 @@ Administrators [switch the search on](../../docs/projects/project-overview.md#se
 
 [Operations handbook](../../docs/handbook.md)
 
-## Dart migration build
+## Transport
 
-Use Flutter 3.50.4. Resolve the root Pub workspace, then run `flutter build web --release --no-pub --no-web-resources-cdn` here. The dashboard uses the same widgets and fonts in a browser and in the Windows host. The web transport uses same-origin API requests, HTTP-only cookies, session headers, ETags and a checked download path. See the [server trial](../../docs/architecture/pure-dart-progress.md) for the subset available on Shelf.
-
-The Windows build uses the adjacent `engine/bin/factory_server.exe` bundle and a separate SoftwareFactory-Dart profile by default. Set `FACTORY_DART_BINARY` to an absolute executable path to include the native pipe contract in `flutter test test/platform/desktop_test.dart`.
+The web transport uses same-origin API requests, HTTP-only cookies, session headers, ETags and a checked download path. See the [server trial](../../docs/architecture/pure-dart-progress.md) for the subset available on Shelf.
 
 ## Protected task links
 
 Open `/tasks/42` on the same origin as the Shelf dashboard. After sign-in the app looks up the positive numeric ID in the account's visible projects. Reload resolves the task again. Leaving the editor clears the task path. Signing out discards private navigation state, so revisiting a link requires a new session.
 
-For a local regression run, build the assets here and run the test from the browser package.
+For a local regression run, build the assets and run the test from the browser package.
 
 ```sh
-flutter build web --no-pub --release --no-web-resources-cdn --output=build/dart-web
-cd ../../packages/factory_browser
+cd ../..
+dart run tools/web/build_dashboard.dart
+cd packages/factory_browser
 FACTORY_TASK_CHROMIUM=/absolute/path/to/chromium \
 FACTORY_PREVIOUS_WEB=/absolute/path/to/earlier/web-build \
 FACTORY_INTERACTION_BUDGET_MS=6000 \

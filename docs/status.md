@@ -1,6 +1,6 @@
 # System status
 
-Open [the local status page](http://127.0.0.1:8765/status) or choose **System status** on the sign-in screen or dashboard. If you use another port, append `/status` to your instance address. The Flutter web client also accepts the earlier `/#/status` link. Both routes work without signing in. The Windows application opens the page in its own window or navigation stack.
+Open [the local status page](http://127.0.0.1:8765/status) or choose **System status** on the sign-in screen or dashboard. If you use another port, append `/status` to your instance address. The web client also accepts the earlier `/#/status` link. Both routes work without signing in. The Windows application opens the page in its own window or navigation stack.
 
 ![Example status view with simulated measurements and a resolved incident](previews/status-demo.png)
 

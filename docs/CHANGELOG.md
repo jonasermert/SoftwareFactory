@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The web dashboard is now written with [Jaspr](https://jaspr.site/) instead of Flutter web. It renders normal HTML, so text can be selected, searched and read by screen readers without an extra step. Functions, addresses and the server stay the same, and the layout is nearly identical. Build it with `dart run tools/web/build_dashboard.dart`.
+- The Windows app keeps its Flutter UI, which moved to `apps/factory_windows`. Changes to the UI now have to be made in both apps.
+
 - In a checkout, use `docker compose -f compose/compose.yaml` for the default stack. See the [Docker guide](../infrastructure/README.md) for preparation and optional services. Existing Docker ZIP commands still work.
 
 - [Agent runs](automation/agent-runs.md#use-a-local-model) can use a local model, for example with Ollama. Such a run needs no API key, costs nothing and sends nothing to Anthropic. It only suits small orders. The guide shows what a test with real models achieved. Rebuild the agent image when you update.
@@ -131,7 +134,7 @@
 - Compare desktop tasks with real React mutations, test detached database recovery across cold starts and select the Dart installation by default in the Windows observer. Keep the compatibility observer available with `--reference`.
 - Check release review output, confidential fields and exit codes against the reference command.
 
-- Ignore delayed responses after sign-out and verify that stale edits cannot overwrite newer revisions. Check viewer restrictions in the compiled Flutter app on Chromium, Firefox and WebKit.
+- Ignore delayed responses after sign-out and verify that stale edits cannot overwrite newer revisions. Check viewer restrictions in the compiled dashboard app on Chromium, Firefox and WebKit.
 - Dispatch identical fixtures to local runners with `journey-run` and check reviewed positive and negative examples with `journey-demo`. Pin transferred visual references with `--baseline-sha256`.
 - Check previous Windows variant identities before reusing product names and data folders. The runtime example refuses to adopt existing unmarked data.
 

@@ -48,7 +48,7 @@ The following was not tested before the removal:
 - a physical Raspberry Pi
 - Windows on a real computer. The Windows checks ran only on GitHub's own computers.
 - the 30 browser cases in Firefox and WebKit during this last comparison
-- all 30 browser cases with the Flutter dashboard. Its own checks cover many of them, but not every single one.
+- all 30 browser cases with the web dashboard. Its own checks cover many of them, but not every single one.
 
 The [test review index](../contracts/test-traceability.md) and the [method index](../contracts/test-cases.tsv) show which Dart test took over which old test.
 
@@ -58,11 +58,11 @@ The [test review index](../contracts/test-traceability.md) and the [method index
 
 ## Compiled dashboard checks
 
-From the repository root, resolve the locked SDK packages and build the Flutter dashboard in its own output directory. With the three local Playwright engines installed, run the last command directly.
+From the repository root, resolve the locked SDK packages and build the web dashboard in its own output directory. With the three local Playwright engines installed, run the last command directly.
 
 ```sh
 flutter pub get --enforce-lockfile
-(cd apps/factory_dashboard && flutter build web --output=build/dart-web --no-pub --no-web-resources-cdn --release)
+dart run tools/web/build_dashboard.dart
 (cd packages/factory_browser && dart run playwright install --with-deps chromium firefox webkit)
 dart run packages/factory_browser/bin/contracts.dart --flutter
 ```

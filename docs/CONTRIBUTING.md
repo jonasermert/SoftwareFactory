@@ -20,8 +20,8 @@ flutter pub get --enforce-lockfile
 
 | Folder | Content |
 |---|---|
-| `apps/factory_dashboard` | Dashboard for web and Windows |
-| `apps/factory_windows` | Windows shell |
+| `apps/factory_dashboard` | Web dashboard, written with Jaspr |
+| `apps/factory_windows` | Windows app with its Flutter UI |
 | `packages/factory_server` | Local server and API |
 | `packages/factory_cli` | Command line |
 | `packages/factory_core`, `packages/factory_quality` | Shared rules and quality checks |
@@ -35,7 +35,8 @@ Run the checks for the parts you touched:
 dart analyze extensions packages tools/test
 dart test tools/test
 (cd packages/factory_server && dart test)
-(cd apps/factory_dashboard && flutter test --no-pub)
+(cd apps/factory_dashboard && dart test)
+(cd apps/factory_windows && flutter test --no-pub)
 ```
 
 The README lists [all checks](manual.md#check-the-dart-workspace). If your shell sets `FACTORY_ROOT`, unset it first. Use a disposable profile and never test against your own board data.
@@ -72,8 +73,8 @@ flutter pub get --enforce-lockfile
 
 | Ordner | Inhalt |
 |---|---|
-| `apps/factory_dashboard` | Dashboard für Web und Windows |
-| `apps/factory_windows` | Windows-Hülle |
+| `apps/factory_dashboard` | Web-Dashboard, mit Jaspr geschrieben |
+| `apps/factory_windows` | Windows-App mit ihrer Flutter-Oberfläche |
 | `packages/factory_server` | Lokaler Server und API |
 | `packages/factory_cli` | Kommandozeile |
 | `packages/factory_core`, `packages/factory_quality` | Gemeinsame Regeln und Qualitätsprüfungen |
@@ -87,7 +88,8 @@ Führe die Prüfungen für die geänderten Teile aus:
 dart analyze extensions packages tools/test
 dart test tools/test
 (cd packages/factory_server && dart test)
-(cd apps/factory_dashboard && flutter test --no-pub)
+(cd apps/factory_dashboard && dart test)
+(cd apps/factory_windows && flutter test --no-pub)
 ```
 
 In der README stehen [alle Prüfungen](manual.md#dart-workspace-prüfen). Setzt deine Shell `FACTORY_ROOT`, entferne die Variable vorher. Verwende ein Testprofil und niemals deine eigenen Board-Daten.

@@ -29,7 +29,7 @@ Use the Flutter and Dart SDKs, Git, Docker with Buildx and an available loopback
 Build the Flutter client from this same checkout before running the probe. The Dart packaging step reads this directory to create the asset manifest.
 
 ```sh
-(cd apps/factory_dashboard && flutter build web --output=build/dart-web --no-pub --no-web-resources-cdn --release)
+dart run tools/web/build_dashboard.dart
 ```
 
 On the physical Pi run
@@ -57,7 +57,7 @@ The [n8n and Pi guide](../../infrastructure/pi/README.md) covers the separate wo
 
 ### Cross-architecture recovery on Linux
 
-On an AMD64 Linux host, use a clean checkout with its Flutter web build already prepared. Put Git and the installed Flutter SDK on PATH. Set `QEMU_AARCH64` to the QEMU user-mode executable, `ARM64_SYSROOT` to the matching Linux sysroot and `ARM64_DARTCLIRUNTIME` to the ARM64 launcher from the same Dart SDK version as the build. Use trusted local files and absolute paths.
+On an AMD64 Linux host, use a clean checkout with its web build already prepared. Put Git and the installed Flutter SDK on PATH. Set `QEMU_AARCH64` to the QEMU user-mode executable, `ARM64_SYSROOT` to the matching Linux sysroot and `ARM64_DARTCLIRUNTIME` to the ARM64 launcher from the same Dart SDK version as the build. Use trusted local files and absolute paths.
 
 ```sh
 dart run tools/dart_distribution.dart prepare-container amd64
