@@ -73,7 +73,7 @@ void main() {
       binary.writeAsStringSync('compiled artifact');
       web = p.join(stage.path, 'build', 'web');
       for (final name in [
-        ...requiredFlutterAssets,
+        ...requiredDashboardAssets,
         'flutter.js.map',
         'version.json',
       ]) {
@@ -105,7 +105,7 @@ void main() {
       final archive = ZipDecoder().decodeBytes(web.readAsBytesSync());
       expect(
         archive.files.map((e) => e.name),
-        unorderedEquals({...requiredFlutterAssets, 'version.json'}),
+        unorderedEquals({...requiredDashboardAssets, 'version.json'}),
       );
       final metadata = jsonDecode(
         utf8.decode(archive.findFile('version.json')!.content),
@@ -132,10 +132,10 @@ void main() {
     },
   );
   test(
-    'missing renderer or mismatched metadata never becomes a candidate',
+    'missing font or mismatched metadata never becomes a candidate',
     () async {
       await expectLater(
-        pack(missing: 'canvaskit/canvaskit.wasm'),
+        pack(missing: 'fonts/Geist.ttf'),
         throwsFormatException,
       );
       await expectLater(pack(assetVersion: '0.0.0'), throwsFormatException);

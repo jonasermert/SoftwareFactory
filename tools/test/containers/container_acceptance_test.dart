@@ -209,13 +209,11 @@ void main() {
     final root = Directory.current;
     final state = Directory(p.join(temp.path, 'state'));
     final web = Directory(p.join(temp.path, 'web'))..createSync();
-    for (final name in requiredFlutterAssets) {
+    for (final name in requiredDashboardAssets) {
       final file = File(p.join(web.path, name));
       file.parent.createSync(recursive: true);
       file.writeAsStringSync(
-        name == 'index.html'
-            ? '<script src="flutter_bootstrap.js"></script>'
-            : name,
+        name == 'index.html' ? '<script src="main.dart.js"></script>' : name,
       );
     }
     final metadata = File(p.join(web.path, 'version.json'));

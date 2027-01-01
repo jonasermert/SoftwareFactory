@@ -29,5 +29,4 @@ factory/workers/*/**
 !campaigns/ci-observation.json
 !campaigns/pilot-observation.json
 !.factory/server-*/web-version.json
-apps/factory_dashboard/build/dart-web/.last_build_id
 !.factory/server-*/inputs-*.sha256

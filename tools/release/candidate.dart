@@ -1,11 +1,11 @@
-// Build and verify a local Flutter candidate. No release, tag or remote update.
+// Build and verify a local candidate. No release, tag or remote update.
 import 'dart:io';
 
 import 'package:args/args.dart';
 import 'package:factory_server/factory_server.dart' show buildLocalCandidate;
 import 'package:path/path.dart' as p;
 
-import '../dart_distribution.dart' show run, dashboard, server;
+import '../dart_distribution.dart' show run, dashboard, server, windows;
 import '../host.dart';
 
 Future<void> pack(Directory output, {bool offline = false}) async {
@@ -64,20 +64,18 @@ Future<void> pack(Directory output, {bool offline = false}) async {
         Platform.isWindows ? 'factory_server.exe' : 'factory_server',
       );
       await run(dart, ['run', '$cli/test/smoke.dart'], env: env);
+      await run(dart, ['test', '-r', 'expanded'], cwd: dashboard);
       await run(
         flutter,
         ['test', '--no-pub', '-r', 'expanded'],
-        cwd: dashboard,
+        cwd: windows,
         env: env,
       );
-      await run(flutter, [
-        'build',
-        'web',
-        '--release',
-        '--no-pub',
-        '--no-web-resources-cdn',
-        '--output=${p.join(temp.path, 'build', 'web')}',
-      ], cwd: dashboard);
+      await run(dart, [
+        'run',
+        'tools/web/build_dashboard.dart',
+        p.join(temp.path, 'build', 'web'),
+      ]);
     },
   );
 }

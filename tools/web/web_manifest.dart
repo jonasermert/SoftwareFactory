@@ -5,7 +5,7 @@ import 'package:factory_core/web_manifest.dart';
 
 export 'package:factory_core/web_manifest.dart';
 
-/// Validate before invoking the compiler. Flutter output is ignored by Git,
+/// Validate before invoking the compiler. The output is ignored by Git,
 /// so a clean checkout alone cannot detect a concurrent dashboard rebuild.
 Future<String> buildWithWebManifest(
   Directory web,
@@ -19,7 +19,7 @@ Future<String> buildWithWebManifest(
   final manifest = await checkedWeb();
   await compile();
   if (manifest != await checkedWeb()) {
-    throw StateError('Flutter output changed during build');
+    throw StateError('Dashboard output changed during build');
   }
   return manifest;
 }

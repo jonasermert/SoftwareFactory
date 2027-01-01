@@ -370,7 +370,7 @@ void main() {
       '$app/infrastructure/Dockerfile.dart.dockerignore',
       '$app/infrastructure/Dockerfile.tools.dockerignore',
       for (final path in containerConfiguration) '$app/$path',
-      for (final path in requiredFlutterAssets) '$web/$path',
+      for (final path in requiredDashboardAssets) '$web/$path',
       worker,
     ]) {
       write(name, 'fixture');
@@ -421,7 +421,7 @@ void main() {
     await check();
     for (final path in [
       worker,
-      '$web/flutter.js',
+      '$web/styles.css',
       '$app/config/settings.yaml',
     ]) {
       await expectLater(check(path), denied);

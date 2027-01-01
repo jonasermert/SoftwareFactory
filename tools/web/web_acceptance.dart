@@ -7,7 +7,7 @@ import 'dart:isolate';
 import 'package:args/args.dart';
 import 'package:factory_browser/browser_names.dart';
 import 'package:factory_browser/dart_contracts.dart'
-    show runFlutterContracts, withFlutterBoard;
+    show runWebContracts, withWebBoard;
 import 'package:factory_core/factory_core.dart';
 import 'package:factory_server/factory_server.dart'
     show acceptanceSummary, writeWebAcceptance;
@@ -71,10 +71,10 @@ class WebAcceptance {
   // browser and container runs. Each result must describe the original build.
   Future<void> _verifyBuild([String? revision]) async {
     final manifest = _builtManifest;
-    if (manifest == null) throw StateError('Missing Flutter build manifest');
+    if (manifest == null) throw StateError('Missing dashboard build manifest');
     final metadata = jsonDecode(manifest) as Map;
     if (revision != null && metadata['commit'] != revision) {
-      throw StateError('Flutter revision changed');
+      throw StateError('Dashboard revision changed');
     }
     final observed = await webManifest(
       _output,
@@ -83,7 +83,7 @@ class WebAcceptance {
     );
     if (jsonEncode(observed) != manifest ||
         await _stamp.readAsString() != manifest) {
-      throw StateError('Flutter build changed during acceptance');
+      throw StateError('Dashboard build changed during acceptance');
     }
   }
 
@@ -122,16 +122,8 @@ class WebAcceptance {
   Future<Outcome> build() async {
     _builtManifest = null;
     await command(
-      [
-        flutter,
-        'build',
-        'web',
-        '--release',
-        '--no-pub',
-        '--no-web-resources-cdn',
-        '--output=build/dart-web',
-      ],
-      web,
+      [Platform.resolvedExecutable, 'run', 'tools/web/build_dashboard.dart'],
+      root,
       900,
     );
     final metadata = await webManifest(
@@ -142,12 +134,12 @@ class WebAcceptance {
     final manifest = jsonEncode(metadata);
     await _stamp.writeAsString(manifest);
     _builtManifest = manifest;
-    return (status: 'passed', reason: 'Flutter release with local assets');
+    return (status: 'passed', reason: 'Jaspr release with local assets');
   }
 
-  Future<Outcome> http() => withFlutterBoard(root, (port) async {
+  Future<Outcome> http() => withWebBoard(root, (port) async {
     final manifest = _builtManifest;
-    if (manifest == null) throw StateError('Missing Flutter build manifest');
+    if (manifest == null) throw StateError('Missing dashboard build manifest');
     final client = WebProbe(port);
     try {
       await client
@@ -155,7 +147,7 @@ class WebAcceptance {
           .timeout(const Duration(minutes: 2));
       return (
         status: 'passed',
-        reason: 'Shelf, Flutter checksums, public status and denied anonymous access',
+        reason: 'Shelf, dashboard checksums, public status and denied anonymous access',
       );
     } finally {
       client.close();
@@ -164,11 +156,11 @@ class WebAcceptance {
 
   Future<Outcome> browser(String name) async {
     await _verifyBuild();
-    final count = await runFlutterContracts(root, name);
+    final count = await runWebContracts(root, name);
     await _verifyBuild();
     return (
       status: 'passed',
-      reason: '$count Flutter contracts with isolated profiles',
+      reason: '$count browser contracts with isolated profiles',
     );
   }
 

@@ -84,19 +84,17 @@ Future<void> main(List<String> args) async {
   final root = args.first;
   final revision = await sourceRevision();
   final web = '$root/web';
-  await run('flutter', [
-    'build',
-    'web',
-    '--release',
-    '--output=$web',
-    '--no-pub',
-    '--no-web-resources-cdn',
-  ], cwd: dashboard);
+  await run(Platform.resolvedExecutable, [
+    'run',
+    'tools/web/build_dashboard.dart',
+    web,
+  ]);
   for (final name in [
     'index.html',
     'main.dart.js',
     'favicon.png',
-    'assets/NOTICES',
+    'styles.css',
+    'NOTICES',
   ]) {
     if (File('$web/$name').lengthSync() == 0)
       throw const FormatException('Incomplete web build');

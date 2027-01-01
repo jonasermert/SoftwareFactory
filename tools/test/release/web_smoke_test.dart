@@ -17,13 +17,11 @@ void main() {
   setUp(() async {
     root = await Directory.systemTemp.createTemp('assets-');
     addTearDown(() => root.delete(recursive: true));
-    for (final path in requiredFlutterAssets) {
+    for (final path in requiredDashboardAssets) {
       asset(path)
         ..createSync(recursive: true)
         ..writeAsStringSync(
-          path == 'index.html'
-              ? '<script src="flutter_bootstrap.js"></script>'
-              : path,
+          path == 'index.html' ? '<script src="main.dart.js"></script>' : path,
         );
     }
     asset('version.json').writeAsStringSync(
@@ -419,10 +417,10 @@ void main() {
     'smoke test rejects leaked bulletin notes and nonempty damaged assets',
     () async {
       final files = {
-        for (final name in requiredFlutterAssets)
+        for (final name in requiredDashboardAssets)
           name: utf8.encode(
             name == 'index.html'
-                ? '<script src="flutter_bootstrap.js"></script>'
+                ? '<script src="main.dart.js"></script>'
                 : name,
           ),
       };

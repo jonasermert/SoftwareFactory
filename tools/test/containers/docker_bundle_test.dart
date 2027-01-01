@@ -29,7 +29,7 @@ void main() {
     ..setAll(0, [127, 69, 76, 70, 2, 1, 1])
     ..setAll(16, [3, 0, machine, 0]);
   Future<void> native() async {
-    for (final path in requiredFlutterAssets) {
+    for (final path in requiredDashboardAssets) {
       write('${base}dart-web/$path', 'asset');
     }
     write(
@@ -273,7 +273,7 @@ void main() {
       '${base}dart-web/version.json': '${stamp}web-version.json',
       for (final lib in containerLibraries)
         'lib/$lib': '${stamp}bundle/lib/$lib',
-      for (final asset in requiredFlutterAssets)
+      for (final asset in requiredDashboardAssets)
         '${base}dart-web/$asset': '${base}dart-web/$asset',
     };
     expect(
