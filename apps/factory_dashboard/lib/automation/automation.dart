@@ -1,6 +1,6 @@
-import 'dart:convert';
+import '../ui/ui.dart';
 
-import 'package:material_ui/material_ui.dart';
+import 'dart:convert';
 
 import 'automation_access.dart';
 import '../appearance/design.dart';
@@ -17,7 +17,7 @@ const _names = {
   'notifications': 'Local notifications',
 };
 
-class AutomationPanel extends StatefulWidget {
+class AutomationPanel extends StatefulComponent {
   const AutomationPanel({
     super.key,
     required this.request,
@@ -44,15 +44,15 @@ class _AutomationPanelState extends State<AutomationPanel> {
   }
 
   @override
-  void didUpdateWidget(AutomationPanel oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (!widget.projects.any((p) => p['key'] == project)) _choose();
+  void didUpdateComponent(AutomationPanel oldComponent) {
+    super.didUpdateComponent(oldComponent);
+    if (!component.projects.any((p) => p['key'] == project)) _choose();
   }
 
   void _choose() {
-    final keys = widget.projects.map((p) => p['key'] as String);
-    project = keys.contains(widget.initial)
-        ? widget.initial
+    final keys = component.projects.map((p) => p['key'] as String);
+    project = keys.contains(component.initial)
+        ? component.initial
         : keys.contains('softwarefactory')
         ? 'softwarefactory'
         : keys.firstOrNull;
@@ -70,7 +70,7 @@ class _AutomationPanelState extends State<AutomationPanel> {
     });
     try {
       final result = jsonDecode(
-        await widget.request(
+        await component.request(
           'automation',
           jsonEncode({
             'project': project,
@@ -102,7 +102,7 @@ class _AutomationPanelState extends State<AutomationPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     if (project == null) return Text(context.tr("No project available."));
     final jobs = (data?['jobs'] as List? ?? const []).whereType<String>();
     final unread = runs
@@ -124,7 +124,7 @@ class _AutomationPanelState extends State<AutomationPanel> {
           children: [
             Text(context.tr("n8n automation"), style: geist(22, weight: 700)),
             ProjectPicker(
-              projects: widget.projects,
+              projects: component.projects,
               selected: project,
               onChanged: (value) {
                 if (value == null || value == project) return;
@@ -174,7 +174,7 @@ class _AutomationPanelState extends State<AutomationPanel> {
             const SizedBox(height: 16),
             AutomationAccess(
               key: ValueKey(project),
-              request: widget.request,
+              request: component.request,
               project: project!,
               data: data!,
               onChanged: (value) {
@@ -244,7 +244,7 @@ class _AutomationPanelState extends State<AutomationPanel> {
     );
   }
 
-  Widget _entry(_Map run) {
+  Component _entry(_Map run) {
     final status = run['status'];
     final color = switch (status) {
       'ok' => context.colors.green,

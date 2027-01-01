@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:convert';
 import 'dart:math' as math;
-
-import 'package:material_ui/material_ui.dart';
 
 import 'checks.dart';
 import '../appearance/design.dart';
@@ -30,15 +30,13 @@ bool _attention(_Map r) =>
         r['coverage']['covered'] * 100 <
             r['coverage']['minimum'] * r['coverage']['total']);
 
-class QualityDashboard extends StatefulWidget {
+class QualityDashboard extends StatefulComponent {
   const QualityDashboard({
     super.key,
     required this.request,
-    required this.desktop,
     required this.navigate,
   });
   final Future<String> Function(String, String) request;
-  final bool desktop;
   final void Function(String, int) navigate;
   @override
   State<QualityDashboard> createState() => _QualityDashboardState();
@@ -72,7 +70,7 @@ class _QualityDashboardState extends State<QualityDashboard> {
     });
     try {
       final data = jsonDecode(
-        await widget.request('overview', '{"action":"quality"}'),
+        await component.request('overview', '{"action":"quality"}'),
       );
       if (!mounted) return;
       today = DateTime.parse('${data["today"]}T00:00:00Z');
@@ -98,15 +96,14 @@ class _QualityDashboardState extends State<QualityDashboard> {
       builder: (_) => ChecksDialog(
         project: row['key'],
         name: _name(row),
-        request: widget.request,
-        webHost: !widget.desktop,
+        request: component.request,
         directory: row['directory'],
       ),
     );
     if (mounted) await load();
   }
 
-  Widget stat(String value, String title) => Column(
+  Component stat(String value, String title) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(value, style: geist(25, weight: 700, color: gold)),
@@ -114,7 +111,7 @@ class _QualityDashboardState extends State<QualityDashboard> {
     ],
   );
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final ranked = rows.where((r) => r['score'] != null).toList();
     final measured = rows.where((r) => r['coverage'] != null).toList();
     final average = ranked.isEmpty
@@ -212,7 +209,6 @@ class _QualityDashboardState extends State<QualityDashboard> {
                 child: TextField(
                   decoration: InputDecoration(
                     hintText: context.tr("Search for a repository"),
-                    isDense: true,
                     prefixIcon: Icon(Icons.search),
                   ),
                   onChanged: (v) =>
@@ -264,7 +260,7 @@ class _QualityDashboardState extends State<QualityDashboard> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.square_rounded, color: e.$1, size: 15),
+                      Icon(Icons.squareRounded, color: e.$1, size: 15),
                       const SizedBox(width: 4),
                       Text(e.$2, style: geist(12)),
                     ],
@@ -305,7 +301,7 @@ class _QualityDashboardState extends State<QualityDashboard> {
     );
   }
 
-  Widget heatmap(List<_Map> visible) {
+  Component heatmap(List<_Map> visible) {
     final dates = [
       for (var i = days - 1; i >= 0; i--)
         today!.subtract(Duration(days: i)).toIso8601String().substring(0, 10),
@@ -313,60 +309,56 @@ class _QualityDashboardState extends State<QualityDashboard> {
     return LayoutBuilder(
       builder: (context, c) {
         final width = math.max(24.0, (c.maxWidth - 160) / days);
-        return Scrollbar(
+        return ScrollArea(
           controller: scroll,
-          thumbVisibility: true,
-          child: SingleChildScrollView(
-            controller: scroll,
-            scrollDirection: Axis.horizontal,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          scrollDirection: Axis.horizontal,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 160,
+                      child: Text(
+                        'Tag · UTC',
+                        style: geist(12, color: context.colors.muted),
+                      ),
+                    ),
+                    for (final d in dates)
+                      SizedBox(
+                        width: width,
+                        child: Text(
+                          d.substring(8),
+                          textAlign: TextAlign.center,
+                          style: geist(
+                            11,
+                            mono: true,
+                            color: context.colors.muted,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                for (final r in visible)
                   Row(
                     children: [
                       SizedBox(
                         width: 160,
-                        child: Text(
-                          'Tag · UTC',
-                          style: geist(12, color: context.colors.muted),
+                        child: Tooltip(
+                          message: r['repository'],
+                          child: Text(
+                            _name(r),
+                            overflow: TextOverflow.ellipsis,
+                            style: geist(13, weight: 600),
+                          ),
                         ),
                       ),
-                      for (final d in dates)
-                        SizedBox(
-                          width: width,
-                          child: Text(
-                            d.substring(8),
-                            textAlign: TextAlign.center,
-                            style: geist(
-                              11,
-                              mono: true,
-                              color: context.colors.muted,
-                            ),
-                          ),
-                        ),
+                      for (final d in dates) cell(r, d, width),
                     ],
                   ),
-                  for (final r in visible)
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: 160,
-                          child: Tooltip(
-                            message: r['repository'],
-                            child: Text(
-                              _name(r),
-                              overflow: TextOverflow.ellipsis,
-                              style: geist(13, weight: 600),
-                            ),
-                          ),
-                        ),
-                        for (final d in dates) cell(r, d, width),
-                      ],
-                    ),
-                ],
-              ),
+              ],
             ),
           ),
         );
@@ -374,7 +366,7 @@ class _QualityDashboardState extends State<QualityDashboard> {
     );
   }
 
-  Widget cell(_Map r, String day, double width) {
+  Component cell(_Map r, String day, double width) {
     final item = r['days'][day];
     final color = item == null
         ? context.colors.line
@@ -422,17 +414,20 @@ class _QualityDashboardState extends State<QualityDashboard> {
     );
   }
 
-  Widget card(_Map r, int? rank) {
+  Component card(_Map r, int? rank) {
     final score = r['score'],
         cov = r['coverage'],
         findings = r['findings'],
         pkg = r['packages'];
     final debt = (r['debt'] as List).cast<_Map>();
-    return Card(
+    return Container(
       key: ValueKey(r['key']),
       margin: const EdgeInsets.only(bottom: 8),
-      color: context.colors.panel,
-      elevation: 0,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: context.colors.panel,
+        borderRadius: smallRadius,
+      ),
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 12),
         title: Text(
@@ -450,7 +445,6 @@ class _QualityDashboardState extends State<QualityDashboard> {
           style: geist(13, color: context.colors.muted, height: 1.45),
         ),
         childrenPadding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
-        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           label(context.tr("Measurement values")),
           for (final entry in {'analyze': 'Analysis', 'test': 'Tests'}.entries)
@@ -480,7 +474,6 @@ class _QualityDashboardState extends State<QualityDashboard> {
               color: cov['covered'] * 100 < cov['minimum'] * cov['total']
                   ? context.colors.red
                   : context.colors.green,
-              backgroundColor: context.colors.mist,
             ),
             Text(
               context.tr("{0} of {1} Lines · {2}", [
@@ -538,16 +531,17 @@ class _QualityDashboardState extends State<QualityDashboard> {
                   child: Text(context.tr("Testing and test coverage")),
                 ),
               OutlinedButton(
-                onPressed: () => widget.navigate(r['key'], 2),
+                onPressed: () => component.navigate(r['key'], 2),
                 child: Text(context.tr("Opening up tasks")),
               ),
               OutlinedButton(
-                onPressed: () => widget.navigate(r['key'], 4),
+                onPressed: () => component.navigate(r['key'], 4),
                 child: Text(context.tr("Opening the runs")),
               ),
             ],
           ),
         ],
+        crossAxisAlignment: 'stretch',
       ),
     );
   }

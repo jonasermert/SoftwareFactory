@@ -1,8 +1,10 @@
+import '../appearance/appearance.dart';
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:factory_core/knowledge_export.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import 'handbook.dart';
@@ -20,7 +22,7 @@ bool _canOpenSource(_Map meta, _Map hit) {
           'https://github.com/${meta["repository"]}/blob/${meta["head"]}/${hit["path"]}#L${hit["start"]}-L${hit["end"]}';
 }
 
-class KnowledgePanel extends StatefulWidget {
+class KnowledgePanel extends StatefulComponent {
   const KnowledgePanel({
     super.key,
     required this.projects,
@@ -43,9 +45,9 @@ class KnowledgePanel extends StatefulWidget {
 class _KnowledgeState extends State<KnowledgePanel> {
   final input = TextEditingController();
   String? get initialProject =>
-      widget.projects.any((p) => p['key'] == widget.initial)
-      ? widget.initial
-      : widget.projects.firstOrNull?['key'];
+      component.projects.any((p) => p['key'] == component.initial)
+      ? component.initial
+      : component.projects.firstOrNull?['key'];
   late String? project = initialProject;
   String mode = 'hybrid', submitted = '';
   int epoch = 0;
@@ -60,10 +62,10 @@ class _KnowledgeState extends State<KnowledgePanel> {
   }
 
   @override
-  void didUpdateWidget(KnowledgePanel oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.initial != widget.initial ||
-        !widget.projects.any((p) => p['key'] == project)) {
+  void didUpdateComponent(KnowledgePanel oldComponent) {
+    super.didUpdateComponent(oldComponent);
+    if (oldComponent.initial != component.initial ||
+        !component.projects.any((p) => p['key'] == project)) {
       final next = initialProject;
       if (project == next) return;
       project = next;
@@ -104,7 +106,7 @@ class _KnowledgeState extends State<KnowledgePanel> {
       if (!quiet) result = null;
     });
     try {
-      final json = await widget.request(
+      final json = await component.request(
         'knowledge',
         jsonEncode({
           'project': key,
@@ -128,14 +130,14 @@ class _KnowledgeState extends State<KnowledgePanel> {
   }
 
   void export() {
-    widget.save(
+    component.save(
       'knowledge',
       const JsonEncoder.withIndent('  ').convert(sourceBundle(result!)),
     );
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final status = result?['status'];
     final hits = status == 'ready'
         ? (result!['hits'] as List).cast<_Map>()
@@ -161,7 +163,7 @@ class _KnowledgeState extends State<KnowledgePanel> {
       _ when result?['issue'] != null => context.tr(
         "The sources could not be read. Check the connected folder and its GitHub address.",
       ),
-      'disabled' when widget.admin => context.tr(
+      'disabled' when component.admin => context.tr(
         "Source search is off for this project. Once it is on, everyone with access to the project can read excerpts of its code and documents here. The index stays on this computer.",
       ),
       'disabled' => context.tr(
@@ -180,7 +182,7 @@ class _KnowledgeState extends State<KnowledgePanel> {
       ),
       _ => null,
     };
-    final language = Localizations.localeOf(context).languageCode;
+    final language = context.language;
     final found = findGuides(input.text, language);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -236,13 +238,13 @@ class _KnowledgeState extends State<KnowledgePanel> {
             style: geist(15, color: context.colors.muted),
           )
         else
-          _GuideList(guides: found, language: language, open: widget.open),
+          _GuideList(guides: found, language: language, open: component.open),
         const SizedBox(height: 28),
         _heading(context.tr("Project sources")),
         const SizedBox(height: 10),
         if (project == null) Text(context.tr("No released projects.")),
         ProjectPicker(
-          projects: widget.projects,
+          projects: component.projects,
           selected: project,
           onChanged: (value) {
             if (project == value) return;
@@ -296,9 +298,8 @@ class _KnowledgeState extends State<KnowledgePanel> {
         if (reason != null) ...[
           const SizedBox(height: 12),
           Semantics(
-            container: true,
             liveRegion: true,
-            child: SelectableText(
+            child: Text(
               reason,
               style: geist(
                 15,
@@ -314,12 +315,12 @@ class _KnowledgeState extends State<KnowledgePanel> {
               spacing: 12,
               runSpacing: 8,
               children: [
-                if (widget.admin && off && result?['issue'] == null)
+                if (component.admin && off && result?['issue'] == null)
                   FilledButton(
                     onPressed: loading ? null : () => change('enable'),
                     child: Text(context.tr("Switch on source search")),
                   )
-                else if (widget.admin && !off && result?['issue'] != null)
+                else if (component.admin && !off && result?['issue'] != null)
                   FilledButton(
                     onPressed: loading ? null : () => change('build'),
                     child: Text(context.tr("Read sources again")),
@@ -334,7 +335,7 @@ class _KnowledgeState extends State<KnowledgePanel> {
           ],
         ],
         // An unreadable answer does not say who controls the search.
-        if (widget.admin && !managed && result?['hits'] != null && !off)
+        if (component.admin && !managed && result?['hits'] != null && !off)
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: TextButton(
@@ -408,7 +409,7 @@ class _KnowledgeState extends State<KnowledgePanel> {
                           IconButton(
                             tooltip: context.tr("Open Source on GitHub"),
                             onPressed: () => openGithub(hit['url']),
-                            icon: const Icon(Icons.open_in_new, size: 19),
+                            icon: const Icon(Icons.openInNew, size: 19),
                           ),
                       ],
                     ),
@@ -430,7 +431,7 @@ class _KnowledgeState extends State<KnowledgePanel> {
                       width: double.infinity,
                       color: context.colors.mist,
                       padding: const EdgeInsets.all(12),
-                      child: SelectableText(
+                      child: Text(
                         hit['text'],
                         style: geist(
                           14,
@@ -449,10 +450,9 @@ class _KnowledgeState extends State<KnowledgePanel> {
   }
 }
 
-Widget _heading(String text) =>
-    Semantics(header: true, child: Text(text, style: geist(19, weight: 650)));
+Component _heading(String text) => Text(text, style: geist(19, weight: 650));
 
-class _GuideList extends StatelessWidget {
+class _GuideList extends StatelessComponent {
   const _GuideList({
     required this.guides,
     required this.language,
@@ -463,53 +463,49 @@ class _GuideList extends StatelessWidget {
   final void Function(String) open;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: context.colors.panel,
-    shape: RoundedRectangleBorder(
+  Component build(BuildContext context) => Container(
+    width: double.infinity,
+    decoration: BoxDecoration(
+      color: context.colors.panel,
       borderRadius: smallRadius,
-      side: BorderSide(color: context.colors.line),
+      border: Border.all(color: context.colors.line),
     ),
-    clipBehavior: Clip.antiAlias,
     child: Column(
       children: [
         for (final (i, guide) in guides.indexed) ...[
-          if (i > 0) Divider(height: 1, color: context.colors.line),
+          if (i > 0) Divider(height: 1),
           _tile(context, guide),
         ],
       ],
     ),
   );
 
-  Widget _tile(BuildContext context, Guide guide) {
+  Component _tile(BuildContext context, Guide guide) {
     final text = guideText(guide, language);
     return ExpansionTile(
-      // The English title identifies a guide in both languages.
-      key: ValueKey('guide-${guide.en.title}'),
-      shape: const Border(),
-      collapsedShape: const Border(),
       title: Text(text.title, style: geist(16, weight: 600)),
       subtitle: Text(
         context.tr(guide.topic),
         style: geist(13, color: context.colors.muted),
       ),
+      tilePadding: const EdgeInsets.symmetric(horizontal: 16),
       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      expandedAlignment: Alignment.centerLeft,
-      expandedCrossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final paragraph in text.body)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 720),
-              child: copyableText(paragraph, style: geist(15, height: 1.5)),
+              child: Text(paragraph, style: geist(15, height: 1.5)),
             ),
           ),
         OutlinedButton.icon(
           onPressed: () => open(guideLink(guide)),
-          icon: const Icon(Icons.open_in_new, size: 18),
+          icon: const Icon(Icons.openInNew, size: 18),
           label: Text(context.tr("Full guide on GitHub")),
         ),
       ],
+      crossAxisAlignment: 'start',
     );
   }
 }

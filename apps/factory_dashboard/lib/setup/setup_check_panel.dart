@@ -1,6 +1,6 @@
-import 'dart:convert';
+import '../ui/ui.dart';
 
-import 'package:material_ui/material_ui.dart';
+import 'dart:convert';
 
 import '../appearance/design.dart';
 import '../platform/stub.dart';
@@ -8,7 +8,7 @@ import '../platform/stub.dart';
 typedef _Map = Map<String, dynamic>;
 const _labels = {'ok': 'Ready', 'blocked': 'Check', 'optional': 'Restricted'};
 
-class SetupCheckPanel extends StatefulWidget {
+class SetupCheckPanel extends StatefulComponent {
   const SetupCheckPanel({
     super.key,
     required this.request,
@@ -27,10 +27,10 @@ class SetupCheckPanel extends StatefulWidget {
 }
 
 class _SetupCheckPanelState extends State<SetupCheckPanel> {
-  String get host => widget.browser == null ? 'windows' : 'server';
+  String get host => component.browser == null ? 'windows' : 'server';
 
   List<_Map> get local {
-    final capabilities = widget.browser;
+    final capabilities = component.browser;
     if (capabilities == null) return [];
     return [
       {
@@ -78,7 +78,7 @@ class _SetupCheckPanelState extends State<SetupCheckPanel> {
     });
     try {
       final data = jsonDecode(
-        await widget.request('overview', '{"action":"setupCheck"}'),
+        await component.request('overview', '{"action":"setupCheck"}'),
       ) as _Map;
       if (data['schema'] != 'softwarefactory.setup.v1' ||
           data['host'] != host ||
@@ -112,12 +112,12 @@ class _SetupCheckPanelState extends State<SetupCheckPanel> {
   }
 
   void export() {
-    widget.save(
+    component.save(
       'setup',
       const JsonEncoder.withIndent('  ').convert({
         'schema': 'softwarefactory.setup.v1',
         'host': host,
-        if (widget.browser != null)
+        if (component.browser != null)
           'browser': [
             for (final row in local) {'id': row['id'], 'state': row['state']},
           ],
@@ -130,7 +130,7 @@ class _SetupCheckPanelState extends State<SetupCheckPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final count = [
       ...checks,
       ...local,
@@ -139,7 +139,7 @@ class _SetupCheckPanelState extends State<SetupCheckPanel> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          widget.browser == null
+          component.browser == null
               ? context.tr("Establishment check · Windows-Host")
               : context.tr("Establishment check"),
           style: geist(21, weight: 700),
@@ -155,14 +155,16 @@ class _SetupCheckPanelState extends State<SetupCheckPanel> {
             ),
             FilledButton(
               onPressed:
-                  busy || checks.isEmpty || widget.browser?.downloads == false
+                  busy ||
+                      checks.isEmpty ||
+                      component.browser?.downloads == false
                   ? null
                   : export,
               child: Text(context.tr("Export diagnostics")),
             ),
-            if (widget.onGuide != null)
+            if (component.onGuide != null)
               OutlinedButton(
-                onPressed: widget.onGuide,
+                onPressed: component.onGuide,
                 child: Text(context.tr("Show setup guide")),
               ),
           ],
@@ -186,9 +188,9 @@ class _SetupCheckPanelState extends State<SetupCheckPanel> {
           Text('Revision · $at'),
           for (final group in [
             ('Server', checks),
-            if (widget.browser != null) ('Browser', local),
+            if (component.browser != null) ('Browser', local),
           ]) ...[
-            if (widget.browser != null)
+            if (component.browser != null)
               Padding(
                 padding: const EdgeInsets.only(top: 18),
                 child: Text(group.$1, style: geist(18, weight: 700)),

@@ -17,7 +17,7 @@ dev_dependencies:
   factory_browser: any
   factory_server: any
   args: ^2.7.0
-  web: ^1.1.2
+  web: ^1.1.1
   path: ^1.9.1
   crypto: ^3.0.6
   ffi: ^2.1.4

@@ -1,7 +1,9 @@
+import 'package:jaspr/dom.dart' show circle, line, svg;
+
+import '../ui/ui.dart';
+
 import 'dart:convert';
 import 'dart:math' as math;
-
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 
@@ -17,16 +19,15 @@ String _date(DateTime d) => d.toLocal().toString().substring(0, 16);
 String _percent(num v) => '${v.toStringAsFixed(1)} %';
 double _rate(_Map r) => 100 * r['passed'] / r['count'];
 
-class BenchmarkCenter extends StatefulWidget {
+class BenchmarkCenter extends StatefulComponent {
   const BenchmarkCenter({
     super.key,
     required this.project,
     required this.request,
     required this.enabled,
-    required this.desktop,
   });
   final _Map project;
-  final bool enabled, desktop;
+  final bool enabled;
   final Future<String> Function(String, String) request;
   @override
   State<BenchmarkCenter> createState() => _BenchmarkCenterState();
@@ -56,9 +57,13 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
 
   Future<_Map> call(String action, [_Map? args]) async {
     final data = jsonDecode(
-      await widget.request(
+      await component.request(
         'monitor',
-        jsonEncode({'action': action, 'key': widget.project['key'], ...?args}),
+        jsonEncode({
+          'action': action,
+          'key': component.project['key'],
+          ...?args,
+        }),
       ),
     ) as _Map;
     if (data['error'] != null)
@@ -89,7 +94,7 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
         action,
         action == 'benchEnable'
             ? {
-                'directory': widget.project['directory'],
+                'directory': component.project['directory'],
                 'branch': branch,
                 'mode': mode,
                 'count': count,
@@ -114,9 +119,9 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
       branch = null;
       if (action != 'benchStatus')
         notice = plan == null ? 'Schedule deactivated.' : 'Time stored.';
-      if (widget.enabled) {
+      if (component.enabled) {
         final current = await call('preview');
-        if (current['directory'] != widget.project['directory'])
+        if (current['directory'] != component.project['directory'])
           throw 'Project folder has changed. Reloading of the Overload.';
         branch = current['branch'];
       }
@@ -136,7 +141,7 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
           context.tr(
             "{0}\nBranch · {1}\n{2} · {3} × flutter {4}\n\nOnly for trustworthy projects. New commits on this branch will also be executed. An existing benchmark schedule is replaced.",
             [
-              widget.project["directory"],
+              component.project["directory"],
               branch,
               context.tr((_periods[minutes]).toString()),
               count,
@@ -159,22 +164,25 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
     if (ok == true && mounted) await load('benchEnable');
   }
 
-  Widget choices<T>(Map<T, String> values, T current, ValueChanged<T> change) =>
-      Wrap(
-        spacing: 6,
-        runSpacing: 4,
-        children: [
-          for (final e in values.entries)
-            ChoiceChip(
-              label: Text(context.tr(e.value)),
-              selected: current == e.key,
-              onSelected: busy ? null : (_) => setState(() => change(e.key)),
-            ),
-        ],
-      );
+  Component choices<T>(
+    Map<T, String> values,
+    T current,
+    ValueChanged<T> change,
+  ) => Wrap(
+    spacing: 6,
+    runSpacing: 4,
+    children: [
+      for (final e in values.entries)
+        ChoiceChip(
+          label: Text(context.tr(e.value)),
+          selected: current == e.key,
+          onSelected: busy ? null : (_) => setState(() => change(e.key)),
+        ),
+    ],
+  );
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final matching = history
         .where((r) => r['mode'] == mode && r['count'] == count)
         .toList();
@@ -193,11 +201,9 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
         )
         .toList();
     return Dialog(
-      insetPadding: const EdgeInsets.all(12),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 780),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 10, 6, 6),
@@ -224,13 +230,13 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
             ),
             if (busy) const LinearProgressIndicator(color: gold),
             Flexible(
-              child: SingleChildScrollView(
+              child: ScrollArea(
                 padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      widget.project['repository'],
+                      component.project['repository'],
                       style: geist(16, weight: 600),
                     ),
                     if (notice != null)
@@ -303,7 +309,6 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
                                   keyboardType: TextInputType.number,
                                   decoration: InputDecoration(
                                     labelText: input.$2,
-                                    border: const OutlineInputBorder(),
                                   ),
                                 ),
                               ),
@@ -313,11 +318,7 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
                         Text(
                           context.tr(
                             "Set the time limit to 0 to disable it. Series run while {0} is active. Notifications flag threshold violations and falling pass rates.",
-                            [
-                              widget.desktop
-                                  ? context.tr("the Windows app")
-                                  : context.tr("the web server"),
-                            ],
+                            [context.tr("the web server")],
                           ),
                           style: geist(13, color: context.colors.muted),
                         ),
@@ -416,12 +417,12 @@ class _BenchmarkCenterState extends State<BenchmarkCenter> {
   }
 }
 
-class _Trend extends StatelessWidget {
+class _Trend extends StatelessComponent {
   const _Trend({required this.data, required this.days});
   final List<_Map> data;
   final int days;
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final now = DateTime.now().toUtc();
     final groups = <int, List<_Map>>{};
     for (final r in data) {
@@ -465,16 +466,11 @@ class _Trend extends StatelessWidget {
                             ]),
                       style: geist(13, weight: 600),
                     ),
-                    SizedBox(
-                      height: 78,
-                      child: CustomPaint(
-                        painter: _Chart(
-                          values,
-                          days,
-                          ceiling,
-                          quality ? context.colors.green : context.colors.ink,
-                        ),
-                      ),
+                    _Chart(
+                      values,
+                      days,
+                      ceiling,
+                      quality ? context.colors.green : context.colors.ink,
                     ),
                   ],
                 ),
@@ -493,39 +489,60 @@ class _Trend extends StatelessWidget {
   }
 }
 
-class _Chart extends CustomPainter {
-  _Chart(this.values, this.days, this.ceiling, this.color);
+/// One point for each day with a measurement. Gaps stay empty.
+class _Chart extends StatelessComponent {
+  const _Chart(this.values, this.days, this.ceiling, this.color);
   final Map<int, double> values;
   final int days;
   final double ceiling;
   final Color color;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final grid = Paint()..color = line;
-    final pen = Paint()
-      ..color = color
-      ..strokeWidth = 2;
-    final step = (size.width - 10) / (days - 1);
-    for (final y in [6.0, size.height / 2, size.height - 6]) {
-      canvas.drawLine(Offset(5, y), Offset(size.width - 5, y), grid);
-    }
-    Offset? previous;
-    for (int i = 0; i < days; i++) {
-      final v = values[i];
-      if (v == null) {
-        previous = null;
-        continue;
-      }
-      final point = Offset(
-        5 + i * step,
-        size.height - 6 - (size.height - 12) * v / ceiling,
-      );
-      if (previous != null) canvas.drawLine(previous, point, pen);
-      canvas.drawCircle(point, days <= 30 ? 3.5 : 1.8, pen);
-      previous = point;
-    }
-  }
 
   @override
-  bool shouldRepaint(_Chart old) => true;
+  Component build(BuildContext context) => LayoutBuilder(
+    builder: (context, space) {
+      const height = 78.0;
+      final width = space.maxWidth;
+      final step = (width - 10) / (days - 1);
+      String at(double value) => value.toStringAsFixed(2);
+      (double, double) point(int day) =>
+          (5 + day * step, height - 6 - (height - 12) * values[day]! / ceiling);
+      final measured = [
+        for (var day = 0; day < days; day++)
+          if (values[day] != null) day,
+      ];
+      return svg(
+        classes: 'chart',
+        viewBox: '0 0 ${at(width)} $height',
+        attributes: const {'aria-hidden': 'true'},
+        styles: inline({'color': color.css}),
+        [
+          for (final y in [6.0, height / 2, height - 6])
+            line(
+              x1: '5',
+              x2: at(width - 5),
+              y1: '$y',
+              y2: '$y',
+              classes: 'grid',
+              const [],
+            ),
+          for (final day in measured)
+            if (values[day - 1] != null)
+              line(
+                x1: at(point(day - 1).$1),
+                y1: at(point(day - 1).$2),
+                x2: at(point(day).$1),
+                y2: at(point(day).$2),
+                const [],
+              ),
+          for (final day in measured)
+            circle(
+              cx: at(point(day).$1),
+              cy: at(point(day).$2),
+              r: days <= 30 ? '3.5' : '1.8',
+              const [],
+            ),
+        ],
+      );
+    },
+  );
 }

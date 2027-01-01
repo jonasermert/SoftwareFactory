@@ -1,5 +1,4 @@
-import 'package:material_ui/material_ui.dart';
-
+import '../ui/ui.dart';
 import '../appearance/design.dart';
 import '../quality/history.dart' show statuses;
 
@@ -119,7 +118,7 @@ class ActivityFeed extends ChangeNotifier {
   }
 }
 
-class ActivityDialog extends StatefulWidget {
+class ActivityDialog extends StatefulComponent {
   final ActivityFeed feed;
   final int initialInterval;
   final ValueChanged<int> onInterval;
@@ -134,19 +133,16 @@ class ActivityDialog extends StatefulWidget {
 }
 
 class _ActivityDialogState extends State<ActivityDialog> {
-  late int interval = widget.initialInterval;
+  late int interval = component.initialInterval;
   bool problems = false;
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: widget.feed,
-    builder: (context, _) {
-      final items = widget.feed.items
+  Component build(BuildContext context) => ListenableBuilder(
+    listenable: component.feed,
+    builder: (context) {
+      final items = component.feed.items
           .where((n) => !problems || n.problem)
           .toList();
       return Dialog(
-        insetPadding: const EdgeInsets.all(14),
-        backgroundColor: context.colors.paper,
-        shape: const RoundedRectangleBorder(borderRadius: smallRadius),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560, maxHeight: 650),
           child: Padding(
@@ -183,7 +179,7 @@ class _ActivityDialogState extends State<ActivityDialog> {
                               selected: interval == n,
                               onSelected: (_) {
                                 setState(() => interval = n);
-                                widget.onInterval(n);
+                                component.onInterval(n);
                               },
                             ),
                         ],
@@ -199,18 +195,14 @@ class _ActivityDialogState extends State<ActivityDialog> {
                             onSelected: (v) => setState(() => problems = v),
                           ),
                           TextButton(
-                            onPressed: widget.feed.unread == 0
+                            onPressed: component.feed.unread == 0
                                 ? null
-                                : () => widget.feed.read(),
+                                : () => component.feed.read(),
                             child: Text(context.tr("All as read")),
                           ),
                         ],
                       ),
-                      Divider(
-                        color: context.colors.line,
-                        thickness: 1,
-                        height: 28,
-                      ),
+                      Divider(height: 28),
                       if (items.isEmpty)
                         Text(
                           problems
@@ -224,13 +216,12 @@ class _ActivityDialogState extends State<ActivityDialog> {
                         Column(
                           children: [
                             ListTile(
-                              contentPadding: EdgeInsets.zero,
                               leading: Icon(
                                 item.problem
-                                    ? Icons.error_outline
+                                    ? Icons.errorOutline
                                     : item.run
-                                    ? Icons.check_circle_outline
-                                    : Icons.view_kanban_outlined,
+                                    ? Icons.checkCircleOutline
+                                    : Icons.viewKanbanOutlined,
                                 color: item.problem
                                     ? context.colors.red
                                     : item.run
@@ -257,15 +248,11 @@ class _ActivityDialogState extends State<ActivityDialog> {
                                       size: 10,
                                     ),
                               onTap: () {
-                                widget.feed.read(item);
+                                component.feed.read(item);
                                 Navigator.pop(context, item);
                               },
                             ),
-                            Divider(
-                              color: context.colors.line,
-                              thickness: 1,
-                              height: 12,
-                            ),
+                            Divider(height: 12),
                           ],
                         ),
                     ],

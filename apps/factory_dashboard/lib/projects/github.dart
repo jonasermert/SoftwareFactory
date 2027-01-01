@@ -1,6 +1,6 @@
-import 'dart:convert';
+import '../ui/ui.dart';
 
-import 'package:material_ui/material_ui.dart';
+import 'dart:convert';
 
 import '../appearance/design.dart';
 import 'project_picker.dart';
@@ -19,9 +19,8 @@ const _reviews = {
 };
 const _states = {'OPEN': 'Open', 'CLOSED': 'Closed', 'MERGED': 'Integrated'};
 
-class GithubPanel extends StatefulWidget {
+class GithubPanel extends StatefulComponent {
   const GithubPanel({
-    this.desktop = false,
     this.canImport = false,
     this.openTask,
     this.openLink = openGithub,
@@ -31,7 +30,7 @@ class GithubPanel extends StatefulWidget {
     required this.request,
   });
   final List<_Json> projects;
-  final bool desktop, canImport;
+  final bool canImport;
   final void Function(String) openLink;
   final Future<void> Function(String, int)? openTask;
   final String? initial;
@@ -42,11 +41,11 @@ class GithubPanel extends StatefulWidget {
 
 class _GithubPanelState extends State<GithubPanel> {
   String? get initialProject =>
-      widget.projects.any((p) => p['key'] == widget.initial)
-      ? widget.initial
-      : widget.projects.firstOrNull?['key'];
+      component.projects.any((p) => p['key'] == component.initial)
+      ? component.initial
+      : component.projects.firstOrNull?['key'];
   late String? keyName = initialProject;
-  DialogRoute<bool>? preview;
+  bool previewing = false;
   String group = 'pulls', search = '';
   bool loading = false, openOnly = false;
   _Json? data;
@@ -55,7 +54,7 @@ class _GithubPanelState extends State<GithubPanel> {
   String? issueError;
 
   Future<void> openIssue(_Json item) async {
-    if (saving || loading || data == null || widget.openTask == null) return;
+    if (saving || loading || data == null || component.openTask == null) return;
     final key = keyName!;
     final id = epoch;
     final view = data!;
@@ -63,18 +62,18 @@ class _GithubPanelState extends State<GithubPanel> {
     final url = 'https://github.com/$repo/issues/${item["number"]}';
     int? task = item['taskId'];
     if (task == null) {
-      if (!widget.canImport || view['status'] != 'ok') return;
-      final route = DialogRoute<bool>(
+      if (!component.canImport || view['status'] != 'ok') return;
+      previewing = true;
+      final confirmed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
           title: Text(context.tr("Taking Issue as a Task?")),
-          content: SingleChildScrollView(
+          content: ScrollArea(
             child: Column(
-              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 TextButton(
-                  onPressed: () => widget.openLink(url),
+                  onPressed: () => component.openLink(url),
                   child: Text('$repo #${item["number"]} ↗'),
                 ),
                 Text(item['title'], style: geist(17, weight: 650)),
@@ -100,13 +99,8 @@ class _GithubPanelState extends State<GithubPanel> {
           ],
         ),
       );
-      preview = route;
-      final confirmed = await Navigator.of(
-        context,
-        rootNavigator: true,
-      ).push(route);
-      if (preview == route) preview = null;
-      if (!mounted || confirmed != true || id != epoch || !widget.canImport)
+      previewing = false;
+      if (!mounted || confirmed != true || id != epoch || !component.canImport)
         return;
     }
     setState(() {
@@ -116,7 +110,7 @@ class _GithubPanelState extends State<GithubPanel> {
     try {
       if (task == null) {
         final result = jsonDecode(
-          await widget.request(
+          await component.request(
             'github',
             jsonEncode({
               'action': 'importIssue',
@@ -135,7 +129,7 @@ class _GithubPanelState extends State<GithubPanel> {
         // A navigation failure must not offer a second import.
         item['taskId'] = task;
       }
-      if (mounted && id == epoch) await widget.openTask!(key, task);
+      if (mounted && id == epoch) await component.openTask!(key, task);
     } catch (_) {
       if (mounted && id == epoch)
         setState(() => issueError = 'Card unavailable. Refresh GitHub.');
@@ -151,16 +145,16 @@ class _GithubPanelState extends State<GithubPanel> {
   }
 
   @override
-  void didUpdateWidget(GithubPanel oldWidget) {
-    super.didUpdateWidget(oldWidget);
+  void didUpdateComponent(GithubPanel oldComponent) {
+    super.didUpdateComponent(oldComponent);
     _Json? selected(GithubPanel panel) =>
         panel.projects.where((p) => p['key'] == keyName).firstOrNull;
-    final current = selected(widget);
-    final switched = widget.initial != oldWidget.initial;
+    final current = selected(component);
+    final switched = component.initial != oldComponent.initial;
     if (switched ||
         current == null ||
-        current['repository'] != selected(oldWidget)?['repository'] ||
-        widget.canImport != oldWidget.canImport) {
+        current['repository'] != selected(oldComponent)?['repository'] ||
+        component.canImport != oldComponent.canImport) {
       changeProject(switched || current == null ? initialProject : keyName);
     }
   }
@@ -169,11 +163,10 @@ class _GithubPanelState extends State<GithubPanel> {
     // Invalidate pending reads, imports and confirmations, even if access
     // returns before the old response arrives.
     epoch++;
-    final oldPreview = preview;
-    preview = null;
-    if (oldPreview != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (oldPreview.isActive) oldPreview.navigator?.removeRoute(oldPreview);
+    if (previewing) {
+      previewing = false;
+      context.binding.addPostFrameCallback(() {
+        if (mounted) Navigator.pop(context, false);
       });
     }
     keyName = next;
@@ -195,11 +188,11 @@ class _GithubPanelState extends State<GithubPanel> {
     });
     try {
       final result = jsonDecode(
-        await widget.request('github', jsonEncode({'project': key})),
+        await component.request('github', jsonEncode({'project': key})),
       ) as _Json;
       if (!mounted || id != epoch) return;
       if (result['repository'] != null &&
-          !widget.projects.any(
+          !component.projects.any(
             (p) => p['key'] == key && p['repository'] == result['repository'],
           ))
         throw const FormatException();
@@ -220,7 +213,7 @@ class _GithubPanelState extends State<GithubPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final status = data?['status'];
     final rows = (data?[group] as List? ?? [])
         .cast<_Json>()
@@ -238,7 +231,7 @@ class _GithubPanelState extends State<GithubPanel> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ProjectPicker(
-          projects: widget.projects,
+          projects: component.projects,
           selected: keyName,
           onChanged: (value) {
             if (keyName == value) return;
@@ -255,15 +248,11 @@ class _GithubPanelState extends State<GithubPanel> {
             style: geist(14, color: context.colors.red),
           ),
         if (status == 'disabled')
-          copyableText(
-            widget.desktop
-                ? context.tr(
-                    "GitHub is deactivated. Administrators can enable sync under Projects → GitHub.",
-                  )
-                : context.tr(
-                    "GitHub is disabled for this project. Dashboard with FACTORY_GITHUB={0} Starting.",
-                    [keyName],
-                  ),
+          Text(
+            context.tr(
+              "GitHub is disabled for this project. Dashboard with FACTORY_GITHUB={0} Starting.",
+              [keyName],
+            ),
           ),
         if (status == 'unavailable')
           Text(
@@ -314,16 +303,13 @@ class _GithubPanelState extends State<GithubPanel> {
                 ),
               SizedBox(
                 width: 210,
-                child: Semantics(
-                  container: true,
-                  child: TextField(
-                    decoration: InputDecoration(
-                      prefixIcon: Icon(Icons.search),
-                      hintText: context.tr("Title, #Nr. or SHA"),
-                    ),
-                    onChanged: (v) =>
-                        setState(() => search = v.trim().toLowerCase()),
+                child: TextField(
+                  decoration: InputDecoration(
+                    prefixIcon: Icon(Icons.search),
+                    hintText: context.tr("Title, #Nr. or SHA"),
                   ),
+                  onChanged: (v) =>
+                      setState(() => search = v.trim().toLowerCase()),
                 ),
               ),
               if (group != 'commits')
@@ -344,12 +330,7 @@ class _GithubPanelState extends State<GithubPanel> {
           ),
           const SizedBox(height: 10),
           if (rows.isEmpty) Text(context.tr("No suitable entries.")),
-          for (final r in rows)
-            Semantics(
-              container: true,
-              explicitChildNodes: true,
-              child: entry(r),
-            ),
+          for (final r in rows) entry(r),
           Text(
             context.tr(
               "Maximal 20 Entries per area. The server stores the response for 60 Seconds in memory.",
@@ -361,7 +342,7 @@ class _GithubPanelState extends State<GithubPanel> {
     );
   }
 
-  Widget entry(_Json r) {
+  Component entry(_Json r) {
     final route = switch (group) {
       'pulls' => "pull/${r['number']}",
       'issues' => "issues/${r['number']}",
@@ -446,9 +427,9 @@ class _GithubPanelState extends State<GithubPanel> {
                   ],
                 ),
                 if (group == 'issues' &&
-                    widget.openTask != null &&
+                    component.openTask != null &&
                     (r['taskId'] != null ||
-                        widget.canImport && data?['repositoryId'] != null))
+                        component.canImport && data?['repositoryId'] != null))
                   OutlinedButton(
                     onPressed:
                         saving ||
@@ -465,24 +446,23 @@ class _GithubPanelState extends State<GithubPanel> {
                           : null,
                     ),
                   ),
-                if (MediaQuery.sizeOf(context).width < 900) ...[
+                if (Viewport.widthOf(context) < 900) ...[
                   const SizedBox(height: 8),
                   details,
                 ],
               ],
             ),
           ),
-          if (MediaQuery.sizeOf(context).width >= 900)
+          if (Viewport.widthOf(context) >= 900)
             Flexible(
-              fit: FlexFit.loose,
               child: Align(alignment: Alignment.centerRight, child: details),
             ),
           IconButton(
             tooltip: context.tr("Open on GitHub"),
-            onPressed: () => widget.openLink(
+            onPressed: () => component.openLink(
               "https://github.com/${data!['canonical'] ?? data!['repository']}/$route",
             ),
-            icon: const Icon(Icons.open_in_new, size: 19),
+            icon: const Icon(Icons.openInNew, size: 19),
           ),
         ],
       ),

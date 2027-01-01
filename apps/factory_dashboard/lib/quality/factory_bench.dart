@@ -1,33 +1,31 @@
+import '../ui/ui.dart';
+
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
-
 import 'bench_series.dart';
-import 'bench_save.dart';
+import '../platform/stub.dart' show download;
 import '../appearance/design.dart';
 
-class FactoryBench extends StatefulWidget {
+class FactoryBench extends StatefulComponent {
   const FactoryBench({
     super.key,
     required this.projects,
     required this.request,
     this.initial,
-    this.pickDirectory,
   });
   final List<BenchRow> projects;
   final String? initial;
   final Future<String> Function(String, String) request;
-  final Future<String?> Function()? pickDirectory;
   @override
   State<FactoryBench> createState() => _FactoryBenchState();
 }
 
 class _FactoryBenchState extends State<FactoryBench> {
   late final projects = {
-    for (final p in widget.projects) p['key'] as String: p,
+    for (final p in component.projects) p['key'] as String: p,
   };
-  late String keyName = projects.containsKey(widget.initial)
-      ? widget.initial!
+  late String keyName = projects.containsKey(component.initial)
+      ? component.initial!
       : projects.keys.first;
   String? compare, message;
   String mode = 'test';
@@ -46,7 +44,7 @@ class _FactoryBenchState extends State<FactoryBench> {
     BenchRow? args,
   ]) async {
     final data = jsonDecode(
-      await widget.request(
+      await component.request(
         'checks',
         jsonEncode({'action': action, 'key': project, ...?args}),
       ),
@@ -127,7 +125,7 @@ class _FactoryBenchState extends State<FactoryBench> {
     message = stop ? 'Series stopped.' : 'Series completed.';
   });
 
-  Widget selector(
+  Component selector(
     String title,
     String value,
     Map<String, String> items,
@@ -158,7 +156,7 @@ class _FactoryBenchState extends State<FactoryBench> {
     ],
   );
 
-  Widget results(String project, List<BenchSeries> series) {
+  Component results(String project, List<BenchSeries> series) {
     final current = series.where((s) => s.complete).firstOrNull;
     return Container(
       padding: const EdgeInsets.all(16),
@@ -222,9 +220,7 @@ class _FactoryBenchState extends State<FactoryBench> {
                       LinearProgressIndicator(
                         value: s.score! / 100,
                         color: s.regression ? context.colors.red : gold,
-                        backgroundColor: context.colors.mist,
                         minHeight: 8,
-                        borderRadius: smallRadius,
                       ),
                       Text(
                         context.tr("{0}/{1} passed · Ø {2} s{3}", [
@@ -254,7 +250,7 @@ class _FactoryBenchState extends State<FactoryBench> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final names = {
       for (final e in projects.entries) e.key: e.value['repository'] as String,
     };
@@ -266,11 +262,9 @@ class _FactoryBenchState extends State<FactoryBench> {
     return PopScope(
       canPop: !busy,
       child: Dialog(
-        insetPadding: const EdgeInsets.all(12),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 900),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 10, 8, 6),
@@ -296,7 +290,7 @@ class _FactoryBenchState extends State<FactoryBench> {
                 ),
               ),
               Flexible(
-                child: SingleChildScrollView(
+                child: ScrollArea(
                   padding: const EdgeInsets.fromLTRB(18, 6, 18, 18),
                   child: LayoutBuilder(
                     builder: (context, c) {
@@ -395,17 +389,10 @@ class _FactoryBenchState extends State<FactoryBench> {
                                 OutlinedButton(
                                   onPressed: busy || all.isEmpty
                                       ? null
-                                      : () => perform(() async {
-                                          try {
-                                            message = await saveBench(
-                                              format,
-                                              benchExport(all, format),
-                                              widget.pickDirectory,
-                                            );
-                                          } catch (_) {
-                                            message = 'Export failed. Checking storage location.';
-                                          }
-                                        }),
+                                      : () => download(
+                                          'bench-$format',
+                                          benchExport(all, format),
+                                        ),
                                   child: Text(format.toUpperCase()),
                                 ),
                             ],
@@ -415,8 +402,7 @@ class _FactoryBenchState extends State<FactoryBench> {
                               value: running ? (step - 1) / count : null,
                               color: gold,
                             ),
-                          if (message != null)
-                            SelectableText(context.tr(message!)),
+                          if (message != null) Text(context.tr(message!)),
                           const SizedBox(height: 14),
                           Wrap(
                             spacing: 16,

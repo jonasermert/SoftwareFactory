@@ -1,9 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/services.dart' show LogicalKeyboardKey, KeyDownEvent;
 
 import '../appearance/design.dart';
 
@@ -19,7 +17,7 @@ const _states = {
   'timeout': 'Time limit',
 };
 
-class ProjectTerminal extends StatefulWidget {
+class ProjectTerminal extends StatefulComponent {
   const ProjectTerminal({super.key, required this.request, this.initial});
   final Future<String> Function(String, String) request;
   final String? initial;
@@ -32,7 +30,7 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
   final input = TextEditingController(text: 'cli info');
   final screen = ScrollController();
   final focus = FocusNode();
-  late String project = widget.initial ?? '';
+  late String project = component.initial ?? '';
   List<String> projects = [], commands = [];
   List<_Job> jobs = [], receipts = [];
   String? error;
@@ -63,7 +61,7 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
   }
 
   Future<_Job> request(String op) async {
-    final raw = await widget.request(
+    final raw = await component.request(
       'overview',
       jsonEncode({
         'action': 'cli',
@@ -129,9 +127,8 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
         if (op == 'start') input.clear();
       }
       cursor = jobs.length;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && screen.hasClients)
-          screen.jumpTo(screen.position.maxScrollExtent);
+      context.binding.addPostFrameCallback(() {
+        if (mounted && screen.hasClients) screen.toEnd();
       });
     } catch (_) {
       jobs = [];
@@ -160,15 +157,12 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
   }
 
   void suggest(String value) {
-    input.value = TextEditingValue(
-      text: value,
-      selection: TextSelection.collapsed(offset: value.length),
-    );
+    input.text = value;
     focus.requestFocus();
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final status = readiness;
     final ready =
         configured &&
@@ -176,7 +170,6 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
         !busy &&
         status?['ready'] == true;
     return Dialog(
-      insetPadding: const EdgeInsets.all(16),
       child: SizedBox(
         width: 940,
         height: 680,
@@ -191,7 +184,7 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      kIsWeb ? 'project CLI · Web' : 'project CLI · Windows',
+                      'project CLI · Web',
                       style: geist(18, weight: 650),
                     ),
                   ),
@@ -225,66 +218,55 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
                         },
                 ),
               if (status != null && projects.contains(project))
-                Semantics(
-                  container: true,
-                  child: Wrap(
-                    spacing: 14,
-                    runSpacing: 4,
-                    children: [
+                Wrap(
+                  spacing: 14,
+                  runSpacing: 4,
+                  children: [
+                    Text(
+                      status['ready'] == true
+                          ? context.tr("Start-up ready")
+                          : context.tr("Start locked"),
+                      style: geist(14, weight: 650),
+                    ),
+                    Text(
+                      configured
+                          ? context.tr("CLI · found")
+                          : context.tr("CLI · missing"),
+                    ),
+                    if (version != null)
                       Text(
-                        status['ready'] == true
-                            ? context.tr("Start-up ready")
-                            : context.tr("Start locked"),
-                        style: geist(14, weight: 650),
+                        context.tr("v{0} · {1} Orders confirmed", [
+                          version,
+                          observed,
+                        ]),
                       ),
-                      Text(
-                        configured
-                            ? context.tr("CLI · found")
-                            : context.tr("CLI · missing"),
-                      ),
-                      if (version != null)
-                        Text(
-                          context.tr("v{0} · {1} Orders confirmed", [
-                            version,
-                            observed,
-                          ]),
-                        ),
-                      if (status["package"] != null)
-                        Text(context.tr("Package · {0}", [status['package']])),
-                      Text(
-                        status['verified'] == true
-                            ? 'Git · ${(status["commit"] as String).substring(0, 10)}'
-                            : status['reason'] as String,
-                      ),
-                      Text(
-                        status['write'] == true
-                            ? context.tr("Generators · enabled")
-                            : context.tr("Generators · Preview only"),
-                      ),
-                      Text(
-                        status['checks'] == true
-                            ? context.tr("Check runs · enabled")
-                            : context.tr("Check runs · locked"),
-                      ),
-                    ],
-                  ),
+                    if (status["package"] != null)
+                      Text(context.tr("Package · {0}", [status['package']])),
+                    Text(
+                      status['verified'] == true
+                          ? 'Git · ${(status["commit"] as String).substring(0, 10)}'
+                          : status['reason'] as String,
+                    ),
+                    Text(
+                      status['write'] == true
+                          ? context.tr("Generators · enabled")
+                          : context.tr("Generators · Preview only"),
+                    ),
+                    Text(
+                      status['checks'] == true
+                          ? context.tr("Check runs · enabled")
+                          : context.tr("Check runs · locked"),
+                    ),
+                  ],
                 ),
               if (!busy && !configured)
                 Text(
-                  kIsWeb
-                      ? context.tr(
-                          "Configure FACTORY_CLI on the server and restart it.",
-                        )
-                      : context.tr(
-                          "FACTORY_CLI on cli.exe Set and restart the app.",
-                        ),
+                  context.tr(
+                    "Configure FACTORY_CLI on the server and restart it.",
+                  ),
                 ),
               if (!busy && projects.isEmpty)
-                Text(
-                  kIsWeb
-                      ? context.tr("No server checkout is linked.")
-                      : context.tr("Under Projects, Link a Working Copy."),
-                ),
+                Text(context.tr("No server checkout is linked.")),
               if (error != null)
                 liveMessage(
                   context.tr(error!),
@@ -312,7 +294,7 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
                           ]),
                           style: geist(
                             12,
-                            color: context.colors.mist,
+                            color: const Color(0xfff1f2f5),
                             mono: true,
                           ),
                         ),
@@ -323,7 +305,7 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
                           ),
                           style: geist(
                             13,
-                            color: context.colors.mist,
+                            color: const Color(0xfff1f2f5),
                             mono: true,
                           ),
                         ),
@@ -339,13 +321,10 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
                         if (j['truncated'] == true)
                           Text(
                             context.tr("Reduced expenditure"),
-                            style: TextStyle(color: context.colors.mist),
+                            style: TextStyle(color: const Color(0xfff1f2f5)),
                           ),
-                        SelectableText(
+                        Text(
                           j['output'] as String,
-                          // The web engine otherwise exposes an empty read-only
-                          // editor until focus moves into the output.
-                          semanticsLabel: kIsWeb ? j['output'] as String : null,
                           style: geist(
                             13,
                             color: context.colors.paper,
@@ -390,37 +369,31 @@ class _ProjectTerminalState extends State<ProjectTerminal> {
                     icon: const Icon(Icons.list),
                   ),
                   Expanded(
-                    child: Focus(
-                      onKeyEvent: (_, event) {
-                        final k = event.logicalKey;
-                        if (event is! KeyDownEvent ||
-                            (k != LogicalKeyboardKey.arrowUp &&
-                                k != LogicalKeyboardKey.arrowDown)) {
-                          return KeyEventResult.ignored;
+                    child: TextField(
+                      onKey: (key) {
+                        if (key != 'ArrowUp' && key != 'ArrowDown') {
+                          return false;
                         }
-                        cursor =
-                            (cursor +
-                                    (k == LogicalKeyboardKey.arrowUp ? -1 : 1))
-                                .clamp(0, jobs.length)
-                                .toInt();
+                        cursor = (cursor + (key == 'ArrowUp' ? -1 : 1)).clamp(
+                          0,
+                          jobs.length,
+                        );
                         suggest(
                           cursor == jobs.length
                               ? ''
                               : jobs[cursor]['command'] as String,
                         );
-                        return KeyEventResult.handled;
+                        return true;
                       },
-                      child: TextField(
-                        controller: input,
-                        focusNode: focus,
-                        style: geist(14, mono: true),
-                        decoration: InputDecoration(
-                          labelText: context.tr("CLI command"),
-                        ),
-                        onSubmitted: (_) {
-                          if (ready && !running) send('start');
-                        },
+                      controller: input,
+                      focusNode: focus,
+                      style: geist(14, mono: true),
+                      decoration: InputDecoration(
+                        labelText: context.tr("CLI command"),
                       ),
+                      onSubmitted: (_) {
+                        if (ready && !running) send('start');
+                      },
                     ),
                   ),
                   const SizedBox(width: 8),

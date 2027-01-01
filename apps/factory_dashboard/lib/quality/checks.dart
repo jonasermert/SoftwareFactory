@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import 'diagnostics.dart';
@@ -49,17 +49,15 @@ String _commit(_Map row) {
 String _time(_Map row) =>
     DateTime.parse(row['started']).toLocal().toString().substring(0, 16);
 
-class ChecksDialog extends StatefulWidget {
+class ChecksDialog extends StatefulComponent {
   const ChecksDialog({
     super.key,
-    this.webHost = false,
     required this.project,
     required this.name,
     required this.directory,
     required this.request,
   });
   final String project, name;
-  final bool webHost;
   final String? directory;
   final Future<String> Function(String, String) request;
   @override
@@ -99,8 +97,8 @@ class _ChecksDialogState extends State<ChecksDialog> {
       notice = null;
     });
     final args = {
-      'key': widget.project,
-      'directory': widget.directory,
+      'key': component.project,
+      'directory': component.directory,
       if (!revert) ...{
         'selected': diagnosis!['id'],
         'index': index,
@@ -109,7 +107,7 @@ class _ChecksDialogState extends State<ChecksDialog> {
     };
     Future<_Map> request(String action, [String? token]) async {
       final result = jsonDecode(
-        await widget.request(
+        await component.request(
           'checks',
           jsonEncode({
             ...args,
@@ -198,20 +196,20 @@ class _ChecksDialogState extends State<ChecksDialog> {
     });
     try {
       final result = jsonDecode(
-        await widget.request(
+        await component.request(
           'checks',
           jsonEncode({
             'action': action,
-            'key': widget.project,
+            'key': component.project,
             if (action == 'start') ...{
               'mode': mode,
-              'directory': widget.directory,
+              'directory': component.directory,
             },
             if (action == 'cancel') 'id': active?['id'],
             if (index != null) ...{
               'selected': diagnosis!['id'],
               'index': index,
-              'directory': widget.directory,
+              'directory': component.directory,
               if (editor != null) 'editor': editor,
               if (point != null) 'point': point,
             } else if (id != null)
@@ -267,9 +265,9 @@ class _ChecksDialogState extends State<ChecksDialog> {
       }
       if ((active != null || wasActive) && follow ||
           (id != null && other == null)) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
+        context.binding.addPostFrameCallback(() {
           if (mounted && scroll.hasClients)
-            scroll.jumpTo(id != null ? 0 : scroll.position.maxScrollExtent);
+            id != null ? scroll.toTop() : scroll.toEnd();
         });
       }
     } catch (_) {
@@ -287,7 +285,7 @@ class _ChecksDialogState extends State<ChecksDialog> {
 
   // The checks API can return console output without a history entry.
   // Show only the text in that case, without inferring a command or result.
-  Widget console(String text, {_Map? row}) => Container(
+  Component console(String text, {_Map? row}) => Container(
     decoration: BoxDecoration(
       color: context.colors.ink,
       borderRadius: smallRadius,
@@ -297,7 +295,7 @@ class _ChecksDialogState extends State<ChecksDialog> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (row != null) ...[
-          copyableText(
+          Text(
             '\$ ${_commands[row["mode"]]}',
             style: geist(13, mono: true, color: gold, weight: 600),
           ),
@@ -315,24 +313,20 @@ class _ChecksDialogState extends State<ChecksDialog> {
         ],
         SizedBox(
           height: 165,
-          child: Scrollbar(
+          child: ScrollArea(
             controller: scroll,
-            thumbVisibility: true,
-            child: SingleChildScrollView(
-              controller: scroll,
-              padding: const EdgeInsets.only(right: 14),
-              child: copyableText(
-                text.isEmpty
-                    ? (row?['status'] == 'running'
-                          ? context.tr("Wait for the output …")
-                          : context.tr("No console output."))
-                    : text,
-                style: geist(
-                  13,
-                  mono: true,
-                  color: context.colors.paper,
-                  height: 1.45,
-                ),
+            padding: const EdgeInsets.only(right: 14),
+            child: Text(
+              text.isEmpty
+                  ? (row?['status'] == 'running'
+                        ? context.tr("Wait for the output …")
+                        : context.tr("No console output."))
+                  : text,
+              style: geist(
+                13,
+                mono: true,
+                color: context.colors.paper,
+                height: 1.45,
               ),
             ),
           ),
@@ -341,7 +335,7 @@ class _ChecksDialogState extends State<ChecksDialog> {
     ),
   );
 
-  Widget log(_Map row, String text) {
+  Component log(_Map row, String text) {
     final status = row['status'];
     final color = switch (status) {
       'passed' => context.colors.green,
@@ -406,7 +400,7 @@ class _ChecksDialogState extends State<ChecksDialog> {
             blocked:
                 pending ||
                 other != null ||
-                widget.directory != row['directory'],
+                component.directory != row['directory'],
             onCompare: (id) => send('status', id: id),
             onAction: (action, index, {editor, point}) async {
               if (action == 'repairPreview') {
@@ -421,7 +415,7 @@ class _ChecksDialogState extends State<ChecksDialog> {
                     content: Text(
                       context.tr(
                         "On the Board of {0} see category, note, commit and relative source points for project members.",
-                        [widget.name],
+                        [component.name],
                       ),
                     ),
                     actions: [
@@ -463,7 +457,7 @@ class _ChecksDialogState extends State<ChecksDialog> {
             style: geist(14, color: context.colors.red),
           ),
         const SizedBox(height: 6),
-        copyableText(
+        Text(
           '${_time(row)} · ${row["directory"]}\n${row["commit"]}',
           style: geist(
             12,
@@ -477,14 +471,14 @@ class _ChecksDialogState extends State<ChecksDialog> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final running = active != null;
     final blocked =
         pending ||
         loading ||
         running ||
         other != null ||
-        widget.directory == null;
+        component.directory == null;
     final row =
         active ??
         (selected == null ? unsaved : null) ??
@@ -499,14 +493,11 @@ class _ChecksDialogState extends State<ChecksDialog> {
         )
         .toList();
     return Dialog(
-      backgroundColor: context.colors.panel,
-      shape: const RoundedRectangleBorder(borderRadius: smallRadius),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 775),
         child: Padding(
           padding: const EdgeInsets.all(22),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
@@ -515,14 +506,10 @@ class _ChecksDialogState extends State<ChecksDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        label(
-                          widget.webHost
-                              ? context.tr("Flutter  /  Dashboard-Rechner")
-                              : context.tr("Flutter / Local Exams"),
-                        ),
+                        label(context.tr("Flutter  /  Dashboard-Rechner")),
                         const SizedBox(height: 6),
                         Text(
-                          widget.name,
+                          component.name,
                           style: geist(24, weight: 700),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -538,13 +525,13 @@ class _ChecksDialogState extends State<ChecksDialog> {
               ),
               const SizedBox(height: 12),
               Flexible(
-                child: SingleChildScrollView(
+                child: ScrollArea(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (widget.directory != null) ...[
-                        copyableText(
-                          widget.directory!,
+                      if (component.directory != null) ...[
+                        Text(
+                          component.directory!,
                           style: geist(13, mono: true),
                         ),
                         const SizedBox(height: 6),
@@ -571,12 +558,12 @@ class _ChecksDialogState extends State<ChecksDialog> {
                         children: [
                           for (final mode in _commands.keys)
                             Tooltip(
-                              message: _commands[mode],
+                              message: _commands[mode]!,
                               child: FilledButton.icon(
                                 onPressed: blocked || !canStart
                                     ? null
                                     : () => send('start', mode: mode),
-                                icon: const Icon(Icons.play_arrow, size: 18),
+                                icon: const Icon(Icons.playArrow, size: 18),
                                 label: Text(
                                   mode == "outdated"
                                       ? context.tr("Checking packages")
@@ -587,7 +574,7 @@ class _ChecksDialogState extends State<ChecksDialog> {
                               ),
                             ),
                           if (undo != null &&
-                              widget.directory == undo!['directory'])
+                              component.directory == undo!['directory'])
                             OutlinedButton.icon(
                               onPressed: blocked
                                   ? null
@@ -679,7 +666,6 @@ class _ChecksDialogState extends State<ChecksDialog> {
                         const SizedBox(height: 8),
                         TextField(
                           decoration: InputDecoration(
-                            isDense: true,
                             hintText: context.tr("Commit, Branch or Command"),
                             prefixIcon: Icon(Icons.search, size: 18),
                           ),
@@ -690,13 +676,13 @@ class _ChecksDialogState extends State<ChecksDialog> {
                           Text(context.tr("No suitable tests.")),
                         for (final item in hits)
                           ListTile(
+                            inset: 16,
                             enabled: !pending && !running,
                             selected: item['id'] == row?['id'],
-                            selectedTileColor: context.colors.mist,
                             leading: Icon(
                               item['status'] == 'passed'
-                                  ? Icons.check_circle_outline
-                                  : Icons.info_outline,
+                                  ? Icons.checkCircleOutline
+                                  : Icons.infoOutline,
                               color: item['status'] == 'passed'
                                   ? context.colors.green
                                   : context.colors.muted,

@@ -1,8 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:flutter/foundation.dart' show setEquals;
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import '../quality/checks.dart';
@@ -36,7 +35,7 @@ String _message(String? code) => switch (code) {
   _ => 'Working copy could not be checked. Check path and git permissions.',
 };
 
-class CheckoutPanel extends StatefulWidget {
+class CheckoutPanel extends StatefulComponent {
   const CheckoutPanel({
     super.key,
     required this.request,
@@ -44,7 +43,6 @@ class CheckoutPanel extends StatefulWidget {
     required this.projects,
     this.pickTarget,
     this.onChanged,
-    this.web = false,
   });
   final Future<String> Function(String, String) request;
   final Future<String?> Function(BuildContext) pick;
@@ -57,7 +55,6 @@ class CheckoutPanel extends StatefulWidget {
   final VoidCallback? onChanged;
 
   /// Folders belong to the computer that runs the server.
-  final bool web;
 
   @override
   State<CheckoutPanel> createState() => _CheckoutPanelState();
@@ -88,7 +85,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
   }
 
   List<_Map> get missing => [
-    for (final row in widget.projects)
+    for (final row in component.projects)
       if ('${row['type']}'.startsWith('flutter-') &&
           row['available'] != false &&
           !links.containsKey(row['key']))
@@ -113,8 +110,8 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
     try {
       final key = row?['key'];
       final path = switch (action) {
-        'scan' => await widget.pick(context),
-        'clone' => await (widget.pickTarget ?? widget.pick)(context),
+        'scan' => await component.pick(context),
+        'clone' => await (component.pickTarget ?? component.pick)(context),
         _ => row?['path'],
       };
       if (!mounted || (['scan', 'clone'].contains(action) && path == null))
@@ -145,7 +142,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
         if (!mounted || agreed != true) return;
       }
       final data = jsonDecode(
-        await widget.request(
+        await component.request(
           'checkouts',
           jsonEncode({
             'action': action,
@@ -176,11 +173,12 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
       cloning = data['clone'];
       final before = links.keys.toSet();
       links = data['links'];
-      if (known && !setEquals(before, links.keys.toSet()))
-        widget.onChanged?.call();
+      if (known &&
+          (before.length != links.length || !before.containsAll(links.keys)))
+        component.onChanged?.call();
       known = true;
       flutter = data['flutter'] != false;
-      tools = flutter && (!widget.web || data['tools'] == true);
+      tools = flutter && data['tools'] == true;
       count = data['count'];
       rows = (data['rows'] as List).cast<_Map>();
       running = data['running'];
@@ -196,14 +194,14 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
   }
 
   String name(_Map row) {
-    for (final p in widget.projects) {
+    for (final p in component.projects) {
       if (p['key'] == row['key'])
         return p['repository'].toString().split('/').last;
     }
     return row['key'] ?? 'No allocation';
   }
 
-  Widget card(_Map row) {
+  Component card(_Map row) {
     final linked = row['key'] != null && links[row['key']] == row['path'];
     final valid = row['error'] == null;
     final changes = row['changes'];
@@ -244,7 +242,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
             ],
           ),
           const SizedBox(height: 8),
-          SelectableText(
+          Text(
             row['directory'] ?? row['path'],
             style: geist(13, mono: true, color: context.colors.muted),
           ),
@@ -271,26 +269,13 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
                         : () => showDialog<void>(
                             context: context,
                             builder: (_) => ChecksDialog(
-                              request: widget.request,
+                              request: component.request,
                               project: row['key'],
                               name: name(row),
                               directory: valid ? row['directory'] : null,
-                              webHost: widget.web,
                             ),
                           ),
                   ),
-                if (linked && valid && !widget.web)
-                  for (final editor in const {
-                    'IntelliJ IDEA': 'idea64.exe',
-                    'Cursor': 'Cursor.exe',
-                  }.entries)
-                    OutlinedButton.icon(
-                      icon: const Icon(Icons.open_in_new, size: 15),
-                      label: Text(editor.key),
-                      onPressed: busy
-                          ? null
-                          : () => send('open', row: row, editor: editor.value),
-                    ),
                 if (linked)
                   TextButton(
                     onPressed: busy ? null : () => send('unlink', row: row),
@@ -314,7 +299,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final ordered = [...rows]
       ..sort((a, b) {
         final valid = (a['error'] == null ? 0 : 1).compareTo(
@@ -346,7 +331,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
           ),
           style: geist(14, color: context.colors.muted, height: 1.45),
         ),
-        if (widget.web) ...[
+        ...[
           const SizedBox(height: 8),
           Text(
             context.tr(
@@ -384,7 +369,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
             ] else ...[
               FilledButton.icon(
                 onPressed: busy ? null : () => send('scan'),
-                icon: const Icon(Icons.folder_open, size: 18),
+                icon: const Icon(Icons.folderOpen, size: 18),
                 label: Text(context.tr("Scan folders")),
               ),
               if (missing.isNotEmpty)
@@ -410,7 +395,6 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
                     setState(() => query = value.trim().toLowerCase()),
                 decoration: InputDecoration(
                   hintText: context.tr("Project, path or branch"),
-                  isDense: true,
                   prefixIcon: Icon(Icons.search, size: 19),
                 ),
               ),
@@ -446,7 +430,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
 }
 
 /// Choose one of the projects that have no folder yet.
-class CloneDialog extends StatefulWidget {
+class CloneDialog extends StatefulComponent {
   const CloneDialog({super.key, required this.projects});
   final List<_Map> projects;
 
@@ -458,9 +442,9 @@ class _CloneDialogState extends State<CloneDialog> {
   String query = '';
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final hits = [
-      for (final row in widget.projects)
+      for (final row in component.projects)
         if ('${row['repository']}'.toLowerCase().contains(query)) row,
     ];
     return AlertDialog(
@@ -483,30 +467,26 @@ class _CloneDialogState extends State<CloneDialog> {
                   setState(() => query = value.trim().toLowerCase()),
               decoration: InputDecoration(
                 hintText: context.tr("Search projects"),
-                isDense: true,
                 prefixIcon: const Icon(Icons.search, size: 19),
               ),
             ),
             const SizedBox(height: 8),
             Expanded(
-              child: Material(
-                type: MaterialType.transparency,
-                child: ListView(
-                  children: [
-                    for (final row in hits)
-                      ListTile(
-                        dense: true,
-                        leading: const Icon(Icons.download, size: 19),
-                        title: Text(row['repository']),
-                        onTap: () => Navigator.pop(context, row),
-                      ),
-                    if (hits.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Text(context.tr("No matching hits.")),
-                      ),
-                  ],
-                ),
+              child: ListView(
+                children: [
+                  for (final row in hits)
+                    ListTile(
+                      inset: 16,
+                      leading: const Icon(Icons.download, size: 19),
+                      title: Text(row['repository']),
+                      onTap: () => Navigator.pop(context, row),
+                    ),
+                  if (hits.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(context.tr("No matching hits.")),
+                    ),
+                ],
               ),
             ),
           ],
@@ -523,7 +503,7 @@ class _CloneDialogState extends State<CloneDialog> {
 }
 
 /// Browse the folders of the server. A browser cannot share local paths itself.
-class FolderDialog extends StatefulWidget {
+class FolderDialog extends StatefulComponent {
   const FolderDialog({
     super.key,
     required this.request,
@@ -562,7 +542,7 @@ class _FolderDialogState extends State<FolderDialog> {
     });
     try {
       final data = jsonDecode(
-        await widget.request(
+        await component.request(
           'checkouts',
           jsonEncode({'action': 'browse', if (path != null) 'path': path}),
         ),
@@ -586,7 +566,7 @@ class _FolderDialogState extends State<FolderDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Component build(BuildContext context) => AlertDialog(
     title: Text(context.tr("Choose project folder")),
     content: SizedBox(
       width: 560,
@@ -602,7 +582,7 @@ class _FolderDialogState extends State<FolderDialog> {
               labelText: context.tr("Folder on the server"),
               suffixIcon: IconButton(
                 tooltip: context.tr("Open folder"),
-                icon: const Icon(Icons.arrow_forward, size: 19),
+                icon: const Icon(Icons.arrowForward, size: 19),
                 onPressed: busy ? null : () => load(input.text.trim()),
               ),
             ),
@@ -615,41 +595,38 @@ class _FolderDialogState extends State<FolderDialog> {
               style: geist(14, color: context.colors.red),
             ),
           Expanded(
-            child: Material(
-              type: MaterialType.transparency,
-              child: ListView(
-                key: ValueKey(current),
-                children: [
-                  if (parent != null)
-                    ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.arrow_upward, size: 19),
-                      title: Text(context.tr("Parent folder")),
-                      onTap: busy ? null : () => load(parent),
-                    ),
-                  for (final row in folders)
-                    ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.folder_outlined, size: 19),
-                      title: Text(row['name']),
-                      onTap: busy ? null : () => load(row['path']),
-                    ),
-                  if (!busy && current != null && folders.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(context.tr("No subfolders.")),
-                    ),
-                  if (more)
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(
-                        context.tr(
-                          "Only the first 1,000 folders are shown. Enter the path instead.",
-                        ),
+            child: ListView(
+              key: ValueKey(current),
+              children: [
+                if (parent != null)
+                  ListTile(
+                    inset: 16,
+                    leading: const Icon(Icons.arrowUpward, size: 19),
+                    title: Text(context.tr("Parent folder")),
+                    onTap: busy ? null : () => load(parent),
+                  ),
+                for (final row in folders)
+                  ListTile(
+                    inset: 16,
+                    leading: const Icon(Icons.folderOutlined, size: 19),
+                    title: Text(row['name']),
+                    onTap: busy ? null : () => load(row['path']),
+                  ),
+                if (!busy && current != null && folders.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(context.tr("No subfolders.")),
+                  ),
+                if (more)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      context.tr(
+                        "Only the first 1,000 folders are shown. Enter the path instead.",
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
         ],
@@ -664,7 +641,7 @@ class _FolderDialogState extends State<FolderDialog> {
         onPressed: busy || current == null
             ? null
             : () => Navigator.pop(context, current),
-        child: Text(context.tr(widget.confirm)),
+        child: Text(context.tr(component.confirm)),
       ),
     ],
   );

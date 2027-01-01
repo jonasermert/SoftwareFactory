@@ -1,16 +1,15 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:flutter/services.dart' show Clipboard, ClipboardData;
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 
 typedef _Map = Map<String, dynamic>;
 
-/// Connects one project with n8n. The key is only kept in this widget and
+/// Connects one project with n8n. The key is only kept in this component and
 /// disappears with it.
-class AutomationAccess extends StatefulWidget {
+class AutomationAccess extends StatefulComponent {
   const AutomationAccess({
     super.key,
     required this.request,
@@ -33,8 +32,8 @@ class _AutomationAccessState extends State<AutomationAccess> {
   bool busy = false, copied = false;
   Timer? timer;
 
-  _Map get access => widget.data['access'] as _Map;
-  bool get connected => widget.data['connected'] == true;
+  _Map get access => component.data['access'] as _Map;
+  bool get connected => component.data['connected'] == true;
   bool get managed => access['managed'] == true;
 
   @override
@@ -44,8 +43,8 @@ class _AutomationAccessState extends State<AutomationAccess> {
   }
 
   @override
-  void didUpdateWidget(AutomationAccess old) {
-    super.didUpdateWidget(old);
+  void didUpdateComponent(AutomationAccess old) {
+    super.didUpdateComponent(old);
     _wait();
   }
 
@@ -66,7 +65,7 @@ class _AutomationAccessState extends State<AutomationAccess> {
         if (busy) return;
         try {
           final result = await _ask('list');
-          if (mounted && !busy) widget.onChanged(result);
+          if (mounted && !busy) component.onChanged(result);
         } catch (_) {
           // The next look tries again.
         }
@@ -76,10 +75,10 @@ class _AutomationAccessState extends State<AutomationAccess> {
 
   Future<_Map> _ask(String action, [String? address]) async {
     final result = jsonDecode(
-      await widget.request(
+      await component.request(
         'automation',
         jsonEncode({
-          'project': widget.project,
+          'project': component.project,
           'action': action,
           if (address != null) 'host': address,
         }),
@@ -105,7 +104,7 @@ class _AutomationAccessState extends State<AutomationAccess> {
         if (action == 'check') checked = result['check'] as String;
         if (action == 'address') host.text = result['access']['host'] as String;
       });
-      widget.onChanged(result);
+      component.onChanged(result);
     } catch (_) {
       if (mounted)
         setState(
@@ -147,27 +146,27 @@ class _AutomationAccessState extends State<AutomationAccess> {
   String _date(Object? time) =>
       DateTime.parse(time as String).toLocal().toString().substring(0, 16);
 
-  Widget _note(String text, {Color? color}) => Padding(
+  Component _note(String text, {Color? color}) => Padding(
     padding: const EdgeInsets.only(top: 6),
     child: Text(text, style: geist(14, color: color ?? context.colors.muted)),
   );
 
-  Widget _value(String name, String value) => Padding(
+  Component _value(String name, String value) => Padding(
     padding: const EdgeInsets.only(top: 10),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         label(context.tr(name)),
         const SizedBox(height: 2),
-        SelectableText(value, style: geist(14, mono: true)),
+        Text(value, style: geist(14, mono: true)),
       ],
     ),
   );
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final others = (access['projects'] as List)
-        .where((key) => key != widget.project)
+        .where((key) => key != component.project)
         .join(', ');
     return Container(
       width: double.infinity,
@@ -267,7 +266,7 @@ class _AutomationAccessState extends State<AutomationAccess> {
     );
   }
 
-  List<Widget> _instructions() => [
+  List<Component> _instructions() => [
     const SizedBox(height: 14),
     Text(
       context.tr("Copy the key now. It is shown only once."),
@@ -277,7 +276,7 @@ class _AutomationAccessState extends State<AutomationAccess> {
     const SizedBox(height: 8),
     OutlinedButton.icon(
       onPressed: () async {
-        await Clipboard.setData(ClipboardData(text: secret!));
+        await copyText(secret!);
         if (mounted) setState(() => copied = true);
       },
       icon: Icon(copied ? Icons.check : Icons.copy),
@@ -296,7 +295,7 @@ class _AutomationAccessState extends State<AutomationAccess> {
     _value("Address for n8n", access['address'] as String),
   ];
 
-  List<Widget> _address() {
+  List<Component> _address() {
     final locked = access['hostManaged'] == true;
     final saved = access['host'] as String;
     final (text, good) = switch (checked) {

@@ -1,7 +1,6 @@
-import 'dart:convert';
+import '../ui/ui.dart';
 
-import 'package:flutter/foundation.dart' show mapEquals;
-import 'package:material_ui/material_ui.dart';
+import 'dart:convert';
 
 import '../appearance/design.dart';
 import '../platform/stub.dart' show openGithub;
@@ -27,7 +26,7 @@ bool _late(_Row t) =>
         ) <
         0;
 
-Widget _select(
+Component _select(
   String value,
   Map<String, String> labels,
   ValueChanged<String>? change,
@@ -48,7 +47,11 @@ Widget _select(
   onChanged: change == null ? null : (v) => change(v!),
 );
 
-List<Widget> _dependencyInfo(BuildContext context, _Row row, List<_Row> rows) {
+List<Component> _dependencyInfo(
+  BuildContext context,
+  _Row row,
+  List<_Row> rows,
+) {
   final ids = (row['dependsOn'] as List? ?? []).cast<int>();
   final pending = (row['blockers'] as List? ?? []).cast<int>();
   final names = {
@@ -79,7 +82,7 @@ List<Widget> _dependencyInfo(BuildContext context, _Row row, List<_Row> rows) {
   ];
 }
 
-Widget _issueSource(BuildContext context, _Row issue) {
+Component _issueSource(BuildContext context, _Row issue) {
   final repo = issue['repository'];
   final number = issue['number'];
   final fetched = DateTime.parse(issue['fetchedAt']).toLocal();
@@ -101,7 +104,7 @@ Widget _issueSource(BuildContext context, _Row issue) {
   );
 }
 
-class TaskPanel extends StatefulWidget {
+class TaskPanel extends StatefulComponent {
   const TaskPanel({
     super.key,
     required this.rows,
@@ -135,37 +138,38 @@ class TaskPanel extends StatefulWidget {
 }
 
 class _TaskPanelState extends State<TaskPanel> {
-  TaskPanel get taskWidget => widget;
+  TaskPanel get taskWidget => component;
   void updateView(VoidCallback callback) => setState(callback);
   @override
   void initState() {
     super.initState();
-    if (widget.initialId == null) {
-      final first = widget.views
+    if (component.initialId == null) {
+      final first = component.views
           ?.where((v) => v['startup'] == true)
           .firstOrNull;
       if (first != null &&
-          widget.project == null &&
-          widget.refreshViews != null) {
+          component.project == null &&
+          component.refreshViews != null) {
         openingView = first['id'];
-        WidgetsBinding.instance.addPostFrameCallback((_) {
+        context.binding.addPostFrameCallback(() {
           if (mounted) changeView('openView', first);
         });
       }
       return;
     }
-    final task = widget.rows
-        .where((row) => row['id'] == widget.initialId)
+    final task = component.rows
+        .where((row) => row['id'] == component.initialId)
         .firstOrNull;
     if (task == null) return;
     archive = task['archived'] == true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    context.binding.addPostFrameCallback(() {
       if (mounted) {
-        edit(task: task, discussion: archive || widget.readOnly).whenComplete(
-          () {
-            if (mounted) widget.onInitialClosed?.call();
-          },
-        );
+        edit(
+          task: task,
+          discussion: archive || component.readOnly,
+        ).whenComplete(() {
+          if (mounted) component.onInitialClosed?.call();
+        });
       }
     });
   }
@@ -185,11 +189,13 @@ class _TaskPanelState extends State<TaskPanel> {
   }
 
   @override
-  void didUpdateWidget(covariant TaskPanel oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.project != oldWidget.project &&
+  void didUpdateComponent(covariant TaskPanel oldComponent) {
+    super.didUpdateComponent(oldComponent);
+    if (component.project != oldComponent.project &&
         planFilter != 'backlog' &&
-        !(widget.milestones ?? []).any((p) => p['id'].toString() == planFilter))
+        !(component.milestones ?? []).any(
+          (p) => p['id'].toString() == planFilter,
+        ))
       planFilter = '';
   }
 
@@ -200,18 +206,19 @@ class _TaskPanelState extends State<TaskPanel> {
     final payload = await showDialog<_Row>(
       context: context,
       builder: (_) => _Editor(
-        panel: widget,
+        panel: component,
         task: task,
         parent: parent,
         discussion: discussion,
       ),
     );
-    if (mounted && payload != null) await widget.save(payload);
+    if (mounted && payload != null) await component.save(payload);
   }
 
-  void patch(_Row t, _Row fields) => widget.save({..._ref(t), 'patch': fields});
+  void patch(_Row t, _Row fields) =>
+      component.save({..._ref(t), 'patch': fields});
   void move(_Row t, String state) {
-    if (widget.readOnly || (t['blocked'] == true && state != 'todo')) return;
+    if (component.readOnly || (t['blocked'] == true && state != 'todo')) return;
     if (state != t['state']) patch(t, {'state': state});
   }
 
@@ -234,7 +241,7 @@ class _TaskPanelState extends State<TaskPanel> {
       ].join(' ').toLowerCase().contains(query);
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     // Never paint the unfiltered board while validating a saved scope.
     final opening = openingView;
     if (opening != null) {
@@ -247,13 +254,13 @@ class _TaskPanelState extends State<TaskPanel> {
           Wrap(
             children: [
               TextButton(
-                onPressed: widget.busy
+                onPressed: component.busy
                     ? null
                     : () => changeView('openView', {'id': opening}),
                 child: Text(context.tr('Retry')),
               ),
               TextButton(
-                onPressed: widget.busy ? null : () => applyView(),
+                onPressed: component.busy ? null : () => applyView(),
                 child: Text(context.tr('Reset')),
               ),
             ],
@@ -266,34 +273,36 @@ class _TaskPanelState extends State<TaskPanel> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (widget.views != null) viewControls(),
+          if (component.views != null) viewControls(),
           liveMessage(context.tr(reason), urgent: true),
           if (viewChanged)
             TextButton(
               onPressed:
-                  pendingView || widget.busy || widget.refreshViews == null
+                  pendingView ||
+                      component.busy ||
+                      component.refreshViews == null
                   ? null
                   : () => changeView('openView', activeView),
               child: Text(context.tr('Retry')),
             ),
-          if (widget.views == null)
+          if (component.views == null)
             TextButton(
-              onPressed: widget.busy ? null : () => applyView(),
+              onPressed: component.busy ? null : () => applyView(),
               child: Text(context.tr('Reset')),
             ),
         ],
       );
-    final visible = widget.rows.where(matches).toList()..sort(compareTasks);
+    final visible = component.rows.where(matches).toList()..sort(compareTasks);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.views != null) viewControls(),
+        if (component.views != null) viewControls(),
         if (selectedView != null && visible.isEmpty)
           Text(context.tr("No tasks for this view. Change or Reset Filters.")),
-        if (widget.milestones != null &&
-            (!widget.readOnly || widget.milestones!.isNotEmpty))
+        if (component.milestones != null &&
+            (!component.readOnly || component.milestones!.isNotEmpty))
           _Planning(
-            widget,
+            component,
             planFilter,
             (value) => setState(() => planFilter = value),
           ),
@@ -339,9 +348,9 @@ class _TaskPanelState extends State<TaskPanel> {
                 overdue = false;
               }),
             ),
-            if (!archive && !widget.readOnly)
+            if (!archive && !component.readOnly)
               FilledButton.icon(
-                onPressed: widget.busy || widget.projects.isEmpty
+                onPressed: component.busy || component.projects.isEmpty
                     ? null
                     : () => edit(),
                 icon: const Icon(Icons.add),
@@ -374,24 +383,25 @@ class _TaskPanelState extends State<TaskPanel> {
     );
   }
 
-  Widget lane(MapEntry<String, String> state, List<_Row> cards, bool wide) =>
-      DragTarget<_Row>(
+  Component lane(MapEntry<String, String> state, List<_Row> cards, bool wide) =>
+      DropArea<_Row>(
         key: ValueKey('lane-${state.key}'),
-        onWillAcceptWithDetails: (d) =>
-            !widget.busy &&
-            !widget.readOnly &&
+        accepts: (task) =>
+            !component.busy &&
+            !component.readOnly &&
             !archive &&
-            d.data['state'] != state.key &&
-            (d.data['blocked'] != true || state.key == 'todo'),
-        onAcceptWithDetails: (d) => move(d.data, state.key),
-        builder: (_, incoming, _) => Container(
+            task['state'] != state.key &&
+            (task['blocked'] != true || state.key == 'todo'),
+        onDrop: (task) => move(task, state.key),
+        builder: (_, over) => Container(
           padding: const EdgeInsets.all(8),
           constraints: BoxConstraints(minHeight: wide ? 260 : 110),
           decoration: BoxDecoration(
             borderRadius: smallRadius,
-            color: incoming.isEmpty ? context.colors.mist : gold,
+            color: over ? gold : context.colors.mist,
           ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
@@ -413,7 +423,7 @@ class _TaskPanelState extends State<TaskPanel> {
               if (cards.isEmpty)
                 Padding(
                   padding: EdgeInsets.all(18),
-                  child: Text(context.tr("No cards")),
+                  child: Center(child: Text(context.tr("No cards"))),
                 ),
               for (final t in cards)
                 Padding(
@@ -426,7 +436,7 @@ class _TaskPanelState extends State<TaskPanel> {
         ),
       );
 
-  Widget card(_Row t, bool wide) {
+  Component card(_Row t, bool wide) {
     final p = t['priority'] ?? 'normal';
     final items = (t['checklist'] as List? ?? const []).cast<_Row>();
     final tags = [
@@ -449,17 +459,18 @@ class _TaskPanelState extends State<TaskPanel> {
           Row(
             children: [
               Expanded(child: label("#${t['id']}  ${t['project']}")),
-              if (archive && widget.canArchive)
+              if (archive && component.canArchive)
                 IconButton(
                   tooltip: context.tr("Recovery"),
-                  onPressed: widget.busy
+                  onPressed: component.busy
                       ? null
                       : () => patch(t, {'archived': false}),
-                  icon: const Icon(Icons.unarchive_outlined),
+                  icon: const Icon(Icons.unarchiveOutlined),
                 )
-              else if (!archive && !widget.readOnly)
+              else if (!archive && !component.readOnly)
                 PopupMenuButton<String>(
-                  enabled: !widget.busy,
+                  tooltip: context.tr('Show menu'),
+                  enabled: !component.busy,
                   onSelected: (v) {
                     switch (v) {
                       case 'child':
@@ -480,7 +491,7 @@ class _TaskPanelState extends State<TaskPanel> {
                         value: 'child',
                         child: Text(context.tr("Sub-task")),
                       ),
-                    if (widget.canArchive)
+                    if (component.canArchive)
                       PopupMenuItem(
                         enabled: t['archiveLocked'] != true,
                         value: 'archive',
@@ -496,25 +507,26 @@ class _TaskPanelState extends State<TaskPanel> {
               style: geist(12, color: context.colors.muted),
             ),
           InkWell(
-            onTap: widget.busy
+            onTap: component.busy
                 ? null
-                : () => edit(task: t, discussion: archive || widget.readOnly),
+                : () =>
+                      edit(task: t, discussion: archive || component.readOnly),
             child: Text(t['title'], style: geist(18, weight: 650)),
           ),
           if (t['milestone'] != null)
             Text(
               context.tr("Milestone · {0}", [
-                widget.milestones
+                component.milestones
                         ?.where((p) => p["id"] == t["milestone"])
                         .firstOrNull?["goal"] ??
                     t["milestone"],
               ]),
             ),
           if (t['issue'] != null) _issueSource(context, t['issue']),
-          if (widget.openOrder != null &&
-              ((!archive && !widget.readOnly) || t['order'] != null))
+          if (component.openOrder != null &&
+              ((!archive && !component.readOnly) || t['order'] != null))
             OutlinedButton(
-              onPressed: widget.busy ? null : () => widget.openOrder!(t),
+              onPressed: component.busy ? null : () => component.openOrder!(t),
               child: Text(
                 t['order'] == null
                     ? context.tr("Work order")
@@ -528,7 +540,7 @@ class _TaskPanelState extends State<TaskPanel> {
             Text(
               context.tr("Map since v{0} modified", [t["order"]["version"]]),
             ),
-          ..._dependencyInfo(context, t, widget.rows),
+          ..._dependencyInfo(context, t, component.rows),
           const SizedBox(height: 12),
           Wrap(
             spacing: 6,
@@ -575,41 +587,32 @@ class _TaskPanelState extends State<TaskPanel> {
               ),
             ),
           if (items.isNotEmpty)
-            Material(
-              type: MaterialType.transparency,
-              child: ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                shape: const Border(),
-                collapsedShape: const Border(),
-                dense: true,
-                title: Text(
-                  context.tr("{0}/{1} done", [
-                    items.where((i) => i['done'] == true).length,
-                    items.length,
-                  ]),
-                  style: geist(13, color: context.colors.green),
-                ),
-                children: [
-                  for (final (index, item) in items.indexed)
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      title: Text(item['title']),
-                      value: item['done'],
-                      onChanged: archive || widget.busy || widget.readOnly
-                          ? null
-                          : (done) => patch(t, {
-                              'checklist': [
-                                for (final (i, entry) in items.indexed)
-                                  if (i == index)
-                                    {...entry, 'done': done == true}
-                                  else
-                                    entry,
-                              ],
-                            }),
-                    ),
-                ],
+            ExpansionTile(
+              title: Text(
+                context.tr("{0}/{1} done", [
+                  items.where((i) => i['done'] == true).length,
+                  items.length,
+                ]),
+                style: geist(13, color: context.colors.green),
               ),
+              children: [
+                for (final (index, item) in items.indexed)
+                  CheckboxListTile(
+                    title: Text(item['title']),
+                    value: item['done'],
+                    onChanged: archive || component.busy || component.readOnly
+                        ? null
+                        : (done) => patch(t, {
+                            'checklist': [
+                              for (final (i, entry) in items.indexed)
+                                if (i == index)
+                                  {...entry, 'done': done == true}
+                                else
+                                  entry,
+                            ],
+                          }),
+                  ),
+              ],
             ),
           if (!archive)
             Row(
@@ -626,14 +629,16 @@ class _TaskPanelState extends State<TaskPanel> {
                         : _states.map(
                             (key, value) => MapEntry(key, context.tr(value)),
                           ),
-                    widget.busy || widget.readOnly ? null : (v) => move(t, v),
+                    component.busy || component.readOnly
+                        ? null
+                        : (v) => move(t, v),
                   ),
                 ),
                 TextButton.icon(
-                  onPressed: widget.busy
+                  onPressed: component.busy
                       ? null
                       : () => edit(task: t, discussion: true),
-                  icon: const Icon(Icons.chat_bubble_outline, size: 16),
+                  icon: const Icon(Icons.chatBubbleOutline, size: 16),
                   label: Text('$comments'),
                 ),
               ],
@@ -644,24 +649,10 @@ class _TaskPanelState extends State<TaskPanel> {
     // Keep repeated status and menu controls attached to the same task
     // when filtering, reordering or moving between lanes.
     final card = Semantics(
-      container: true,
-      explicitChildNodes: true,
       label: context.tr('Task #{0}', [t['id']]),
       child: content,
     );
-    if (archive || !wide || widget.busy || widget.readOnly) return card;
-    return Draggable<_Row>(
-      data: t,
-      feedback: Material(
-        color: gold,
-        child: Container(
-          width: 200,
-          padding: const EdgeInsets.all(12),
-          child: Text(t['title']),
-        ),
-      ),
-      childWhenDragging: Opacity(opacity: .4, child: card),
-      child: card,
-    );
+    if (archive || !wide || component.busy || component.readOnly) return card;
+    return Draggable<_Row>(data: t, child: card);
   }
 }

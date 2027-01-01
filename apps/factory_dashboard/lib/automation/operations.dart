@@ -1,14 +1,14 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import '../platform/stub.dart' show download, openGithub;
 
 typedef _Row = Map<String, dynamic>;
 
-class Operations extends StatefulWidget {
+class Operations extends StatefulComponent {
   const Operations({
     super.key,
     required this.initial,
@@ -23,7 +23,7 @@ class Operations extends StatefulWidget {
 }
 
 class _OperationsState extends State<Operations> {
-  late _Row data = {'project': widget.initial};
+  late _Row data = {'project': component.initial};
   String page = 'queue', error = '';
   final filter = TextEditingController();
   bool busy = false, experiments = false;
@@ -60,7 +60,7 @@ class _OperationsState extends State<Operations> {
           data['cards'] != null;
       final cursor = resume ? data['cursor'] as int : 0;
       final result = jsonDecode(
-        await widget.request(
+        await component.request(
           'overview',
           jsonEncode({
             'action': 'operations',
@@ -164,6 +164,7 @@ class _OperationsState extends State<Operations> {
                             itemBuilder: (_, i) {
                               final entry = matches[i];
                               return ListTile(
+                                inset: 16,
                                 selected: entry.key == page,
                                 title: Text(entry.value),
                                 onTap: () => Navigator.pop(dialog, entry.key),
@@ -202,8 +203,8 @@ class _OperationsState extends State<Operations> {
         e.key: e.value,
   };
 
-  Widget choice(String label, String field, String value, _Row options) =>
-      DropdownButtonFormField<String>(
+  Component choice(String label, String field, String value, _Row options) =>
+      DropdownButton<String>(
         key: ValueKey('$field-$value-${options.length}'),
         decoration: InputDecoration(
           labelText: label,
@@ -215,7 +216,6 @@ class _OperationsState extends State<Operations> {
                 )
               : null,
         ),
-        initialValue: value,
         isExpanded: true,
         items: [
           for (final e in options.entries)
@@ -230,9 +230,10 @@ class _OperationsState extends State<Operations> {
                 if (v != null)
                   load({field: v, if (field == 'project') 'page': 'queue'});
               },
+        value: value,
       );
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final query = filter.text.toLowerCase();
     final visible = (data['cards'] as List? ?? [])
         .where(
@@ -240,13 +241,11 @@ class _OperationsState extends State<Operations> {
         )
         .toList();
     return AlertDialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
       title: Text(context.tr("Operations")),
       content: SizedBox(
         width: 660,
-        child: SingleChildScrollView(
+        child: ScrollArea(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (data['projects'] != null)
@@ -257,7 +256,6 @@ class _OperationsState extends State<Operations> {
                 choice(context.tr("Area"), 'page', page, _areas()),
               if (_experiments.isNotEmpty)
                 SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
                   title: Text(context.tr("Show experiments and evidence")),
                   subtitle: Text(
                     context.tr(
@@ -289,46 +287,37 @@ class _OperationsState extends State<Operations> {
               for (final r in visible) ...[
                 const Divider(height: 28),
                 Semantics(
-                  container: true,
-                  header: true,
                   headingLevel: 3,
                   child: Text(
                     r['title'],
                     style: geist(17, color: gold, weight: 650),
                   ),
                 ),
-                for (final line in r['lines']) copyableText(line),
+                for (final line in r['lines']) Text(line),
                 if (r['images'] != null)
-                  SizedBox(
-                    height: 260,
-                    child: InteractiveViewer(
-                      maxScale: 12,
-                      constrained: false,
-                      child: Row(
-                        children: [
-                          for (final frame in (r['images'] as List).indexed)
-                            Padding(
-                              padding: const EdgeInsets.all(6),
-                              child: Column(
-                                children: [
-                                  Text(
-                                    r['images'].length == 1
-                                        ? context.tr("Current")
-                                        : [
-                                            context.tr("Reference"),
-                                            context.tr("Current"),
-                                            context.tr("Difference"),
-                                          ][frame.$1],
-                                  ),
-                                  Image.memory(
-                                    base64Decode(frame.$2 as String),
-                                    filterQuality: FilterQuality.none,
-                                  ),
-                                ],
-                              ),
+                  ScrollArea(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        for (final frame in (r['images'] as List).indexed)
+                          Padding(
+                            padding: const EdgeInsets.all(6),
+                            child: Column(
+                              children: [
+                                Text(
+                                  r['images'].length == 1
+                                      ? context.tr("Current")
+                                      : [
+                                          context.tr("Reference"),
+                                          context.tr("Current"),
+                                          context.tr("Difference"),
+                                        ][frame.$1],
+                                ),
+                                _screenshot(frame.$2 as String),
+                              ],
                             ),
-                        ],
-                      ),
+                          ),
+                      ],
                     ),
                   ),
                 if ((r['url'] ?? '').startsWith('https://github.com/'))
@@ -338,7 +327,7 @@ class _OperationsState extends State<Operations> {
                   ),
                 if (r['export'] != null)
                   OutlinedButton(
-                    onPressed: () => widget.save(
+                    onPressed: () => component.save(
                       r['format'] == 'md' ? 'report-md' : 'report',
                       r['export'],
                     ),
@@ -370,7 +359,14 @@ class _OperationsState extends State<Operations> {
   }
 }
 
-class _Controls extends StatefulWidget {
+/// Pixels stay sharp when the browser enlarges the page.
+Component _screenshot(String encoded) => Component.element(
+  tag: 'img',
+  classes: 'pixels',
+  attributes: {'src': 'data:image/png;base64,$encoded', 'alt': ''},
+);
+
+class _Controls extends StatefulComponent {
   const _Controls({super.key, required this.action, this.send});
   final _Row action;
   final ValueChanged<_Row>? send;
@@ -381,14 +377,15 @@ class _Controls extends StatefulWidget {
 class _ControlsState extends State<_Controls> {
   final values = <String, String>{};
   @override
-  Widget build(BuildContext context) {
-    final a = widget.action, fields = a['fields'] as _Row;
+  Component build(BuildContext context) {
+    final a = component.action, fields = a['fields'] as _Row;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final e in fields.entries)
           if (e.value is List)
-            DropdownButtonFormField<String>(
+            DropdownButton<String>(
+              value: values[e.key],
               decoration: InputDecoration(labelText: e.key),
               isExpanded: true,
               items: [
@@ -405,10 +402,10 @@ class _ControlsState extends State<_Controls> {
             ),
         OutlinedButton(
           onPressed:
-              widget.send == null ||
+              component.send == null ||
                   fields.keys.any((k) => (values[k] ?? '').trim().isEmpty)
               ? null
-              : () => widget.send!({
+              : () => component.send!({
                   'op': a['op'],
                   'ref': a['ref'],
                   'fields': {...?a['fixed'] as Map?, ...values},

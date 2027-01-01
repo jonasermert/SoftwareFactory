@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
+import '../ui/ui.dart';
 import '../appearance/design.dart';
 
 typedef _Map = Map<String, dynamic>;
 
-class Diagnostics extends StatefulWidget {
+class Diagnostics extends StatefulComponent {
   const Diagnostics({
     super.key,
     required this.data,
@@ -26,12 +25,12 @@ class Diagnostics extends StatefulWidget {
 class _DiagnosticsState extends State<Diagnostics> {
   int index = 0;
   @override
-  Widget build(BuildContext context) {
-    final findings = (widget.data['findings'] as List).cast<_Map>();
+  Component build(BuildContext context) {
+    final findings = (component.data['findings'] as List).cast<_Map>();
     final item = findings[index];
     final locations = (item['locations'] as List).cast<_Map>();
-    final old = widget.data['baseline'] as _Map?;
-    final disabled = widget.blocked;
+    final old = component.data['baseline'] as _Map?;
+    final disabled = component.blocked;
     return Container(
       padding: const EdgeInsets.all(14),
       margin: const EdgeInsets.only(bottom: 14),
@@ -57,14 +56,14 @@ class _DiagnosticsState extends State<Diagnostics> {
                 IconButton(
                   tooltip: context.tr("Back"),
                   onPressed: index == 0 ? null : () => setState(() => index--),
-                  icon: const Icon(Icons.chevron_left),
+                  icon: const Icon(Icons.chevronLeft),
                 ),
                 IconButton(
                   tooltip: context.tr("Next"),
                   onPressed: index + 1 == findings.length
                       ? null
                       : () => setState(() => index++),
-                  icon: const Icon(Icons.chevron_right),
+                  icon: const Icon(Icons.chevronRight),
                 ),
               ],
             ],
@@ -88,14 +87,18 @@ class _DiagnosticsState extends State<Diagnostics> {
               spacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                SelectableText(
+                Text(
                   '${p["file"]}:${p["line"]}:${p["column"]}',
                   style: geist(13, mono: true),
                 ),
                 OutlinedButton(
                   onPressed: disabled
                       ? null
-                      : () => widget.onAction('repairPreview', index, point: i),
+                      : () => component.onAction(
+                          'repairPreview',
+                          index,
+                          point: i,
+                        ),
                   child: Text(context.tr("Checking for repairs")),
                 ),
                 for (final e in const {
@@ -105,7 +108,7 @@ class _DiagnosticsState extends State<Diagnostics> {
                   TextButton(
                     onPressed: disabled
                         ? null
-                        : () => widget.onAction(
+                        : () => component.onAction(
                             'source',
                             index,
                             editor: e.key,
@@ -130,7 +133,7 @@ class _DiagnosticsState extends State<Diagnostics> {
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
-                onPressed: () => widget.onCompare(old['id']),
+                onPressed: () => component.onCompare(old['id']),
                 child: Text(
                   context.tr("{0} Opening in the course", [
                     (old["commit"] as String).substring(0, 8),
@@ -150,16 +153,16 @@ class _DiagnosticsState extends State<Diagnostics> {
             children: [
               if (item['target'] != null)
                 FilledButton.icon(
-                  onPressed: disabled || !widget.canRerun
+                  onPressed: disabled || !component.canRerun
                       ? null
-                      : () => widget.onAction('rerun', index),
+                      : () => component.onAction('rerun', index),
                   icon: const Icon(Icons.replay, size: 18),
                   label: Text(context.tr("Just start this test")),
                 ),
               OutlinedButton.icon(
                 onPressed: disabled
                     ? null
-                    : () => widget.onAction('task', index),
+                    : () => component.onAction('task', index),
                 icon: const Icon(Icons.add, size: 18),
                 label: Text(context.tr("Create task")),
               ),

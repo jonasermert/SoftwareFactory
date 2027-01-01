@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import '../platform/stub.dart' show openGithub;
@@ -23,7 +23,7 @@ const _errors = {
 
 /// Connects the personal Anthropic API key of the signed-in person. The server
 /// never sends the key back, so there is nothing to show but its state.
-class AnthropicConnectionPanel extends StatefulWidget {
+class AnthropicConnectionPanel extends StatefulComponent {
   const AnthropicConnectionPanel({
     super.key,
     required this.request,
@@ -54,7 +54,10 @@ class _ConnectionState extends State<AnthropicConnectionPanel> {
     });
     try {
       final result = jsonDecode(
-        await widget.request('agent', jsonEncode({'action': action, ...more})),
+        await component.request(
+          'agent',
+          jsonEncode({'action': action, ...more}),
+        ),
       ) as _Row;
       if (!mounted) return;
       if (result['connected'] is bool) {
@@ -72,7 +75,7 @@ class _ConnectionState extends State<AnthropicConnectionPanel> {
   Future<void> connect() async {
     final key = await showDialog<String>(
       context: context,
-      builder: (_) => _KeyDialog(open: widget.open),
+      builder: (_) => _KeyDialog(open: component.open),
     );
     if (key != null && mounted) await send('connect', {'key': key});
   }
@@ -106,13 +109,12 @@ class _ConnectionState extends State<AnthropicConnectionPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final data = state;
-    if (data == null) return const SizedBox.shrink();
+    if (data == null) return const SizedBox();
     final connected = data['connected'] == true, lost = data['lost'] == true;
     // Only administrators can start agents. Others can still clean up.
-    if (data['allowed'] != true && !connected && !lost)
-      return const SizedBox.shrink();
+    if (data['allowed'] != true && !connected && !lost) return const SizedBox();
     final ready = data['enabled'] == true && data['allowed'] == true;
     final muted = geist(14, color: context.colors.muted);
     return Container(
@@ -195,7 +197,7 @@ class _ConnectionState extends State<AnthropicConnectionPanel> {
   }
 }
 
-class _KeyDialog extends StatefulWidget {
+class _KeyDialog extends StatefulComponent {
   const _KeyDialog({required this.open});
   final void Function(String) open;
   @override
@@ -217,14 +219,12 @@ class _KeyDialogState extends State<_KeyDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 24),
+  Component build(BuildContext context) => AlertDialog(
     title: Text(context.tr('Connect Anthropic')),
     content: SizedBox(
       width: 460,
-      child: SingleChildScrollView(
+      child: ScrollArea(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
@@ -239,7 +239,7 @@ class _KeyDialogState extends State<_KeyDialog> {
               ),
             ),
             TextButton(
-              onPressed: () => widget.open(_keysPage),
+              onPressed: () => component.open(_keysPage),
               child: Text(context.tr('Open keys at Anthropic ↗')),
             ),
             TextField(
@@ -247,12 +247,11 @@ class _KeyDialogState extends State<_KeyDialog> {
               controller: input,
               obscureText: true,
               autocorrect: false,
-              enableSuggestions: false,
               autofocus: true,
-              autofillHints: null,
               decoration: InputDecoration(labelText: context.tr('API key')),
               onChanged: (_) => setState(() {}),
               onSubmitted: (_) => submit(),
+              autofill: null,
             ),
           ],
         ),

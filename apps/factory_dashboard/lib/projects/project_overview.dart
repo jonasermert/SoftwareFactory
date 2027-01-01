@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 
 import '../quality/checks.dart';
 import '../appearance/design.dart';
@@ -82,18 +82,17 @@ String _state(Set<String> flags) =>
     ].where(flags.contains).firstOrNull ??
     'Partially tested';
 
-class ProjectOverview extends StatefulWidget {
+class ProjectOverview extends StatefulComponent {
   const ProjectOverview({
     super.key,
     required this.request,
-    required this.desktop,
     required this.admin,
     required this.projects,
     required this.navigate,
     this.connect,
   });
   final Future<String> Function(String, String) request;
-  final bool desktop, admin;
+  final bool admin;
   final List<_Map> projects;
   final void Function(String, int) navigate;
   final VoidCallback? connect;
@@ -132,7 +131,7 @@ class _ProjectOverviewState extends State<ProjectOverview> {
       });
     try {
       final data = jsonDecode(
-        await widget.request('overview', jsonEncode({'action': action})),
+        await component.request('overview', jsonEncode({'action': action})),
       );
       if (!mounted) return;
       rows = (data['rows'] as List).cast<_Map>();
@@ -160,7 +159,7 @@ class _ProjectOverviewState extends State<ProjectOverview> {
   Future<void> editor(_Map row, String exe) async {
     try {
       final response = jsonDecode(
-        await widget.request(
+        await component.request(
           'overview',
           jsonEncode({
             'action': 'open',
@@ -173,13 +172,10 @@ class _ProjectOverviewState extends State<ProjectOverview> {
       if (response['ok'] != true) throw const FormatException();
     } catch (_) {
       if (mounted)
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              context.tr(
-                "The editor could not be started. Check assignment and installation.",
-              ),
-            ),
+        showNotice(
+          context,
+          context.tr(
+            "The editor could not be started. Check assignment and installation.",
           ),
         );
     }
@@ -189,17 +185,16 @@ class _ProjectOverviewState extends State<ProjectOverview> {
     await showDialog<void>(
       context: context,
       builder: (_) => ChecksDialog(
-        request: widget.request,
+        request: component.request,
         project: row['key'],
         name: row['repository'].split('/').last,
         directory: row['local']?['directory'],
-        webHost: !widget.desktop,
       ),
     );
     if (mounted) load();
   }
 
-  Widget card(_Map row, Set<String> flags) {
+  Component card(_Map row, Set<String> flags) {
     final key = row['key'];
     final local = row['local'];
     final gh = row['github'];
@@ -210,7 +205,7 @@ class _ProjectOverviewState extends State<ProjectOverview> {
         : state == 'Passed'
         ? context.colors.green
         : context.colors.ink;
-    final enabled = widget.admin && tools && local?['directory'] != null;
+    final enabled = component.admin && tools && local?['directory'] != null;
     return Container(
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 12),
@@ -314,7 +309,8 @@ class _ProjectOverviewState extends State<ProjectOverview> {
             runSpacing: 4,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              if (enabled || widget.admin && tools && local?['error'] == true)
+              if (enabled ||
+                  component.admin && tools && local?['error'] == true)
                 FilledButton.icon(
                   icon: const Icon(Icons.terminal, size: 17),
                   onPressed: () => checks(row),
@@ -331,16 +327,16 @@ class _ProjectOverviewState extends State<ProjectOverview> {
                   ),
               if (gh['status'] != 'disabled')
                 TextButton(
-                  onPressed: () => widget.navigate(key, 5),
+                  onPressed: () => component.navigate(key, 5),
                   child: Text(context.tr("Opening GitHub")),
                 ),
               TextButton(
-                onPressed: () => widget.navigate(key, 2),
+                onPressed: () => component.navigate(key, 2),
                 child: Text(context.tr("Tasks")),
               ),
               if (report != null)
                 TextButton(
-                  onPressed: () => widget.navigate(key, 4),
+                  onPressed: () => component.navigate(key, 4),
                   child: Text(context.tr("Runs")),
                 ),
             ],
@@ -350,7 +346,7 @@ class _ProjectOverviewState extends State<ProjectOverview> {
     );
   }
 
-  Widget checkLabel(String name, _Map? item, _Map? local) {
+  Component checkLabel(String name, _Map? item, _Map? local) {
     if (item == null)
       return Text(
         context.tr("{0} · open", [name]),
@@ -370,9 +366,9 @@ class _ProjectOverviewState extends State<ProjectOverview> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final allowed = {
-      for (final p in widget.projects) p['key']: p['repository'],
+      for (final p in component.projects) p['key']: p['repository'],
     };
     final list = [
       for (final row in rows)
@@ -415,7 +411,6 @@ class _ProjectOverviewState extends State<ProjectOverview> {
               child: TextField(
                 decoration: InputDecoration(
                   hintText: context.tr("Project or branch"),
-                  isDense: true,
                   prefixIcon: Icon(Icons.search),
                 ),
                 onChanged: (s) => setState(() {
@@ -450,7 +445,7 @@ class _ProjectOverviewState extends State<ProjectOverview> {
               'Pull Requests',
               'Issues',
               'Check access',
-              if (widget.admin) ...[
+              if (component.admin) ...[
                 'Checkouts',
                 'Changes',
                 'Check revision',
@@ -473,7 +468,7 @@ class _ProjectOverviewState extends State<ProjectOverview> {
           ],
         ),
         const SizedBox(height: 14),
-        if (!widget.desktop && widget.admin)
+        if (component.admin)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
@@ -491,14 +486,14 @@ class _ProjectOverviewState extends State<ProjectOverview> {
               style: geist(13, color: context.colors.muted),
             ),
           ),
-        if (widget.connect != null && !configured && !loading)
+        if (component.connect != null && !configured && !loading)
           Align(
             alignment: Alignment.centerLeft,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: FilledButton.icon(
-                onPressed: widget.connect,
-                icon: const Icon(Icons.folder_open, size: 18),
+                onPressed: component.connect,
+                icon: const Icon(Icons.folderOpen, size: 18),
                 label: Text(context.tr("Connect project")),
               ),
             ),

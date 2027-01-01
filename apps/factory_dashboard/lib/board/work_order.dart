@@ -1,8 +1,8 @@
+import '../ui/ui.dart';
+
 import 'dart:convert';
 
 import 'package:factory_core/orders.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:material_ui/material_ui.dart';
 
 import '../automation/agent_run.dart';
 import '../appearance/design.dart';
@@ -54,7 +54,7 @@ void _validatePlan(_Row result, _Row doc) {
   }
 }
 
-class WorkOrder extends StatefulWidget {
+class WorkOrder extends StatefulComponent {
   const WorkOrder({
     super.key,
     required this.task,
@@ -72,9 +72,9 @@ class WorkOrder extends StatefulWidget {
 }
 
 class _WorkOrderState extends State<WorkOrder> {
-  late final task = widget.task;
+  late final task = component.task;
   late final int latest = task['order']?['version'] ?? 0;
-  late int version = widget.editable ? 0 : latest;
+  late int version = component.editable ? 0 : latest;
   _Row? data;
   Map<String, String>? fields;
   String? error;
@@ -147,7 +147,7 @@ class _WorkOrderState extends State<WorkOrder> {
         if (exporting) 'preview': data!['document']['sha256'],
       });
       final result =
-          decodeUniqueJson(await widget.request('overview', body)) as _Row;
+          decodeUniqueJson(await component.request('overview', body)) as _Row;
       if (!mounted) return;
       if (result['error'] != null) {
         setState(() => error = result['error']);
@@ -156,7 +156,7 @@ class _WorkOrderState extends State<WorkOrder> {
       validate(result, number, exporting);
       final doc = result['document'] as _Row;
       if (exporting) {
-        widget.save(
+        component.save(
           'order-${task["id"]}-v${doc["version"]}',
           const JsonEncoder.withIndent('  ').convert(doc),
         );
@@ -182,9 +182,9 @@ class _WorkOrderState extends State<WorkOrder> {
     }
   }
 
-  Widget _field(String key, String label, String value) {
+  Component _field(String key, String label, String value) {
     final fixed = version > 0 || (key == 'issue' && data?['linked'] == true);
-    final field = TextFormField(
+    return TextField(
       key: ValueKey('order-$version-$key'),
       initialValue: value,
       decoration: InputDecoration(labelText: label),
@@ -200,31 +200,20 @@ class _WorkOrderState extends State<WorkOrder> {
               error = null;
             }),
     );
-    if (!kIsWeb || !fixed) return field;
-    // The web renderer advertises even a read-only field as an editable
-    // empty textarea. Keep selection and layout, announce the stored value.
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      label: '$label · $value',
-      child: field,
-    );
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final doc = data?['document'] as _Row?;
     final shown = version == 0 ? fields : doc;
     final issues = data?['errors'] as List? ?? [];
     final changes = data?['changes'] as List? ?? [];
     return AlertDialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
       title: Text(context.tr("Work order · Card #{0}", [task["id"]])),
       content: SizedBox(
         width: 560,
-        child: SingleChildScrollView(
+        child: ScrollArea(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (latest > 0)
@@ -232,7 +221,7 @@ class _WorkOrderState extends State<WorkOrder> {
                   value: version,
                   isExpanded: true,
                   items: [
-                    if (widget.editable)
+                    if (component.editable)
                       DropdownMenuItem(
                         value: 0,
                         child: Text(context.tr("Design process")),
@@ -262,7 +251,7 @@ class _WorkOrderState extends State<WorkOrder> {
                     doc["taskRevision"],
                   ]),
                 ),
-                copyableText(
+                Text(
                   'Git · ${doc["commit"] ?? context.tr("Working copy missing")}',
                 ),
                 if (version > 0 && data?['plan'] != null)
@@ -292,9 +281,7 @@ class _WorkOrderState extends State<WorkOrder> {
                       style: TextStyle(color: context.colors.red),
                     ),
                   if (issues.isEmpty)
-                    copyableText(
-                      'v${doc["version"]} · SHA-256 ${doc["sha256"]}',
-                    ),
+                    Text('v${doc["version"]} · SHA-256 ${doc["sha256"]}'),
                   if (changes.isNotEmpty)
                     Text(
                       context.tr("Changes compared to v{0}", [
@@ -319,11 +306,11 @@ class _WorkOrderState extends State<WorkOrder> {
                     "The export stores the version locally. GitHub and Warp remain unchanged.",
                   ),
                 ),
-                if (widget.agent && version > 0 && version == latest)
+                if (component.agent && version > 0 && version == latest)
                   AgentRunPanel(
                     key: ValueKey('agent-$version'),
                     order: doc,
-                    request: widget.request,
+                    request: component.request,
                   ),
               ],
             ],
@@ -335,7 +322,7 @@ class _WorkOrderState extends State<WorkOrder> {
           onPressed: busy ? null : () => Navigator.pop(context, false),
           child: Text(context.tr("Close")),
         ),
-        if (version == 0 && widget.editable) ...[
+        if (version == 0 && component.editable) ...[
           OutlinedButton(
             onPressed: busy ? null : () => fetch(0),
             child: Text(context.tr("Preview check")),
@@ -352,19 +339,17 @@ class _WorkOrderState extends State<WorkOrder> {
   }
 }
 
-class _Simulation extends StatelessWidget {
+class _Simulation extends StatelessComponent {
   const _Simulation({super.key, required this.plan, required this.missing});
 
   final _Row plan;
   final List missing;
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final order = plan['order'];
     final profile = plan['profile'];
     return ExpansionTile(
-      tilePadding: EdgeInsets.zero,
-      expandedCrossAxisAlignment: CrossAxisAlignment.start,
       title: Text(
         context.tr("Test run · v{0} · {1} Worker", [
           order["version"],
@@ -374,8 +359,8 @@ class _Simulation extends StatelessWidget {
       ),
       children: [
         Text(context.tr("Simulation without execution or release")),
-        copyableText(context.tr("Order · {0}", [order["sha256"]])),
-        copyableText(
+        Text(context.tr("Order · {0}", [order["sha256"]])),
+        Text(
           context.tr("Profile · {0} · {1} · {2}", [
             profile["key"],
             profile["type"],
@@ -405,12 +390,13 @@ class _Simulation extends StatelessWidget {
             style: geist(16, weight: 650),
           ),
           for (final item in plan[group]) ...[
-            copyableText(item['name'], style: geist(14, color: gold)),
+            Text(item['name'], style: geist(14, color: gold)),
             Text(item['reason']),
           ],
         ],
         Text(context.tr("Required tests · {0}", [plan["requestedTests"]])),
       ],
+      crossAxisAlignment: 'start',
     );
   }
 }
