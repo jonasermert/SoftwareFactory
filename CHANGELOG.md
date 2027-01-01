@@ -1,5 +1,10 @@
 # Change course
 
+## Unreleased
+
+- [Agent runs](docs/agent-runs.md#use-a-local-model) can use a local model, for example with Ollama. Such a run needs no API key, costs nothing and sends nothing to Anthropic. It only suits small orders. The guide shows what a test with real models achieved. Rebuild the agent image when you update.
+- An agent run no longer hangs after Claude Code gives up on a slow answer. This also affected runs with an Anthropic key.
+
 ## 2.1.0 · Docker
 
 - [2.1.0 for Docker](docs/releases/2.1.0.md) contains the changes below. The notes list what has not been tested with real services.

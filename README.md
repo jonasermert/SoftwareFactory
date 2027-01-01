@@ -382,16 +382,16 @@ flowchart LR
    docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml up -d --wait
    ```
 
-2. Connect a key. Each administrator can store their own under **My account → Profile → Anthropic API**. The operator can also set one `ANTHROPIC_API_KEY` in `.env` for the whole server. Both are optional, but a run needs one of them.
+2. Connect a key. Each administrator can store their own under **My account → Profile → Anthropic API**. The operator can also set one `ANTHROPIC_API_KEY` in `.env` for the whole server. Both are optional. Without a key, a run needs a [local model](docs/agent-runs.md#use-a-local-model). It costs nothing and only suits small orders.
 3. Open the card, export a version of the work order, enter a cost limit between 0.50 and 100 US dollars and choose **Start agent**.
 4. Read the output and the branch before you use it.
 
 - **Costs** · You see before the start whose key pays. A run never switches to the other key. It stops before the next answer could exceed the limit. The invoice from Anthropic is what counts.
 - **Keys** · A personal key is stored encrypted and never shown again. Whoever controls the server or Docker could still read it. Connect it only on a server you trust.
-- **Boundaries** · The agent sees neither the board, the API key nor other projects. It reaches only Anthropic and `pub.dev`. Everything Git tracks is part of the copy, so do not commit secrets.
+- **Boundaries** · The agent sees neither the board, the API key nor other projects. It reaches only the chosen model and `pub.dev`. Everything Git tracks is part of the copy, so do not commit secrets.
 - **Draft pull requests** · The included GitHub App can only read. For this step you need [your own app](docs/github-login.md#provide-the-github-app-once) with write access.
 
-The run has been tested with a simulated Anthropic API only. Start with a small limit. [Setup, limits and error messages](docs/agent-runs.md)
+Runs with a key have been tested with a simulated Anthropic API only. Start with a small limit. Runs with local models have been [tried with three small orders](docs/agent-runs.md#what-to-expect). [Setup, limits and error messages](docs/agent-runs.md)
 
 ## Web and Windows
 
@@ -1781,16 +1781,16 @@ flowchart LR
    docker compose -f compose.yaml -f compose.flutter.yaml -f compose.agent.yaml up -d --wait
    ```
 
-2. Verbinde einen Schlüssel. Jeder Administrator kann unter **Mein Konto → Profil → Anthropic-API** seinen eigenen hinterlegen. Der Betreiber kann außerdem in `.env` einen `ANTHROPIC_API_KEY` für den ganzen Server setzen. Beides ist freiwillig, aber ein Lauf braucht einen der beiden.
+2. Verbinde einen Schlüssel. Jeder Administrator kann unter **Mein Konto → Profil → Anthropic-API** seinen eigenen hinterlegen. Der Betreiber kann außerdem in `.env` einen `ANTHROPIC_API_KEY` für den ganzen Server setzen. Beides ist freiwillig. Ohne Schlüssel braucht ein Lauf ein [lokales Modell](docs/agent-runs.md#use-a-local-model). Es kostet nichts und eignet sich nur für kleine Aufträge.
 3. Öffne die Karte, exportiere eine Version des Arbeitsauftrags, gib ein Kostenlimit zwischen 0,50 und 100 US-Dollar ein und klicke auf **Agent starten**.
 4. Lies die Ausgabe und den Branch, bevor du ihn verwendest.
 
 - **Kosten** · Vor dem Start siehst du, wessen Schlüssel zahlt. Ein Lauf wechselt nie zum anderen Schlüssel. Er endet, bevor die nächste Antwort das Limit überschreiten könnte. Maßgeblich ist die Rechnung von Anthropic.
 - **Schlüssel** · Ein persönlicher Schlüssel wird verschlüsselt gespeichert und nie wieder angezeigt. Wer den Server oder Docker kontrolliert, könnte ihn trotzdem lesen. Verbinde ihn nur auf einem Server, dem du vertraust.
-- **Grenzen** · Der Agent sieht weder das Board noch den API-Schlüssel noch andere Projekte. Er erreicht nur Anthropic und `pub.dev`. Zur Kopie gehört alles, was Git verfolgt. Committe deshalb keine Geheimnisse.
+- **Grenzen** · Der Agent sieht weder das Board noch den API-Schlüssel noch andere Projekte. Er erreicht nur das gewählte Modell und `pub.dev`. Zur Kopie gehört alles, was Git verfolgt. Committe deshalb keine Geheimnisse.
 - **Pull-Request-Entwürfe** · Die mitgelieferte GitHub App darf nur lesen. Für diesen Schritt brauchst du [eine eigene App](docs/github-login.md#provide-the-github-app-once) mit Schreibzugriff.
 
-Der Ablauf ist nur mit simulierter Anthropic-API getestet. Beginne mit einem kleinen Limit. [Einrichtung, Grenzen und Fehlermeldungen](docs/agent-runs.md) (Englisch)
+Läufe mit Schlüssel sind nur mit simulierter Anthropic-API getestet. Beginne mit einem kleinen Limit. Läufe mit lokalen Modellen wurden mit [drei kleinen Aufträgen erprobt](docs/agent-runs.md#what-to-expect). [Einrichtung, Grenzen und Fehlermeldungen](docs/agent-runs.md) (Englisch)
 
 ## Web und Windows
 
