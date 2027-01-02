@@ -44,6 +44,7 @@ Software Factory · local operator
   factory nodes FILE
   factory stable [FILE]
   factory proof MANIFEST ARTIFACT COMMIT
+  factory order prp FILE [CONTEXT.json]
   factory order read FILE [--board]
   factory order plan FILE [--board] [--dart-engine]
   factory package-links EXPORT --project KEY [--project KEY ...]
@@ -1422,6 +1423,34 @@ class Operator {
           for (final arg in args) File(arg).absolute.path,
         ]);
       case 'order':
+        if (args.firstOrNull == 'prp') {
+          require(
+            args.length == 2 || args.length == 3,
+            'order prp FILE [CONTEXT.json]',
+          );
+          dynamic read(String path) {
+            if (FileSystemEntity.typeSync(path, followLinks: false) !=
+                FileSystemEntityType.file) {
+              throw const FormatException('Expected a regular file.');
+            }
+            final file = File(path).openSync();
+            try {
+              final bytes = file.readSync(65537);
+              if (bytes.length > 65536)
+                throw const FormatException('Input exceeds 64 KiB.');
+              return decodeUniqueJson(utf8.decode(bytes));
+            } finally {
+              file.closeSync();
+            }
+          }
+
+          final order = read(args[1]);
+          final result = args.length == 2
+              ? draftContext(order)
+              : orderPrp(order, read(args[2]));
+          stdout.writeln(jsonEncode(result));
+          return 0;
+        }
         require(
           validOrderArgs(args),
           'order read FILE [--board] | order plan FILE [--board] [--dart-engine]',
