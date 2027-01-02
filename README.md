@@ -26,6 +26,8 @@ Open [the dashboard](http://127.0.0.1:8765), [sign in with GitHub](docs/projects
 
 ## Checkout quality checks
 
+[Prepare a test-first implementation plan](docs/projects/work-orders.md#prepare-a-product-requirements-prompt) from a verified order and hand it to dai.
+
 Checks tie analysis, tests and coverage to a Git revision. See the [checkout rules](docs/manual.md#checkout-quality-checks) and [workspace commands](docs/manual.md#check-the-dart-workspace) before submitting a change.
 
 ## Deutsch

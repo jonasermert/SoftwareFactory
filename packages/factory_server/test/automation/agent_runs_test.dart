@@ -341,6 +341,8 @@ if [ "\$1" = test ]; then . "${state.path}/test.sh"; fi
     // A person can continue on the branch.
     expect(run['branch'], isNotNull);
     final prompts = File(p.join(state.path, 'prompts'));
+    expect(prompts.readAsStringSync(), contains('Red: run one regression test'));
+    expect(prompts.readAsStringSync(), contains('Refactor: simplify'));
     expect(
       RegExp('Expected: blue').allMatches(prompts.readAsStringSync()),
       hasLength(2),
