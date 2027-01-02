@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 
 import 'dependency_manager.dart';
 import '../appearance/design.dart';
@@ -54,7 +54,7 @@ bool _validReport(dynamic data) {
   return true;
 }
 
-class SecurityCenter extends StatefulWidget {
+class SecurityCenter extends StatefulComponent {
   const SecurityCenter({super.key, required this.request});
   final Future<String> Function(String, String) request;
   @override
@@ -85,7 +85,7 @@ class _SecurityCenterState extends State<SecurityCenter> {
     setState(() => loading = true);
     try {
       final result = jsonDecode(
-        await widget.request('overview', jsonEncode({'action': action})),
+        await component.request('overview', jsonEncode({'action': action})),
       );
       if (!_validReport(result)) throw const FormatException();
       data = result;
@@ -110,7 +110,7 @@ class _SecurityCenterState extends State<SecurityCenter> {
       context: context,
       barrierDismissible: false,
       builder: (_) => PackageUpgrade(
-        request: widget.request,
+        request: component.request,
         project: project,
         security: true,
         package: {'name': finding['name'], 'current': finding['version']},
@@ -119,7 +119,7 @@ class _SecurityCenterState extends State<SecurityCenter> {
     if (mounted) await load('securityStatus');
   }
 
-  Widget stat(String number, String name) => Column(
+  Component stat(String number, String name) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(number, style: geist(25, weight: 700, color: gold)),
@@ -127,7 +127,7 @@ class _SecurityCenterState extends State<SecurityCenter> {
     ],
   );
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final rows = (data?['rows'] as List? ?? []).cast<_Map>();
     final findings = [
       for (final row in rows)
@@ -248,7 +248,6 @@ class _SecurityCenterState extends State<SecurityCenter> {
                 width: 240,
                 child: TextField(
                   decoration: InputDecoration(
-                    isDense: true,
                     hintText: context.tr("Project, package, CVE or GHSA"),
                   ),
                   onChanged: (v) =>
@@ -314,7 +313,7 @@ class _SecurityCenterState extends State<SecurityCenter> {
                       ),
                     ],
                   ),
-                  SelectableText(
+                  Text(
                     [f['id'], ...f['cves']].join(' · '),
                     style: geist(13, mono: true),
                   ),
@@ -327,7 +326,7 @@ class _SecurityCenterState extends State<SecurityCenter> {
                             [f["fixed"].join(", ")],
                           ),
                   ),
-                  SelectableText(
+                  Text(
                     'https://osv.dev/vulnerability/${f["id"]}',
                     style: geist(12, color: context.colors.muted),
                   ),

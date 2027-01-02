@@ -1,10 +1,10 @@
 part of 'tasks.dart';
 
-class MilestoneProgress extends StatelessWidget {
+class MilestoneProgress extends StatelessComponent {
   const MilestoneProgress(this.plan, {super.key});
   final _Row plan;
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final total = plan['total'] as int;
     final done = plan['done'] as int;
     return Padding(
@@ -45,7 +45,7 @@ class MilestoneProgress extends StatelessWidget {
   }
 }
 
-class _Planning extends StatelessWidget {
+class _Planning extends StatelessComponent {
   const _Planning(this.panel, this.filter, this.select);
   final TaskPanel panel;
   final String filter;
@@ -64,7 +64,7 @@ class _Planning extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final plans = panel.milestones!;
     final current = plans
         .where((p) => p['id'].toString() == filter)
@@ -127,7 +127,7 @@ class _Planning extends StatelessWidget {
   }
 }
 
-class _PlanDialog extends StatefulWidget {
+class _PlanDialog extends StatefulComponent {
   const _PlanDialog(this.panel, this.plan, this.closing);
   final TaskPanel panel;
   final _Row? plan;
@@ -137,8 +137,8 @@ class _PlanDialog extends StatefulWidget {
 }
 
 class _PlanDialogState extends State<_PlanDialog> {
-  late final plan = widget.plan;
-  late final panel = widget.panel;
+  late final plan = component.plan;
+  late final panel = component.panel;
   late String project =
       plan?['project'] ?? panel.project ?? panel.projects.first['key'];
   late String goal = plan?['goal'] ?? '',
@@ -168,7 +168,7 @@ class _PlanDialogState extends State<_PlanDialog> {
       'project': project,
       'milestone': plan?['id'],
       'token': plan?['token'],
-      if (widget.closing) ...{
+      if (component.closing) ...{
         'action': 'closeMilestone',
         'confirm': true,
         'target': dest?['id'],
@@ -187,7 +187,7 @@ class _PlanDialogState extends State<_PlanDialog> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final ready =
         goal.trim().isNotEmpty &&
         goal.trim().runes.length <= 140 &&
@@ -195,9 +195,8 @@ class _PlanDialogState extends State<_PlanDialog> {
         valid(end) &&
         start.compareTo(end) <= 0;
     return AlertDialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
       title: Text(
-        widget.closing
+        component.closing
             ? context.tr("Check completion")
             : plan == null
             ? context.tr("New milestone")
@@ -205,12 +204,11 @@ class _PlanDialogState extends State<_PlanDialog> {
       ),
       content: SizedBox(
         width: 480,
-        child: SingleChildScrollView(
+        child: ScrollArea(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (widget.closing) ...[
+              if (component.closing) ...[
                 MilestoneProgress(plan!),
                 Text(
                   context.tr("{0} Transferring open cards", [
@@ -245,7 +243,7 @@ class _PlanDialogState extends State<_PlanDialog> {
                       ids.clear();
                     }),
                   ),
-                TextFormField(
+                TextField(
                   initialValue: goal,
                   maxLength: 140,
                   decoration: _boardInput(
@@ -256,14 +254,14 @@ class _PlanDialogState extends State<_PlanDialog> {
                   ),
                   onChanged: (v) => setState(() => goal = v),
                 ),
-                TextFormField(
+                TextField(
                   initialValue: start,
                   decoration: InputDecoration(
                     labelText: context.tr("Starting date · JJJJ-MM-TT"),
                   ),
                   onChanged: (v) => setState(() => start = v),
                 ),
-                TextFormField(
+                TextField(
                   initialValue: end,
                   decoration: InputDecoration(
                     labelText: context.tr("End date · JJJJ-MM-TT"),
@@ -287,7 +285,6 @@ class _PlanDialogState extends State<_PlanDialog> {
                       t['archived'] != true &&
                       (t['milestone'] == null || t['milestone'] == plan?['id']))
                     CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
                       value: ids.contains(t['id']),
                       title: Text('#${t["id"]} ${t["title"]}'),
                       onChanged: (v) => setState(() {
@@ -311,7 +308,7 @@ class _PlanDialogState extends State<_PlanDialog> {
         FilledButton(
           onPressed: ready ? submit : null,
           child: Text(
-            widget.closing
+            component.closing
                 ? context.tr("Confirm closeout")
                 : context.tr("Save planning"),
           ),

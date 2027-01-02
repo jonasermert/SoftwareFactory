@@ -1,11 +1,11 @@
+import '../support.dart';
+
 import 'dart:convert';
 
 import 'package:factory_dashboard/projects/project_terminal.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('CLI uses the selected checkout and confirms a preview', (
+  testDashboard('CLI uses the selected checkout and confirms a preview', (
     tester,
   ) async {
     final calls = <String>[];
@@ -43,20 +43,20 @@ void main() {
       });
     }
 
-    await tester.pumpWidget(
-      MaterialApp(
+    await tester.show(
+      TestApp(
         home: ProjectTerminal(initial: 'demo', request: request),
       ),
     );
-    await tester.pumpAndSettle();
-    expect(find.text('Start-up ready'), findsOneWidget);
-    expect(find.text('Check runs · locked'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'cli generate model user');
-    await tester.tap(find.text('Start'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Apply preview in demo'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    expect(see.text('Start-up ready'), findsOneComponent);
+    expect(see.text('Check runs · locked'), findsOneComponent);
+    await tester.enterText(see.byType(TextField), 'cli generate model user');
+    await tester.tap(see.text('Start'));
+    await tester.pump();
+    await tester.tap(see.text('Apply preview in demo'));
+    await tester.pump();
     expect(calls, ['list', 'start', 'confirm']);
-    expect(find.textContaining('Taken over'), findsOneWidget);
+    expect(see.textContaining('Taken over'), findsOneComponent);
   });
 }

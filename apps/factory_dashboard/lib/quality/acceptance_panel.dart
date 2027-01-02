@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:convert';
 import 'dart:io';
-
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 
@@ -24,7 +24,7 @@ const _states = {
   'missing': 'Missing',
 };
 
-class AcceptancePanel extends StatefulWidget {
+class AcceptancePanel extends StatefulComponent {
   const AcceptancePanel({
     super.key,
     required this.request,
@@ -49,8 +49,8 @@ class _AcceptancePanelState extends State<AcceptancePanel> {
   }
 
   Future<List<int>?> _read() async {
-    if (widget.readBytes case final reader?) return reader();
-    final path = await widget.pick?.call();
+    if (component.readBytes case final reader?) return reader();
+    final path = await component.pick?.call();
     if (path == null || !mounted) return null;
     final file = File(path);
     if (await file.length() > 32768) throw const FormatException();
@@ -96,7 +96,7 @@ class _AcceptancePanelState extends State<AcceptancePanel> {
         }
       }
       final next = jsonDecode(
-        await widget.request('overview', jsonEncode(args)),
+        await component.request('overview', jsonEncode(args)),
       ) as _Map;
       if (next['error'] != null) throw const FormatException();
       if (mounted) setState(() => data = next);
@@ -113,14 +113,14 @@ class _AcceptancePanelState extends State<AcceptancePanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final report = data['report'] as _Map?;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(context.tr("Local web acceptance"), style: geist(22, weight: 700)),
         const SizedBox(height: 12),
-        const SelectableText('dart run tools/web/web_acceptance.dart'),
+        const Text('dart run tools/web/web_acceptance.dart'),
         Text(
           context.tr(
             "Web and platform reports are visible to admins of this profile.",
@@ -131,7 +131,8 @@ class _AcceptancePanelState extends State<AcceptancePanel> {
           children: [
             FilledButton(
               onPressed:
-                  busy || (widget.pick == null && widget.readBytes == null)
+                  busy ||
+                      (component.pick == null && component.readBytes == null)
                   ? null
                   : () => load(importing: true),
               child: Text(context.tr("Import report")),
@@ -148,7 +149,7 @@ class _AcceptancePanelState extends State<AcceptancePanel> {
             context.tr(error!),
             style: TextStyle(color: context.colors.red),
           ),
-        SelectableText(
+        Text(
           context.tr("Installed Commit · {0}", [
             data["current"] ?? context.tr("Unknown"),
           ]),
@@ -173,10 +174,9 @@ class _AcceptancePanelState extends State<AcceptancePanel> {
               color: data['accepted'] == true ? gold : context.colors.red,
             ),
           ),
-          if (report['schema'] != null)
-            SelectableText(report['schema'] as String),
+          if (report['schema'] != null) Text(report['schema'] as String),
           Text('${report["host"]} · ${report["createdAt"]}'),
-          SelectableText(report['commit'] ?? context.tr("No commit")),
+          Text(report['commit'] ?? context.tr("No commit")),
           if (report['clean'] != true)
             Text(context.tr("No unchanged git status detected.")),
           Text(context.tr("Imported data is not a signed proof of release.")),
@@ -191,7 +191,7 @@ class _AcceptancePanelState extends State<AcceptancePanel> {
     );
   }
 
-  Widget row(String title, _Map entry) => Padding(
+  Component row(String title, _Map entry) => Padding(
     padding: const EdgeInsets.only(top: 10),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,11 +206,11 @@ class _AcceptancePanelState extends State<AcceptancePanel> {
   );
 }
 
-class _Platforms extends StatelessWidget {
+class _Platforms extends StatelessComponent {
   const _Platforms(this.data);
   final _Map data;
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final names = data['labels'] as _Map;
     final pending = (data['pending'] as List)
         .map((key) => names[key])
@@ -232,7 +232,6 @@ class _Platforms extends StatelessWidget {
         ),
         for (final r in (data['results'] as List).cast<_Map>())
           ExpansionTile(
-            tilePadding: EdgeInsets.zero,
             title: Text('${names[r["target"]]} · ${names[r["mode"]]}'),
             subtitle: Text(
               '${r["passed"] != true
@@ -245,9 +244,8 @@ class _Platforms extends StatelessWidget {
                   ? context.tr(" · Open")
                   : ""}\n${r["commit"]}',
             ),
-            expandedCrossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SelectableText(r["commit"]),
+              Text(r["commit"]),
               Text(
                 '${r["createdAt"]} · Version ${r["version"]} · ${r["target"] == "windows-amd64" ? "Windows" : "Docker"} ${r["runtime"]}',
               ),
@@ -256,6 +254,7 @@ class _Platforms extends StatelessWidget {
                   '${names[entry.key]} · ${context.tr(_states[entry.value["status"]] ?? 'Unknown')} · ${entry.value["ms"]} ms',
                 ),
             ],
+            crossAxisAlignment: 'start',
           ),
         const SizedBox(height: 16),
       ],

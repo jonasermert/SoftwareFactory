@@ -166,10 +166,10 @@ void main() {
     expect(
       rehearsalInputs(root).keys,
       containsAll([
-        'packages/factory_browser/lib/src/flutter_tasks.dart',
-        'packages/factory_browser/lib/src/flutter_planning.dart',
-        'packages/factory_browser/lib/src/flutter_exports.dart',
-        'packages/factory_browser/lib/src/flutter_account.dart',
+        'packages/factory_browser/lib/src/web_tasks.dart',
+        'packages/factory_browser/lib/src/web_planning.dart',
+        'packages/factory_browser/lib/src/web_exports.dart',
+        'packages/factory_browser/lib/src/web_account.dart',
       ]),
     );
   });

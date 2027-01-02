@@ -1,9 +1,9 @@
+import '../support.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:factory_dashboard/projects/github.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 const date = '2026-12-18T12:15:00Z';
 String result(String key) => jsonEncode({
@@ -28,24 +28,21 @@ String result(String key) => jsonEncode({
     {'sha': 'b' * 40, 'title': 'Change', 'date': date},
   ],
 });
-Future<void> show(WidgetTester t, Future<String> Function(String) load) async {
-  await t.binding.setSurfaceSize(const Size(320, 950));
-  addTearDown(() => t.binding.setSurfaceSize(null));
-  await t.pumpWidget(
-    MaterialApp(
-      home: Scaffold(
-        body: SingleChildScrollView(
-          child: GithubPanel(
-            projects: [
-              for (final k in ['one', 'two'])
-                {'key': k, 'repository': 'sample_apps/$k'},
-            ],
-            initial: null,
-            request: (path, body) {
-              expect(path, 'github');
-              return load(jsonDecode(body)['project']);
-            },
-          ),
+Future<void> show(Tester t, Future<String> Function(String) load) async {
+  await t.resize(320, 950);
+  await t.show(
+    TestApp(
+      home: ScrollArea(
+        child: GithubPanel(
+          projects: [
+            for (final k in ['one', 'two'])
+              {'key': k, 'repository': 'sample_apps/$k'},
+          ],
+          initial: null,
+          request: (path, body) {
+            expect(path, 'github');
+            return load(jsonDecode(body)['project']);
+          },
         ),
       ),
     ),
@@ -54,44 +51,44 @@ Future<void> show(WidgetTester t, Future<String> Function(String) load) async {
 }
 
 void main() {
-  testWidgets('Mobile Review, Issue Filter and SHA Search', (t) async {
+  testDashboard('Mobile Review, Issue Filter and SHA Search', (t) async {
     await show(t, (k) async => result(k));
-    expect(find.text('Approved'), findsOneWidget);
-    await t.tap(find.text('Issues  1'));
-    await t.pumpAndSettle();
-    expect(find.text('Closed'), findsOneWidget);
-    await t.tap(find.text('Open only'));
-    await t.pumpAndSettle();
-    expect(find.text('Closed'), findsNothing);
-    await t.tap(find.text('Commits  1'));
-    await t.pumpAndSettle();
-    await t.enterText(find.byType(TextField), 'BBBB');
+    expect(see.text('Approved'), findsOneComponent);
+    await t.tap(see.text('Issues  1'));
     await t.pump();
-    expect(find.text('Change'), findsOneWidget);
-    await t.enterText(find.byType(TextField), 'xxxxx');
+    expect(see.text('Closed'), findsOneComponent);
+    await t.tap(see.text('Open only'));
     await t.pump();
-    expect(find.text('Change'), findsNothing);
+    expect(see.text('Closed'), findsNothing);
+    await t.tap(see.text('Commits  1'));
+    await t.pump();
+    await t.enterText(see.byType(TextField), 'BBBB');
+    await t.pump();
+    expect(see.text('Change'), findsOneComponent);
+    await t.enterText(see.byType(TextField), 'xxxxx');
+    await t.pump();
+    expect(see.text('Change'), findsNothing);
   });
-  testWidgets('Late response does not overwrite another project', (t) async {
+  testDashboard('Late response does not overwrite another project', (t) async {
     final pending = Completer<String>();
     await show(t, (k) => k == 'one' ? pending.future : Future.value(result(k)));
-    await t.tap(find.text('two'));
+    await t.tap(see.text('two'));
     await t.pump();
     pending.complete(result('one'));
-    await t.pumpAndSettle();
-    expect(find.text('sample_apps/two'), findsOneWidget);
-    expect(find.text('sample_apps/one'), findsNothing);
+    await t.pump();
+    expect(see.text('sample_apps/two'), findsOneComponent);
+    expect(see.text('sample_apps/one'), findsNothing);
   });
-  testWidgets('Connection error marks old data', (t) async {
+  testDashboard('Connection error marks old data', (t) async {
     var first = true;
     await show(t, (k) async {
       if (!first) throw Exception();
       first = false;
       return result(k);
     });
-    await t.tap(find.text('Refresh GitHub'));
-    await t.pumpAndSettle();
-    expect(find.textContaining('Last known state'), findsOneWidget);
-    expect(find.text('Approved'), findsOneWidget);
+    await t.tap(see.text('Refresh GitHub'));
+    await t.pump();
+    expect(see.textContaining('Last known state'), findsOneComponent);
+    expect(see.text('Approved'), findsOneComponent);
   });
 }

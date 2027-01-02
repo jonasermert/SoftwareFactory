@@ -1,8 +1,9 @@
+import '../ui/ui.dart';
+
 import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:factory_core/analytics_export.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import '../platform/stub.dart';
@@ -28,7 +29,7 @@ String _money(_Map v) {
   return sums.isEmpty ? '–' : sums.join(' · ');
 }
 
-class AnalyticsPanel extends StatefulWidget {
+class AnalyticsPanel extends StatefulComponent {
   const AnalyticsPanel({
     super.key,
     required this.project,
@@ -48,9 +49,9 @@ class _AnalyticsState extends State<AnalyticsPanel> {
   late Future<_Map?> response;
   Future<_Map?> fetch() async {
     final period = unit;
-    final project = widget.project;
+    final project = component.project;
     try {
-      final body = await widget.request(
+      final body = await component.request(
         'analytics',
         jsonEncode({'unit': period, 'project': project}),
       );
@@ -68,9 +69,9 @@ class _AnalyticsState extends State<AnalyticsPanel> {
   }
 
   @override
-  void didUpdateWidget(AnalyticsPanel old) {
-    super.didUpdateWidget(old);
-    if (old.project != widget.project) response = fetch();
+  void didUpdateComponent(AnalyticsPanel old) {
+    super.didUpdateComponent(old);
+    if (old.project != component.project) response = fetch();
   }
 
   void reload() {
@@ -81,7 +82,7 @@ class _AnalyticsState extends State<AnalyticsPanel> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
+  Component build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Wrap(
@@ -138,7 +139,7 @@ class _AnalyticsState extends State<AnalyticsPanel> {
                     OutlinedButton.icon(
                       icon: const Icon(Icons.download, size: 16),
                       label: Text(format.toUpperCase()),
-                      onPressed: () => widget.save(
+                      onPressed: () => component.save(
                         format,
                         format == 'csv'
                             ? payload['csv']
@@ -224,7 +225,7 @@ class _AnalyticsState extends State<AnalyticsPanel> {
                 _box(
                   context,
                   _Timeline(
-                    key: ObjectKey(response),
+                    key: ValueKey(identityHashCode(response)),
                     values: report['timeline'],
                     unit: unit,
                   ),
@@ -260,7 +261,7 @@ class _AnalyticsState extends State<AnalyticsPanel> {
       ),
     ],
   );
-  Widget _comparison(String name, _Map v) => _box(
+  Component _comparison(String name, _Map v) => _box(
     context,
     LayoutBuilder(
       builder: (_, c) => Wrap(
@@ -290,7 +291,7 @@ class _AnalyticsState extends State<AnalyticsPanel> {
   );
 }
 
-Widget _box(BuildContext context, Widget child) => Container(
+Component _box(BuildContext context, Component child) => Container(
   width: double.infinity,
   padding: const EdgeInsets.all(16),
   decoration: BoxDecoration(
@@ -301,7 +302,7 @@ Widget _box(BuildContext context, Widget child) => Container(
   child: child,
 );
 
-class _Timeline extends StatefulWidget {
+class _Timeline extends StatefulComponent {
   const _Timeline({super.key, required this.values, required this.unit});
   final _Map values;
   final String unit;
@@ -311,13 +312,13 @@ class _Timeline extends StatefulWidget {
 
 class _TimelineState extends State<_Timeline> {
   bool duration = false;
-  late String selected = widget.values.keys.last;
-  String short(String date) => widget.unit == 'month'
+  late String selected = component.values.keys.last;
+  String short(String date) => component.unit == 'month'
       ? date.substring(2, 7)
       : "${date.substring(8)}.${date.substring(5, 7)}";
   @override
-  Widget build(BuildContext context) {
-    final rows = widget.values;
+  Component build(BuildContext context) {
+    final rows = component.values;
     final detail = rows[selected];
     final field = duration ? 'averageSeconds' : 'runs';
     final peak = rows.values.map<num>((v) => v[field] ?? 0).reduce(math.max);
@@ -375,8 +376,8 @@ class _TimelineState extends State<_Timeline> {
         const SizedBox(height: 12),
         Text(
           context.tr("{0}{1}  ·  {2} Runs  ·  Ø {3}", [
-            widget.unit == 'week' ? context.tr("Week of ") : '',
-            widget.unit == 'month' ? selected.substring(0, 7) : selected,
+            component.unit == 'week' ? context.tr("Week of ") : '',
+            component.unit == 'month' ? selected.substring(0, 7) : selected,
             detail['runs'],
             _seconds(detail),
           ]),
@@ -400,12 +401,18 @@ class _TimelineState extends State<_Timeline> {
     );
   }
 
-  Widget bar(String date, _Map v, num peak, bool tick) {
+  Component bar(String date, _Map v, num peak, bool tick) {
     final other = v['runs'] - v['passed'] - v['failed'];
     final value = duration ? v['averageSeconds'] : v['runs'];
     final active = date == selected;
-    Widget part(num n, Color color) =>
-        Container(height: peak == 0 ? 0 : 105 * n / peak, color: color);
+    Component part(num n, Color color) => Component.element(
+      tag: 'div',
+      styles: inline({
+        'height': rem(peak == 0 ? 0 : 105 * n / peak),
+        'width': '58%',
+        'background-color': color.css,
+      }),
+    );
     return Tooltip(
       message: context.tr("{0} · {1} Runs · Ø {2}", [
         date,
@@ -426,44 +433,38 @@ class _TimelineState extends State<_Timeline> {
             ),
           ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(
                 height: 132,
-                child: FractionallySizedBox(
-                  widthFactor: .58,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      FittedBox(
-                        child: Text(
-                          value == null
-                              ? '–'
-                              : duration
-                              ? value.toStringAsFixed(1)
-                              : '$value',
-                          style: geist(12, weight: 600),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      if (duration)
-                        part(value ?? 0, context.colors.ink)
-                      else ...[
-                        part(other, gold),
-                        part(v['failed'], context.colors.red),
-                        part(v['passed'], context.colors.green),
-                      ],
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      value == null
+                          ? '–'
+                          : duration
+                          ? value.toStringAsFixed(1)
+                          : '$value',
+                      style: geist(12, weight: 600),
+                    ),
+                    const SizedBox(height: 4),
+                    if (duration)
+                      part(value ?? 0, context.colors.ink)
+                    else ...[
+                      part(other, gold),
+                      part(v['failed'], context.colors.red),
+                      part(v['passed'], context.colors.green),
                     ],
-                  ),
+                  ],
                 ),
               ),
               SizedBox(
                 height: 26,
                 child: Center(
-                  child: FittedBox(
-                    child: Text(
-                      tick ? short(date) : '',
-                      style: geist(12, color: context.colors.muted, mono: true),
-                    ),
+                  child: Text(
+                    tick ? short(date) : '',
+                    style: geist(12, color: context.colors.muted, mono: true),
                   ),
                 ),
               ),

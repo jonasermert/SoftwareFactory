@@ -8,3 +8,6 @@
 
 # Shell scripts must stay runnable from Windows checkouts too.
 *.sh text eol=lf
+
+# The Docker ZIP ships these files as they are, also when Windows builds it.
+/compose/*.yaml text eol=lf

@@ -79,7 +79,7 @@ void main() {
     Directory('${temp.path}/.git').createSync();
     File('${temp.path}/VERSION').writeAsStringSync('1.0');
     final web = Directory('${temp.path}/apps/factory_dashboard/build/dart-web');
-    for (final name in requiredFlutterAssets) {
+    for (final name in requiredDashboardAssets) {
       File('${web.path}/$name')
         ..createSync(recursive: true)
         ..writeAsStringSync(name == 'main.dart.js' ? script : name);

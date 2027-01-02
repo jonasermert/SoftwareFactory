@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import '../quality/checks.dart';
@@ -9,14 +9,9 @@ import '../quality/checks.dart';
 typedef _Map = Map<String, dynamic>;
 typedef _Request = Future<String> Function(String, String);
 
-class DependencyManager extends StatefulWidget {
-  const DependencyManager({
-    super.key,
-    required this.request,
-    required this.desktop,
-  });
+class DependencyManager extends StatefulComponent {
+  const DependencyManager({super.key, required this.request});
   final _Request request;
-  final bool desktop;
   @override
   State<DependencyManager> createState() => _DependencyManagerState();
 }
@@ -39,7 +34,7 @@ class _DependencyManagerState extends State<DependencyManager> {
     });
     try {
       final data = jsonDecode(
-        await widget.request('overview', '{"action":"packages"}'),
+        await component.request('overview', '{"action":"packages"}'),
       );
       projects = (data['projects'] as List).cast<_Map>();
       tools = data['tools'] == true;
@@ -58,8 +53,7 @@ class _DependencyManagerState extends State<DependencyManager> {
         project: row['key'],
         name: row['repository'],
         directory: row['directory'],
-        webHost: !widget.desktop,
-        request: widget.request,
+        request: component.request,
       ),
     );
     if (mounted) await load();
@@ -69,15 +63,18 @@ class _DependencyManagerState extends State<DependencyManager> {
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) =>
-          PackageUpgrade(project: row, package: pkg, request: widget.request),
+      builder: (_) => PackageUpgrade(
+        project: row,
+        package: pkg,
+        request: component.request,
+      ),
     );
     if (mounted) await load();
   }
 
   List<_Map> packages(_Map p) => (p['packages'] as List).cast<_Map>();
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final versions = <String, Set<String>>{};
     int updates = 0;
     for (final project in projects) {
@@ -95,7 +92,7 @@ class _DependencyManagerState extends State<DependencyManager> {
           'Dev' => p['dev'] == true,
           _ => true,
         };
-    final results = <Widget>[];
+    final results = <Component>[];
     for (final row in projects) {
       final hits = packages(row).where((p) => visible(row, p)).toList();
       if (hits.isEmpty &&
@@ -241,7 +238,6 @@ class _DependencyManagerState extends State<DependencyManager> {
               width: 220,
               child: TextField(
                 decoration: InputDecoration(
-                  isDense: true,
                   hintText: context.tr("Search for project or package"),
                 ),
                 onChanged: (v) =>
@@ -296,7 +292,7 @@ const _states = {
   'timeout': 'Time limit reached.',
 };
 
-class PackageUpgrade extends StatefulWidget {
+class PackageUpgrade extends StatefulComponent {
   const PackageUpgrade({
     super.key,
     this.security = false,
@@ -333,16 +329,16 @@ class _UpgradeState extends State<PackageUpgrade> {
     });
     try {
       final result = jsonDecode(
-        await widget.request(
+        await component.request(
           'overview',
           jsonEncode({
             'action': action,
             if (action == 'preparePackage') ...{
-              'key': widget.project['key'],
-              'directory': widget.project['directory'],
-              'package': widget.package['name'],
+              'key': component.project['key'],
+              'directory': component.project['directory'],
+              'package': component.package['name'],
               'offline': offline,
-              if (widget.security) "security": true,
+              if (component.security) "security": true,
             } else
               'id': job['id'],
           }),
@@ -366,19 +362,19 @@ class _UpgradeState extends State<PackageUpgrade> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
+  Component build(BuildContext context) => PopScope(
     canPop: !running && !busy,
     child: AlertDialog(
-      title: Text('${widget.package["name"]} · ${widget.package["current"]}'),
-      scrollable: true,
+      title: Text(
+        '${component.package["name"]} · ${component.package["current"]}',
+      ),
       content: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.project['repository'], style: geist(15, weight: 700)),
+          Text(component.project['repository'], style: geist(15, weight: 700)),
           const SizedBox(height: 10),
           if (job.isEmpty) ...[
-            if (widget.security)
+            if (component.security)
               Text(
                 context.tr(
                   "The lock file is checked before the tests and at the takeover against OSV.",
@@ -390,10 +386,9 @@ class _UpgradeState extends State<PackageUpgrade> {
               ),
             ),
             CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
               title: Text(context.tr("Use only local package cache")),
               value: offline,
-              onChanged: busy ? null : (v) => setState(() => offline = v!),
+              onChanged: busy ? null : (v) => setState(() => offline = v),
             ),
           ] else ...[
             Text(context.tr(_states[job['state']] ?? 'Test not completed.')),

@@ -1,14 +1,8 @@
+import '../support.dart';
+
 import 'dart:convert';
-import 'dart:io';
-import 'dart:ui' as ui;
 
 import 'package:factory_dashboard/quality/checks.dart';
-import 'package:factory_dashboard/appearance/design.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 const folder = r'C:\Users\You\IdeaProjects\demomeals';
 final sample = {
@@ -32,129 +26,119 @@ final older = {
   'seconds': 3.2,
 };
 Future<void> start(
-  WidgetTester t,
+  Tester t,
   Future<Map> Function(Map) reply, {
-  GlobalKey? boundary,
   String? directory = folder,
 }) async {
-  await t.pumpWidget(
-    RepaintBoundary(
-      key: boundary,
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: factoryTheme(),
-        home: Scaffold(
-          body: ChecksDialog(
-            project: 'demomeals',
-            name: 'demomeals',
-            directory: directory,
-            request: (path, body) async {
-              expect(path, 'checks');
-              return jsonEncode(await reply(jsonDecode(body)));
-            },
-          ),
-        ),
+  await t.show(
+    TestApp(
+      home: ChecksDialog(
+        project: 'demomeals',
+        name: 'demomeals',
+        directory: directory,
+        request: (path, body) async {
+          expect(path, 'checks');
+          return jsonEncode(await reply(jsonDecode(body)));
+        },
       ),
     ),
   );
-  await t.pumpAndSettle();
+  await t.pump();
 }
 
 void main() {
-  testWidgets('status retry keeps the selected run and separates live output', (
-    t,
-  ) async {
-    await t.binding.setSurfaceSize(const Size(1100, 1000));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    final calls = <Map>[];
-    await start(t, (payload) async {
-      calls.add(payload);
-      if (calls.length == 3) {
+  testDashboard(
+    'status retry keeps the selected run and separates live output',
+    (t) async {
+      await t.resize(1100, 1000);
+      final calls = <Map>[];
+      await start(t, (payload) async {
+        calls.add(payload);
+        if (calls.length == 3) {
+          return {
+            'active': {
+              ...sample,
+              'id': 'running',
+              'status': 'running',
+              'output': 'Still running',
+            },
+            'history': [],
+            'error': 'storage',
+          };
+        }
+        if (calls.length == 4) {
+          return {'active': null, 'history': [], 'error': 'storage'};
+        }
         return {
-          'active': {
-            ...sample,
-            'id': 'running',
-            'status': 'running',
-            'output': 'Still running',
-          },
-          'history': [],
-          'error': 'storage',
+          'history': [sample, older],
+          'output': payload['selected'] == 'old'
+              ? 'Selected analysis'
+              : 'Latest result',
+          if (calls.length < 3) 'startIssue': 'sdk',
         };
-      }
-      if (calls.length == 4) {
-        return {'active': null, 'history': [], 'error': 'storage'};
-      }
-      return {
-        'history': [sample, older],
-        'output': payload['selected'] == 'old'
-            ? 'Selected analysis'
-            : 'Latest result',
-        if (calls.length < 3) 'startIssue': 'sdk',
-      };
-    });
-    final old = find.text('flutter analyze · Passed');
-    await t.ensureVisible(old);
-    await t.pumpAndSettle();
-    await t.tap(old);
-    await t.pumpAndSettle();
-    expect(find.text('Selected analysis'), findsOneWidget);
-    await t.ensureVisible(find.text('Refresh'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Refresh'));
-    await t.pump();
-    expect(find.text('Still running'), findsOneWidget);
-    expect(find.text('Cancel'), findsOneWidget);
-    await t.pump(const Duration(milliseconds: 700));
-    await t.pumpAndSettle();
-    expect(find.text('Still running'), findsNothing);
-    expect(find.text('Selected analysis'), findsOneWidget);
-    await t.tap(find.text('Refresh'));
-    await t.pumpAndSettle();
-    expect(calls, hasLength(5));
-    for (final request in calls.skip(1)) {
-      expect(request, {
-        'action': 'status',
-        'key': 'demomeals',
-        'selected': 'old',
       });
-    }
-    expect(find.text('Selected analysis'), findsOneWidget);
-  });
+      final old = see.text('flutter analyze · Passed');
+      await t.pump();
+      await t.tap(old);
+      await t.pump();
+      expect(see.text('Selected analysis'), findsOneComponent);
+      await t.pump();
+      await t.tap(see.text('Refresh'));
+      await t.pump();
+      expect(see.text('Still running'), findsOneComponent);
+      expect(see.text('Cancel'), findsOneComponent);
+      await t.pump(const Duration(milliseconds: 700));
+      await t.pump();
+      expect(see.text('Still running'), findsNothing);
+      expect(see.text('Selected analysis'), findsOneComponent);
+      await t.tap(see.text('Refresh'));
+      await t.pump();
+      expect(calls, hasLength(5));
+      for (final request in calls.skip(1)) {
+        expect(request, {
+          'action': 'status',
+          'key': 'demomeals',
+          'selected': 'old',
+        });
+      }
+      expect(see.text('Selected analysis'), findsOneComponent);
+    },
+  );
 
-  testWidgets('a failed SDK refresh keeps the last output and blocks starts', (
-    t,
-  ) async {
-    await t.binding.setSurfaceSize(const Size(1100, 1000));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    var requests = 0;
-    await start(t, (payload) async {
-      expect(payload, {'action': 'status', 'key': 'demomeals'});
-      requests++;
-      return switch (requests) {
-        1 => {
-          'history': [],
-          'startIssue': 'sdk',
-          'output': 'Previous test run',
-        },
-        2 => {'active': null, 'history': [], 'error': 'storage'},
-        3 => {'history': 'invalid'},
-        _ => {'history': [], 'output': 'Previous test run'},
-      };
-    });
-    final launch = find.widgetWithText(FilledButton, 'flutter test');
-    for (final message in ['PATH', 'profile folders', 'local engine']) {
-      expect(find.textContaining(message), findsOneWidget);
-      expect(find.text('Previous test run'), findsOneWidget);
-      expect(t.widget<FilledButton>(launch).onPressed, isNull);
-      await t.tap(find.text('Refresh'));
-      await t.pumpAndSettle();
-    }
-    expect(requests, 4);
-    expect(find.text('Refresh'), findsNothing);
-    expect(t.widget<FilledButton>(launch).onPressed, isNotNull);
-  });
+  testDashboard(
+    'a failed SDK refresh keeps the last output and blocks starts',
+    (t) async {
+      await t.resize(1100, 1000);
+      var requests = 0;
+      await start(t, (payload) async {
+        expect(payload, {'action': 'status', 'key': 'demomeals'});
+        requests++;
+        return switch (requests) {
+          1 => {
+            'history': [],
+            'startIssue': 'sdk',
+            'output': 'Previous test run',
+          },
+          2 => {'active': null, 'history': [], 'error': 'storage'},
+          3 => {'history': 'invalid'},
+          _ => {'history': [], 'output': 'Previous test run'},
+        };
+      });
+      final launch = see.withText(FilledButton, 'flutter test');
+      for (final message in ['PATH', 'profile folders', 'local engine']) {
+        expect(see.textContaining(message), findsOneComponent);
+        expect(see.text('Previous test run'), findsOneComponent);
+        expect(t.component<FilledButton>(launch).onPressed, isNull);
+        await t.tap(see.text('Refresh'));
+        await t.pump();
+      }
+      expect(requests, 4);
+      expect(see.text('Refresh'), findsNothing);
+      expect(t.component<FilledButton>(launch).onPressed, isNotNull);
+    },
+  );
 
-  testWidgets(
+  testDashboard(
     'manual start, live output, bound cancellation and persisted result',
     (t) async {
       final calls = <Map>[];
@@ -180,7 +164,7 @@ void main() {
         };
       });
       expect(calls.single['action'], 'status');
-      await t.tap(find.text('flutter test'));
+      await t.tap(see.text('flutter test'));
       await t.pump();
       expect(calls.last, {
         'key': 'demomeals',
@@ -188,35 +172,33 @@ void main() {
         'mode': 'test',
         'directory': folder,
       });
-      expect(find.text('Start'), findsOneWidget);
+      expect(see.text('Start'), findsOneComponent);
       await t.pump(const Duration(milliseconds: 800));
       await t.pump();
-      expect(find.text('Live'), findsOneWidget);
-      await t.tap(find.text('Cancel'));
-      await t.pumpAndSettle();
+      expect(see.text('Live'), findsOneComponent);
+      await t.tap(see.text('Cancel'));
+      await t.pump();
       expect(calls.last['id'], 'demo');
-      expect(find.text('Cancelled'), findsOneWidget);
-      expect(find.text('Stopped'), findsOneWidget);
+      expect(see.text('Cancelled'), findsOneComponent);
+      expect(see.text('Stopped'), findsOneComponent);
     },
   );
 
-  testWidgets('missing SDK gives actionable feedback', (t) async {
+  testDashboard('missing SDK gives actionable feedback', (t) async {
     await start(
       t,
       (payload) async =>
           payload['action'] == 'start' ? {'error': 'sdk'} : {'history': []},
     );
-    await t.tap(find.text('flutter analyze'));
-    await t.pumpAndSettle();
-    expect(find.textContaining('PATH'), findsOneWidget);
+    await t.tap(see.text('flutter analyze'));
+    await t.pump();
+    expect(see.textContaining('PATH'), findsOneComponent);
   });
 
-  testWidgets(
+  testDashboard(
     'history accessible with missing checkout and selection by commit',
     (t) async {
-      t.view.devicePixelRatio = 1;
-      t.view.physicalSize = const Size(1100, 1000);
-      addTearDown(t.view.reset);
+      await t.resize(1100, 1000);
       await start(
         t,
         (payload) async => {
@@ -227,49 +209,25 @@ void main() {
         },
         directory: null,
       );
-      expect(find.textContaining('Checkout not available'), findsOneWidget);
-      await t.enterText(find.byType(TextField), 'aa123');
-      await t.pumpAndSettle();
-      expect(find.text('flutter test · Passed'), findsNothing);
-      await t.tap(find.text('flutter analyze · Passed'));
-      await t.pumpAndSettle();
-      expect(find.text('No issues found!'), findsOneWidget);
+      expect(see.textContaining('Checkout not available'), findsOneComponent);
+      await t.enterText(see.byType(TextField), 'aa123');
+      await t.pump();
+      expect(see.text('flutter test · Passed'), findsNothing);
+      await t.tap(see.text('flutter analyze · Passed'));
+      await t.pump();
+      expect(see.text('No issues found!'), findsOneComponent);
     },
   );
 
-  testWidgets('completed check preview', (t) async {
-    t.view.devicePixelRatio = 1;
-    t.view.physicalSize = const Size(1040, 940);
-    addTearDown(t.view.reset);
-    final out = kIsWeb ? null : Platform.environment['FACTORY_PREVIEWS'];
-    if (out != null)
-      await t.runAsync(() async {
-        for (final name in ['Geist', 'GeistMono', 'MaterialIcons']) {
-          final path = name == 'MaterialIcons'
-              ? 'fonts/MaterialIcons-Regular.otf'
-              : 'assets/fonts/$name.ttf';
-          await (FontLoader(name)..addFont(rootBundle.load(path))).load();
-        }
-      });
-    final key = GlobalKey();
+  testDashboard('completed check preview', (t) async {
+    await t.resize(1040, 940);
     await start(
       t,
       (payload) async => {
         'history': [sample, older],
         'output': '00:00 +0: loading test/meal_plan_test.dart\n00:01 +0: Adds a meal to the weekly plan\n00:02 +1: Keeps selections after restart\n00:04 +2: All tests passed!',
       },
-      boundary: key,
     );
-    expect(find.text('Passed'), findsOneWidget);
-    if (out != null)
-      await t.runAsync(() async {
-        final boundary =
-            key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-        final image = await boundary.toImage();
-        final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-        await File('$out/windows-checks.png')
-            .writeAsBytes(bytes!.buffer.asUint8List());
-        image.dispose();
-      });
+    expect(see.text('Passed'), findsOneComponent);
   });
 }

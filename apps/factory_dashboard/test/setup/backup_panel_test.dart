@@ -1,12 +1,11 @@
+import '../support.dart';
+
 import 'dart:convert';
 
 import 'package:factory_dashboard/setup/backup_panel.dart';
-import 'package:factory_dashboard/appearance/design.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('only a new, sealed manual backup is confirmed', (t) async {
+  testDashboard('only a new, sealed manual backup is confirmed', (t) async {
     const file = 'manual-20261225-013000-abcdef12.sqlite3';
     const old = 'manual-20261218-154000-50ede412.sqlite3';
     const daily = 'daily-20261225-013000-abcdef12.sqlite3';
@@ -21,31 +20,28 @@ void main() {
     };
     final previous = {...entry, 'file': old};
     var reply = <String, dynamic>{};
-    await t.pumpWidget(
-      MaterialApp(
-        theme: factoryTheme(),
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: BackupPanel(
-              request: (_, body) async => jsonEncode(
-                jsonDecode(body)['action'] == 'backups'
-                    ? {
-                        'backups': [previous],
-                      }
-                    : reply,
-              ),
+    await t.show(
+      TestApp(
+        home: ScrollArea(
+          child: BackupPanel(
+            request: (_, body) async => jsonEncode(
+              jsonDecode(body)['action'] == 'backups'
+                  ? {
+                      'backups': [previous],
+                    }
+                  : reply,
             ),
           ),
         ),
       ),
     );
-    await t.pumpAndSettle();
+    await t.pump();
     const error =
         'Backup not confirmed. Refresh the list and check disk space and write permissions.';
     Future<void> create(String name, List<Map> entries) async {
       reply = {'created': name, 'backups': entries};
-      await t.tap(find.text('Creating a secure'));
-      await t.pumpAndSettle();
+      await t.tap(see.text('Creating a secure'));
+      await t.pump();
     }
 
     for (final (name, entries) in [
@@ -75,55 +71,52 @@ void main() {
         ),
     ]) {
       await create(name, entries);
-      expect(find.textContaining('Backup created'), findsNothing);
-      expect(find.text(error), findsOneWidget);
-      expect(find.text(old), findsOneWidget);
-      expect(find.text(file), findsNothing);
+      expect(see.textContaining('Backup created'), findsNothing);
+      expect(see.text(error), findsOneComponent);
+      expect(see.text(old), findsOneComponent);
+      expect(see.text(file), findsNothing);
     }
     await create(file, [previous, entry]);
-    expect(find.text(error), findsNothing);
-    expect(find.text('Backup created · $file'), findsOneWidget);
-    expect(find.text('Prepare trial'), findsNWidgets(2));
+    expect(see.text(error), findsNothing);
+    expect(see.text('Backup created · $file'), findsOneComponent);
+    expect(see.text('Prepare trial'), findsNComponents(2));
     await create(file, [previous, entry]);
-    expect(find.text(error), findsOneWidget);
-    expect(find.textContaining('Backup created'), findsNothing);
+    expect(see.text(error), findsOneComponent);
+    expect(see.textContaining('Backup created'), findsNothing);
   });
-  testWidgets(
+  testDashboard(
     'Inventory errors do not render a trial or expose malformed entries',
     (t) async {
       const file = 'manual-20261219-180000-00000000.sqlite3';
       final digest = 'b' * 64;
       final entry = {'file': file, 'sha256': digest, 'eligible': true};
       var inventory = <dynamic>[];
-      await t.pumpWidget(
-        MaterialApp(
-          theme: factoryTheme(),
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: BackupPanel(
-                request: (_, body) async => jsonEncode({
-                  'backups': inventory,
-                  'report': {
-                    'file': file,
-                    'sha256': digest,
-                    'tasks': 1,
-                    'comments': 0,
-                    'pilot': [],
-                  },
-                }),
-              ),
+      await t.show(
+        TestApp(
+          home: ScrollArea(
+            child: BackupPanel(
+              request: (_, body) async => jsonEncode({
+                'backups': inventory,
+                'report': {
+                  'file': file,
+                  'sha256': digest,
+                  'tasks': 1,
+                  'comments': 0,
+                  'pilot': [],
+                },
+              }),
             ),
           ),
         ),
       );
-      await t.pumpAndSettle();
+      await t.pump();
       const error =
           'Backups not available. Check storage space and access rights.';
       Future<void> refresh(dynamic row) async {
         inventory = [row];
-        await t.tap(find.text('Update list'));
-        await t.pumpAndSettle();
-        expect(find.text('Trial passed'), findsNothing);
+        await t.tap(see.text('Update list'));
+        await t.pump();
+        expect(see.text('Trial passed'), findsNothing);
       }
 
       for (final bad in [
@@ -134,14 +127,14 @@ void main() {
         {...entry, 'file': 'manual-20261219-180000-00000000.sqlite3.tmp'},
       ]) {
         await refresh(bad);
-        expect(find.text(error), findsOneWidget);
-        expect(find.text('Prepare trial'), findsNothing);
+        expect(see.text(error), findsOneComponent);
+        expect(see.text('Prepare trial'), findsNothing);
       }
       await refresh({'file': file, 'eligible': false});
-      expect(find.text(error), findsNothing);
+      expect(see.text(error), findsNothing);
       expect(
-        find.text('Locked · File, scheme or checksum incorrect'),
-        findsOneWidget,
+        see.text('Locked · File, scheme or checksum incorrect'),
+        findsOneComponent,
       );
       await refresh({
         ...entry,
@@ -151,14 +144,14 @@ void main() {
         'schema': 1,
       });
       expect(
-        find.text('No stored checksum. Compare with a trusted copy.'),
-        findsOneWidget,
+        see.text('No stored checksum. Compare with a trusted copy.'),
+        findsOneComponent,
       );
-      expect(find.text('Prepare trial'), findsOneWidget);
+      expect(see.text('Prepare trial'), findsOneComponent);
     },
   );
 
-  testWidgets(
+  testDashboard(
     'A trial only passes for the selected file and digest with complete counts',
     (t) async {
       const file = 'daily-20261219-180000-00000000.sqlite3';
@@ -172,26 +165,23 @@ void main() {
         'pilot': ['pilot_state'],
       };
       var reply = <String, dynamic>{};
-      await t.pumpWidget(
-        MaterialApp(
-          theme: factoryTheme(),
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: BackupPanel(
-                request: (_, body) async => jsonEncode({
-                  'backups': [item],
-                  if (jsonDecode(body)['action'] == 'probeBackup') ...reply,
-                }),
-              ),
+      await t.show(
+        TestApp(
+          home: ScrollArea(
+            child: BackupPanel(
+              request: (_, body) async => jsonEncode({
+                'backups': [item],
+                if (jsonDecode(body)['action'] == 'probeBackup') ...reply,
+              }),
             ),
           ),
         ),
       );
-      await t.pumpAndSettle();
+      await t.pump();
       Future<void> trial() async {
         for (final label in ['Prepare trial', 'Starting the sample']) {
-          await t.tap(find.text(label));
-          await t.pumpAndSettle();
+          await t.tap(see.text(label));
+          await t.pump();
         }
       }
 
@@ -217,68 +207,62 @@ void main() {
       ]) {
         reply = invalid;
         await trial();
-        expect(find.text('Trial passed'), findsNothing);
-        expect(find.text(error), findsOneWidget);
+        expect(see.text('Trial passed'), findsNothing);
+        expect(see.text(error), findsOneComponent);
       }
       reply = {'report': valid};
       await trial();
-      expect(find.text(error), findsNothing);
-      expect(
-        t.getSemantics(find.text('Trial passed')),
-        matchesSemantics(label: 'Trial passed', isLiveRegion: true),
-      );
+      expect(see.text(error), findsNothing);
+      expect(t.rolesAround(see.text('Trial passed')), contains('status'));
     },
   );
-  testWidgets('Only a confirmed rehearsal sends the selected checksum', (
+  testDashboard('Only a confirmed rehearsal sends the selected checksum', (
     t,
   ) async {
     final requests = <Map>[];
     const file = 'manual-20261219-180000-00000000.sqlite3';
     final hash = 'a' * 64;
-    await t.pumpWidget(
-      MaterialApp(
-        theme: factoryTheme(),
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: BackupPanel(
-              request: (route, body) async {
-                expect(route, 'overview');
-                final data = jsonDecode(body);
-                requests.add(data);
-                return jsonEncode({
-                  'backups': [
-                    {'file': file, 'sha256': hash, 'eligible': true},
-                  ],
-                  if (data['action'] == 'probeBackup')
-                    'report': {
-                      'file': file,
-                      'sha256': hash,
-                      'tasks': 2,
-                      'comments': 1,
-                      'pilot': [],
-                    },
-                });
-              },
-            ),
+    await t.show(
+      TestApp(
+        home: ScrollArea(
+          child: BackupPanel(
+            request: (route, body) async {
+              expect(route, 'overview');
+              final data = jsonDecode(body);
+              requests.add(data);
+              return jsonEncode({
+                'backups': [
+                  {'file': file, 'sha256': hash, 'eligible': true},
+                ],
+                if (data['action'] == 'probeBackup')
+                  'report': {
+                    'file': file,
+                    'sha256': hash,
+                    'tasks': 2,
+                    'comments': 1,
+                    'pilot': [],
+                  },
+              });
+            },
           ),
         ),
       ),
     );
-    await t.pumpAndSettle();
+    await t.pump();
     for (final label in [
       'Prepare trial',
       'Cancel',
       'Prepare trial',
       'Starting the sample',
     ]) {
-      await t.tap(find.text(label));
-      await t.pumpAndSettle();
+      await t.tap(see.text(label));
+      await t.pump();
     }
     expect(requests, [
       {'action': 'backups'},
       {'action': 'probeBackup', 'file': file, 'sha256': hash},
     ]);
-    expect(find.text('Trial passed'), findsOneWidget);
-    expect(find.textContaining('2 Tasks'), findsOneWidget);
+    expect(see.text('Trial passed'), findsOneComponent);
+    expect(see.textContaining('2 Tasks'), findsOneComponent);
   });
 }

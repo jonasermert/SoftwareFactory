@@ -1,12 +1,12 @@
+import '../ui/ui.dart';
 import '../automation/anthropic_connection.dart';
 import '../appearance/appearance.dart';
 import '../automation/service_status.dart';
 
+import 'package:jaspr/dom.dart' show div;
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:flutter/services.dart' show Clipboard, ClipboardData, TextInput;
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import '../platform/stub.dart' show openGithub;
@@ -20,7 +20,7 @@ const roles = {
   'viewer': 'Viewer',
 };
 
-Widget _panel(BuildContext context, List<Widget> children) => Container(
+Component _panel(BuildContext context, List<Component> children) => Container(
   padding: const EdgeInsets.all(20),
   margin: const EdgeInsets.only(bottom: 12),
   decoration: BoxDecoration(
@@ -46,11 +46,10 @@ const _githubErrors = {
   'github-network': 'GitHub is not reachable. Try again.',
 };
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatefulComponent {
   const LoginScreen({
     super.key,
     required this.setup,
-    this.desktopSetup = false,
     this.github = false,
     this.open = openGithub,
     required this.request,
@@ -59,7 +58,6 @@ class LoginScreen extends StatefulWidget {
   final bool setup;
   final bool github;
   final void Function(String) open;
-  final bool desktopSetup;
   final _Request request;
   final Future<void> Function() onLogin;
   @override
@@ -68,13 +66,9 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginState extends State<LoginScreen> {
   String name = '', password = '', message = '';
-  String repeat = "";
-  bool get creating => widget.setup && widget.desktopSetup;
-  final admin = TextEditingController(text: "admin");
   @override
   void dispose() {
     timer?.cancel();
-    admin.dispose();
     super.dispose();
   }
 
@@ -98,7 +92,7 @@ class _LoginState extends State<LoginScreen> {
     });
     try {
       final result = jsonDecode(
-        await widget.request('login', jsonEncode({'action': 'begin'})),
+        await component.request('login', jsonEncode({'action': 'begin'})),
       );
       if (!mounted) return;
       if (result['flow'] is! String || result['code'] is! String) {
@@ -128,7 +122,7 @@ class _LoginState extends State<LoginScreen> {
     if (current == null) return;
     try {
       final result = jsonDecode(
-        await widget.request(
+        await component.request(
           'login',
           jsonEncode({'action': 'poll', 'flow': current}),
         ),
@@ -139,7 +133,7 @@ class _LoginState extends State<LoginScreen> {
         waitForGithub(result['interval']);
       } else if (result['sid'] is int) {
         stopGithub();
-        await widget.onLogin();
+        await component.onLogin();
       } else {
         stopGithub(_githubMessage(result['error']));
       }
@@ -148,7 +142,7 @@ class _LoginState extends State<LoginScreen> {
     }
   }
 
-  List<Widget> _githubForm() => [
+  List<Component> _githubForm() => [
     if (code == null) ...[
       Text(
         context.tr(
@@ -166,13 +160,10 @@ class _LoginState extends State<LoginScreen> {
     ] else ...[
       Text(context.tr("Enter this code on GitHub and confirm the access.")),
       const SizedBox(height: 12),
-      SelectableText(
-        code!,
-        style: geist(28, mono: true, weight: 700, spacing: 2),
-      ),
+      Text(code!, style: geist(28, mono: true, weight: 700, spacing: 2)),
       const SizedBox(height: 12),
       FilledButton(
-        onPressed: () => widget.open(_deviceUrl),
+        onPressed: () => component.open(_deviceUrl),
         child: Text(context.tr("Open GitHub")),
       ),
       const SizedBox(height: 8),
@@ -180,7 +171,7 @@ class _LoginState extends State<LoginScreen> {
         spacing: 8,
         children: [
           TextButton(
-            onPressed: () => Clipboard.setData(ClipboardData(text: code!)),
+            onPressed: () => copyText(code!),
             child: Text(context.tr("Copy code")),
           ),
           TextButton(
@@ -212,21 +203,11 @@ class _LoginState extends State<LoginScreen> {
       message = '';
     });
     try {
-      if (!widget.setup || creating) {
-        if (creating &&
-            (password.runes.length < 15 ||
-                password.runes.length > 256 ||
-                password != repeat)) {
-          message = "Please use the same password 15 until 256 Enter the character twice.";
-          return;
-        }
+      if (!component.setup) {
         final result = jsonDecode(
-          await widget.request(
-            creating ? "setup" : "login",
-            jsonEncode({
-              'name': creating ? "admin" : name.trim(),
-              'password': password,
-            }),
+          await component.request(
+            'login',
+            jsonEncode({'name': name.trim(), 'password': password}),
           ),
         );
         if (result['sid'] == null) {
@@ -236,11 +217,9 @@ class _LoginState extends State<LoginScreen> {
           return;
         }
         if (!mounted) return;
-        // Finalize the browser's hidden form before switching to the board.
-        TextInput.finishAutofillContext();
-        password = repeat = '';
+        password = '';
       }
-      await widget.onLogin();
+      await component.onLogin();
     } catch (_) {
       message = 'Servers not available.';
     } finally {
@@ -249,160 +228,104 @@ class _LoginState extends State<LoginScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => AutofillGroup(
-    onDisposeAction: AutofillContextAction.cancel,
-    child: _screen(),
-  );
-
-  Widget _screen() => Scaffold(
-    body: SafeArea(
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(18),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 12,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: const BoxDecoration(
-                        color: gold,
-                        borderRadius: smallRadius,
-                      ),
-                      child: const Icon(Icons.layers_outlined),
-                    ),
-                    Text(
-                      'SoftwareFactory',
-                      style: geist(21, weight: 700, mono: true, spacing: -1),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                const AppearanceControls(),
-                const SizedBox(height: 20),
-                _panel(context, [
-                  label(
-                    widget.desktopSetup
-                        ? "Dashboard   /   Windows"
-                        : "Dashboard   /   Web",
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    widget.setup && !widget.github
-                        ? context.tr("Set up your first account")
-                        : context.tr("Sign in"),
-                    style: geist(36, weight: 700, spacing: -1.5),
-                  ),
-                  const SizedBox(height: 16),
-                  if (widget.github)
-                    ..._githubForm()
-                  else ...[
-                    if (widget.desktopSetup) ...[
-                      Text(
-                        context.tr(
-                          "Windows · Local board, backups and project audits. Check SDK and access rights after registration.",
-                        ),
-                      ),
-                      if (creating)
-                        Text(
-                          context.tr(
-                            "Create your local account. The overview then leads you to the first order.",
-                          ),
-                        ),
-                      const SizedBox(height: 12),
-                    ],
-                    if (widget.setup && !creating) ...[
-                      Text(
-                        context.tr(
-                          "Create the first administrator in the terminal on the server.",
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      SelectableText(
-                        'dart run packages/factory_server/bin/factory_server.dart access init-admin admin',
-                        style: geist(14, mono: true),
-                      ),
-                    ] else ...[
-                      TextField(
-                        readOnly: creating,
-                        autofillHints: const [AutofillHints.username],
-                        autocorrect: false,
-                        decoration: InputDecoration(
-                          labelText: context.tr("Username"),
-                        ),
-                        onChanged: (v) => name = v,
-                        controller: creating ? admin : null,
-                      ),
-                      const SizedBox(height: 12),
-                      TextField(
-                        autofillHints: const [AutofillHints.password],
-                        obscureText: true,
-                        enableSuggestions: false,
-                        autocorrect: false,
-                        decoration: InputDecoration(
-                          labelText: context.tr("Password"),
-                        ),
-                        onChanged: (v) => password = v,
-                        onSubmitted: creating ? null : (_) => submit(),
-                      ),
-                      if (creating) ...[
-                        const SizedBox(height: 12),
-                        TextField(
-                          obscureText: true,
-                          enableSuggestions: false,
-                          autocorrect: false,
-                          decoration: InputDecoration(
-                            labelText: context.tr("Repeat the password"),
-                            helperText: context.tr("15 to 256 characters"),
-                          ),
-                          onChanged: (v) => repeat = v,
-                          onSubmitted: (_) => submit(),
-                        ),
-                      ],
-                    ],
-                    if (message.isNotEmpty)
-                      liveMessage(
-                        context.tr(message),
-                        urgent: true,
-                        style: geist(14, color: context.colors.red),
-                      ),
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: busy ? null : submit,
-                      child: Text(
-                        creating
-                            ? context.tr("Create account and sign in")
-                            : widget.setup
-                            ? context.tr("Check again")
-                            : busy
-                            ? context.tr("Signing in …")
-                            : context.tr("Open dashboard"),
-                      ),
-                    ),
-                  ],
-                ]),
-                Text(
-                  widget.github
-                      ? context.tr("GitHub sign-in · Software Factory")
-                      : context.tr("Local sign-in · Software Factory"),
-                  style: geist(13, color: context.colors.muted),
-                ),
-                const StatusLink(),
-              ],
+  Component build(BuildContext context) => div(classes: 'sign-in', [
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 12,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: const BoxDecoration(
+                color: gold,
+                borderRadius: smallRadius,
+              ),
+              child: const Icon(Icons.layersOutlined),
             ),
-          ),
+            Text(
+              'SoftwareFactory',
+              style: geist(21, weight: 700, mono: true, spacing: -1),
+            ),
+          ],
         ),
-      ),
+        const SizedBox(height: 12),
+        const AppearanceControls(),
+        const SizedBox(height: 20),
+        _panel(context, [
+          label("Dashboard   /   Web"),
+          const SizedBox(height: 12),
+          Text(
+            component.setup && !component.github
+                ? context.tr("Set up your first account")
+                : context.tr("Sign in"),
+            style: geist(36, weight: 700, spacing: -1.5),
+          ),
+          const SizedBox(height: 16),
+          if (component.github)
+            ..._githubForm()
+          else ...[
+            if (component.setup) ...[
+              Text(
+                context.tr(
+                  "Create the first administrator in the terminal on the server.",
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'dart run packages/factory_server/bin/factory_server.dart access init-admin admin',
+                style: geist(14, mono: true),
+              ),
+            ] else ...[
+              TextField(
+                autocorrect: false,
+                decoration: InputDecoration(labelText: context.tr("Username")),
+                onChanged: (v) => name = v,
+                autofill: 'username',
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                obscureText: true,
+                autocorrect: false,
+                decoration: InputDecoration(labelText: context.tr("Password")),
+                onChanged: (v) => password = v,
+                onSubmitted: (_) => submit(),
+                autofill: 'current-password',
+              ),
+            ],
+            if (message.isNotEmpty)
+              liveMessage(
+                context.tr(message),
+                urgent: true,
+                style: geist(14, color: context.colors.red),
+              ),
+            const SizedBox(height: 24),
+            FilledButton(
+              onPressed: busy ? null : submit,
+              child: Text(
+                component.setup
+                    ? context.tr("Check again")
+                    : busy
+                    ? context.tr("Signing in …")
+                    : context.tr("Open dashboard"),
+              ),
+            ),
+          ],
+        ]),
+        Text(
+          component.github
+              ? context.tr("GitHub sign-in · Software Factory")
+              : context.tr("Local sign-in · Software Factory"),
+          style: geist(13, color: context.colors.muted),
+        ),
+        const StatusLink(),
+      ],
     ),
-  );
+  ]);
 }
 
-class AccountScreen extends StatefulWidget {
+class AccountScreen extends StatefulComponent {
   final VoidCallback? onSignedOut;
   const AccountScreen({
     this.onSignedOut,
@@ -432,10 +355,10 @@ class _AccountState extends State<AccountScreen> {
       busy = true;
       error = '';
     });
-    final onSignedOut = widget.onSignedOut;
+    final onSignedOut = component.onSignedOut;
     try {
       final result = jsonDecode(
-        await widget.request(
+        await component.request(
           'account',
           jsonEncode({'action': action, ...fields}),
         ),
@@ -467,7 +390,7 @@ class _AccountState extends State<AccountScreen> {
       builder: (_) => _Form(
         action: action,
         account: account,
-        projects: widget.projects,
+        projects: component.projects,
         github: data?['signIn'] == 'github',
       ),
     );
@@ -479,214 +402,219 @@ class _AccountState extends State<AccountScreen> {
     isUtc: true,
   ).toString().substring(0, 16);
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final me = data?['user'];
     final admin = me?['role'] == 'admin';
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(context.tr("My account")),
-        actions: [
-          IconButton(
-            tooltip: context.tr("Update account"),
-            onPressed: busy ? null : () => send('list'),
-            icon: const Icon(Icons.refresh),
-          ),
-          IconButton(
-            tooltip: context.tr("Sign out"),
-            onPressed: busy ? null : () => send('logout'),
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 980),
-          child: ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              if (busy) const LinearProgressIndicator(),
-              if (error != '')
-                liveMessage(
-                  context.tr(error),
-                  urgent: true,
-                  style: geist(15, color: context.colors.red),
-                ),
-              if (me != null) ...[
-                label("Software Factory   /   ${me['name']}"),
-                const SizedBox(height: 12),
-                Text(
-                  context.tr(page),
-                  style: geist(36, weight: 700, spacing: -1.5),
-                ),
-                const SizedBox(height: 18),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 8,
-                  children: [
-                    for (final s in [
-                      'Profile',
-                      'Meetings',
-                      if (admin) ...['User', 'Audit-Log'],
-                    ])
-                      ChoiceChip(
-                        label: Text(context.tr(s)),
-                        selected: page == s,
-                        onSelected: (_) => setState(() => page = s),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                if (page == 'Profile') ...[
-                  _panel(context, [
-                    Text(me['display'], style: geist(22, weight: 650)),
+    return Component.element(
+      tag: 'main',
+      classes: 'screen',
+      children: [
+        Component.element(
+          tag: 'header',
+          classes: 'top-bar',
+          children: [
+            IconButton(
+              tooltip: context.tr("Back"),
+              onPressed: () => Navigator.pop(context),
+              icon: const Icon(Icons.arrowBack),
+            ),
+            Expanded(
+              child: Component.element(
+                tag: 'h1',
+                children: [Text(context.tr("My account"))],
+              ),
+            ),
+            IconButton(
+              tooltip: context.tr("Update account"),
+              onPressed: busy ? null : () => send('list'),
+              icon: const Icon(Icons.refresh),
+            ),
+            IconButton(
+              tooltip: context.tr("Sign out"),
+              onPressed: busy ? null : () => send('logout'),
+              icon: const Icon(Icons.logout),
+            ),
+          ],
+        ),
+        ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            if (busy) const LinearProgressIndicator(),
+            if (error != '')
+              liveMessage(
+                context.tr(error),
+                urgent: true,
+                style: geist(15, color: context.colors.red),
+              ),
+            if (me != null) ...[
+              label("Software Factory   /   ${me['name']}"),
+              const SizedBox(height: 12),
+              Text(
+                context.tr(page),
+                style: geist(36, weight: 700, spacing: -1.5),
+              ),
+              const SizedBox(height: 18),
+              Wrap(
+                spacing: 10,
+                runSpacing: 8,
+                children: [
+                  for (final s in [
+                    'Profile',
+                    'Meetings',
+                    if (admin) ...['User', 'Audit-Log'],
+                  ])
+                    ChoiceChip(
+                      label: Text(context.tr(s)),
+                      selected: page == s,
+                      onSelected: (_) => setState(() => page = s),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              if (page == 'Profile') ...[
+                _panel(context, [
+                  Text(me['display'], style: geist(22, weight: 650)),
+                  Text(
+                    context.tr(roles[me['role']]!),
+                    style: geist(14, color: context.colors.muted),
+                  ),
+                  if (me['github'] != null)
                     Text(
-                      context.tr(roles[me['role']]!),
+                      "GitHub · @${me['github']}",
                       style: geist(14, color: context.colors.muted),
                     ),
-                    if (me['github'] != null)
-                      Text(
-                        "GitHub · @${me['github']}",
-                        style: geist(14, color: context.colors.muted),
+                  const SizedBox(height: 14),
+                  Text(
+                    admin
+                        ? context.tr("All projects")
+                        : context.tr("Projects · {0}", [
+                            me['projects'].isEmpty
+                                ? context.tr("None")
+                                : me['projects'].join(', '),
+                          ]),
+                  ),
+                  const SizedBox(height: 18),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton(
+                        onPressed: busy ? null : () => edit('profile', me),
+                        child: Text(context.tr("Change the display name")),
                       ),
-                    const SizedBox(height: 14),
-                    Text(
-                      admin
-                          ? context.tr("All projects")
-                          : context.tr("Projects · {0}", [
-                              me['projects'].isEmpty
-                                  ? context.tr("None")
-                                  : me['projects'].join(', '),
-                            ]),
-                    ),
-                    const SizedBox(height: 18),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 8,
-                      children: [
+                      if (me['github'] == null)
                         OutlinedButton(
-                          onPressed: busy ? null : () => edit('profile', me),
-                          child: Text(context.tr("Change the display name")),
+                          onPressed: busy ? null : () => edit('password'),
+                          child: Text(context.tr("Change the password")),
                         ),
-                        if (me['github'] == null)
-                          OutlinedButton(
-                            onPressed: busy ? null : () => edit('password'),
-                            child: Text(context.tr("Change the password")),
-                          ),
-                        FilledButton(
-                          onPressed: busy ? null : () => send('logout'),
-                          child: Text(context.tr("Sign out")),
-                        ),
-                      ],
+                      FilledButton(
+                        onPressed: busy ? null : () => send('logout'),
+                        child: Text(context.tr("Sign out")),
+                      ),
+                    ],
+                  ),
+                ]),
+                AnthropicConnectionPanel(request: component.request),
+              ],
+              if (page == 'Meetings')
+                for (final row in data!['sessions'])
+                  _panel(context, [
+                    Text(
+                      "${row['name']} · #${row['id']}${row['id'] == me['sid'] ? context.tr(" · This session") : ''}",
+                      style: geist(17, weight: 600),
+                    ),
+                    Text(
+                      context.tr("UTC · {0} until {1}", [
+                        date(row['created']),
+                        date(row['expires']),
+                      ]),
+                      style: geist(13, color: context.colors.muted),
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: busy
+                            ? null
+                            : () => send('revoke', {'sid': row['id']}),
+                        child: Text(context.tr("End of session")),
+                      ),
                     ),
                   ]),
-                  AnthropicConnectionPanel(request: widget.request),
-                ],
-                if (page == 'Meetings')
-                  for (final row in data!['sessions'])
-                    _panel(context, [
-                      Text(
-                        "${row['name']} · #${row['id']}${row['id'] == me['sid'] ? context.tr(" · This session") : ''}",
-                        style: geist(17, weight: 600),
-                      ),
-                      Text(
-                        context.tr("UTC · {0} until {1}", [
-                          date(row['created']),
-                          date(row['expires']),
-                        ]),
-                        style: geist(13, color: context.colors.muted),
-                      ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton(
-                          onPressed: busy
-                              ? null
-                              : () => send('revoke', {'sid': row['id']}),
-                          child: Text(context.tr("End of session")),
-                        ),
-                      ),
-                    ]),
-                if (page == 'User' && admin) ...[
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: FilledButton.icon(
-                      onPressed: busy ? null : () => edit('create'),
-                      icon: const Icon(Icons.add),
-                      label: Text(context.tr("Create Users")),
-                    ),
+              if (page == 'User' && admin) ...[
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: FilledButton.icon(
+                    onPressed: busy ? null : () => edit('create'),
+                    icon: const Icon(Icons.add),
+                    label: Text(context.tr("Create Users")),
                   ),
-                  const SizedBox(height: 16),
-                  for (final row in data!['users'])
-                    _panel(context, [
-                      Wrap(
-                        alignment: WrapAlignment.spaceBetween,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: 10,
-                        children: [
-                          Text(
-                            "${row['display']} · @${row['name']}",
-                            style: geist(18, weight: 650),
-                          ),
-                          Text(
-                            row['enabled']
-                                ? context.tr(roles[row['role']]!)
-                                : context.tr("Deactivated"),
-                            style: geist(
-                              14,
-                              weight: 600,
-                              color: row['enabled']
-                                  ? context.colors.green
-                                  : context.colors.red,
-                            ),
-                          ),
-                          if (row['name'] != me['name'])
-                            OutlinedButton(
-                              onPressed: busy
-                                  ? null
-                                  : () => edit('update', row),
-                              child: Text(context.tr("Edit")),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        row['role'] == 'admin'
-                            ? context.tr("All projects")
-                            : row['projects'].isEmpty
-                            ? context.tr("No projects")
-                            : row['projects'].join(' · '),
-                        style: geist(14, color: context.colors.muted),
-                      ),
-                    ]),
-                ],
-                if (page == 'Audit-Log' && admin) ...[
-                  Text(context.tr("Latest 100 Events · UTC")),
-                  const SizedBox(height: 12),
-                  for (final row in data!['audit'])
-                    _panel(context, [
-                      Text(
-                        "${row['actor']} · ${row['action']} · ${row['target']}",
-                        style: geist(15, weight: 600),
-                      ),
-                      Text(
-                        row['created'],
-                        style: geist(
-                          13,
-                          color: context.colors.muted,
-                          mono: true,
+                ),
+                const SizedBox(height: 16),
+                for (final row in data!['users'])
+                  _panel(context, [
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 10,
+                      children: [
+                        Text(
+                          "${row['display']} · @${row['name']}",
+                          style: geist(18, weight: 650),
                         ),
-                      ),
-                    ]),
-                ],
+                        Text(
+                          row['enabled']
+                              ? context.tr(roles[row['role']]!)
+                              : context.tr("Deactivated"),
+                          style: geist(
+                            14,
+                            weight: 600,
+                            color: row['enabled']
+                                ? context.colors.green
+                                : context.colors.red,
+                          ),
+                        ),
+                        if (row['name'] != me['name'])
+                          OutlinedButton(
+                            onPressed: busy ? null : () => edit('update', row),
+                            child: Text(context.tr("Edit")),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      row['role'] == 'admin'
+                          ? context.tr("All projects")
+                          : row['projects'].isEmpty
+                          ? context.tr("No projects")
+                          : row['projects'].join(' · '),
+                      style: geist(14, color: context.colors.muted),
+                    ),
+                  ]),
+              ],
+              if (page == 'Audit-Log' && admin) ...[
+                Text(context.tr("Latest 100 Events · UTC")),
+                const SizedBox(height: 12),
+                for (final row in data!['audit'])
+                  _panel(context, [
+                    Text(
+                      "${row['actor']} · ${row['action']} · ${row['target']}",
+                      style: geist(15, weight: 600),
+                    ),
+                    Text(
+                      row['created'],
+                      style: geist(13, color: context.colors.muted, mono: true),
+                    ),
+                  ]),
               ],
             ],
-          ),
+          ],
         ),
-      ),
+      ],
     );
   }
 }
 
-class _Form extends StatefulWidget {
+class _Form extends StatefulComponent {
   const _Form({
     required this.action,
     required this.account,
@@ -702,37 +630,36 @@ class _Form extends StatefulWidget {
 }
 
 class _FormState extends State<_Form> {
-  late String name = widget.account?['name'] ?? '',
-      role = widget.account?['role'] ?? 'viewer',
-      display = widget.account?['display'] ?? '';
-  late bool enabled = widget.account?['enabled'] ?? true;
-  late final keys = widget.projects
+  late String name = component.account?['name'] ?? '',
+      role = component.account?['role'] ?? 'viewer',
+      display = component.account?['display'] ?? '';
+  late bool enabled = component.account?['enabled'] ?? true;
+  late final keys = component.projects
       .map((p) => p['key'] as String)
-      .where((k) => widget.account?['projects']?.contains(k) == true)
+      .where((k) => component.account?['projects']?.contains(k) == true)
       .toSet();
   String password = '', old = '', confirm = '';
-  late final String linked = widget.account?['github'] ?? '';
+  late final String linked = component.account?['github'] ?? '';
   late String github = linked;
-  Widget field(
+  Component field(
     String title,
     ValueChanged<String> change, {
     bool secret = false,
     String initial = '',
-  }) => TextFormField(
+  }) => TextField(
     initialValue: initial,
     obscureText: secret,
     autocorrect: false,
-    enableSuggestions: false,
     decoration: InputDecoration(labelText: title),
     onChanged: (v) => setState(() => change(v)),
   );
   @override
-  Widget build(BuildContext context) {
-    final action = widget.action;
+  Component build(BuildContext context) {
+    final action = component.action;
     final user = action == 'create' || action == 'update';
     final valid = action == 'profile'
         ? display.trim().isNotEmpty && display.trim().runes.length <= 60
-        : user && widget.github
+        : user && component.github
         ? RegExp(r'^[a-z][a-z0-9._-]{2,39}$').hasMatch(name) &&
               (github.trim().isEmpty && action == 'update' && linked.isEmpty ||
                   RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9_-]{0,38}$')
@@ -745,7 +672,6 @@ class _FormState extends State<_Form> {
                   ? RegExp(r'^[a-z][a-z0-9._-]{2,39}$').hasMatch(name)
                   : old.isNotEmpty);
     return AlertDialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 24),
       title: Text(switch (action) {
         'profile' => context.tr("Change the display name"),
         'password' => context.tr("Change the password"),
@@ -754,9 +680,8 @@ class _FormState extends State<_Form> {
       }),
       content: SizedBox(
         width: 460,
-        child: SingleChildScrollView(
+        child: ScrollArea(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (action == 'profile')
@@ -787,14 +712,13 @@ class _FormState extends State<_Form> {
                   onChanged: (v) => setState(() => role = v!),
                 ),
                 SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
                   title: Text(context.tr("Active account")),
                   value: enabled,
                   onChanged: (v) => setState(() => enabled = v),
                 ),
                 if (role == 'admin')
                   Text(context.tr("Access to all projects and accounts."))
-                else if (widget.github)
+                else if (component.github)
                   Text(
                     context.tr(
                       "Projects come from the Flutter repositories of this GitHub account.",
@@ -802,9 +726,8 @@ class _FormState extends State<_Form> {
                   )
                 else ...[
                   label(context.tr("Projects")),
-                  for (final p in widget.projects)
+                  for (final p in component.projects)
                     CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
                       title: Text(p['key']),
                       value: keys.contains(p['key']),
                       onChanged: (v) => setState(() {
@@ -823,7 +746,7 @@ class _FormState extends State<_Form> {
                   (v) => old = v,
                   secret: true,
                 ),
-              if (user && widget.github)
+              if (user && component.github)
                 field(
                   context.tr("GitHub username"),
                   (v) => github = v,
@@ -868,7 +791,7 @@ class _FormState extends State<_Form> {
                   if (action == 'profile') 'display': display,
                   if (action == 'password') 'old': old,
                   if (password != '') 'password': password,
-                  if (user && widget.github && github.trim() != linked)
+                  if (user && component.github && github.trim() != linked)
                     'github': github.trim(),
                 }),
           child: Text(context.tr("Save")),

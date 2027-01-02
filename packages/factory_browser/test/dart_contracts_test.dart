@@ -69,7 +69,7 @@ void main() {
         'error': 'private response body',
         'stackTrace':
             'package:playwright/src/page.dart 1:2  wait\n'
-            'test/flutter_board_test.dart 27:26  private value\n',
+            'test/web_board_test.dart 27:26  private value\n',
       },
       ...events.take(4),
       {...events.last, 'success': false},
@@ -80,7 +80,7 @@ void main() {
         isA<BrowserContractFailure>()
             .having((error) => error.unverified, 'unverified', ['Login viewer'])
             .having((error) => error.places, 'places', [
-              'test/flutter_board_test.dart 27:26',
+              'test/web_board_test.dart 27:26',
             ])
             .having(
               (error) => error.toString(),
@@ -116,7 +116,7 @@ void main() {
   });
   test('reject invalid browsers before reading repository state', () async {
     await expectLater(
-      runFlutterContracts(Directory.systemTemp, 'any'),
+      runWebContracts(Directory.systemTemp, 'any'),
       throwsFormatException,
     );
   });

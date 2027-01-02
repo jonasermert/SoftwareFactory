@@ -100,7 +100,7 @@ factory cli-smoke "$FACTORY_CLI"
 Under PowerShell, the second call is `factory cli-smoke $env:FACTORY_CLI`. The test uses a temporary project with local Git repository and new profile. The version, package info, dry-run, preview and confirmation of a model are tested. The test data is then removed. The test with the real CLI must be carried out separately from the test program.
 
 - **Web** · Build the dashboard and run the [browser checks](../architecture/pure-dart-migration.md#compiled-dashboard-checks).
-- **Windows** · In `apps/factory_dashboard` with `flutter test test/projects/project_terminal_test.dart` check. Then the Windows build [Instructions](../platforms/windows.md) Create.
+- **Windows** · In `apps/factory_windows` with `flutter test test/dashboard/projects/project_terminal_test.dart` check. Then the Windows build [Instructions](../platforms/windows.md) Create.
 - **CLI missing** · Check the absolute path and execution rights of the service account. Do not use a global batch file as a replacement for the EXE.
 - **Working copy missing** · Linking, Git origin, commit, package name and pubspec.yaml check.
 - **Time limit** · A maximum of 10 minutes shall be given to the order. Cancels the process, but does not reset already changed files. Closing the view alone does not cancel the order.

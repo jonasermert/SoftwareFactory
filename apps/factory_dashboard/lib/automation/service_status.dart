@@ -1,14 +1,13 @@
+import 'package:universal_web/web.dart' as web;
+
+import '../ui/ui.dart';
 import '../appearance/appearance.dart';
 
 import 'dart:async';
 
 import 'package:factory_core/public_status.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart'
-    show LogicalKeyboardKey, KeyDownEvent, KeyRepeatEvent;
 
 import '../appearance/design.dart';
-import '../platform/stub.dart' show bindHistoryNavigation;
 
 bool isStatusEntry(Uri url) =>
     url.path == '/status' || (url.path == '/' && url.fragment == '/status');
@@ -47,17 +46,17 @@ String _date(int seconds) => DateTime.fromMillisecondsSinceEpoch(
 String _percent(int n, int total) =>
     total == 0 ? 'No data' : '${(100 * n / total).toStringAsFixed(2)} %';
 
-class StatusLink extends StatelessWidget {
+class StatusLink extends StatelessComponent {
   const StatusLink({super.key});
   @override
-  Widget build(BuildContext context) => TextButton.icon(
+  Component build(BuildContext context) => TextButton.icon(
     onPressed: () => Navigator.pushNamed(context, '/status'),
-    icon: const Icon(Icons.monitor_heart_outlined, size: 18),
+    icon: const Icon(Icons.monitorHeartOutlined, size: 18),
     label: Text(context.tr("System status")),
   );
 }
 
-class ServiceStatusPage extends StatefulWidget {
+class ServiceStatusPage extends StatefulComponent {
   const ServiceStatusPage({super.key, required this.request});
   final Future<String> Function(String, String) request;
   @override
@@ -90,7 +89,9 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
     setState(() => busy = true);
     try {
       data = decodePublicStatus(
-        await widget.request('status', '').timeout(const Duration(seconds: 15)),
+        await component
+            .request('status', '')
+            .timeout(const Duration(seconds: 15)),
       );
       offline = false;
     } catch (_) {
@@ -104,7 +105,7 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final parts = data?['components'] as Map? ?? {};
     final today =
         DateTime.tryParse(data?['at'] ?? '')?.toUtc() ?? DateTime.now().toUtc();
@@ -137,233 +138,211 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
         : works
         ? (green, panel)
         : (context.colors.line, context.colors.ink);
-    return Scaffold(
-      backgroundColor: context.colors.paper,
-      body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 920),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(18, 18, 18, 42),
+    return Component.element(
+      tag: 'main',
+      classes: 'screen paper',
+      children: [
+        ListView(
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 42),
+          children: [
+            const Align(
+              alignment: Alignment.centerRight,
+              child: AppearanceControls(),
+            ),
+            Row(
               children: [
-                const Align(
-                  alignment: Alignment.centerRight,
-                  child: AppearanceControls(),
+                IconButton(
+                  tooltip: context.tr("To the Factory"),
+                  onPressed: () {
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    } else {
+                      Navigator.replaceNamed(context, '/');
+                    }
+                  },
+                  icon: const Icon(Icons.arrowBack),
                 ),
-                Row(
-                  children: [
-                    IconButton(
-                      tooltip: context.tr("To the Factory"),
-                      onPressed: () {
-                        if (Navigator.canPop(context)) {
-                          Navigator.pop(context);
-                        } else {
-                          Navigator.pushReplacementNamed(context, '/');
-                        }
-                      },
-                      icon: const Icon(Icons.arrow_back),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Software Factory',
-                        style: geist(19, mono: true, weight: 700),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: context.tr("Refresh status"),
-                      onPressed: busy ? null : load,
-                      icon: const Icon(Icons.refresh),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 22),
-                Semantics(
-                  container: true,
-                  header: true,
-                  headingLevel: 1,
+                const SizedBox(width: 8),
+                Expanded(
                   child: Text(
-                    context.tr("System status"),
-                    style: geist(34, weight: 700, spacing: -1),
+                    'Software Factory',
+                    style: geist(19, mono: true, weight: 700),
                   ),
                 ),
-                const SizedBox(height: 16),
-                Container(
-                  key: const Key('status-banner'),
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: color,
-                    borderRadius: smallRadius,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        problem
-                            ? Icons.warning_amber
-                            : works
-                            ? Icons.check_circle_outline
-                            : Icons.info_outline,
-                        color: foreground,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: liveMessage(
-                          offline
-                              ? context.tr("Status not achievable")
-                              : data == null
-                              ? context.tr("Status is loaded …")
-                              : outage
-                              ? context.tr("All tested systems have failed")
-                              : problem
-                              ? context.tr("Limitations recognised")
-                              : !works
-                              ? context.tr("No active measurements")
-                              : context.tr("All tested systems work"),
-                          style: geist(18, weight: 600, color: foreground),
-                        ),
-                      ),
-                    ],
-                  ),
+                IconButton(
+                  tooltip: context.tr("Refresh status"),
+                  onPressed: busy ? null : load,
+                  icon: const Icon(Icons.refresh),
                 ),
-                if (busy) const LinearProgressIndicator(color: gold),
-                const SizedBox(height: 12),
-                if (data != null) ...[
-                  Text(
-                    context.tr("{0} · {1} UTC · Updated every minute", [
-                      offline
-                          ? context.tr("Last known state")
-                          : context.tr("Revision"),
-                      today.toString().substring(0, 16),
-                    ]),
-                    style: geist(13, color: context.colors.muted),
-                  ),
-                  if (data!['stored'] != true)
-                    Text(
-                      context.tr("History not currently available."),
-                      style: geist(14, color: context.colors.red),
-                    ),
-                  const SizedBox(height: 28),
-                  Semantics(
-                    container: true,
-                    header: true,
-                    headingLevel: 2,
-                    child: label(
-                      context.tr("Components · last {0} days", [period]),
-                    ),
-                  ),
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      for (final days in [7, 30, 90])
-                        ChoiceChip(
-                          label: Text(context.tr("{0} Days", [days])),
-                          selected: period == days,
-                          showCheckmark: false,
-                          onSelected: (_) => setState(() => period = days),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  for (final key in _names.keys)
-                    component(key, parts[key], dates),
-                  const SizedBox(height: 10),
-                  Text(
-                    context.tr(
-                      "Percentages show the percentage of successful samples. Green means that every sample succeeded, yellow that some failed and red that all failed. Gray means no measurement. In the event of a complete failure of the factory, no data is recorded. The most recent measurement is on the right.",
-                    ),
-                    style: geist(13, color: context.colors.muted, height: 1.5),
-                  ),
-                  const SizedBox(height: 30),
-                  Semantics(
-                    container: true,
-                    header: true,
-                    headingLevel: 2,
-                    child: Text(
-                      context.tr("Defect course"),
-                      style: geist(23, weight: 700),
-                    ),
-                  ),
-                  Wrap(
-                    spacing: 12,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Semantics(
-                        label: context.tr("Component"),
-                        child: LayoutBuilder(
-                          builder: (context, bounds) => DropdownButton<String>(
-                            key: const Key('incident-component'),
-                            isExpanded:
-                                bounds.maxWidth <
-                                MediaQuery.textScalerOf(context).scale(320),
-                            value: componentFilter,
-                            items: [
-                              DropdownMenuItem(
-                                value: '',
-                                child: Text(context.tr("All components")),
-                              ),
-                              for (final item in _names.entries)
-                                DropdownMenuItem(
-                                  value: item.key,
-                                  child: Text(context.tr(item.value)),
-                                ),
-                            ],
-                            onChanged: (selection) => setState(
-                              () => componentFilter = selection ?? '',
-                            ),
-                          ),
-                        ),
-                      ),
-                      FilterChip(
-                        label: Text(context.tr("Open only")),
-                        selected: onlyOpen,
-                        onSelected: (value) => setState(() => onlyOpen = value),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  for (final item in data?['bulletins'] ?? const [])
-                    ListTile(
-                      title: Text(
-                        '${context.tr(_names[item["component"]] ?? 'Unknown')} · ${_stage(context, item['stage'])}',
-                      ),
-                      subtitle: Text(item['published']),
-                    ),
-                  if (incidents.isEmpty)
-                    Text(
-                      data!['stored'] == true
-                          ? context.tr("No disturbances in the covered period.")
-                          : context.tr("History not readable."),
-                    ),
-                  for (final i in incidents)
-                    ListTile(
-                      key: ValueKey('incident-${i["component"]}-${i["start"]}'),
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(
-                        i['end'] == null
-                            ? Icons.error_outline
-                            : Icons.check_circle_outline,
-                        color: i['end'] == null
-                            ? context.colors.red
-                            : context.colors.green,
-                      ),
-                      title: Text(
-                        '${context.tr(_names[i["component"]] ?? 'Unknown')} · ${i["end"] == null ? context.tr("Open") : context.tr("Resolved")}',
-                      ),
-                      subtitle: Text(
-                        '${_date(i["start"])}${i["end"] == null ? "" : " – ${_date(i["end"])}"} UTC',
-                      ),
-                    ),
-                ],
               ],
             ),
-          ),
+            const SizedBox(height: 22),
+            Semantics(
+              headingLevel: 1,
+              child: Text(
+                context.tr("System status"),
+                style: geist(34, weight: 700, spacing: -1),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Container(
+              key: const Key('status-banner'),
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: smallRadius,
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    problem
+                        ? Icons.warningAmber
+                        : works
+                        ? Icons.checkCircleOutline
+                        : Icons.infoOutline,
+                    color: foreground,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: liveMessage(
+                      offline
+                          ? context.tr("Status not achievable")
+                          : data == null
+                          ? context.tr("Status is loaded …")
+                          : outage
+                          ? context.tr("All tested systems have failed")
+                          : problem
+                          ? context.tr("Limitations recognised")
+                          : !works
+                          ? context.tr("No active measurements")
+                          : context.tr("All tested systems work"),
+                      style: geist(18, weight: 600, color: foreground),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (busy) const LinearProgressIndicator(color: gold),
+            const SizedBox(height: 12),
+            if (data != null) ...[
+              Text(
+                context.tr("{0} · {1} UTC · Updated every minute", [
+                  offline
+                      ? context.tr("Last known state")
+                      : context.tr("Revision"),
+                  today.toString().substring(0, 16),
+                ]),
+                style: geist(13, color: context.colors.muted),
+              ),
+              if (data!['stored'] != true)
+                Text(
+                  context.tr("History not currently available."),
+                  style: geist(14, color: context.colors.red),
+                ),
+              const SizedBox(height: 28),
+              Semantics(
+                headingLevel: 2,
+                child: label(
+                  context.tr("Components · last {0} days", [period]),
+                ),
+              ),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final days in [7, 30, 90])
+                    ChoiceChip(
+                      label: Text(context.tr("{0} Days", [days])),
+                      selected: period == days,
+                      onSelected: (_) => setState(() => period = days),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              for (final key in _names.keys) section(key, parts[key], dates),
+              const SizedBox(height: 10),
+              Text(
+                context.tr(
+                  "Percentages show the percentage of successful samples. Green means that every sample succeeded, yellow that some failed and red that all failed. Gray means no measurement. In the event of a complete failure of the factory, no data is recorded. The most recent measurement is on the right.",
+                ),
+                style: geist(13, color: context.colors.muted, height: 1.5),
+              ),
+              const SizedBox(height: 30),
+              Semantics(
+                headingLevel: 2,
+                child: Text(
+                  context.tr("Defect course"),
+                  style: geist(23, weight: 700),
+                ),
+              ),
+              Wrap(
+                spacing: 12,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  DropdownButton<String>(
+                    key: const Key('incident-component'),
+                    label: context.tr("Component"),
+                    value: componentFilter,
+                    items: [
+                      DropdownMenuItem(
+                        value: '',
+                        child: Text(context.tr("All components")),
+                      ),
+                      for (final item in _names.entries)
+                        DropdownMenuItem(
+                          value: item.key,
+                          child: Text(context.tr(item.value)),
+                        ),
+                    ],
+                    onChanged: (selection) =>
+                        setState(() => componentFilter = selection ?? ''),
+                  ),
+                  FilterChip(
+                    label: Text(context.tr("Open only")),
+                    selected: onlyOpen,
+                    onSelected: (value) => setState(() => onlyOpen = value),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              for (final item in data?['bulletins'] ?? const [])
+                ListTile(
+                  title: Text(
+                    '${context.tr(_names[item["component"]] ?? 'Unknown')} · ${_stage(context, item['stage'])}',
+                  ),
+                  subtitle: Text(item['published']),
+                ),
+              if (incidents.isEmpty)
+                Text(
+                  data!['stored'] == true
+                      ? context.tr("No disturbances in the covered period.")
+                      : context.tr("History not readable."),
+                ),
+              for (final i in incidents)
+                ListTile(
+                  key: ValueKey('incident-${i["component"]}-${i["start"]}'),
+                  leading: Icon(
+                    i['end'] == null
+                        ? Icons.errorOutline
+                        : Icons.checkCircleOutline,
+                    color: i['end'] == null
+                        ? context.colors.red
+                        : context.colors.green,
+                  ),
+                  title: Text(
+                    '${context.tr(_names[i["component"]] ?? 'Unknown')} · ${i["end"] == null ? context.tr("Open") : context.tr("Resolved")}',
+                  ),
+                  subtitle: Text(
+                    '${_date(i["start"])}${i["end"] == null ? "" : " – ${_date(i["end"])}"} UTC',
+                  ),
+                ),
+            ],
+          ],
         ),
-      ),
+      ],
     );
   }
 
-  Widget component(String key, bool? state, List<String> dates) {
+  Component section(String key, bool? state, List<String> dates) {
     final counts = data?['history']?[key] as Map? ?? {};
     int ok = 0, total = 0;
     for (final day in dates) {
@@ -395,8 +374,6 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
             runSpacing: 4,
             children: [
               Semantics(
-                container: true,
-                header: true,
                 headingLevel: 3,
                 child: Text(
                   context.tr(_names[key]!),
@@ -448,7 +425,8 @@ class _ServiceStatusPageState extends State<ServiceStatusPage> {
   }
 }
 
-class _HistoryStrip extends StatefulWidget {
+/// One bar for each day. The arrow keys, Home and End move the selection.
+class _HistoryStrip extends StatelessComponent {
   const _HistoryStrip({
     super.key,
     required this.component,
@@ -463,152 +441,105 @@ class _HistoryStrip extends StatefulWidget {
   final String? selection;
   final ValueChanged<String> choose;
 
-  @override
-  State<_HistoryStrip> createState() => _HistoryStripState();
-}
-
-class _HistoryStripState extends State<_HistoryStrip> {
-  final strip = FocusNode();
-  void Function()? unbindNavigation;
-
-  void focusChanged(bool focused) {
-    unbindNavigation?.call();
-    unbindNavigation = focused ? bindHistoryNavigation() : null;
-    setState(() {});
-  }
-
-  @override
-  void dispose() {
-    unbindNavigation?.call();
-    strip.dispose();
-    super.dispose();
-  }
-
-  String describe(String date) {
-    final pair = widget.counts[date];
+  String describe(BuildContext context, String date) {
+    final pair = counts[date];
     return pair == null
         ? context.tr("No measurement")
         : context.tr("{0}/{1} successful", [pair[0], pair[1]]);
   }
 
-  Color color(String date) {
-    final pair = widget.counts[date];
+  Color color(BuildContext context, String date) {
+    final pair = counts[date];
     if (pair == null) return context.colors.line;
     if (pair[0] == pair[1]) return context.colors.green;
     return pair[0] == 0 ? context.colors.red : gold;
   }
 
   @override
-  Widget build(BuildContext context) {
-    final dates = widget.dates;
-    final id = widget.component;
-    final selected = dates.contains(widget.selection)
-        ? widget.selection!
-        : dates.last;
+  Component build(BuildContext context) {
+    final selected = dates.contains(selection) ? selection! : dates.last;
     final index = dates.indexOf(selected);
+    final name = context.tr(_names[component]!);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          label: context.tr("{0} · Daily Values", [
-            context.tr((_names[id]).toString()),
-          ]),
-          container: true,
-          explicitChildNodes: true,
-          child: Focus(
-            key: ValueKey('$id-focus'),
-            focusNode: strip,
-            onFocusChange: focusChanged,
-            onKeyEvent: (_, event) {
-              if (event is! KeyDownEvent && event is! KeyRepeatEvent)
-                return KeyEventResult.ignored;
-              final target = switch (event.logicalKey) {
-                LogicalKeyboardKey.arrowLeft => index - 1,
-                LogicalKeyboardKey.arrowRight => index + 1,
-                LogicalKeyboardKey.home => 0,
-                LogicalKeyboardKey.end => dates.length - 1,
+        Component.element(
+          key: ValueKey('$component-days'),
+          tag: 'div',
+          classes: selection == null ? 'days' : 'days picked',
+          attributes: {
+            'role': 'group',
+            'tabindex': '0',
+            'aria-label': context.tr("{0} · Daily Values", [name]),
+          },
+          events: {
+            'keydown': (event) {
+              final target = switch ((event as web.KeyboardEvent).key) {
+                'ArrowLeft' => index - 1,
+                'ArrowRight' => index + 1,
+                'Home' => 0,
+                'End' => dates.length - 1,
                 _ => null,
               };
-              if (target == null) return KeyEventResult.ignored;
-              widget.choose(dates[target.clamp(0, dates.length - 1)]);
-              return KeyEventResult.handled;
+              if (target == null) return;
+              // Home and End would otherwise scroll the page away.
+              event.preventDefault();
+              choose(dates[target.clamp(0, dates.length - 1)]);
             },
-            child: SizedBox(
-              height: 36,
-              child: Row(
+          },
+          children: [
+            for (final day in dates)
+              Component.element(
+                key: ValueKey('$component-$day'),
+                tag: 'button',
+                attributes: {
+                  'type': 'button',
+                  'tabindex': '-1',
+                  'title': '$day · ${describe(context, day)}',
+                  if (day == selected) 'aria-current': 'true',
+                },
+                styles: inline({'background-color': color(context, day).css}),
+                events: {
+                  'click': (event) {
+                    final bar = event.currentTarget! as web.HTMLElement;
+                    bar.parentElement?.focus();
+                    choose(day);
+                  },
+                },
                 children: [
-                  for (final day in dates)
-                    Expanded(
-                      child: Semantics(
-                        label: '$day · ${describe(day)}',
-                        selected: day == selected,
-                        focused: strip.hasFocus && day == selected,
-                        button: true,
-                        child: Tooltip(
-                          message: '$day · ${describe(day)}',
-                          excludeFromSemantics: true,
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            key: ValueKey('$id-$day'),
-                            onTap: () {
-                              strip.requestFocus();
-                              widget.choose(day);
-                            },
-                            child: Container(
-                              margin: const EdgeInsets.only(right: 1),
-                              decoration: BoxDecoration(
-                                color: color(day),
-                                border:
-                                    day == selected &&
-                                        (strip.hasFocus ||
-                                            widget.selection != null)
-                                    ? Border(
-                                        bottom: BorderSide(
-                                          width: 4,
-                                          color: context.colors.ink,
-                                        ),
-                                      )
-                                    : null,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  Component.element(
+                    tag: 'span',
+                    classes: 'unseen',
+                    children: [
+                      Component.text('$day · ${describe(context, day)}'),
+                    ],
+                  ),
                 ],
               ),
-            ),
-          ),
+          ],
         ),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 6,
           children: [
-            Semantics(
-              container: true,
-              label: context.tr("{0} · Date", [
-                context.tr((_names[id]).toString()),
-              ]),
-              child: DropdownButton<String>(
-                key: ValueKey('$id-date'),
-                value: selected,
-                isDense: true,
-                style: geist(12, color: context.colors.ink),
-                items: [
-                  for (final day in dates.reversed)
-                    DropdownMenuItem(value: day, child: Text(day)),
-                ],
-                onChanged: (value) {
-                  if (value != null) widget.choose(value);
-                },
-              ),
+            DropdownButton<String>(
+              key: ValueKey('$component-date'),
+              label: context.tr("{0} · Date", [name]),
+              value: selected,
+              style: geist(12, color: context.colors.ink),
+              items: [
+                for (final day in dates.reversed)
+                  DropdownMenuItem(value: day, child: Text(day)),
+              ],
+              onChanged: (value) {
+                if (value != null) choose(value);
+              },
             ),
             Semantics(
-              container: true,
               liveRegion: true,
               child: Text(
-                describe(selected),
+                describe(context, selected),
                 style: geist(12, color: context.colors.muted),
               ),
             ),
@@ -617,4 +548,8 @@ class _HistoryStripState extends State<_HistoryStrip> {
       ],
     );
   }
+}
+
+extension on web.Element {
+  void focus() => (this as web.HTMLElement).focus();
 }

@@ -1,6 +1,8 @@
-/// Flutter can replace the focused input's initial editing state after focus.
+import 'dart:convert';
+
+/// A page can replace the focused input's initial editing state after focus.
 /// Let that initial value settle first, then wait for a stable value before
-/// navigating to the next field. Only write again when Flutter cleared the
+/// navigating to the next field. Only write again when the page cleared the
 /// field or put its initial value back. Never submit the form or include credentials in failures.
 Future<void> fillEditor(
   String value,
@@ -24,19 +26,19 @@ Future<void> fillEditor(
       final actual = await read();
       if (actual != value && (actual.isEmpty || actual == initial)) break;
       if (actual != value) {
-        throw StateError('Unexpected Flutter editor content');
+        throw StateError('Unexpected editor content');
       }
       stable++;
     }
     if (stable == 3) return;
   }
-  throw StateError('Flutter editor did not retain input');
+  throw StateError('Editor did not retain input');
 }
 
-/// A Flutter popup can absorb the first wheel event while closing. Wait
-/// for the next semantics frame after each small scroll. Never retry a tap
+/// A popup can absorb the first wheel event while closing. Wait
+/// for the next frame after each small scroll. Never retry a tap
 /// or repeat a mutation when a control is missing.
-Future<void> revealFlutterControl(
+Future<void> revealControl(
   Future<bool> Function() visible,
   Future<void> Function() scroll, {
   Duration interval = const Duration(milliseconds: 250),
@@ -47,5 +49,9 @@ Future<void> revealFlutterControl(
     await scroll();
     await Future<void>.delayed(interval);
   }
-  throw StateError('Flutter control stayed outside the visible board');
+  throw StateError('Control stayed outside the visible board');
 }
+
+/// Selects the dropdown that currently shows [option].
+String dropdown(String option) =>
+    'select:has(option:checked:text-is(${jsonEncode(option)}))';

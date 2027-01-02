@@ -1,16 +1,11 @@
+import '../support.dart';
 import 'pilot_fixture.dart';
 import '../knowledge/knowledge_fixture.dart';
 import 'analytics_fixture.dart';
 
 import 'dart:convert';
-import 'dart:io';
-import 'dart:ui' as ui;
 
-import 'package:factory_dashboard/main.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:factory_dashboard/dashboard.dart';
 
 const demoUser = {
   'name': 'admin',
@@ -43,7 +38,7 @@ Future<String> fixture(String path, String body) async => jsonEncode({
         'project': ['softwarefactory', 'demobutton', 'demoexpenses'][i % 3],
         'title': [
           'Prepare for release',
-          'Complementary Widget Testing',
+          'Complementary Component Testing',
           'Checking CSV export',
           'Document CLI',
           'Adjusting contrasts',
@@ -104,202 +99,164 @@ Future<String> fixture(String path, String body) async => jsonEncode({
 });
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(() async {
-    for (final family in ['Geist', 'GeistMono', 'MaterialIcons']) {
-      final path = family == 'MaterialIcons'
-          ? 'fonts/MaterialIcons-Regular.otf'
-          : 'assets/fonts/$family.ttf';
-      final loader = FontLoader(family)..addFont(rootBundle.load(path));
-      await loader.load();
-    }
-  });
   for (final size in [
-    const Size(1280, 920),
-    const Size(390, 844),
-    const Size(320, 680),
+    (width: 1280.0, height: 920.0),
+    (width: 390.0, height: 844.0),
+    (width: 320.0, height: 680.0),
   ]) {
-    testWidgets('Dashboard at ${size.width} logical pixels', (tester) async {
-      tester.view.devicePixelRatio = 1;
-      tester.view.physicalSize = size;
-      addTearDown(tester.view.reset);
-      final key = GlobalKey();
+    testDashboard('visit the areas at ${size.width} logical pixels', (
+      tester,
+    ) async {
+      await tester.resize(size.width, size.height);
       var changed = false;
-      await tester.pumpWidget(
-        RepaintBoundary(
-          key: key,
-          child: FactoryApp(
-            transport: (path, body) async {
-              if (path == 'pilots') return pilotSnapshot;
-              if (path == 'account')
-                return jsonEncode({
-                  'user': demoUser,
-                  'users': [
-                    demoUser,
-                    {
-                      'name': 'mira',
-                      'display': 'Mira',
-                      'role': 'operator',
-                      'enabled': true,
-                      'projects': ['softwarefactory', 'demobutton'],
-                    },
-                    {
-                      'name': 'alex',
-                      'display': 'Alex',
-                      'role': 'developer',
-                      'enabled': true,
-                      'projects': ['demoexpenses'],
-                    },
-                    {
-                      'name': 'review',
-                      'display': 'Review',
-                      'role': 'viewer',
-                      'enabled': false,
-                      'projects': [],
-                    },
-                  ],
-                  'sessions': [],
-                  'audit': [],
-                });
-              if (path == 'knowledge')
-                return sampleKnowledge(
-                  'softwarefactory',
-                  jsonDecode(body)['query'],
-                );
-              if (path == 'analytics') return sampleAnalytics();
-              if (path == 'github')
-                return jsonEncode({
-                  'status': 'ok',
-                  'repository': 'jonasermert/softwarefactory',
-                  'branch': 'main',
-                  'fetchedAt': '2026-12-18T12:15:00Z',
-                  'pulls': [
-                    for (var i = 0; i < 4; i++)
-                      {
-                        'number': 48 - i,
-                        'title': [
-                          'Complementary project overview',
-                          'Test search filters',
-                          'Revise release notes',
-                          'Archiving tasks',
-                        ][i],
-                        'sha': [
-                          'ea6db821',
-                          'bda146fc',
-                          '511ccae3',
-                          'c12ba37e',
-                        ][i].padRight(40, '0'),
-                        'state': i == 3 ? 'MERGED' : 'OPEN',
-                        'review': [
-                          'REVIEW_REQUIRED',
-                          'CHANGES_REQUESTED',
-                          'UNKNOWN',
-                          'APPROVED',
-                        ][i],
-                        'draft': i == 2,
-                        'date': '2026-12-18T1${2 - i ~/ 2}:0$i:00Z',
-                      },
-                  ],
-                  'issues': [],
-                  'commits': [],
-                });
-              final original = await fixture(path, body);
-              if (!changed) return original;
-              final snapshot = jsonDecode(original);
-              snapshot['runs'].insert(0, {
-                'project': 'demobutton',
-                'runId': 'new',
-                'status': 'failed',
-                'recordedAt': '18.12.2026 · 10:45 UTC',
-                'head': 'e712cf4',
-                'steps': [],
+      await tester.show(
+        FactoryApp(
+          initialUri: Uri(path: '/'),
+          transport: (path, body) async {
+            if (path == 'pilots') return pilotSnapshot;
+            if (path == 'account')
+              return jsonEncode({
+                'user': demoUser,
+                'users': [
+                  demoUser,
+                  {
+                    'name': 'mira',
+                    'display': 'Mira',
+                    'role': 'operator',
+                    'enabled': true,
+                    'projects': ['softwarefactory', 'demobutton'],
+                  },
+                  {
+                    'name': 'alex',
+                    'display': 'Alex',
+                    'role': 'developer',
+                    'enabled': true,
+                    'projects': ['demoexpenses'],
+                  },
+                  {
+                    'name': 'review',
+                    'display': 'Review',
+                    'role': 'viewer',
+                    'enabled': false,
+                    'projects': [],
+                  },
+                ],
+                'sessions': [],
+                'audit': [],
               });
-              snapshot['tasks'].add({
-                'id': 8,
-                'project': 'softwarefactory',
-                'state': 'todo',
-                'title': 'Check release notes',
+            if (path == 'knowledge')
+              return sampleKnowledge(
+                'softwarefactory',
+                jsonDecode(body)['query'],
+              );
+            if (path == 'analytics') return sampleAnalytics();
+            if (path == 'github')
+              return jsonEncode({
+                'status': 'ok',
+                'repository': 'jonasermert/softwarefactory',
+                'branch': 'main',
+                'fetchedAt': '2026-12-18T12:15:00Z',
+                'pulls': [
+                  for (var i = 0; i < 4; i++)
+                    {
+                      'number': 48 - i,
+                      'title': [
+                        'Complementary project overview',
+                        'Test search filters',
+                        'Revise release notes',
+                        'Archiving tasks',
+                      ][i],
+                      'sha': [
+                        'ea6db821',
+                        'bda146fc',
+                        '511ccae3',
+                        'c12ba37e',
+                      ][i].padRight(40, '0'),
+                      'state': i == 3 ? 'MERGED' : 'OPEN',
+                      'review': [
+                        'REVIEW_REQUIRED',
+                        'CHANGES_REQUESTED',
+                        'UNKNOWN',
+                        'APPROVED',
+                      ][i],
+                      'draft': i == 2,
+                      'date': '2026-12-18T1${2 - i ~/ 2}:0$i:00Z',
+                    },
+                ],
+                'issues': [],
+                'commits': [],
               });
-              return jsonEncode(snapshot);
-            },
-          ),
+            final original = await fixture(path, body);
+            if (!changed) return original;
+            final snapshot = jsonDecode(original);
+            snapshot['runs'].insert(0, {
+              'project': 'demobutton',
+              'runId': 'new',
+              'status': 'failed',
+              'recordedAt': '18.12.2026 · 10:45 UTC',
+              'head': 'e712cf4',
+              'steps': [],
+            });
+            snapshot['tasks'].add({
+              'id': 8,
+              'project': 'softwarefactory',
+              'state': 'todo',
+              'title': 'Check release notes',
+            });
+            return jsonEncode(snapshot);
+          },
         ),
       );
-      await tester.pumpAndSettle();
-      expect(find.text('Open board'), findsOneWidget);
-      expect(find.text('16'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-      final folder = Platform.environment['FACTORY_PREVIEWS'];
-      if (folder != null) {
-        Future<void> capture(String name) async {
-          await tester.runAsync(() async {
-            final boundary =
-                key.currentContext!.findRenderObject()!
-                    as RenderRepaintBoundary;
-            final image = await boundary.toImage();
-            final bytes = (await image.toByteData(
-              format: ui.ImageByteFormat.png,
-            ))!;
-            await File('$folder/$name.png')
-                .writeAsBytes(bytes.buffer.asUint8List());
-            image.dispose();
-          });
-        }
-
-        await capture('dashboard-${size.width.toInt()}');
-        if (size.width == 1280) {
-          await tester.tap(find.byTooltip('My account'));
-          await tester.pumpAndSettle();
-          await tester.tap(find.text('User'));
-          await tester.pumpAndSettle();
-          await capture('accounts');
-          await tester.pageBack();
-          await tester.pumpAndSettle();
-          await tester.tap(find.text('Tasks'));
-          await tester.pumpAndSettle();
-          await capture('board');
-          await tester.tap(find.text('GitHub'));
-          await tester.pumpAndSettle();
-          await capture('github');
-          await tester.tap(find.text('Analysis'));
-          await tester.pumpAndSettle();
-          await capture('analytics');
-          await tester.tap(find.text('Knowledge'));
-          await tester.pumpAndSettle();
-          await tester.enterText(find.byType(TextField), 'Test coverage');
-          await tester.tap(find.text('Search'));
-          await tester.pumpAndSettle();
-          await capture('knowledge');
-          await tester.tap(find.text('Projects'));
-          await tester.pumpAndSettle();
-          await tester.tap(find.text('Pilots'));
-          await tester.pumpAndSettle();
-          await capture('pilots');
-          await tester.tap(find.text('Overview'));
-          await tester.pumpAndSettle();
-          await tester.tap(find.text('All runs'));
-          await tester.pumpAndSettle();
-          await tester.tap(find.widgetWithText(ChoiceChip, 'Error'));
-          await tester.pumpAndSettle();
-          await capture('history');
-          changed = true;
-          await tester.pump(const Duration(seconds: 16));
-          await tester.pumpAndSettle();
-          await tester.tap(find.byTooltip('Communications'));
-          await tester.pumpAndSettle();
-          await capture('activity');
-          await tester.pumpWidget(
-            RepaintBoundary(
-              key: key,
-              child: FactoryApp(
-                key: const ValueKey('login'),
-                transport: (_, _) async => '{"error":"login"}',
-              ),
-            ),
-          );
-          await tester.pumpAndSettle();
-          await capture('login');
-        }
+      await tester.pump();
+      expect(see.text('Open board'), findsOneComponent);
+      expect(see.text('16'), findsOneComponent);
+      if (size.width == 1280) {
+        await tester.tap(see.byTooltip('My account'));
+        await tester.pump();
+        await tester.tap(see.text('User'));
+        await tester.pump();
+        await tester.goBack();
+        await tester.pump();
+        await tester.tap(see.text('Tasks'));
+        await tester.pump();
+        await tester.tap(see.text('GitHub'));
+        await tester.pump();
+        await tester.tap(see.text('Analysis'));
+        await tester.pump();
+        await tester.tap(see.text('Knowledge'));
+        await tester.pump();
+        await tester.enterText(see.byType(TextField), 'Test coverage');
+        await tester.tap(see.text('Search'));
+        await tester.pump();
+        await tester.tap(see.text('Projects'));
+        await tester.pump();
+        await tester.tap(see.text('Pilots'));
+        await tester.pump();
+        await tester.tap(see.text('Overview'));
+        await tester.pump();
+        await tester.tap(see.text('All runs'));
+        await tester.pump();
+        await tester.tap(see.withText(ChoiceChip, 'Error'));
+        await tester.pump();
+        changed = true;
+        await tester.pump(const Duration(seconds: 16));
+        await tester.pump();
+        await tester.tap(
+          see.where(
+            (c) => c is IconButton && c.tooltip.startsWith('Communications'),
+          ),
+        );
+        await tester.pump();
+        await tester.goBack();
+        await tester.show(
+          FactoryApp(
+            initialUri: Uri(path: '/'),
+            key: const ValueKey('login'),
+            transport: (_, _) async => '{"error":"login"}',
+          ),
+        );
+        await tester.pump();
+        expect(see.text('Sign in'), findsOneComponent);
       }
     });
   }

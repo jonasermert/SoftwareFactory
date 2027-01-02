@@ -1,13 +1,13 @@
-import 'dart:convert';
+import '../ui/ui.dart';
 
-import 'package:material_ui/material_ui.dart';
+import 'dart:convert';
 
 import 'backup_inventory.dart';
 import '../appearance/design.dart';
 
 typedef _Map = Map<String, dynamic>;
 
-class BackupPanel extends StatefulWidget {
+class BackupPanel extends StatefulComponent {
   const BackupPanel({super.key, required this.request});
   final Future<String> Function(String, String) request;
   @override
@@ -39,7 +39,7 @@ class _BackupPanelState extends State<BackupPanel> {
     });
     try {
       final data = jsonDecode(
-        await widget.request(
+        await component.request(
           'overview',
           jsonEncode({
             'action': action,
@@ -117,7 +117,7 @@ class _BackupPanelState extends State<BackupPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final result = report;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,7 +190,7 @@ class _BackupPanelState extends State<BackupPanel> {
                 b["size"],
               ]),
             ),
-          if (b['sha256'] != null) copyableText('SHA-256 ${b["sha256"]}'),
+          if (b['sha256'] != null) Text('SHA-256 ${b["sha256"]}'),
           if (b['legacy'] == true)
             Text(
               context.tr("No stored checksum. Compare with a trusted copy."),

@@ -1,6 +1,6 @@
+import '../support.dart';
+
 import 'package:factory_dashboard/quality/history.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 Report run(String project, String head, int percent) => {
   'project': project,
@@ -20,104 +20,92 @@ Report run(String project, String head, int percent) => {
   ],
 };
 
-Future<void> show(WidgetTester tester) async {
-  await tester.pumpWidget(
-    MaterialApp(
-      home: Scaffold(
-        body: SingleChildScrollView(
-          child: RunHistory(
-            rows: [
-              run('alpha', 'a123', 75),
-              run('beta', 'b123', 95),
-              run('alpha', 'c123', 82),
-            ],
-          ),
+Future<void> show(Tester tester) async {
+  await tester.show(
+    TestApp(
+      home: ScrollArea(
+        child: RunHistory(
+          rows: [
+            run('alpha', 'a123', 75),
+            run('beta', 'b123', 95),
+            run('alpha', 'c123', 82),
+          ],
         ),
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  await tester.pump();
 }
 
 void main() {
-  testWidgets(
+  testDashboard(
     'percentage-only runs retain their delta without invented line counts',
     (tester) async {
-      await tester.binding.setSurfaceSize(const Size(390, 844));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: RunHistory(
-                rows: [
-                  for (final percent in [75, 60])
-                    {
-                      'project': 'softwarefactory',
-                      'status': 'passed',
-                      'coverage': {'percent': percent},
-                      'steps': [],
-                      'head': 'abcdef',
-                    },
-                ],
-              ),
+      await tester.resize(390, 844);
+      await tester.show(
+        TestApp(
+          home: ScrollArea(
+            child: RunHistory(
+              rows: [
+                for (final percent in [75, 60])
+                  {
+                    'project': 'softwarefactory',
+                    'status': 'passed',
+                    'coverage': {'percent': percent},
+                    'steps': [],
+                    'head': 'abcdef',
+                  },
+              ],
             ),
           ),
         ),
       );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.text('Coverage 75.0 %'), findsOneWidget);
-      expect(find.textContaining('+15.0 percentage points'), findsOneWidget);
-      expect(find.textContaining('null'), findsNothing);
-      expect(find.textContaining('Minimum value'), findsNothing);
+      await tester.pump();
+      expect(see.text('Coverage 75.0 %'), findsOneComponent);
+      expect(see.textContaining('+15.0 percentage points'), findsOneComponent);
+      expect(see.textContaining('null'), findsNothing);
+      expect(see.textContaining('Minimum value'), findsNothing);
     },
   );
-  testWidgets(
+  testDashboard(
     'comparison uses the previous run of the same project even when filtered',
     (tester) async {
-      final semantics = tester.ensureSemantics();
       await show(tester);
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Error'));
-      await tester.pumpAndSettle();
-      expect(find.text('beta'), findsNothing);
+      await tester.tap(see.withText(ChoiceChip, 'Error'));
+      await tester.pump();
+      expect(see.text('beta'), findsNothing);
       expect(
-        find.textContaining(
+        see.textContaining(
           '-7.0 percentage points since the previous run (c123)',
         ),
-        findsOneWidget,
+        findsOneComponent,
       );
-      expect(find.textContaining('missing test cases'), findsOneWidget);
-      expect(
-        tester.getSemantics(find.text('1 OF 3 RUNS')),
-        matchesSemantics(label: '1 OF 3 RUNS', isLiveRegion: true),
-      );
-      semantics.dispose();
+      expect(see.textContaining('missing test cases'), findsOneComponent);
+      expect(tester.rolesAround(see.text('1 OF 3 RUNS')), contains('status'));
     },
   );
-  testWidgets('commit search and reset work on narrow screens', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(320, 680));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+  testDashboard('commit search and reset work on narrow screens', (
+    tester,
+  ) async {
+    await tester.resize(320, 680);
     await show(tester);
-    await tester.enterText(find.byType(TextField), 'B123');
-    await tester.pumpAndSettle();
-    expect(find.text('beta'), findsOneWidget);
-    expect(find.text('alpha'), findsNothing);
-    await tester.enterText(find.byType(TextField), 'unknown');
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Reset search filters'));
-    await tester.pumpAndSettle();
-    expect(find.text('alpha'), findsNWidgets(2));
-    expect(tester.takeException(), isNull);
+    await tester.enterText(see.byType(TextField), 'B123');
+    await tester.pump();
+    expect(see.text('beta'), findsOneComponent);
+    expect(see.text('alpha'), findsNothing);
+    await tester.enterText(see.byType(TextField), 'unknown');
+    await tester.pump();
+    await tester.tap(see.text('Reset search filters'));
+    await tester.pump();
+    expect(see.text('alpha'), findsNComponents(2));
   });
-  testWidgets('process exit code remains visible on failed coverage', (
+  testDashboard('process exit code remains visible on failed coverage', (
     tester,
   ) async {
     await show(tester);
-    await tester.ensureVisible(find.text('Test steps').first);
-    await tester.tap(find.text('Test steps').first);
-    await tester.pumpAndSettle();
-    expect(find.text('Exit 0'), findsOneWidget);
-    expect(find.text('3.2 s'), findsOneWidget);
+    await tester.tap(see.text('Test steps').first);
+    await tester.pump();
+    expect(see.text('Exit 0'), findsOneComponent);
+    expect(see.text('3.2 s'), findsOneComponent);
   });
 }

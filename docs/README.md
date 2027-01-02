@@ -69,7 +69,8 @@ Numbers of issues and pull requests in these pages, in the change log and in the
 
 | Area | Source | Tests |
 | --- | --- | --- |
-| Flutter dashboard | [App entry point](../apps/factory_dashboard/lib/main.dart) · [Features](../apps/factory_dashboard/lib/) | [Widget and browser tests](../apps/factory_dashboard/test/) |
+| Web dashboard · Jaspr | [App entry point](../apps/factory_dashboard/web/main.dart) · [Features](../apps/factory_dashboard/lib/) | [Component tests](../apps/factory_dashboard/test/) · [Browser tests](../packages/factory_browser/test/) |
+| Windows dashboard · Flutter | [Features](../apps/factory_windows/lib/dashboard/) | [Widget tests](../apps/factory_windows/test/) |
 | Server | [Server modules](../packages/factory_server/lib/src/) | [Server tests](../packages/factory_server/test/) |
 | Reports | [Report generators](../extensions/factory_reports/lib/src/) | [Report tests](../extensions/factory_reports/test/) |
 | Tools | [Checks](../tools/checks/) · [Containers](../tools/containers/) · [Releases](../tools/release/) · [Web](../tools/web/) · [Windows](../tools/windows/) · [Raspberry Pi](../tools/pi/) | [Tool tests](../tools/test/) |

@@ -25,14 +25,11 @@ exec dart "$(dirname "$0")/../tools/check_quality.dart" "$@"''',
 set -eu
 cd "$(dirname "$0")/.."
 exec dart packages/factory_cli/bin/factory.dart setup-labels "$@"''',
-  'scripts/build-windows.ps1':
-      r'''& dart "$PSScriptRoot/../tools/windows/windows_launcher.dart" build @args
+  'scripts/build-windows.ps1': r'''& dart "$PSScriptRoot/../tools/windows/windows_launcher.dart" build @args
 exit $LASTEXITCODE''',
-  'scripts/package-windows.ps1':
-      r'''& dart "$PSScriptRoot/../tools/windows/windows_launcher.dart" package @args
+  'scripts/package-windows.ps1': r'''& dart "$PSScriptRoot/../tools/windows/windows_launcher.dart" package @args
 exit $LASTEXITCODE''',
-  'scripts/publish-windows.ps1':
-      r'''& dart "$PSScriptRoot/../tools/windows/windows_launcher.dart" publish @args
+  'scripts/publish-windows.ps1': r'''& dart "$PSScriptRoot/../tools/windows/windows_launcher.dart" publish @args
 exit $LASTEXITCODE''',
 };
 
@@ -127,12 +124,13 @@ class MigrationAudit {
                   .toString() ==
               digest)
         return;
-      final flutter =
-          path == 'apps/factory_dashboard/web/index.html' ||
-          path == 'examples/widget_gallery/web/index.html';
+      final flutter = path == 'examples/widget_gallery/web/index.html';
       for (final (n, line) in const LineSplitter().convert(content).indexed) {
         if (flutter &&
-            line.trim() == '<script src="flutter_bootstrap.js" async></script>')
+                line.trim() ==
+                    '<script src="flutter_bootstrap.js" async></script>' ||
+            path == 'apps/factory_dashboard/web/index.html' &&
+                line.trim() == '<script src="main.dart.js" defer></script>')
           continue;
         if (_htmlRuntime.hasMatch(line)) (references[path] ??= []).add(n + 1);
       }
@@ -223,7 +221,9 @@ Future<void> main(List<String> args) async {
     exitCode = 64;
     return;
   }
-  final report = await audit(File.fromUri(Platform.script).parent.parent.parent);
+  final report = await audit(
+    File.fromUri(Platform.script).parent.parent.parent,
+  );
   if (args.contains('--json')) {
     stdout.writeln(const JsonEncoder.withIndent('  ').convert(report));
   } else {

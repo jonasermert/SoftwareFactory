@@ -5,7 +5,7 @@ Run from a trusted checkout with the Flutter SDK in `FLUTTER_ROOT` and its bin d
 ```bash
 revision=$(git rev-parse HEAD)
 flutter pub get --enforce-lockfile
-(cd apps/factory_dashboard && flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn)
+dart run tools/web/build_dashboard.dart
 dart run packages/factory_browser/bin/rehearsal.dart run --sdk "$FLUTTER_ROOT" --commit "$revision" --out ../trial.zip
 ```
 

@@ -1,9 +1,9 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:factory_core/orders.dart' show decodeUniqueJson;
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import '../platform/stub.dart' show openGithub;
@@ -60,7 +60,7 @@ const _errors = {
 };
 
 /// Starts Claude Code for a stored order and shows what came out of it.
-class AgentRunPanel extends StatefulWidget {
+class AgentRunPanel extends StatefulComponent {
   const AgentRunPanel({
     super.key,
     required this.order,
@@ -122,8 +122,8 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
           (row) =>
               row is! _Row ||
               row['id'] is! String ||
-              row['project'] != widget.order['project'] ||
-              row['task'] != widget.order['taskId'] ||
+              row['project'] != component.order['project'] ||
+              row['task'] != component.order['taskId'] ||
               row['version'] is! int ||
               !_status.containsKey(row['status']) ||
               !const [null, 'own', 'server', 'local'].contains(row['key']) ||
@@ -148,12 +148,12 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
     var failed = false;
     try {
       final result = _read(
-        await widget.request(
+        await component.request(
           'agent',
           jsonEncode({
             'action': action,
-            'project': widget.order['project'],
-            'task': widget.order['taskId'],
+            'project': component.order['project'],
+            'task': component.order['taskId'],
             ...more,
           }),
         ),
@@ -210,8 +210,8 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
         ) &&
         mounted) {
       await send('start', {
-        'version': widget.order['version'],
-        'sha256': widget.order['sha256'],
+        'version': component.order['version'],
+        'sha256': component.order['sha256'],
         'cents': 0,
         'key': 'local',
       });
@@ -243,8 +243,8 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
         ) &&
         mounted) {
       await send('start', {
-        'version': widget.order['version'],
-        'sha256': widget.order['sha256'],
+        'version': component.order['version'],
+        'sha256': component.order['sha256'],
         'cents': cents,
         'key': payer,
       });
@@ -256,7 +256,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
           context.tr('Create a draft pull request?'),
           context.tr(
             'This pushes {0} to {1} and opens a draft. It is not merged.',
-            [run['branch'], widget.order['repository']],
+            [run['branch'], component.order['repository']],
           ),
           context.tr('Push and create draft'),
         ) &&
@@ -265,7 +265,7 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
     }
   }
 
-  Widget _run(_Row run, {required bool latest}) {
+  Component _run(_Row run, {required bool latest}) {
     final running = run['status'] == 'running';
     final passed = run['status'] == 'passed';
     final lines = Column(
@@ -313,21 +313,17 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
             ]),
           ),
         if (run['branch'] != null)
-          copyableText('git diff ${run['commit']} ${run['branch']}'),
+          Text('git diff ${run['commit']} ${run['branch']}'),
         if ((run['output'] as String).isNotEmpty)
           ExpansionTile(
             key: ValueKey('agent-output-${run['id']}'),
-            tilePadding: EdgeInsets.zero,
             title: Text(context.tr('Output')),
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 260),
-                child: SingleChildScrollView(
+                child: ScrollArea(
                   reverse: true,
-                  child: copyableText(
-                    run['output'],
-                    style: geist(12, mono: true),
-                  ),
+                  child: Text(run['output'], style: geist(12, mono: true)),
                 ),
               ),
             ],
@@ -339,8 +335,8 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
           ),
         if (run['pull'] != null)
           TextButton(
-            onPressed: () => widget.open(
-              'https://github.com/${widget.order['repository']}/pull/${run['pull']}',
+            onPressed: () => component.open(
+              'https://github.com/${component.order['repository']}/pull/${run['pull']}',
             ),
             child: Text(
               context.tr('Open draft pull request #{0} ↗', [run['pull']]),
@@ -368,17 +364,16 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
           )
         : ExpansionTile(
             key: ValueKey('agent-run-${run['id']}'),
-            tilePadding: EdgeInsets.zero,
-            expandedCrossAxisAlignment: CrossAxisAlignment.start,
             title: title,
             children: [lines],
+            crossAxisAlignment: 'start',
           );
   }
 
   static int max1(int attempt) => attempt < 1 ? 1 : attempt;
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final data = state;
     final running = data?['busy'] == true;
     return Column(
@@ -455,15 +450,12 @@ class _AgentRunPanelState extends State<AgentRunPanel> {
                     key: const ValueKey('agent-limit'),
                     controller: limit,
                     enabled: !running,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
-                      LengthLimitingTextInputFormatter(6),
-                    ],
+                    keyboardType: TextInputType.decimal,
+                    allow: RegExp('[0-9.,]'),
+                    maxLength: 6,
                     decoration: InputDecoration(
                       labelText: context.tr('Cost limit in US dollars'),
+                      counterText: '',
                     ),
                   ),
                 ),

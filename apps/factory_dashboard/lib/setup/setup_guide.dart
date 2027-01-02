@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
+import '../ui/ui.dart';
 import '../appearance/design.dart';
 
 typedef _Map = Map<String, dynamic>;
 
 /// Leads an administrator from the sign-in to the first order. The server
 /// reports what exists, so every step reflects the real state.
-class SetupGuidePanel extends StatelessWidget {
+class SetupGuidePanel extends StatelessComponent {
   const SetupGuidePanel({
     super.key,
     required this.guide,
@@ -37,7 +36,7 @@ class SetupGuidePanel extends StatelessWidget {
   final VoidCallback onChecks, onTasks, onSetup, onHide;
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final check = guide['check'] as _Map?;
     final connected = guide['project'] != null;
     final checked = check?['complete'] == true;
@@ -45,26 +44,26 @@ class SetupGuidePanel extends StatelessWidget {
     final order = firstRun == 'order';
     // The Docker image cannot check, so the guide goes on to the order.
     final checks = guide['flutter'] != false;
-    Widget text(String value, [List<Object?> args = const []]) => Text(
+    Component text(String value, [List<Object?> args = const []]) => Text(
       context.tr(value, args),
       style: geist(14, color: context.colors.muted, height: 1.5),
     );
-    Widget action(String value, VoidCallback onPressed) => Padding(
+    Component action(String value, VoidCallback onPressed) => Padding(
       padding: const EdgeInsets.only(top: 12),
       child: FilledButton(onPressed: onPressed, child: Text(context.tr(value))),
     );
 
-    Widget command(String value) => Container(
+    Component command(String value) => Container(
       margin: const EdgeInsets.only(top: 10),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.line),
         borderRadius: smallRadius,
       ),
-      child: SelectableText(value, style: geist(13, mono: true)),
+      child: Text(value, style: geist(13, mono: true)),
     );
 
-    List<Widget> connect() {
+    List<Component> connect() {
       if (!hasProjects && syncing)
         return [text("Your GitHub projects are being loaded.")];
       if (!hasProjects && onSync != null)
@@ -88,7 +87,7 @@ class SetupGuidePanel extends StatelessWidget {
       ];
     }
 
-    List<Widget> run() => [
+    List<Component> run() => [
       if (guide['tools'] != true) ...[
         if (guide['container'] == true)
           text(
@@ -140,7 +139,7 @@ class SetupGuidePanel extends StatelessWidget {
       ],
     ];
 
-    List<Widget> result() => [
+    List<Component> result() => [
       text(
         check!['status'] == 'passed'
             ? check['mode'] == 'analyze'
@@ -159,7 +158,7 @@ class SetupGuidePanel extends StatelessWidget {
     ];
 
     final steps = [
-      (context.tr("Signed in as {0}", [user]), true, const <Widget>[]),
+      (context.tr("Signed in as {0}", [user]), true, const <Component>[]),
       (
         connected
             ? context.tr("{0} is connected", [name])
@@ -171,12 +170,12 @@ class SetupGuidePanel extends StatelessWidget {
         (
           context.tr("Run the first check"),
           connected && checked,
-          connected ? run() : const <Widget>[],
+          connected ? run() : const <Component>[],
         ),
         (
           context.tr("Understand the result"),
           connected && checked && order,
-          connected && checked ? result() : const <Widget>[],
+          connected && checked ? result() : const <Component>[],
         ),
       ],
       (
@@ -215,7 +214,6 @@ class SetupGuidePanel extends StatelessWidget {
           label(context.tr("Step {0} of {1}", [current + 1, steps.length])),
           const SizedBox(height: 8),
           Semantics(
-            header: true,
             headingLevel: 2,
             child: Text(
               context.tr("Set up Software Factory"),
@@ -231,10 +229,10 @@ class SetupGuidePanel extends StatelessWidget {
                 children: [
                   Icon(
                     done
-                        ? Icons.check_circle
+                        ? Icons.checkCircle
                         : i == current
-                        ? Icons.arrow_circle_right_outlined
-                        : Icons.circle_outlined,
+                        ? Icons.arrowCircleRightOutlined
+                        : Icons.circleOutlined,
                     size: 21,
                     color: done
                         ? context.colors.green

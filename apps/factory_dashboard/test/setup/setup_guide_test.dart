@@ -1,15 +1,15 @@
+import '../support.dart';
+
 import 'dart:convert';
 
-import 'package:factory_dashboard/main.dart';
+import 'package:factory_dashboard/dashboard.dart';
 import 'package:factory_dashboard/setup/setup_guide.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../quality/preview_test.dart' show fixture;
 
 void main() {
   Future<List<String>> show(
-    WidgetTester t,
+    Tester t,
     Map<String, dynamic> guide, {
     String firstRun = 'task',
     bool hasProjects = true,
@@ -17,24 +17,22 @@ void main() {
     bool connect = true,
   }) async {
     final calls = <String>[];
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: SetupGuidePanel(
-              guide: guide,
-              user: 'mira',
-              firstRun: firstRun,
-              name: 'demomeals',
-              hasProjects: hasProjects,
-              syncing: syncing,
-              onConnect: connect ? () => calls.add('connect') : null,
-              onSync: () => calls.add('sync'),
-              onChecks: () => calls.add('checks'),
-              onTasks: () => calls.add('tasks'),
-              onSetup: () => calls.add('setup'),
-              onHide: () => calls.add('hide'),
-            ),
+    await t.show(
+      TestApp(
+        home: ScrollArea(
+          child: SetupGuidePanel(
+            guide: guide,
+            user: 'mira',
+            firstRun: firstRun,
+            name: 'demomeals',
+            hasProjects: hasProjects,
+            syncing: syncing,
+            onConnect: connect ? () => calls.add('connect') : null,
+            onSync: () => calls.add('sync'),
+            onChecks: () => calls.add('checks'),
+            onTasks: () => calls.add('tasks'),
+            onSetup: () => calls.add('setup'),
+            onHide: () => calls.add('hide'),
           ),
         ),
       ),
@@ -42,7 +40,7 @@ void main() {
     return calls;
   }
 
-  Finder step(int n) => find.text('STEP $n OF 5');
+  Finder step(int n) => see.text('STEP $n OF 5');
   final linked = {
     'project': 'demomeals',
     'directory': '/home/you/demomeals',
@@ -51,45 +49,50 @@ void main() {
     'running': false,
   };
 
-  testWidgets('each state offers exactly the next action', (t) async {
+  testDashboard('each state offers exactly the next action', (t) async {
     final empty = {'project': null, 'tools': false, 'running': false};
     var calls = await show(t, empty);
-    expect(step(2), findsOneWidget);
-    expect(find.text('Signed in as mira'), findsOneWidget);
-    expect(find.byType(FilledButton), findsOneWidget);
-    await t.tap(find.text('Connect project'));
+    expect(step(2), findsOneComponent);
+    expect(see.text('Signed in as mira'), findsOneComponent);
+    expect(see.byType(FilledButton), findsOneComponent);
+    await t.tap(see.text('Connect project'));
     expect(calls, ['connect']);
 
     await show(t, empty, connect: false);
-    expect(find.byType(FilledButton), findsNothing);
-    expect(find.textContaining('Scan folders'), findsOneWidget);
+    expect(see.byType(FilledButton), findsNothing);
+    expect(see.textContaining('Scan folders'), findsOneComponent);
 
     await show(t, empty, hasProjects: false, syncing: true);
-    expect(find.text('Your GitHub projects are being loaded.'), findsOneWidget);
+    expect(
+      see.text('Your GitHub projects are being loaded.'),
+      findsOneComponent,
+    );
     calls = await show(t, empty, hasProjects: false);
-    await t.tap(find.text('Open GitHub Sync'));
+    await t.tap(see.text('Open GitHub Sync'));
     expect(calls, ['sync']);
 
     await show(t, {...linked, 'tools': false, 'command': 'restart me'});
-    expect(step(3), findsOneWidget);
-    expect(find.text('restart me'), findsOneWidget);
-    expect(find.byType(FilledButton), findsNothing);
+    expect(step(3), findsOneComponent);
+    expect(see.text('restart me'), findsOneComponent);
+    expect(see.byType(FilledButton), findsNothing);
 
     await show(t, {...linked, 'packages': false});
-    expect(find.text('flutter pub get'), findsOneWidget);
-    expect(find.byType(FilledButton), findsNothing);
+    expect(see.text('flutter pub get'), findsOneComponent);
+    expect(see.byType(FilledButton), findsNothing);
     calls = await show(t, {...linked, 'directory': null});
-    await t.tap(find.text('Open Checkouts'));
+    await t.tap(see.text('Open Checkouts'));
     expect(calls, ['connect']);
 
     calls = await show(t, linked);
-    await t.tap(find.text('Open checks'));
+    await t.tap(see.text('Open checks'));
     expect(calls, ['checks']);
     await show(t, {...linked, 'running': true});
-    expect(find.text('Show check'), findsOneWidget);
+    expect(see.text('Show check'), findsOneComponent);
   });
 
-  testWidgets('a Docker image without Flutter goes on to the order', (t) async {
+  testDashboard('a Docker image without Flutter goes on to the order', (
+    t,
+  ) async {
     final docker = {
       ...linked,
       'tools': false,
@@ -98,20 +101,20 @@ void main() {
       'flutter': false,
     };
     final calls = await show(t, docker);
-    expect(find.text('STEP 3 OF 3'), findsOneWidget);
-    expect(find.text('Run the first check'), findsNothing);
-    expect(find.textContaining('has no Flutter'), findsOneWidget);
-    await t.tap(find.text('Create task'));
+    expect(see.text('STEP 3 OF 3'), findsOneComponent);
+    expect(see.text('Run the first check'), findsNothing);
+    expect(see.textContaining('has no Flutter'), findsOneComponent);
+    await t.tap(see.text('Create task'));
     expect(calls, ['tasks']);
     await show(t, docker, firstRun: 'order');
-    expect(find.text('Open tasks'), findsOneWidget);
+    expect(see.text('Open tasks'), findsOneComponent);
     await show(t, {...docker, 'project': null});
-    expect(find.text('STEP 2 OF 3'), findsOneWidget);
+    expect(see.text('STEP 2 OF 3'), findsOneComponent);
 
     // A custom image with Flutter still needs the permission.
     await show(t, {...linked, 'tools': false, 'container': true});
-    expect(step(3), findsOneWidget);
-    expect(find.textContaining('Compose file'), findsOneWidget);
+    expect(step(3), findsOneComponent);
+    expect(see.textContaining('Compose file'), findsOneComponent);
 
     // With the Flutter container the packages are installed there.
     const install =
@@ -122,47 +125,46 @@ void main() {
       'packages': false,
       'install': install,
     });
-    expect(find.text(install), findsOneWidget);
-    expect(find.textContaining('computer with Docker'), findsOneWidget);
+    expect(see.text(install), findsOneComponent);
+    expect(see.textContaining('computer with Docker'), findsOneComponent);
   });
 
-  testWidgets('results are explained before the first order', (t) async {
+  testDashboard('results are explained before the first order', (t) async {
     Map<String, dynamic> result(String status, bool complete) => {
       ...linked,
       'check': {'mode': 'analyze', 'status': status, 'complete': complete},
     };
     await show(t, result('failed', false));
-    expect(step(3), findsOneWidget);
-    expect(find.text('Check again'), findsOneWidget);
+    expect(step(3), findsOneComponent);
+    expect(see.text('Check again'), findsOneComponent);
 
     await show(t, result('failed', true));
-    expect(step(4), findsOneWidget);
-    expect(find.textContaining('That is normal'), findsOneWidget);
-    expect(find.text('Create task'), findsNothing);
+    expect(step(4), findsOneComponent);
+    expect(see.textContaining('That is normal'), findsOneComponent);
+    expect(see.text('Create task'), findsNothing);
 
     var calls = await show(t, result('passed', true));
-    await t.tap(find.text('Create task'));
+    await t.tap(see.text('Create task'));
     expect(calls, ['tasks']);
 
     calls = await show(t, result('passed', true), firstRun: 'order');
-    expect(step(5), findsOneWidget);
-    await t.tap(find.text('Open tasks'));
-    await t.tap(find.text('Hide guide'));
+    expect(step(5), findsOneComponent);
+    await t.tap(see.text('Open tasks'));
+    await t.tap(see.text('Hide guide'));
     expect(calls, ['tasks', 'hide']);
   });
 
-  testWidgets('the dashboard shows and hides the guide', (t) async {
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.reset);
+  testDashboard('the dashboard shows and hides the guide', (t) async {
     for (final width in [360.0, 1360.0]) {
-      t.view.physicalSize = Size(width, 1800);
+      await t.resize(width, 1800);
       var hidden = false;
       final data = jsonDecode(await fixture('snapshot', ''));
       data['user']['role'] = 'admin';
       data['firstRun'] = 'task';
       final guide = {'project': null, 'tools': false, 'running': false};
-      await t.pumpWidget(
+      await t.show(
         FactoryApp(
+          initialUri: Uri(path: '/'),
           key: ValueKey(width),
           transport: (path, body) async {
             if (path == 'overview') {
@@ -187,16 +189,15 @@ void main() {
           },
         ),
       );
-      await t.pumpAndSettle();
-      expect(find.text('Set up Software Factory'), findsOneWidget);
-      expect(t.takeException(), isNull);
-      await t.tap(find.text('Connect project'));
-      await t.pumpAndSettle();
-      expect(find.text('Set up Software Factory'), findsOneWidget);
-      expect(find.text('Clone project'), findsOneWidget);
-      await t.tap(find.text('Hide guide'));
-      await t.pumpAndSettle();
-      expect(find.text('Set up Software Factory'), findsNothing);
+      await t.pump();
+      expect(see.text('Set up Software Factory'), findsOneComponent);
+      await t.tap(see.text('Connect project'));
+      await t.pump();
+      expect(see.text('Set up Software Factory'), findsOneComponent);
+      expect(see.text('Clone project'), findsOneComponent);
+      await t.tap(see.text('Hide guide'));
+      await t.pump();
+      expect(see.text('Set up Software Factory'), findsNothing);
     }
   });
 }

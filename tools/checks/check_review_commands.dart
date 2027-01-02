@@ -71,6 +71,7 @@ Future<void> main(List<String> args) async {
           'extensions',
           'factory_reports',
           'test',
+          'fixtures',
           '${kind}_cases.json',
         ),
       ).readAsString();

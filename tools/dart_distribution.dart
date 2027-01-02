@@ -144,11 +144,9 @@ Future<String> sourceRevision() async {
   return '';
 }
 
-/// Both native installers consume the dashboard as a dependency. A web-style
-/// family name silently falls back to a system font in the Windows runner.
+/// A missing font silently falls back to a system font in the Windows runner.
 void checkWindowsFonts(Directory assets) {
-  const prefix = 'packages/factory_dashboard';
-  const base = '$prefix/assets/fonts';
+  const base = 'assets/fonts';
   File asset(String name) => File(p.joinAll([assets.path, ...name.split('/')]));
   final manifest =
       jsonDecode(asset('FontManifest.json').readAsStringSync()) as List;
@@ -156,7 +154,7 @@ void checkWindowsFonts(Directory assets) {
     final path = '$base/$family.ttf';
     if (!manifest.any(
           (entry) =>
-              entry['family'] == '$prefix/$family' &&
+              entry['family'] == family &&
               (entry['fonts'] as List).any((font) => font['asset'] == path),
         ) ||
         !asset(path).existsSync() ||

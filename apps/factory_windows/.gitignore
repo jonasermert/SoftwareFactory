@@ -1,6 +1,7 @@
 .dart_tool/
 build/
 .flutter-plugins-dependencies
-assets/
+assets/*
+!assets/fonts/
 windows/runner/resources/app_icon.ico
 windows/flutter/generated_*

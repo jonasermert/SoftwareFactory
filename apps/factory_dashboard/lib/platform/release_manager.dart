@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 
 import '../appearance/design.dart';
 import 'stub.dart' show downloadBuild;
@@ -67,15 +67,9 @@ const _checks = {
   'approval': 'Release granted for this repository and this version',
 };
 
-class ReleaseManager extends StatefulWidget {
-  const ReleaseManager({
-    super.key,
-    required this.request,
-    required this.desktop,
-    this.initial,
-  });
+class ReleaseManager extends StatefulComponent {
+  const ReleaseManager({super.key, required this.request, this.initial});
   final Future<String> Function(String, String) request;
-  final bool desktop;
   final String? initial;
   @override
   State<ReleaseManager> createState() => _ReleaseManagerState();
@@ -146,7 +140,7 @@ class _ReleaseManagerState extends State<ReleaseManager> {
 
   Future<_Map> call(String action, [_Map? args]) async {
     final data = jsonDecode(
-      await widget.request(
+      await component.request(
         'overview',
         jsonEncode({
           'action': action,
@@ -177,7 +171,7 @@ class _ReleaseManagerState extends State<ReleaseManager> {
         projects = (result['projects'] as List).cast<_Map>();
         tools = result['tools'] == true;
         if (projects.isEmpty) return;
-        final initial = result['active'] ?? widget.initial;
+        final initial = result['active'] ?? component.initial;
         keyName = projects.any((r) => r['key'] == initial)
             ? initial
             : projects.first['key'];
@@ -243,13 +237,11 @@ class _ReleaseManagerState extends State<ReleaseManager> {
                 ? context.tr("Take over the version?")
                 : context.tr("Starting the release build?"),
           ),
-          scrollable: true,
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
             children: [
-              copyableText(phrase, style: geist(15, weight: 700)),
-              copyableText(p['head'], style: geist(12, mono: true)),
+              Text(phrase, style: geist(15, weight: 700)),
+              Text(p['head'], style: geist(12, mono: true)),
               const SizedBox(height: 12),
               if (publishing) ...[
                 Text(
@@ -258,21 +250,16 @@ class _ReleaseManagerState extends State<ReleaseManager> {
                     [job!["file"]],
                   ),
                 ),
-                copyableText(job!['sha256'], style: geist(12, mono: true)),
+                Text(job!['sha256'], style: geist(12, mono: true)),
                 const SizedBox(height: 12),
-                ExcludeSemantics(
-                  child: Text(
-                    context.tr("Enter Repository@Tag exactly for release."),
+                TextField(
+                  autofocus: true,
+                  decoration: InputDecoration(
+                    labelText: context.tr(
+                      "Enter Repository@Tag exactly for release.",
+                    ),
                   ),
-                ),
-                Semantics(
-                  label: context.tr(
-                    "Enter Repository@Tag exactly for release.",
-                  ),
-                  child: TextField(
-                    autofocus: true,
-                    onChanged: (v) => refresh(() => entered = v),
-                  ),
+                  onChanged: (v) => refresh(() => entered = v),
                 ),
               ] else if (version)
                 Text(
@@ -327,7 +314,7 @@ class _ReleaseManagerState extends State<ReleaseManager> {
     });
   }
 
-  Widget artifact(_Map row) {
+  Component artifact(_Map row) {
     if (!validArtifact(row)) {
       return liveMessage(
         context.tr(_errors['artifact']!),
@@ -337,30 +324,18 @@ class _ReleaseManagerState extends State<ReleaseManager> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        copyableText('${row["file"]} · ${row["size"]} Bytes'),
-        copyableText(
-          'SHA-256 · ${row["sha256"]}',
-          style: geist(12, mono: true),
+        Text('${row["file"]} · ${row["size"]} Bytes'),
+        Text('SHA-256 · ${row["sha256"]}', style: geist(12, mono: true)),
+        OutlinedButton.icon(
+          onPressed: () => downloadBuild(row['id']),
+          icon: const Icon(Icons.download),
+          label: Text(context.tr("Download build")),
         ),
-        if (widget.desktop)
-          copyableText(
-            row['path'] ??
-                context.tr("Profile folders · release-builds/{0}/{1}", [
-                  row["id"],
-                  row["file"],
-                ]),
-          )
-        else
-          OutlinedButton.icon(
-            onPressed: () => downloadBuild(row['id']),
-            icon: const Icon(Icons.download),
-            label: Text(context.tr("Download build")),
-          ),
       ],
     );
   }
 
-  Widget progress(_Map j) => Container(
+  Component progress(_Map j) => Container(
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
       color: context.colors.panel,
@@ -381,7 +356,7 @@ class _ReleaseManagerState extends State<ReleaseManager> {
             padding: const EdgeInsets.only(bottom: 4),
             child: Row(
               children: [
-                const Icon(Icons.check_circle, color: gold, size: 18),
+                const Icon(Icons.checkCircle, color: gold, size: 18),
                 const SizedBox(width: 8),
                 Expanded(child: Text(context.tr(_steps[step] ?? step))),
               ],
@@ -411,7 +386,7 @@ class _ReleaseManagerState extends State<ReleaseManager> {
             context.tr(_errors['changed']!),
             style: geist(14, color: context.colors.red),
           ),
-        if (j['url'] != null) copyableText(j['url']),
+        if (j['url'] != null) Text(j['url']),
         if (running && !remote)
           TextButton(
             onPressed: busy
@@ -424,7 +399,7 @@ class _ReleaseManagerState extends State<ReleaseManager> {
   );
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final p = plan;
     final locked = busy || running;
     return Column(
@@ -498,7 +473,7 @@ class _ReleaseManagerState extends State<ReleaseManager> {
                   'Manifest ${p["version"]} · Basis ${p["base"] ?? "Erstes Release"} · ${p["changes"]} Commits',
                   style: geist(14, color: context.colors.paper),
                 ),
-                copyableText(
+                Text(
                   '${p["branch"]} · ${p["head"]}',
                   style: geist(12, mono: true, color: context.colors.paper),
                 ),
@@ -527,7 +502,6 @@ class _ReleaseManagerState extends State<ReleaseManager> {
             onChanged: (_) => setState(() => checks.clear()),
             decoration: const InputDecoration(
               labelText: 'Changelog · Markdown',
-              border: OutlineInputBorder(),
             ),
           ),
           if (!tools)
@@ -553,18 +527,17 @@ class _ReleaseManagerState extends State<ReleaseManager> {
               ],
             ),
             CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
               title: Text(
                 context.tr("Packet resolution only from the local cache"),
               ),
               value: offline,
-              onChanged: locked ? null : (v) => setState(() => offline = v!),
+              onChanged: locked ? null : (v) => setState(() => offline = v),
             ),
             Align(
               alignment: Alignment.centerLeft,
               child: FilledButton.icon(
                 onPressed: locked ? null : () => confirm('releaseBuild'),
-                icon: const Icon(Icons.build_outlined),
+                icon: const Icon(Icons.buildOutlined),
                 label: Text(context.tr("Prepare build")),
               ),
             ),
@@ -576,7 +549,6 @@ class _ReleaseManagerState extends State<ReleaseManager> {
           label(context.tr("Release checklist")),
           for (final entry in _checks.entries)
             CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
               value: checks.contains(entry.key),
               onChanged: busy
                   ? null
@@ -615,9 +587,9 @@ class _ReleaseManagerState extends State<ReleaseManager> {
                 '${row["created"].toString().substring(0, 16)} UTC · ${context.tr((_steps[row["state"]] ?? row["state"]).toString())}',
               ),
               children: [
-                copyableText(row['head']),
+                Text(row['head']),
                 if (row['file'] != null) artifact(row),
-                if (row['url'] != null) copyableText(row['url']),
+                if (row['url'] != null) Text(row['url']),
               ],
             ),
         ],

@@ -1,5 +1,4 @@
-import 'package:material_ui/material_ui.dart';
-
+import '../ui/ui.dart';
 import '../appearance/design.dart';
 import '../platform/stub.dart';
 
@@ -169,7 +168,7 @@ enum Metric {
   };
 }
 
-class FlutterBench extends StatefulWidget {
+class FlutterBench extends StatefulComponent {
   const FlutterBench({super.key});
   @override
   State<FlutterBench> createState() => _FlutterBenchState();
@@ -180,7 +179,7 @@ class _FlutterBenchState extends State<FlutterBench> {
   Metric metric = Metric.capability;
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final rows =
         _results.where((r) => r.$1.toLowerCase().contains(query)).toList()
           ..sort((a, b) {
@@ -190,14 +189,11 @@ class _FlutterBenchState extends State<FlutterBench> {
                 : order;
           });
     return Dialog(
-      backgroundColor: context.colors.panel,
-      shape: const RoundedRectangleBorder(borderRadius: smallRadius),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 930),
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
@@ -213,7 +209,7 @@ class _FlutterBenchState extends State<FlutterBench> {
                 ],
               ),
               Flexible(
-                child: SingleChildScrollView(
+                child: ScrollArea(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -247,7 +243,7 @@ class _FlutterBenchState extends State<FlutterBench> {
                               onPressed: () => openGithub(
                                 'https://flutter.dev/flutterbench${e.value}',
                               ),
-                              icon: const Icon(Icons.open_in_new, size: 16),
+                              icon: const Icon(Icons.openInNew, size: 16),
                               label: Text(context.tr(e.key)),
                             ),
                         ],
@@ -262,7 +258,6 @@ class _FlutterBenchState extends State<FlutterBench> {
                             width: 240,
                             child: TextField(
                               decoration: InputDecoration(
-                                isDense: true,
                                 hintText: context.tr("Agent or model"),
                                 prefixIcon: Icon(Icons.search, size: 18),
                               ),
@@ -304,7 +299,7 @@ class _FlutterBenchState extends State<FlutterBench> {
     );
   }
 
-  Widget entry(_Row row) {
+  Component entry(_Row row) {
     final words = row.$1.split(' ');
     final values = [
       '${row.$2}%',
@@ -344,9 +339,7 @@ class _FlutterBenchState extends State<FlutterBench> {
               width: m == Metric.score || m == Metric.tokens ? 128 : 82,
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: metric == m
-                    ? gold.withValues(alpha: .24)
-                    : context.colors.paper,
+                color: metric == m ? gold.faint : context.colors.paper,
                 borderRadius: smallRadius,
               ),
               child: Column(

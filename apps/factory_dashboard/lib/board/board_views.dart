@@ -26,7 +26,7 @@ extension _BoardViews on _TaskPanelState {
     return current != null &&
         current['reason'] == null &&
         filters is _Row &&
-        (openedName != current['name'] || !mapEquals(openedFilters, filters));
+        (openedName != current['name'] || !sameEntries(openedFilters, filters));
   }
 
   String? get viewReason {
@@ -171,7 +171,7 @@ extension _BoardViews on _TaskPanelState {
     }
   }
 
-  Widget viewControls() {
+  Component viewControls() {
     final current = activeView;
     final disabled = pendingView || taskWidget.busy;
     final agents = <String, String>{
@@ -231,57 +231,53 @@ extension _BoardViews on _TaskPanelState {
             ),
           ],
         ),
-        Material(
-          type: MaterialType.transparency,
-          child: ExpansionTile(
-            title: Text(context.tr("Managing views")),
-            tilePadding: EdgeInsets.zero,
-            children: [
-              TextField(
-                controller: nameInput,
-                maxLength: 60,
-                decoration: InputDecoration(labelText: context.tr("View name")),
-              ),
-              Wrap(
-                spacing: 8,
-                children: [
-                  FilledButton(
+        ExpansionTile(
+          title: Text(context.tr("Managing views")),
+          children: [
+            TextField(
+              controller: nameInput,
+              maxLength: 60,
+              decoration: InputDecoration(labelText: context.tr("View name")),
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                FilledButton(
+                  onPressed: disabled || viewReason != null
+                      ? null
+                      : () => changeView('saveView'),
+                  child: Text(context.tr("Newly save")),
+                ),
+                if (current != null) ...[
+                  TextButton(
                     onPressed: disabled || viewReason != null
                         ? null
-                        : () => changeView('saveView'),
-                    child: Text(context.tr("Newly save")),
+                        : () => changeView('saveView', current),
+                    child: Text(context.tr("Save changes")),
                   ),
-                  if (current != null) ...[
-                    TextButton(
-                      onPressed: disabled || viewReason != null
-                          ? null
-                          : () => changeView('saveView', current),
-                      child: Text(context.tr("Save changes")),
+                  TextButton(
+                    onPressed: disabled || viewChanged
+                        ? null
+                        : () => changeView(
+                            'defaultView',
+                            current['startup'] == true ? null : current,
+                          ),
+                    child: Text(
+                      current['startup'] == true
+                          ? context.tr("Remove start view")
+                          : context.tr("As a start view"),
                     ),
-                    TextButton(
-                      onPressed: disabled || viewChanged
-                          ? null
-                          : () => changeView(
-                              'defaultView',
-                              current['startup'] == true ? null : current,
-                            ),
-                      child: Text(
-                        current['startup'] == true
-                            ? context.tr("Remove start view")
-                            : context.tr("As a start view"),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: disabled || viewChanged
-                          ? null
-                          : () => changeView('deleteView', current),
-                      child: Text(context.tr("Delete view")),
-                    ),
-                  ],
+                  ),
+                  TextButton(
+                    onPressed: disabled || viewChanged
+                        ? null
+                        : () => changeView('deleteView', current),
+                    child: Text(context.tr("Delete view")),
+                  ),
                 ],
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ),
         if (feedback.isNotEmpty) liveMessage(context.tr(feedback)),
       ],

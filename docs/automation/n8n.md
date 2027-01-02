@@ -119,7 +119,7 @@ Use a clean Linux checkout with the repository's Flutter and Dart SDKs. The brow
 
 ```bash
 flutter pub get
-(cd apps/factory_dashboard && flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn --no-wasm-dry-run)
+dart run tools/web/build_dashboard.dart
 dart run tools/dart_distribution.dart prepare-container arm64
 dart run tools/pi/pi_bundle.dart
 ```

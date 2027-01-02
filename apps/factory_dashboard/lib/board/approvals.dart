@@ -1,7 +1,8 @@
+import '../ui/ui.dart';
+
 import 'dart:convert';
 
 import 'package:factory_core/orders.dart' show decodeUniqueJson;
-import 'package:material_ui/material_ui.dart';
 
 import 'approval_response.dart';
 import '../appearance/design.dart';
@@ -25,7 +26,7 @@ const _fields = {
   'tests': 'Required tests',
 };
 
-class Approvals extends StatefulWidget {
+class Approvals extends StatefulComponent {
   const Approvals({
     super.key,
     required this.request,
@@ -40,7 +41,7 @@ class Approvals extends StatefulWidget {
 }
 
 class _ApprovalsState extends State<Approvals> {
-  late String project = widget.project ?? '';
+  late String project = component.project ?? '';
   String stage = '', message = '';
   bool busy = false, only = false;
   List<_Row> items = [];
@@ -52,7 +53,7 @@ class _ApprovalsState extends State<Approvals> {
 
   Future<_Row> send(_Row body) async {
     final data = decodeUniqueJson(
-      await widget.request('overview', jsonEncode(body)),
+      await component.request('overview', jsonEncode(body)),
     ) as _Row;
     if (data['error'] != null) throw StateError(data['error']);
     return data;
@@ -77,7 +78,7 @@ class _ApprovalsState extends State<Approvals> {
       }
       if (!mounted) return;
       final data = await send({'action': 'approvals'});
-      items = approvalItems(data, account: widget.account);
+      items = approvalItems(data, account: component.account);
     } catch (_) {
       message = 'Releases not available. Please reload.';
     } finally {
@@ -85,36 +86,34 @@ class _ApprovalsState extends State<Approvals> {
     }
   }
 
-  Widget filter(
+  Component filter(
     String label,
     String value,
     Map<String, String> choices,
     ValueChanged<String> change,
-  ) => Semantics(
+  ) => DropdownButton<String>(
     label: context.tr(label),
-    child: DropdownButton<String>(
-      isExpanded: true,
-      value: value,
-      items: [
-        for (final option in choices.entries)
-          DropdownMenuItem(
-            value: option.key,
-            child: Text(
-              _stages.containsKey(option.key)
-                  ? context.tr(option.value)
-                  : option.value,
-              overflow: TextOverflow.ellipsis,
-            ),
+    isExpanded: true,
+    value: value,
+    items: [
+      for (final option in choices.entries)
+        DropdownMenuItem(
+          value: option.key,
+          child: Text(
+            _stages.containsKey(option.key)
+                ? context.tr(option.value)
+                : option.value,
+            overflow: TextOverflow.ellipsis,
           ),
-      ],
-      onChanged: (v) {
-        if (v != null) setState(() => change(v));
-      },
-    ),
+        ),
+    ],
+    onChanged: (v) {
+      if (v != null) setState(() => change(v));
+    },
   );
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final visible = items
         .where(
           (r) =>
@@ -128,20 +127,18 @@ class _ApprovalsState extends State<Approvals> {
       for (final r in items) r['document']['project'] as String,
     };
     return AlertDialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
       title: Text(context.tr("Approval center")),
       content: SizedBox(
         width: 640,
-        child: SingleChildScrollView(
+        child: ScrollArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
             children: [
               FilledButton(
                 onPressed: () => showDialog<void>(
                   context: context,
                   builder: (_) =>
-                      Operations(request: widget.request, initial: project),
+                      Operations(request: component.request, initial: project),
                 ),
                 child: Text(context.tr("Operations")),
               ),
@@ -195,7 +192,7 @@ class _ApprovalsState extends State<Approvals> {
   }
 }
 
-class _Decision extends StatefulWidget {
+class _Decision extends StatefulComponent {
   const _Decision({super.key, required this.row, required this.submit});
   final _Row row;
   final ValueChanged<_Row> submit;
@@ -206,15 +203,13 @@ class _Decision extends StatefulWidget {
 class _DecisionState extends State<_Decision> {
   String reason = '', evidence = '';
   @override
-  Widget build(BuildContext context) {
-    final r = widget.row, d = r['document'], review = r['stage'] == 'review';
-    Widget heading(String s) => Padding(
+  Component build(BuildContext context) {
+    final r = component.row, d = r['document'], review = r['stage'] == 'review';
+    Component heading(String s) => Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Text(s, style: geist(15, weight: 650, color: gold)),
     );
     return ExpansionTile(
-      tilePadding: EdgeInsets.zero,
-      expandedCrossAxisAlignment: CrossAxisAlignment.start,
       title: Text(
         '${context.tr(_stages[r["stage"]] ?? 'Unknown')} · ${context.tr(_labels[r["status"]] ?? 'Unknown')}',
         style: geist(16, color: gold),
@@ -230,8 +225,8 @@ class _DecisionState extends State<_Decision> {
             d["taskRevision"],
           ]),
         ),
-        copyableText('Commit · ${d["commit"]}'),
-        copyableText('SHA-256 · ${d["sha256"]}'),
+        Text('Commit · ${d["commit"]}'),
+        Text('SHA-256 · ${d["sha256"]}'),
         for (final s in r['blocked'])
           Text(s, style: TextStyle(color: context.colors.red)),
         for (final field in _fields.entries) ...[
@@ -261,13 +256,13 @@ class _DecisionState extends State<_Decision> {
             'v${h["version"]} · ${context.tr(_stages[h["stage"]] ?? 'Unknown')} · ${context.tr(_labels[h["verdict"]] ?? 'Unknown')}',
           ),
           Text('${h["actor"]} · ${h["created"]} UTC'),
-          copyableText('${h["head"]} · ${h["sha"]}'),
+          Text('${h["head"]} · ${h["sha"]}'),
           Text(h['reason']),
           if (h['evidence'].isNotEmpty)
             Text(context.tr("Evidence · {0}", [h["evidence"]])),
         ],
         if (r['canDecide'] == true) ...[
-          TextFormField(
+          TextField(
             initialValue: reason,
             decoration: InputDecoration(labelText: context.tr("Reason")),
             maxLength: 500,
@@ -275,7 +270,7 @@ class _DecisionState extends State<_Decision> {
             onChanged: (v) => setState(() => reason = v),
           ),
           if (review)
-            TextFormField(
+            TextField(
               initialValue: evidence,
               decoration: InputDecoration(
                 labelText: context.tr("Test demonstration for release"),
@@ -301,7 +296,7 @@ class _DecisionState extends State<_Decision> {
                               choice.key == 'approve' &&
                               evidence.trim().isEmpty)
                       ? null
-                      : () => widget.submit({
+                      : () => component.submit({
                           'action': 'decide',
                           'task': d['taskId'],
                           'project': d['project'],
@@ -322,6 +317,7 @@ class _DecisionState extends State<_Decision> {
             ),
           ),
       ],
+      crossAxisAlignment: 'start',
     );
   }
 }

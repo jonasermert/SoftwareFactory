@@ -1,6 +1,6 @@
-import 'dart:convert';
+import '../ui/ui.dart';
 
-import 'package:material_ui/material_ui.dart';
+import 'dart:convert';
 
 import '../appearance/design.dart';
 import '../platform/stub.dart';
@@ -32,7 +32,7 @@ const states = {
   'approve': 'Approved',
 };
 
-class PilotPanel extends StatefulWidget {
+class PilotPanel extends StatefulComponent {
   const PilotPanel({super.key, required this.request, required this.role});
   final Future<String> Function(String, String) request;
   final String role;
@@ -58,7 +58,7 @@ class _PilotState extends State<PilotPanel> {
       data = null;
     });
     try {
-      final raw = await widget.request('pilots', jsonEncode(payload));
+      final raw = await component.request('pilots', jsonEncode(payload));
       if (!mounted) return;
       if (raw == 'conflict') {
         error = 'The status has changed. Please reload and check again.';
@@ -84,15 +84,13 @@ class _PilotState extends State<PilotPanel> {
                 ? context.tr("Testing specifications")
                 : context.tr("Checking implementation"),
           ),
-          scrollable: true,
           content: SizedBox(
             width: 430,
             child: Column(
-              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(row['repository'], style: geist(16, weight: 600)),
-                SelectableText(row['head'], style: geist(12, mono: true)),
+                Text(row['head'], style: geist(12, mono: true)),
                 const SizedBox(height: 12),
                 Text(
                   context.tr(
@@ -151,7 +149,7 @@ class _PilotState extends State<PilotPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final rows = (data?['projects'] as List? ?? []).cast<_Map>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,7 +175,7 @@ class _PilotState extends State<PilotPanel> {
             style: geist(15, color: context.colors.red),
           ),
         if (data != null && rows.isEmpty)
-          SelectableText(
+          Text(
             context.tr(
               "No pilot stand yet. Im Terminal factory campaign refresh campaigns/regression-pilot.yaml Execution.",
             ),
@@ -205,7 +203,7 @@ class _PilotState extends State<PilotPanel> {
           const SizedBox(height: 16),
           for (final (i, row) in rows.indexed) card(i, row),
           if (data!['complete'] == true)
-            SelectableText(context.tr("Pilot test · {0}", [data!['evidence']])),
+            Text(context.tr("Pilot test · {0}", [data!['evidence']])),
           Text(
             context.tr(
               "Loading stand reads the local snapshot. Sync GitHub from the terminal with factory campaign refresh. Decisions are blocked one hour after retrieval.",
@@ -216,10 +214,10 @@ class _PilotState extends State<PilotPanel> {
     );
   }
 
-  Widget card(int i, _Map row) {
+  Component card(int i, _Map row) {
     final repo = row['repository'], status = row['status'];
     final editable =
-        row['action'] != null && ['admin', 'operator'].contains(widget.role);
+        row['action'] != null && ['admin', 'operator'].contains(component.role);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),

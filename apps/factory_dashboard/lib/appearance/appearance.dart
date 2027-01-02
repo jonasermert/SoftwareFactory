@@ -1,9 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'appearance_store.dart'
-    if (dart.library.js_interop) 'appearance_web.dart'
+import '../ui/ui.dart';
+import 'storage.dart'
+    if (dart.library.js_interop) 'storage_web.dart'
     as storage;
-import 'design.dart';
 
 /// Device preferences stay outside the board, login session and backups.
 typedef AppearanceStore = ({
@@ -11,9 +9,30 @@ typedef AppearanceStore = ({
   void Function(String) write,
 });
 
-class FactoryAppearance extends StatefulWidget {
-  const FactoryAppearance({super.key, required this.builder, this.store});
-  final Widget Function(Locale locale, ThemeData theme) builder;
+class _Appearance extends InheritedComponent {
+  const _Appearance({
+    required this.german,
+    required this.dark,
+    required super.child,
+  });
+  final bool german, dark;
+
+  static _Appearance? of(BuildContext context) =>
+      context.dependOnInheritedComponentOfExactType<_Appearance>();
+
+  @override
+  bool updateShouldNotify(_Appearance oldComponent) =>
+      oldComponent.german != german || oldComponent.dark != dark;
+}
+
+extension AppearanceContext on BuildContext {
+  /// `en` or `de`.
+  String get language => _Appearance.of(this)?.german ?? false ? 'de' : 'en';
+}
+
+class FactoryAppearance extends StatefulComponent {
+  const FactoryAppearance({super.key, required this.child, this.store});
+  final Component child;
   final AppearanceStore? store;
 
   @override
@@ -22,7 +41,7 @@ class FactoryAppearance extends StatefulWidget {
 
 class _AppearanceState extends State<FactoryAppearance> {
   late final AppearanceStore store =
-      widget.store ?? (read: storage.read, write: storage.write);
+      component.store ?? (read: storage.read, write: storage.write);
   bool german = false, dark = false;
 
   @override
@@ -42,6 +61,7 @@ class _AppearanceState extends State<FactoryAppearance> {
     } on Object {
       // Storage can be blocked by browser policy or a read-only profile.
     }
+    applyPreferences(dark: dark, language: language);
   }
 
   String get language => german ? 'de' : 'en';
@@ -50,6 +70,7 @@ class _AppearanceState extends State<FactoryAppearance> {
       german = useGerman ?? german;
       dark = useDark ?? dark;
     });
+    applyPreferences(dark: dark, language: language);
     try {
       store.write('$language-${dark ? 'dark' : 'light'}');
     } on Object {
@@ -58,23 +79,34 @@ class _AppearanceState extends State<FactoryAppearance> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      widget.builder(Locale(language), factoryTheme(dark: dark));
+  Component build(BuildContext context) =>
+      _Appearance(german: german, dark: dark, child: component.child);
 }
 
 /// Also available before authentication and on direct public status visits.
-class AppearanceControls extends StatelessWidget {
+class AppearanceControls extends StatelessComponent {
   const AppearanceControls({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final owner = context.findAncestorStateOfType<_AppearanceState>();
-    if (owner == null) return const SizedBox.shrink();
-    final german = Localizations.localeOf(context).languageCode == 'de';
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 4,
+    final current = _Appearance.of(context);
+    if (owner == null || current == null) return const Component.empty();
+    final _Appearance(:german, :dark) = current;
+    Component choice(String code, String name, bool selected) =>
+        Component.element(
+          tag: 'button',
+          classes: selected ? 'selected' : null,
+          attributes: {
+            'type': 'button',
+            'aria-label': name,
+            'aria-pressed': '$selected',
+          },
+          events: {'click': (_) => owner.change(useGerman: code == 'DE')},
+          children: [Component.text(code)],
+        );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         IconButton(
           key: const ValueKey('theme-toggle'),
@@ -83,49 +115,17 @@ class AppearanceControls extends StatelessWidget {
               : (dark ? 'Light theme' : 'Dark theme'),
           onPressed: () => owner.change(useDark: !dark),
           icon: Icon(
-            dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+            dark ? Icons.lightModeOutlined : Icons.darkModeOutlined,
             size: 20,
           ),
         ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: smallRadius,
-            border: Border.all(color: context.colors.line),
-            color: context.colors.panel,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final code in ['DE', 'EN'])
-                Semantics(
-                  selected: (code == 'DE') == german,
-                  child: TextButton(
-                    key: ValueKey('language-$code'),
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(44, 40),
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: smallRadius,
-                      ),
-                      foregroundColor: (code == 'DE') == german
-                          ? ink
-                          : context.colors.ink,
-                      backgroundColor: (code == 'DE') == german ? gold : null,
-                    ),
-                    onPressed: () => owner.change(useGerman: code == 'DE'),
-                    child: Text(
-                      code,
-                      semanticsLabel: code == 'DE' ? 'Deutsch' : 'English',
-                      style: TextStyle(
-                        fontFamily: dashboardFont('GeistMono'),
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
+        Component.element(
+          tag: 'div',
+          classes: 'languages',
+          children: [
+            choice('DE', 'Deutsch', german),
+            choice('EN', 'English', !german),
+          ],
         ),
       ],
     );

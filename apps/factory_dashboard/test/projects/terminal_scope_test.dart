@@ -1,13 +1,13 @@
+import '../support.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:factory_dashboard/projects/project_terminal.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   for (final finished in [true, false]) {
-    testWidgets(
+    testDashboard(
       'a click during polling only cancels the same running job (finished=$finished)',
       (tester) async {
         final poll = Completer<void>();
@@ -45,36 +45,36 @@ void main() {
           });
         }
 
-        await tester.pumpWidget(
-          MaterialApp(
+        await tester.show(
+          TestApp(
             home: ProjectTerminal(initial: 'demo', request: request),
           ),
         );
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Start'));
-        await tester.pumpAndSettle();
+        await tester.pump();
+        await tester.tap(see.text('Start'));
+        await tester.pump();
         await tester.pump(const Duration(milliseconds: 650));
         expect(calls, ['list', 'start', 'poll']);
-        final button = find.byType(FilledButton);
-        expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
-        await tester.tap(find.text('Cancel'));
+        final button = see.byType(FilledButton);
+        expect(tester.component<FilledButton>(button).onPressed, isNotNull);
+        await tester.tap(see.text('Cancel'));
         await tester.pump();
-        expect(tester.widget<FilledButton>(button).onPressed, isNull);
+        expect(tester.component<FilledButton>(button).onPressed, isNull);
         expect(calls, ['list', 'start', 'poll']);
         poll.complete();
-        await tester.pumpAndSettle();
+        await tester.pump();
         await tester.pump(const Duration(seconds: 2));
         expect(calls, ['list', 'start', 'poll', if (!finished) 'cancel']);
         expect(
-          find.textContaining(finished ? 'Successful' : 'Cancelled'),
-          findsOneWidget,
+          see.textContaining(finished ? 'Successful' : 'Cancelled'),
+          findsOneComponent,
         );
       },
     );
   }
 
   for (final reject in [false, true]) {
-    testWidgets(
+    testDashboard(
       'terminal polls, cancels and clears the previous checkout on change (denied=$reject)',
       (tester) async {
         final calls = <String>[];
@@ -122,39 +122,35 @@ void main() {
           });
         }
 
-        await tester.pumpWidget(
-          MaterialApp(
+        await tester.show(
+          TestApp(
             home: ProjectTerminal(initial: 'demo', request: request),
           ),
         );
-        await tester.pumpAndSettle();
-        expect(find.text('Start-up ready'), findsOneWidget);
-        await tester.tap(find.byTooltip('Orders'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('cli info').last);
-        await tester.pumpAndSettle();
-        await tester.tap(find.byType(TextField));
-        await tester.testTextInput.receiveAction(TextInputAction.done);
         await tester.pump();
-        expect(find.text('Example output'), findsOneWidget);
+        expect(see.text('Start-up ready'), findsOneComponent);
+        await tester.tap(see.byTooltip('Orders'));
+        await tester.pump();
+        await tester.tap(see.text('cli info').last);
+        await tester.pump();
+        await tester.submit(see.byType(TextField));
+        await tester.pump();
+        expect(see.text('Example output'), findsOneComponent);
         await tester.pump(const Duration(milliseconds: 650));
         await tester.pump();
-        expect(find.text('Updated output'), findsOneWidget);
-        await tester.tap(find.text('Cancel'));
-        await tester.pumpAndSettle();
-        expect(find.textContaining('Cancelled'), findsOneWidget);
-        await tester.tap(find.byType(DropdownButton<String>));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('other').last);
-        await tester.pumpAndSettle();
+        expect(see.text('Updated output'), findsOneComponent);
+        await tester.tap(see.text('Cancel'));
+        await tester.pump();
+        expect(see.textContaining('Cancelled'), findsOneComponent);
+        await tester.choose(see.text('demo'), 'other');
         expect(
-          find.text(reject ? 'denied' : 'Checking origin'),
-          findsOneWidget,
+          see.text(reject ? 'denied' : 'Checking origin'),
+          findsOneComponent,
         );
-        expect(find.text('Updated output'), findsNothing);
-        expect(find.text('Start-up ready'), findsNothing);
+        expect(see.text('Updated output'), findsNothing);
+        expect(see.text('Start-up ready'), findsNothing);
         expect(
-          tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+          tester.component<FilledButton>(see.byType(FilledButton)).onPressed,
           isNull,
         );
         await tester.pump(const Duration(seconds: 2));

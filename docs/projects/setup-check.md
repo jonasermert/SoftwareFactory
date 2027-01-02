@@ -30,8 +30,8 @@ The diagnosis requires a functioning registration. In the event of a start error
 ## Evidence
 
 - [Server tests](../../packages/factory_server/test/desktop/setup_check_test.dart) Check roles, missing SDK, read-only directories, working profiles and handling GitHub access files.
-- [Browser-Tests](../../packages/factory_browser/test/flutter_planning_test.dart) Check the read permission, a narrow view, the actual download and the re-check in the Flutter dialogue.
-- [Flutter-Tests](../../apps/factory_dashboard/test/setup/setup_check_panel_test.dart) check the export fields and the release of the start buttons after re-checking.
+- [Browser-Tests](../../packages/factory_browser/test/web_planning_test.dart) Check the read permission, a narrow view, the actual download and the re-check in the Flutter dialogue.
+- [Component tests](../../apps/factory_dashboard/test/setup/setup_check_panel_test.dart) check the export fields and the release of the start buttons after re-checking.
 
 ## Tool diagnosis (513–516)
 

@@ -12,15 +12,14 @@ void main() {
     () {
       final assets = Directory.systemTemp.createTempSync('font-package-');
       addTearDown(() => assets.delete(recursive: true));
-      const prefix = 'packages/factory_dashboard';
-      const base = '$prefix/assets/fonts';
+      const base = 'assets/fonts';
       File file(String name) =>
           File(p.joinAll([assets.path, ...name.split('/')]));
       final manifest = file('FontManifest.json');
       final entries = [
         for (final family in ['Geist', 'GeistMono'])
           {
-            'family': '$prefix/$family',
+            'family': family,
             'fonts': [
               {'asset': '$base/$family.ttf'},
             ],
@@ -34,7 +33,7 @@ void main() {
           ..writeAsStringSync(name);
       }
       checkWindowsFonts(assets);
-      entries.last['family'] = 'GeistMono';
+      entries.last['family'] = 'packages/other/GeistMono';
       manifest.writeAsStringSync(jsonEncode(entries));
       expect(() => checkWindowsFonts(assets), throwsStateError);
     },

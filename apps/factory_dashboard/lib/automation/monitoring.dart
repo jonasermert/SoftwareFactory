@@ -1,7 +1,7 @@
+import '../ui/ui.dart';
+
 import 'dart:async';
 import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 
 import '../quality/checks.dart';
 import '../quality/benchmark_center.dart';
@@ -33,18 +33,10 @@ String statusLabel(String status) =>
 String date(DateTime time) => time.toLocal().toString().substring(0, 16);
 String name(_Map r) => r['repository'].toString().split('/').last;
 
-class MonitoringPanel extends StatefulWidget {
-  const MonitoringPanel({
-    super.key,
-    required this.request,
-    required this.desktop,
-    this.initial,
-    this.pickDirectory,
-  });
+class MonitoringPanel extends StatefulComponent {
+  const MonitoringPanel({super.key, required this.request, this.initial});
   final Future<String> Function(String, String) request;
-  final bool desktop;
   final String? initial;
-  final Future<String?> Function()? pickDirectory;
   @override
   State<MonitoringPanel> createState() => _MonitoringPanelState();
 }
@@ -74,7 +66,7 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
     pending = true;
     try {
       final data = jsonDecode(
-        await widget.request(
+        await component.request(
           'monitor',
           jsonEncode(action ?? {'action': 'status'}),
         ),
@@ -110,7 +102,7 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
     late final String branch;
     try {
       final current = jsonDecode(
-        await widget.request(
+        await component.request(
           'monitor',
           jsonEncode({'action': 'preview', 'key': row['key']}),
         ),
@@ -143,25 +135,17 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
           ),
           content: SizedBox(
             width: 490,
-            child: SingleChildScrollView(
+            child: ScrollArea(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text("Branch · $branch", style: geist(15, weight: 600)),
-                  SelectableText(
-                    row['directory'],
-                    style: geist(13, mono: true),
-                  ),
+                  Text(row['directory'], style: geist(13, mono: true)),
                   const SizedBox(height: 12),
                   Text(
                     context.tr(
                       "Use only trusted projects. Code on this branch runs as the {0} even after you close this dialog.",
-                      [
-                        widget.desktop
-                            ? context.tr("Windows user")
-                            : context.tr("server user"),
-                      ],
+                      [context.tr("server user")],
                     ),
                     style: geist(14, height: 1.45),
                   ),
@@ -192,7 +176,6 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
                     ],
                   ),
                   SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
                     title: Text(context.tr("Check for new local commit")),
                     subtitle: Text(
                       context.tr(
@@ -242,15 +225,14 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
       builder: (_) => ChecksDialog(
         project: row['key'],
         name: name(row),
-        request: widget.request,
-        webHost: !widget.desktop,
+        request: component.request,
         directory: tools ? row['directory'] : null,
       ),
     );
     if (mounted) await load();
   }
 
-  Widget card(_Map row) {
+  Component card(_Map row) {
     final bench = row['benchmark'];
     final plan = row['plan'], last = row['last'], deps = row['dependencies'];
     final packages = (deps?['packages'] as List? ?? []).cast<_Map>();
@@ -374,31 +356,27 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
               style: geist(13, color: context.colors.green),
             )
           else
-            Material(
-              type: MaterialType.transparency,
-              child: ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: Text(
-                  '${packages.length == 1 ? context.tr("Update for 1 package") : context.tr("Updates for {0} Packages", [packages.length])} · ${date(DateTime.parse(deps["started"]))}',
-                  style: geist(14, weight: 600),
-                ),
-                children: [
-                  for (final p in packages)
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: SelectableText(
-                        context.tr("{0} · {1} → {2} · Resolvable: {3} · {4}", [
-                          p["name"],
-                          p["current"],
-                          p["latest"],
-                          p["resolvable"] ?? "–",
-                          p["direct"] ? "direct" : "indirect",
-                        ]),
-                        style: geist(13, mono: true, height: 1.6),
-                      ),
-                    ),
-                ],
+            ExpansionTile(
+              title: Text(
+                '${packages.length == 1 ? context.tr("Update for 1 package") : context.tr("Updates for {0} Packages", [packages.length])} · ${date(DateTime.parse(deps["started"]))}',
+                style: geist(14, weight: 600),
               ),
+              children: [
+                for (final p in packages)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      context.tr("{0} · {1} → {2} · Resolvable: {3} · {4}", [
+                        p["name"],
+                        p["current"],
+                        p["latest"],
+                        p["resolvable"] ?? "–",
+                        p["direct"] ? "direct" : "indirect",
+                      ]),
+                      style: geist(13, mono: true, height: 1.6),
+                    ),
+                  ),
+              ],
             ),
           const SizedBox(height: 12),
           Wrap(
@@ -424,22 +402,17 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
                       context: context,
                       builder: (_) => BenchmarkCenter(
                         project: row,
-                        request: widget.request,
+                        request: component.request,
                         enabled: enabled,
-                        desktop: widget.desktop,
                       ),
                     );
                     if (mounted) await load();
                   },
                 ),
-              if (enabled || (row["history"] == true && widget.desktop))
+              if (enabled)
                 OutlinedButton(
                   onPressed: () => checks(row),
-                  child: Text(
-                    enabled
-                        ? context.tr("Examinations & Packages")
-                        : context.tr("History"),
-                  ),
+                  child: Text(context.tr("Examinations & Packages")),
                 ),
               if (plan != null)
                 TextButton(
@@ -455,7 +428,7 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     int sum(String key) => rows.fold<int>(0, (n, r) => n + (r[key] as int));
     final passed = sum('passed'), failed = sum('failed');
     final rate = passed + failed == 0
@@ -480,20 +453,16 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
     visible.sort(
       (a, b) => a["key"] == b["key"]
           ? 0
-          : a['key'] == widget.initial
+          : a['key'] == component.initial
           ? -1
-          : b['key'] == widget.initial
+          : b['key'] == component.initial
           ? 1
           : name(a).compareTo(name(b)),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        label(
-          widget.desktop
-              ? context.tr("Local monitoring / Windows")
-              : context.tr("Monitoring / Dashboard machine"),
-        ),
+        label(context.tr("Monitoring / Dashboard machine")),
         const SizedBox(height: 12),
         Wrap(
           spacing: 24,
@@ -521,11 +490,7 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
         Text(
           context.tr(
             "Up to 50 checks per project. Cancelled runs do not affect the pass rate. Schedules run while {0} is active.",
-            [
-              widget.desktop
-                  ? context.tr("the desktop app")
-                  : context.tr("the web server"),
-            ],
+            [context.tr("the web server")],
           ),
           style: geist(13, color: context.colors.muted, height: 1.4),
         ),
@@ -540,7 +505,6 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
               child: TextField(
                 decoration: InputDecoration(
                   hintText: context.tr("Find project"),
-                  isDense: true,
                 ),
                 onChanged: (v) =>
                     setState(() => query = v.trim().toLowerCase()),
@@ -565,9 +529,8 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
                           projects: rows
                               .where((r) => r['directory'] != null)
                               .toList(),
-                          initial: widget.initial,
-                          request: widget.request,
-                          pickDirectory: widget.pickDirectory,
+                          initial: component.initial,
+                          request: component.request,
                         ),
                       );
                       if (mounted) await load();
@@ -575,7 +538,7 @@ class _MonitoringPanelState extends State<MonitoringPanel> {
             ),
             OutlinedButton.icon(
               label: const Text('Flutter Bench'),
-              icon: const Icon(Icons.leaderboard_outlined),
+              icon: const Icon(Icons.leaderboardOutlined),
               onPressed: () => showDialog<void>(
                 context: context,
                 builder: (_) => const FlutterBench(),

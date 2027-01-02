@@ -1,20 +1,19 @@
 # Local web acceptance
 
-## Flutter dashboard and Shelf
+## Web dashboard and Shelf
 
 Use a resolved Pub workspace with the Flutter SDK on PATH. Install the matching Playwright driver and its Chromium, Firefox and WebKit binaries. Export `FACTORY_PROBE_CHROMIUM`, `FACTORY_PROBE_FIREFOX` and `FACTORY_PROBE_WEBKIT` with the three absolute executable paths (including the WebKit launcher). Leave `FACTORY_GITHUB` and `FACTORY_WEB_CHECKOUTS` unset for this isolated run.
 
 Run from the repository root on Linux.
 
 ```bash
-(cd apps/factory_dashboard && flutter build web --no-pub --release \
-  --no-web-resources-cdn --output=build/dart-web) &&
+dart run tools/web/build_dashboard.dart &&
 dart run packages/factory_browser/bin/contracts.dart --flutter
 ```
 
-The full run fails if a browser is absent or two paths resolve to the same file. Each engine exercises the dashboard's Dart transport against a loopback Shelf server in a temporary profile. The test verifies conditional requests, competing edits, stale writes and session cleanup. A separate journey opens the compiled Flutter app, follows a task link, edits data and checks reload, network recovery and logout. At 320 CSS pixels the public status journey loads the compiled app from Shelf and substitutes only a fixed incident history for `/api/status`. It checks that no private API is requested, then tests day navigation and filtering across the UTC window. The planning journey checks the downloaded setup diagnostics, platform history and a cancelled, rejected and retried backup rehearsal against Shelf. Run sequentially to bound browser memory use.
+The full run fails if a browser is absent or two paths resolve to the same file. Each engine exercises the dashboard's Dart transport against a loopback Shelf server in a temporary profile. The test verifies conditional requests, competing edits, stale writes and session cleanup. A separate journey opens the compiled dashboard app, follows a task link, edits data and checks reload, network recovery and logout. At 320 CSS pixels the public status journey loads the compiled app from Shelf and substitutes only a fixed incident history for `/api/status`. It checks that no private API is requested, then tests day navigation and filtering across the UTC window. The planning journey checks the downloaded setup diagnostics, platform history and a cancelled, rejected and retried backup rehearsal against Shelf. Run sequentially to bound browser memory use.
 
-For a static client rollback and second upgrade, export `FACTORY_PREVIOUS_WEB` with the absolute path to a trusted earlier Flutter web build outside the output directory. With the browser paths still exported, run the rollout journey separately from the fresh-profile checks.
+For a static client rollback and second upgrade, export `FACTORY_PREVIOUS_WEB` with the absolute path to a trusted earlier web build outside the output directory. With the browser paths still exported, run the rollout journey separately from the fresh-profile checks.
 
 ```bash
 (cd packages/factory_browser && FACTORY_WEB_ACCEPTANCE=1 \
@@ -73,4 +72,4 @@ For images without an embedded SHA, the bundled web build version can provide a 
 
 ## Evidence and limits
 
-The [runner tests](../../tools/test/release/web_acceptance_test.dart) use simulated Docker calls. The [HTTP tests](../../tools/test/release/web_smoke_test.dart) deliver a deliberately damaged file. The [browser test](../../packages/factory_browser/test/flutter_planning_test.dart) and the [dashboard test](../../apps/factory_dashboard/test/quality/acceptance_panel_test.dart) check the import. Reports of the earlier Python and React version (v1) can still be read. A successful emulation replaces the hardware removal from Phase 44 not.
+The [runner tests](../../tools/test/release/web_acceptance_test.dart) use simulated Docker calls. The [HTTP tests](../../tools/test/release/web_smoke_test.dart) deliver a deliberately damaged file. The [browser test](../../packages/factory_browser/test/web_planning_test.dart) and the [dashboard test](../../apps/factory_dashboard/test/quality/acceptance_panel_test.dart) check the import. Reports of the earlier Python and React version (v1) can still be read. A successful emulation replaces the hardware removal from Phase 44 not.

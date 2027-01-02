@@ -1,10 +1,10 @@
+import '../support.dart';
+
 import 'dart:convert';
 
 import 'package:factory_dashboard/automation/activity.dart';
-import 'package:factory_dashboard/main.dart';
+import 'package:factory_dashboard/dashboard.dart';
 import 'package:factory_dashboard/setup/security_center.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../quality/preview_test.dart' show fixture;
 
@@ -48,11 +48,10 @@ String results({bool cached = false}) => jsonEncode({
     },
   ],
 });
-Future<void> tap(WidgetTester t, Finder f) async {
-  await t.ensureVisible(f);
-  await t.pumpAndSettle();
+Future<void> tap(Tester t, Finder f) async {
+  await t.pump();
   await t.tap(f);
-  await t.pumpAndSettle();
+  await t.pump();
 }
 
 void main() {
@@ -78,67 +77,63 @@ void main() {
     feed.compare(initial, {'runs': [], 'tasks': []});
     expect(feed.items, isEmpty);
   });
-  for (final desktop in [false, true]) {
-    testWidgets(
-      'Admin filters CVEs and requests guarded preview on desktop=$desktop',
-      (t) async {
-        await t.binding.setSurfaceSize(Size(desktop ? 1250 : 850, 1050));
-        addTearDown(() => t.binding.setSurfaceSize(null));
-        final calls = <Map>[];
-        await t.pumpWidget(
-          FactoryApp(
-            desktopSetup: desktop,
-            transport: (path, body) async {
-              if (path == 'snapshot') return fixture(path, body);
-              expect(path, 'overview');
-              final data = jsonDecode(body);
-              calls.add(data);
-              if (data['action'] == 'preparePackage')
-                return '{"state":"securityBlocked","id":"job"}';
-              return results();
-            },
-          ),
-        );
-        await t.pumpAndSettle();
-        await tap(t, find.text('Projects'));
-        await tap(t, find.text('Security'));
-        expect(find.text('Security Center'), findsOneWidget);
-        expect(find.text('child · 1.0.0'), findsOneWidget);
-        await tap(t, find.text('With CVE'));
-        expect(find.text('child · 1.0.0'), findsNothing);
-        await tap(t, find.text('Checking security update'));
-        await tap(t, find.text('Starting test'));
-        expect(calls.last['security'], true);
-        expect(calls.last['package'], 'demo');
-        expect(find.textContaining('No takeover'), findsOneWidget);
-        expect(find.text('Take over the lock file'), findsNothing);
-        await t.pumpWidget(const SizedBox());
-      },
-    );
+  for (final width in [850.0, 1250.0]) {
+    testDashboard('Admin filters CVEs and requests guarded preview at $width', (
+      t,
+    ) async {
+      await t.resize(width, 1050);
+      final calls = <Map>[];
+      await t.show(
+        FactoryApp(
+          initialUri: Uri(path: '/'),
+          transport: (path, body) async {
+            if (path == 'snapshot') return fixture(path, body);
+            expect(path, 'overview');
+            final data = jsonDecode(body);
+            calls.add(data);
+            if (data['action'] == 'preparePackage')
+              return '{"state":"securityBlocked","id":"job"}';
+            return results();
+          },
+        ),
+      );
+      await t.pump();
+      await tap(t, see.text('Projects'));
+      await tap(t, see.text('Security'));
+      expect(see.text('Security Center'), findsOneComponent);
+      expect(see.text('child · 1.0.0'), findsOneComponent);
+      await tap(t, see.text('With CVE'));
+      expect(see.text('child · 1.0.0'), findsNothing);
+      await tap(t, see.text('Checking security update'));
+      await tap(t, see.text('Starting test'));
+      expect(calls.last['security'], true);
+      expect(calls.last['package'], 'demo');
+      expect(see.textContaining('No takeover'), findsOneComponent);
+      expect(see.text('Take over the lock file'), findsNothing);
+      await t.show(const SizedBox());
+    });
   }
-  testWidgets(
+  testDashboard(
     'malformed reports clear previous actions and allow a safe retry',
     (t) async {
       String reply = results();
       final actions = <String>[];
-      await t.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: SecurityCenter(
-                request: (_, raw) async {
-                  actions.add(jsonDecode(raw)['action']);
-                  return reply;
-                },
-              ),
+      await t.show(
+        TestApp(
+          home: ScrollArea(
+            child: SecurityCenter(
+              request: (_, raw) async {
+                actions.add(jsonDecode(raw)['action']);
+                return reply;
+              },
             ),
           ),
         ),
       );
-      await t.pumpAndSettle();
-      final update = find.text('Checking security update');
-      final retry = find.text('Refresh OSV');
-      expect(update, findsOneWidget);
+      await t.pump();
+      final update = see.text('Checking security update');
+      final retry = see.text('Refresh OSV');
+      expect(update, findsOneComponent);
       for (final corrupt in <void Function(Map)>[
         (data) => data['rows'][0]['findings'][0].remove('fixed'),
         (data) => data['rows'][0]['findings'][0].remove('summary'),
@@ -151,23 +146,22 @@ void main() {
         corrupt(report);
         reply = jsonEncode(report);
         await tap(t, retry);
-        expect(t.takeException(), isNull);
         expect(
-          find.text('Test not achievable. Please try again.'),
-          findsOneWidget,
+          see.text('Test not achievable. Please try again.'),
+          findsOneComponent,
         );
         expect(update, findsNothing);
-        expect(find.textContaining('No known hits'), findsNothing);
+        expect(see.textContaining('No known hits'), findsNothing);
       }
       reply = results();
       await tap(t, retry);
-      expect(update, findsOneWidget);
+      expect(update, findsOneComponent);
       expect(actions, ['security', ...List.filled(7, 'securityRefresh')]);
-      await t.pumpWidget(const SizedBox());
+      await t.show(const SizedBox());
     },
   );
 
-  testWidgets(
+  testDashboard(
     'only fresh results permit a preview and closing never applies it',
     (t) async {
       final calls = <Map>[];
@@ -189,29 +183,22 @@ void main() {
         };
       }
 
-      await t.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: SecurityCenter(request: request),
-            ),
-          ),
+      await t.show(
+        TestApp(
+          home: ScrollArea(child: SecurityCenter(request: request)),
         ),
       );
-      await t.pumpAndSettle();
-      final update = find.widgetWithText(
-        FilledButton,
-        'Checking security update',
-      );
-      expect(t.widget<FilledButton>(update).onPressed, isNull);
-      await tap(t, find.text('Refresh OSV'));
-      expect(t.widget<FilledButton>(update).onPressed, isNotNull);
+      await t.pump();
+      final update = see.withText(FilledButton, 'Checking security update');
+      expect(t.component<FilledButton>(update).onPressed, isNull);
+      await tap(t, see.text('Refresh OSV'));
+      expect(t.component<FilledButton>(update).onPressed, isNotNull);
       await tap(t, update);
       expect(calls.map((entry) => entry['action']), [
         'security',
         'securityRefresh',
       ]);
-      await tap(t, find.text('Starting test'));
+      await tap(t, see.text('Starting test'));
       expect(calls.last, {
         'action': 'preparePackage',
         'key': 'demobutton',
@@ -220,47 +207,42 @@ void main() {
         'offline': false,
         'security': true,
       });
-      expect(find.text('demo · 1.0.0 → 1.2.0'), findsOneWidget);
-      expect(find.text('Take over the lock file'), findsOneWidget);
-      await tap(t, find.text('Close'));
+      expect(see.text('demo · 1.0.0 → 1.2.0'), findsOneComponent);
+      expect(see.text('Take over the lock file'), findsOneComponent);
+      await tap(t, see.text('Close'));
       expect(calls.map((entry) => entry['action']), [
         'security',
         'securityRefresh',
         'preparePackage',
         'securityStatus',
       ]);
-      expect(t.widget<FilledButton>(update).onPressed, isNull);
-      expect(find.text('Take over the lock file'), findsNothing);
-      expect(t.takeException(), isNull);
-      await t.pumpWidget(const SizedBox());
+      expect(t.component<FilledButton>(update).onPressed, isNull);
+      expect(see.text('Take over the lock file'), findsNothing);
+      await t.show(const SizedBox());
     },
   );
 
-  testWidgets('Unavailable feed disables updates on narrow screens', (t) async {
-    await t.binding.setSurfaceSize(const Size(340, 780));
-    addTearDown(() => t.binding.setSurfaceSize(null));
-    await t.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: SecurityCenter(
-              request: (_, _) async => results(cached: true),
-            ),
-          ),
+  testDashboard('Unavailable feed disables updates on narrow screens', (
+    t,
+  ) async {
+    await t.resize(340, 780);
+    await t.show(
+      TestApp(
+        home: ScrollArea(
+          child: SecurityCenter(request: (_, _) async => results(cached: true)),
         ),
       ),
     );
-    await t.pumpAndSettle();
-    expect(find.textContaining('OSV not available'), findsOneWidget);
+    await t.pump();
+    expect(see.textContaining('OSV not available'), findsOneComponent);
     expect(
       t
-          .widget<FilledButton>(
-            find.widgetWithText(FilledButton, 'Checking security update'),
+          .component<FilledButton>(
+            see.withText(FilledButton, 'Checking security update'),
           )
           .onPressed,
       isNull,
     );
-    expect(t.takeException(), isNull);
-    await t.pumpWidget(const SizedBox());
+    await t.show(const SizedBox());
   });
 }

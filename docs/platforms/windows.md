@@ -117,7 +117,7 @@ out or changing profiles, the next sign-in opens the overview.
 
 ## Surface and system integration
 
-Windows and Web use the same [FactoryApp](../../apps/factory_dashboard/lib/main.dart) and the same [Theme](../../apps/factory_dashboard/lib/appearance/design.dart). Flutter bundles Geist, Geist Mono and their OFL license from the shared dashboard package. Both Windows packaging paths check the registered font families and files before creating an installer. Layout and navigation adapt to the window width.
+The Windows app has its own [Flutter UI](../../apps/factory_windows/lib/dashboard/dashboard.dart) and [theme](../../apps/factory_windows/lib/dashboard/appearance/design.dart). The [web dashboard](../../apps/factory_dashboard/README.md) is a separate app with the same layout and server. Flutter bundles Geist, Geist Mono and their OFL license with the Windows app. Both Windows packaging paths check the registered font families and files before creating an installer. Layout and navigation adapt to the window width.
 
 - The window shows overview, projects, tasks, agents, runs, GitHub, analysis and knowledge.
 - GitHub links open in your browser. Exports use the Windows save dialog.

@@ -8,7 +8,8 @@ import '../containers/container_acceptance.dart' show checkArmTransfer;
 import '../dart_distribution.dart' show build, verifyDesktop, run;
 
 import '../release/desktop_recovery.dart' show verifyDesktopRecovery;
-import '../windows/windows_acceptance.dart' show measureInstall, installedDisplayVersion;
+import '../windows/windows_acceptance.dart'
+    show measureInstall, installedDisplayVersion;
 import '../windows/windows_probe.dart' show verifyEngine;
 
 Future<void> checkWindows() async {
@@ -137,7 +138,7 @@ Future<void> checkContainer(String arch) async {
     await run('docker', ['exec', name, '/app/bin/factory_server', 'health']);
     await check('/', 200);
     await check('/status', 200);
-    await check('/flutter_bootstrap.js', 200);
+    await check('/main.dart.js', 200);
     await check('/main.dart.js', 200);
     await check('/factory.js', 404);
     await check('/api/status', 200);

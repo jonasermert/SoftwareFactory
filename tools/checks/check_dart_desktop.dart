@@ -71,7 +71,7 @@ Future<void> main(List<String> args) async {
       if (exitCode != 0) return;
     }
     exitCode = await run(
-      'apps/factory_dashboard',
+      'apps/factory_windows',
       Platform.isWindows ? 'flutter.bat' : 'flutter',
       ['test', '--no-pub'],
       desktop: true,

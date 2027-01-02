@@ -29,7 +29,7 @@ class _Discard implements Sink<List<int>> {
 
 void _verifyZip(
   File file, {
-  required bool flutterWeb,
+  required bool dashboardWeb,
   required String head,
   required String version,
 }) {
@@ -66,8 +66,8 @@ void _verifyZip(
       );
       // Streaming decompression checks the declared length and CRC without
       // writing files or retaining the entire uncompressed archive.
-      final stamp = flutterWeb && name == 'version.json';
-      if (flutterWeb) {
+      final stamp = dashboardWeb && name == 'version.json';
+      if (dashboardWeb) {
         _verify(
           stamp
               ? header.uncompressedSize <= 1024 * 1024
@@ -77,7 +77,7 @@ void _verifyZip(
       }
       final digest = _FileDigest();
       final hash = sha256.startChunkedConversion(digest);
-      final sink = zip.SinkOutputStream(flutterWeb ? hash : _Discard());
+      final sink = zip.SinkOutputStream(dashboardWeb ? hash : _Discard());
       if (stamp)
         sink.watch = (chunk) {
           _verify(
@@ -91,7 +91,7 @@ void _verifyZip(
         ..throwOnError = true
         ..decompress(sink);
       sink.flush();
-      if (flutterWeb) {
+      if (dashboardWeb) {
         hash.close();
         if (!stamp) assets[name] = digest.value.toString();
       }
@@ -105,13 +105,13 @@ void _verifyZip(
       entries.filePosition >= 0 &&
           names.length == entries.totalCentralDirectoryEntries &&
           nonempty.containsAll(
-            flutterWeb
-                ? {...requiredFlutterAssets, 'version.json'}
+            dashboardWeb
+                ? {...requiredDashboardAssets, 'version.json'}
                 : requiredWebFiles,
           ),
       'Web Archive incomplete or damaged',
     );
-    if (flutterWeb) {
+    if (dashboardWeb) {
       final info = decodeUniqueJson(utf8.decode(metadata.takeBytes()));
       _verify(
         info is RowData &&
@@ -119,7 +119,7 @@ void _verifyZip(
             info['package_name'] == 'factory_dashboard' &&
             info['version'] == version &&
             const DeepCollectionEquality().equals(info['hashes'], assets),
-        'Flutter build does not match the candidate',
+        'Dashboard build does not match the candidate',
       );
     }
   } finally {
@@ -189,14 +189,14 @@ Future<RowData> inspectBundle(
       'File verification failed: $name',
     );
   }
-  final flutterWeb = manifest['schema'] == 'factory.candidate.v2';
+  final dashboardWeb = manifest['schema'] == 'factory.candidate.v2';
   _verify(
-    !manifest.containsKey('schema') || flutterWeb,
+    !manifest.containsKey('schema') || dashboardWeb,
     'Unsupported candidate schema',
   );
   _verifyZip(
     file(archive),
-    flutterWeb: flutterWeb,
+    dashboardWeb: dashboardWeb,
     head: head,
     version: version,
   );

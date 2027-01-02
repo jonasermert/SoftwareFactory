@@ -12,6 +12,7 @@ name: Web acceptance
       - 'packages/factory_server/**'
       - 'tools/containers/container_acceptance.dart'
       - 'tools/containers/container_knowledge.dart'
+      - 'tools/web/build_dashboard.dart'
       - 'scripts/**'
       - 'config/**'
       - 'factory/**'
@@ -52,10 +53,9 @@ jobs:
       - name: Install the engine version used by Dart Playwright
         working-directory: packages/factory_browser
         run: dart run playwright install --with-deps "$FACTORY_BROWSER"
-      - name: Compile Flutter release assets
-        working-directory: apps/factory_dashboard
-        run: flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn
-      - name: Verify the selected Flutter engine against Shelf
+      - name: Compile the web dashboard
+        run: dart run tools/web/build_dashboard.dart
+      - name: Verify the dashboard in the selected browser against Shelf
         run: dart run packages/factory_browser/bin/contracts.dart --flutter "$FACTORY_BROWSER"
 
   container:
@@ -81,8 +81,7 @@ jobs:
           flutter-version: '3.50.4'
           cache: true
       - run: flutter pub get --enforce-lockfile
-      - working-directory: apps/factory_dashboard
-        run: flutter build web --output=build/dart-web --release --no-pub --no-web-resources-cdn
+      - run: dart run tools/web/build_dashboard.dart
       - if: matrix.arch == 'arm64'
         run: dart run tools/containers/container_acceptance.dart pi-arm64 --mode emulated --isolated
       - if: matrix.arch == 'amd64'

@@ -1,21 +1,33 @@
 name: factory_windows
-description: Native Windows host for the shared Software Factory dashboard.
+description: Native Windows app for Software Factory.
 publish_to: none
 resolution: workspace
 version: 2.0.0-rc.11
 environment:
   sdk: ^3.13.0
+  flutter: ">=3.47.0"
 dependencies:
   flutter:
     sdk: flutter
-  factory_dashboard:
-    path: ../factory_dashboard
+  factory_core: any
+  # Only the plain Dart parts, such as translations and link rules.
+  factory_dashboard: any
+  material_ui: ^1.14.0
   win32: ^6.4.0
   ffi: ^2.1.4
   file_selector: ^1.0.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^6.0.0
 flutter:
   uses-material-design: true
-  # Flutter includes Geist and its license from the factory_dashboard package.
+  assets:
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist.ttf
+    - family: GeistMono
+      fonts:
+        - asset: assets/fonts/GeistMono.ttf

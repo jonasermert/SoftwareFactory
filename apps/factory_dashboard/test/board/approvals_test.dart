@@ -1,9 +1,9 @@
+import '../support.dart';
+
 import 'dart:convert';
 
 import 'package:factory_core/orders.dart';
 import 'package:factory_dashboard/board/approvals.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 Map<String, dynamic> review(bool can) {
   final doc = {
@@ -51,11 +51,10 @@ Map<String, dynamic> review(bool can) {
 }
 
 void main() {
-  testWidgets(
+  testDashboard(
     'a changed order or inconsistent permission cannot become actionable',
     (t) async {
-      await t.binding.setSurfaceSize(const Size(430, 900));
-      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.resize(430, 900);
       final calls = <String>[];
       final row = review(true);
       final replies = [
@@ -113,103 +112,96 @@ void main() {
           'items': [row],
         }),
       ];
-      await t.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Approvals(
-              account: 'reviewer',
-              request: (route, body) async {
-                calls.add(jsonDecode(body)['action']);
-                return replies[calls.length - 1];
-              },
-            ),
+      await t.show(
+        TestApp(
+          home: Approvals(
+            account: 'reviewer',
+            request: (route, body) async {
+              calls.add(jsonDecode(body)['action']);
+              return replies[calls.length - 1];
+            },
           ),
         ),
       );
-      await t.pumpAndSettle();
+      await t.pump();
       for (var i = 1; i < replies.length; i++) {
         expect(
-          find.text('Releases not available. Please reload.'),
-          findsOneWidget,
+          see.text('Releases not available. Please reload.'),
+          findsOneComponent,
         );
-        expect(find.byType(ExpansionTile), findsNothing);
-        await t.tap(find.text('Reload'));
-        await t.pumpAndSettle();
+        expect(see.byType(ExpansionTile), findsNothing);
+        await t.tap(see.text('Reload'));
+        await t.pump();
       }
-      await t.tap(find.text('Review · Open'));
-      await t.pumpAndSettle();
-      expect(find.text('Approve'), findsOneWidget);
+      await t.tap(see.text('Review · Open'));
+      await t.pump();
+      expect(see.text('Approve'), findsOneComponent);
       expect(calls, List.filled(replies.length, 'approvals'));
     },
   );
   for (final (can, saved) in [(false, false), (true, false), (true, true)]) {
-    testWidgets('Review permission $can and receipt $saved', (t) async {
-      await t.binding.setSurfaceSize(const Size(430, 900));
-      addTearDown(() => t.binding.setSurfaceSize(null));
+    testDashboard('Review permission $can and receipt $saved', (t) async {
+      await t.resize(430, 900);
       Map? sent;
-      await t.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Approvals(
-              request: (route, body) async {
-                final data = jsonDecode(body);
-                if (data['action'] == 'decide') {
-                  sent = data;
-                  return jsonEncode({'saved': saved});
-                }
-                return jsonEncode({
-                  "items": [review(can)],
-                });
-              },
-            ),
+      await t.show(
+        TestApp(
+          home: Approvals(
+            request: (route, body) async {
+              final data = jsonDecode(body);
+              if (data['action'] == 'decide') {
+                sent = data;
+                return jsonEncode({'saved': saved});
+              }
+              return jsonEncode({
+                "items": [review(can)],
+              });
+            },
           ),
         ),
       );
-      await t.pumpAndSettle();
-      await t.tap(find.text('Review · Open'));
-      await t.pumpAndSettle();
-      expect(find.text('Unit tests'), findsOneWidget);
-      final approve = find.widgetWithText(OutlinedButton, 'Approve');
+      await t.pump();
+      await t.tap(see.text('Review · Open'));
+      await t.pump();
+      expect(see.text('Unit tests'), findsOneComponent);
+      final approve = see.withText(OutlinedButton, 'Approve');
       if (!can) {
         expect(approve, findsNothing);
         return;
       }
-      await t.enterText(find.byType(TextField).first, 'Target tested');
-      await t.pumpAndSettle();
-      expect(t.widget<OutlinedButton>(approve).onPressed, isNull);
-      await t.enterText(find.byType(TextField).last, 'Test report');
-      await t.pumpAndSettle();
-      expect(t.widget<OutlinedButton>(approve).onPressed, isNotNull);
+      await t.enterText(see.byType(TextField).first, 'Target tested');
+      await t.pump();
+      expect(t.component<OutlinedButton>(approve).onPressed, isNull);
+      await t.enterText(see.byType(TextField).last, 'Test report');
+      await t.pump();
+      expect(t.component<OutlinedButton>(approve).onPressed, isNotNull);
       // Flutter counts graphemes, both servers use Unicode scalar values.
-      await t.enterText(find.byType(TextField).first, '🇩🇪' * 251);
-      await t.pumpAndSettle();
-      expect(t.widget<OutlinedButton>(approve).onPressed, isNull);
-      await t.enterText(find.byType(TextField).first, 'Target tested');
-      await t.enterText(find.byType(TextField).last, '🇩🇪' * 501);
-      await t.pumpAndSettle();
-      expect(t.widget<OutlinedButton>(approve).onPressed, isNull);
-      await t.enterText(find.byType(TextField).last, 'Test report');
-      await t.pumpAndSettle();
-      final title = find.text('Review · Open');
-      await t.ensureVisible(title);
-      await t.pumpAndSettle();
+      await t.enterText(see.byType(TextField).first, '🇩🇪' * 251);
+      await t.pump();
+      expect(t.component<OutlinedButton>(approve).onPressed, isNull);
+      await t.enterText(see.byType(TextField).first, 'Target tested');
+      await t.enterText(see.byType(TextField).last, '🇩🇪' * 501);
+      await t.pump();
+      expect(t.component<OutlinedButton>(approve).onPressed, isNull);
+      await t.enterText(see.byType(TextField).last, 'Test report');
+      await t.pump();
+      final title = see.text('Review · Open');
+      await t.pump();
       await t.tap(title);
-      await t.pumpAndSettle();
+      await t.pump();
       await t.tap(title);
-      await t.pumpAndSettle();
-      expect(find.text('Target tested'), findsOneWidget);
-      expect(find.text('Test report'), findsOneWidget);
-      await t.ensureVisible(approve);
-      await t.pumpAndSettle();
+      await t.pump();
+      expect(see.text('Target tested'), findsOneComponent);
+      expect(see.text('Test report'), findsOneComponent);
+      await t.pump();
       await t.tap(approve);
-      await t.pumpAndSettle();
+      await t.pump();
       expect(
-        find.text('Decision stored.'),
-        saved ? findsOneWidget : findsNothing,
+        see.text('Decision stored.'),
+        saved ? findsOneComponent : findsNothing,
       );
       expect(
-        find.text('Failed decision. Re-check status and eligibility.'),
-        saved ? findsNothing : findsOneWidget,
+        see.text('Failed decision. Re-check status and eligibility.'),
+        saved ? findsNothing : findsOneComponent,
       );
       expect(sent?['reason'], 'Target tested');
       expect(sent?['token'], 'a' * 64);

@@ -54,33 +54,42 @@ void main() {
     }
   });
 
-  test('default web and quality jobs use the Flutter app and Dart checks', () {
-    Map jobs(String name) => loadYaml(
-      File('.github/workflows/$name.yml').readAsStringSync(),
-    )['jobs'];
-    final web = jobs('web-acceptance'), quality = jobs('quality');
-    for (final config in [web, quality]) {
+  test(
+    'default web and quality jobs use the web dashboard and Dart checks',
+    () {
+      Map jobs(String name) => loadYaml(
+        File('.github/workflows/$name.yml').readAsStringSync(),
+      )['jobs'];
+      final web = jobs('web-acceptance'), quality = jobs('quality');
+      for (final config in [web, quality]) {
+        expect(
+          config.toString(),
+          isNot(matches(RegExp(r'setup-(python|node)|\b(python|npm|pip)\b'))),
+        );
+      }
       expect(
-        config.toString(),
-        isNot(matches(RegExp(r'setup-(python|node)|\b(python|npm|pip)\b'))),
+        quality['dashboard']['steps'].toString(),
+        allOf(
+          contains('dart test'),
+          contains('tools/web/build_dashboard.dart'),
+        ),
       );
-    }
-    expect(
-      quality['dashboard']['steps'].toString(),
-      contains('--platform chrome test/platform/browser_contracts.dart'),
-    );
-    expect(
-      quality['evidence']['steps'].toString(),
-      contains('tools/check_quality.dart'),
-    );
-    expect(web['browser']['strategy']['matrix']['browser'], [
-      'chromium',
-      'firefox',
-      'webkit',
-    ]);
-    final steps = web['browser']['steps'].toString();
-    expect(steps, contains('flutter build web --output=build/dart-web'));
-    expect(steps, contains(r'contracts.dart --flutter "$FACTORY_BROWSER"'));
-    expect(web['container']['strategy']['matrix']['arch'], ['amd64', 'arm64']);
-  });
+      expect(
+        quality['evidence']['steps'].toString(),
+        contains('tools/check_quality.dart'),
+      );
+      expect(web['browser']['strategy']['matrix']['browser'], [
+        'chromium',
+        'firefox',
+        'webkit',
+      ]);
+      final steps = web['browser']['steps'].toString();
+      expect(steps, contains('dart run tools/web/build_dashboard.dart'));
+      expect(steps, contains(r'contracts.dart --flutter "$FACTORY_BROWSER"'));
+      expect(web['container']['strategy']['matrix']['arch'], [
+        'amd64',
+        'arm64',
+      ]);
+    },
+  );
 }

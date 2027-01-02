@@ -43,7 +43,7 @@ tests/test_dashboard.py	DashboardTests.test_report_arrival_replacement_and_remov
 tests/test_dashboard.py	DashboardTests.test_same_second_runs_have_distinct_ids	packages/factory_server/test/runtime/http_test.dart	same-second run IDs, UTC, malformed steps, redaction and changing account scope	-
 tests/test_dashboard.py	DashboardTests.test_cached_reads	packages/factory_server/test/runtime/http_test.dart	report cache serializes loads, recovers from interrupted loads and never returns mutable rows	-
 tests/test_dashboard.py	DashboardTests.test_compose	packages/factory_server/test/automation/container_test.dart	test_root_compose and test_compose keep dashboard restrictions with a separate trial volume	-
-tests/test_dashboard_transport.py	TransportTests.test_conditional_round_trip	packages/factory_browser/test/flutter_transport_test.dart	live dashboard transport, conditional snapshots and concurrent writes	-
+tests/test_dashboard_transport.py	TransportTests.test_conditional_round_trip	packages/factory_browser/test/web_transport_test.dart	live dashboard transport, conditional snapshots and concurrent writes	-
 tests/test_desktop.py	DesktopTest.test_setup_logout_and_persistence	packages/factory_server/test/desktop/desktop_pipe_test.dart	bootstrap, logout, restart and persistence	-
 tests/test_desktop.py	DesktopTest.test_restricted_user	packages/factory_server/test/desktop/desktop_pipe_test.dart	viewer cannot escape scope or access storage	-
 tests/test_desktop.py	DesktopTest.test_backup_restore_requires_admin_and_confirmation	packages/factory_server/test/desktop/desktop_pipe_test.dart	restore needs confirmation, drops sessions and supports undo	-

@@ -13,7 +13,7 @@ class _Discard implements Sink<List<int>> {
   void close() {}
 }
 
-const _fonts = 'data/flutter_assets/packages/factory_dashboard/assets/fonts';
+const _fonts = 'data/flutter_assets/assets/fonts';
 final _required = {
   'softwarefactory.exe',
   'flutter_windows.dll',

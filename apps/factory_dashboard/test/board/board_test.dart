@@ -1,8 +1,8 @@
+import '../support.dart';
+
 import 'dart:convert';
 
-import 'package:factory_dashboard/main.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:factory_dashboard/dashboard.dart';
 
 void main() {
   Future<String> fake(String path, String body) async => jsonEncode({
@@ -32,57 +32,56 @@ void main() {
       },
     ],
   });
-  testWidgets('phone shows reports and navigates to workers', (tester) async {
-    final semantics = tester.ensureSemantics();
-    await tester.binding.setSurfaceSize(const Size(360, 780));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(FactoryApp(transport: fake));
-    await tester.pumpAndSettle();
-    expect(find.text('Test history'), findsOneWidget);
-    expect(
-      tester
-          .getSemantics(find.text('Your projects\nat a glance.'))
-          .headingLevel,
-      1,
-    );
-    await tester.tap(find.byIcon(Icons.hub_outlined));
-    await tester.pumpAndSettle();
-    expect(find.text('tester'), findsOneWidget);
-    final heading = find.ancestor(
-      of: find.text('Agents'),
-      matching: find.byWidgetPredicate(
-        (widget) => widget is Semantics && widget.properties.headingLevel == 1,
+  testDashboard('phone shows reports and navigates to workers', (tester) async {
+    await tester.resize(360, 780);
+    await tester.show(
+      FactoryApp(
+        initialUri: Uri(path: '/'),
+        transport: fake,
       ),
     );
-    expect(tester.getSemantics(heading).headingLevel, 1);
-    semantics.dispose();
-    expect(tester.takeException(), isNull);
+    await tester.pump();
+    expect(see.text('Test history'), findsOneComponent);
+    expect(
+      tester.tagsAround(see.text('Your projects\nat a glance.')),
+      contains('h1'),
+    );
+    await tester.tap(see.byIcon(Icons.hubOutlined));
+    await tester.pump();
+    expect(see.text('tester'), findsOneComponent);
+    expect(tester.tagsAround(see.text('Agents').first), contains('h1'));
   });
-  testWidgets('wide layout creates a task', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(1280, 800));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(FactoryApp(transport: fake));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Tasks'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('New task'));
-    await tester.pumpAndSettle();
+  testDashboard('wide layout creates a task', (tester) async {
+    await tester.resize(1280, 800);
+    await tester.show(
+      FactoryApp(
+        initialUri: Uri(path: '/'),
+        transport: fake,
+      ),
+    );
+    await tester.pump();
+    await tester.tap(see.text('Tasks'));
+    await tester.pump();
+    await tester.tap(see.text('New task'));
+    await tester.pump();
     await tester.enterText(
-      find.byKey(const ValueKey('task-title')),
+      see.byKey(const ValueKey('task-title')),
       'Preparing for review',
     );
     await tester.pump();
-    await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-    expect(find.text('Preparing for review'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+    await tester.tap(see.text('Save'));
+    await tester.pump();
+    expect(see.text('Preparing for review'), findsOneComponent);
   });
-  testWidgets('failed request offers retry', (tester) async {
-    await tester.pumpWidget(
-      FactoryApp(transport: (_, _) async => throw Exception()),
+  testDashboard('failed request offers retry', (tester) async {
+    await tester.show(
+      FactoryApp(
+        initialUri: Uri(path: '/'),
+        transport: (_, _) async => throw Exception(),
+      ),
     );
-    await tester.pumpAndSettle();
-    expect(find.textContaining('not reachable'), findsOneWidget);
-    expect(find.byTooltip('Refresh'), findsOneWidget);
+    await tester.pump();
+    expect(see.textContaining('not reachable'), findsOneComponent);
+    expect(see.byTooltip('Refresh'), findsOneComponent);
   });
 }

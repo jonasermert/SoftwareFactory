@@ -7,7 +7,7 @@ InputDecoration _boardInput(
   String label,
   String value,
   int limit, {
-  Widget? suffixIcon,
+  Component? suffixIcon,
 }) {
   final count = value.runes.length;
   return InputDecoration(
@@ -20,7 +20,7 @@ InputDecoration _boardInput(
   );
 }
 
-class _Editor extends StatefulWidget {
+class _Editor extends StatefulComponent {
   const _Editor({
     required this.panel,
     required this.task,
@@ -35,12 +35,12 @@ class _Editor extends StatefulWidget {
 }
 
 class _EditorState extends State<_Editor> {
-  late final t = widget.task;
+  late final t = component.task;
   late String project =
       t?['project'] ??
-      widget.parent?['project'] ??
-      widget.panel.project ??
-      widget.panel.projects.first['key'];
+      component.parent?['project'] ??
+      component.panel.project ??
+      component.panel.projects.first['key'];
   late String title = t?['title'] ?? '',
       agent = t?['agent'] ?? '',
       priority = t?['priority'] ?? 'normal',
@@ -53,9 +53,9 @@ class _EditorState extends State<_Editor> {
   ];
   late final initialIds = List<int>.from(t?['dependsOn'] ?? []);
   late final ids = [...initialIds];
-  Widget prerequisites() {
+  Component prerequisites() {
     final rows = {
-      for (final row in widget.panel.rows)
+      for (final row in component.panel.rows)
         if (row['project'] == project) row['id'] as int: row,
     };
     final excluded = <int>{};
@@ -140,13 +140,13 @@ class _EditorState extends State<_Editor> {
 
           return AlertDialog(
             title: Text(context.tr('Edit checklist item')),
-            content: TextFormField(
+            content: TextField(
               autofocus: true,
               initialValue: title,
               maxLength: _itemLimit,
               decoration: _boardInput(context, label, title.trim(), _itemLimit),
               onChanged: (value) => update(() => title = value),
-              onFieldSubmitted: (_) => confirm(),
+              onSubmitted: (_) => confirm(),
             ),
             actions: [
               TextButton(
@@ -180,7 +180,7 @@ class _EditorState extends State<_Editor> {
       .toSet()
       .toList();
   void submit() {
-    if (widget.discussion) {
+    if (component.discussion) {
       Navigator.pop(context, {..._ref(t!), 'comment': comment});
       return;
     }
@@ -199,7 +199,7 @@ class _EditorState extends State<_Editor> {
       Navigator.pop(context, {
         ...data,
         'project': project,
-        if (widget.parent != null) 'parent': widget.parent!['id'],
+        if (component.parent != null) 'parent': component.parent!['id'],
       });
     } else {
       data.removeWhere((k, v) => jsonEncode(v) == jsonEncode(t![k]));
@@ -210,18 +210,7 @@ class _EditorState extends State<_Editor> {
     }
   }
 
-  Future<void> calendar() async {
-    final date = await showDatePicker(
-      context: context,
-      initialDate: DateTime.tryParse(due) ?? DateTime.now(),
-      firstDate: DateTime(1),
-      lastDate: DateTime(9999, 12, 31),
-    );
-    if (mounted && date != null)
-      setState(() => due = date.toIso8601String().substring(0, 10));
-  }
-
-  Widget field(
+  Component field(
     String name,
     String value,
     int limit,
@@ -229,7 +218,7 @@ class _EditorState extends State<_Editor> {
     int lines = 1,
     bool splitLabels = false,
     Key? key,
-  }) => TextFormField(
+  }) => TextField(
     key: key,
     initialValue: value,
     maxLines: lines,
@@ -240,11 +229,11 @@ class _EditorState extends State<_Editor> {
     onChanged: (v) => setState(() => change(v)),
   );
   @override
-  Widget build(BuildContext context) {
-    final archived = t?['archived'] == true || widget.panel.readOnly;
+  Component build(BuildContext context) {
+    final archived = t?['archived'] == true || component.panel.readOnly;
     final invalid =
         labels.length > 12 || labels.any((s) => s.runes.length > 32);
-    final ready = widget.discussion
+    final ready = component.discussion
         ? comment.trim().isNotEmpty && comment.runes.length <= 2000
         : title.trim().isNotEmpty &&
               title.runes.length <= 140 &&
@@ -253,28 +242,26 @@ class _EditorState extends State<_Editor> {
               !invalid &&
               item.text.trim().isEmpty;
     return AlertDialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 24),
       title: Text(
-        widget.discussion
+        component.discussion
             ? context.tr("Comments and progress")
             : t != null
             ? context.tr("Task #{0}", [t!['id']])
-            : widget.parent == null
+            : component.parent == null
             ? context.tr("Create task")
-            : context.tr("Sub-task to #{0}", [widget.parent!['id']]),
+            : context.tr("Sub-task to #{0}", [component.parent!['id']]),
       ),
       content: SizedBox(
         width: 490,
-        child: SingleChildScrollView(
+        child: ScrollArea(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: widget.discussion
+            children: component.discussion
                 ? [
                     if (t?['issue'] != null) _issueSource(context, t!['issue']),
                     Text(title, style: geist(18, weight: 650)),
                     if (t != null)
-                      ..._dependencyInfo(context, t!, widget.panel.rows),
+                      ..._dependencyInfo(context, t!, component.panel.rows),
                     if (archived) _preview(context, description),
                     if (!archived)
                       field(
@@ -295,11 +282,11 @@ class _EditorState extends State<_Editor> {
                   ]
                 : [
                     if (t?['issue'] != null) _issueSource(context, t!['issue']),
-                    if (t == null && widget.parent == null)
+                    if (t == null && component.parent == null)
                       _select(
                         project,
                         {
-                          for (final p in widget.panel.projects)
+                          for (final p in component.panel.projects)
                             p['key']: p['key'],
                         },
                         (v) => setState(() {
@@ -327,18 +314,15 @@ class _EditorState extends State<_Editor> {
                     _select(agent, {
                       '': context.tr('Not allocated'),
                       if (agent != '') agent: agent,
-                      for (final a in widget.panel.agents) a['name']: a['name'],
+                      for (final a in component.panel.agents)
+                        a['name']: a['name'],
                     }, (v) => setState(() => agent = v)),
                     Wrap(
                       children: [
-                        TextButton.icon(
-                          onPressed: calendar,
-                          icon: const Icon(Icons.calendar_today),
-                          label: Text(
-                            due.isEmpty
-                                ? context.tr("Select the maturity date")
-                                : due,
-                          ),
+                        DateField(
+                          label: context.tr("Select the maturity date"),
+                          value: due,
+                          onChanged: (value) => setState(() => due = value),
                         ),
                         if (due != '')
                           IconButton(
@@ -385,7 +369,7 @@ class _EditorState extends State<_Editor> {
                             tooltip: context.tr("Remove {0}", [entry["title"]]),
                             onPressed: () =>
                                 setState(() => items.remove(entry)),
-                            icon: const Icon(Icons.remove_circle_outline),
+                            icon: const Icon(Icons.removeCircleOutline),
                           ),
                           Expanded(
                             child: CheckboxListTile(
@@ -398,7 +382,7 @@ class _EditorState extends State<_Editor> {
                           IconButton(
                             tooltip: context.tr('Edit {0}', [entry['title']]),
                             onPressed: () => _renameChecklistItem(entry),
-                            icon: const Icon(Icons.edit_outlined),
+                            icon: const Icon(Icons.editOutlined),
                           ),
                         ],
                       ),
@@ -435,7 +419,9 @@ class _EditorState extends State<_Editor> {
           FilledButton(
             onPressed: ready ? submit : null,
             child: Text(
-              widget.discussion ? context.tr("Commentary") : context.tr("Save"),
+              component.discussion
+                  ? context.tr("Commentary")
+                  : context.tr("Save"),
             ),
           ),
       ],
@@ -443,8 +429,8 @@ class _EditorState extends State<_Editor> {
   }
 }
 
-// Render a small Markdown subset as plain Flutter spans, without HTML or remote resources.
-Widget _preview(BuildContext context, String source) => Container(
+// Render a small Markdown subset as plain elements. Text from a task never becomes HTML.
+Component _preview(BuildContext context, String source) => Container(
   width: double.infinity,
   color: context.colors.mist,
   padding: const EdgeInsets.all(10),
@@ -453,31 +439,33 @@ Widget _preview(BuildContext context, String source) => Container(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       for (final line in source.split('\n'))
-        Text.rich(
-          TextSpan(
-            style: line.startsWith('# ') ? geist(18, weight: 650) : geist(14),
-            children: _inline(
-              line
-                  .replaceFirst(RegExp(r'^# '), '')
-                  .replaceFirst(RegExp(r'^- '), '• '),
-            ),
+        Component.element(
+          tag: 'span',
+          classes: 'text',
+          styles: inline(
+            (line.startsWith('# ') ? geist(18, weight: 650) : geist(14)).css,
+          ),
+          children: _inline(
+            line
+                .replaceFirst(RegExp(r'^# '), '')
+                .replaceFirst(RegExp(r'^- '), '• '),
           ),
         ),
     ],
   ),
 );
-List<TextSpan> _inline(String line) {
-  final spans = <TextSpan>[];
+List<Component> _inline(String line) {
+  final parts = <Component>[];
   int end = 0;
   for (final m in RegExp(r'\*\*([^*]+)\*\*|`([^`]+)`').allMatches(line)) {
-    spans.add(TextSpan(text: line.substring(end, m.start)));
-    spans.add(
-      TextSpan(
-        text: m[1] ?? m[2],
-        style: m[1] != null ? geist(14, weight: 700) : geist(14, mono: true),
+    parts.add(Component.text(line.substring(end, m.start)));
+    parts.add(
+      Component.element(
+        tag: m[1] != null ? 'strong' : 'code',
+        children: [Component.text((m[1] ?? m[2])!)],
       ),
     );
     end = m.end;
   }
-  return [...spans, TextSpan(text: line.substring(end))];
+  return [...parts, Component.text(line.substring(end))];
 }

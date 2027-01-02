@@ -1,6 +1,5 @@
+import '../ui/ui.dart';
 import '../appearance/translations.dart';
-
-import 'package:material_ui/material_ui.dart';
 
 typedef _Project = Map<String, dynamic>;
 
@@ -21,7 +20,7 @@ List<_Project> matchingProjects(List<_Project> projects, String query) {
     ..sort((a, b) => (a['key'] as String).compareTo(b['key']));
 }
 
-class ProjectPicker extends StatelessWidget {
+class ProjectPicker extends StatelessComponent {
   const ProjectPicker({
     super.key,
     required this.projects,
@@ -35,7 +34,7 @@ class ProjectPicker extends StatelessWidget {
   final bool allowAll;
 
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     if (projects.length <= 6) {
       return Wrap(
         spacing: 8,
@@ -76,7 +75,6 @@ class ProjectPicker extends StatelessWidget {
                         padding: const EdgeInsets.all(16),
                         child: TextField(
                           autofocus: true,
-                          textInputAction: TextInputAction.search,
                           decoration: InputDecoration(
                             labelText: context.tr("Find project"),
                             prefixIcon: Icon(Icons.search),
@@ -92,6 +90,7 @@ class ProjectPicker extends StatelessWidget {
                       ),
                       if (allowAll && query.isEmpty)
                         ListTile(
+                          inset: 16,
                           title: Text(context.tr("All projects")),
                           onTap: () => Navigator.pop(dialog, ''),
                         ),
@@ -103,6 +102,7 @@ class ProjectPicker extends StatelessWidget {
                                 itemBuilder: (_, index) {
                                   final p = hits[index];
                                   return ListTile(
+                                    inset: 16,
                                     selected: p['key'] == selected,
                                     title: Text(p['key']),
                                     subtitle: Text(p['repository'] ?? p['key']),

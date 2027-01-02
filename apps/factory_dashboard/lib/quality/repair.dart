@@ -1,32 +1,25 @@
-import 'package:material_ui/material_ui.dart';
-
+import '../ui/ui.dart';
 import '../appearance/design.dart';
 
-class RepairPreview extends StatelessWidget {
+class RepairPreview extends StatelessComponent {
   const RepairPreview({super.key, required this.data});
   final Map<String, dynamic> data;
-  Widget code(String value, Color bg, Color fg) => Container(
+  Component code(String value, Color bg, Color fg) => Container(
     width: double.infinity,
     color: bg,
     padding: const EdgeInsets.all(10),
-    child: SelectableText(
-      value,
-      style: geist(13, color: fg, mono: true, height: 1.55),
-    ),
+    child: Text(value, style: geist(13, color: fg, mono: true, height: 1.55)),
   );
   @override
-  Widget build(BuildContext context) {
+  Component build(BuildContext context) {
     final base = data['baseline'];
     final edits = data['proposals'] as List;
     return Dialog(
-      backgroundColor: context.colors.panel,
-      shape: const RoundedRectangleBorder(borderRadius: smallRadius),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 740),
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
@@ -45,11 +38,11 @@ class RepairPreview extends StatelessWidget {
                 ],
               ),
               Flexible(
-                child: SingleChildScrollView(
+                child: ScrollArea(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SelectableText(
+                      Text(
                         context.tr("{0} · Line {1}", [
                           data["file"],
                           data["line"],
@@ -84,7 +77,6 @@ class RepairPreview extends StatelessWidget {
                           )
                         else
                           ExpansionTile(
-                            tilePadding: EdgeInsets.zero,
                             title: Text(
                               context.tr("Changes since {0}", [
                                 base["commit"].substring(0, 8),
@@ -132,12 +124,12 @@ class RepairPreview extends StatelessWidget {
                           const SizedBox(height: 8),
                           code(
                             '− ${edit["before"]}',
-                            context.colors.red.withValues(alpha: .09),
+                            context.colors.red.faint,
                             context.colors.red,
                           ),
                           code(
                             '+ ${edit["after"]}',
-                            context.colors.green.withValues(alpha: .09),
+                            context.colors.green.faint,
                             context.colors.green,
                           ),
                           const SizedBox(height: 12),

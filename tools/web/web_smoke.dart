@@ -281,14 +281,14 @@ class WebProbe {
     final index = await _get('');
     final entry = utf8.decode(index);
     _require(
-      entry.contains('flutter_bootstrap.js') &&
+      entry.contains('main.dart.js') &&
           sha256.convert(index) == sha256.convert(await _get('status')),
       'entry point',
     );
     final hashes = (await _manifest(expectedManifest))['hashes'] as Map;
     _require(
       hashes.length <= 512 &&
-          hashes.keys.toSet().containsAll(requiredFlutterAssets),
+          hashes.keys.toSet().containsAll(requiredDashboardAssets),
       'required assets',
     );
     for (final path in hashes.keys.cast<String>()) {

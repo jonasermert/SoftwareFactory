@@ -48,7 +48,7 @@ Build only from a trusted checkout. The trial uses the subset above. A Linux bui
 
 ```bash
 flutter pub get --enforce-lockfile
-(cd apps/factory_dashboard && flutter build web --output=build/dart-web --no-pub --no-web-resources-cdn --release)
+dart run tools/web/build_dashboard.dart
 dart run tools/dart_distribution.dart container amd64
 dart run tools/checks/check_distribution.dart container amd64
 ```
@@ -431,7 +431,7 @@ Use `dart run packages/factory_browser/bin/journey.dart BEFORE AFTER PLAN.json` 
 
 ## Flutter web acceptance (#1465)
 
-The [default v2 report](../delivery/local-acceptance.md#importable-flutter-report) measures the compiled Flutter application and Dart containers. It records the actual Flutter and Dart SDKs. The importer validates the v1 and v2 tool sets separately and continues to reject incomplete or stale results. A v2 browser result covers transport, public status, offline GitHub issue import, planning and task entry.
+The [default v2 report](../delivery/local-acceptance.md#importable-flutter-report) measures the compiled dashboard application and Dart containers. It records the actual Flutter and Dart SDKs. The importer validates the v1 and v2 tool sets separately and continues to reject incomplete or stale results. A v2 browser result covers transport, public status, offline GitHub issue import, planning and task entry.
 
 ## Administrator web terminal (#1464)
 

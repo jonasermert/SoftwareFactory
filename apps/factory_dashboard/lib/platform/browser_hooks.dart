@@ -2,29 +2,10 @@ import 'dart:async';
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
-import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:web/web.dart' as web;
 
 export 'browser_download.dart';
 export 'browser_transport.dart';
-
-void configureRouting() => usePathUrlStrategy();
-
-/// Firefox may scroll the semantics viewport before Flutter handles End.
-/// Cancel only default page scrolling. Flutter still receives the key event.
-void Function() bindHistoryNavigation() {
-  final listener = ((web.KeyboardEvent event) {
-    if (event.altKey ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.shiftKey ||
-        event.isComposing)
-      return;
-    if (event.key == 'Home' || event.key == 'End') event.preventDefault();
-  }).toJS;
-  web.window.addEventListener('keydown', listener, true.toJS);
-  return () => web.window.removeEventListener('keydown', listener, true.toJS);
-}
 
 void downloadBuild(String id) {
   if (!RegExp(r'^[0-9a-f]{32}$').hasMatch(id))

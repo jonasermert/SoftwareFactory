@@ -1,8 +1,10 @@
+import '../support.dart';
+
+import 'package:jaspr_test/jaspr_test.dart' as plain show find;
+
 import 'dart:convert';
 
-import 'package:factory_dashboard/main.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:factory_dashboard/dashboard.dart';
 
 import '../quality/pilot_fixture.dart';
 import '../quality/preview_test.dart' show fixture, demoUser;
@@ -23,85 +25,81 @@ void main() {
     }
   });
 
-  void wide(WidgetTester t) {
-    t.view.devicePixelRatio = 1;
-    t.view.physicalSize = const Size(1440, 940);
-    addTearDown(t.view.resetPhysicalSize);
-    addTearDown(t.view.resetDevicePixelRatio);
+  Future<void> wide(Tester t) async {
+    await t.resize(1440, 940);
   }
 
-  final editor = find.byKey(const ValueKey('task-title'));
+  final editor = see.byKey(const ValueKey('task-title'));
 
-  testWidgets(
+  testDashboard(
     'cold entry and reload resolve an allowed task from the snapshot only',
     (t) async {
-      wide(t);
+      await wide(t);
       for (final id in [42, 42, 99]) {
-        await t.pumpWidget(
+        await t.show(
           FactoryApp(
             key: UniqueKey(),
             initialUri: Uri.parse('/tasks/$id'),
             transport: fixture,
           ),
         );
-        await t.pumpAndSettle();
+        await t.pump();
         if (id == 42) {
-          expect(editor, findsOneWidget);
+          expect(editor, findsOneComponent);
           expect(
-            t.widget<TextFormField>(editor).initialValue,
+            t.component<TextField>(editor).initialValue,
             'Prepare for release',
           );
-          await t.binding.handlePopRoute();
-          await t.pumpAndSettle();
+          await t.goBack();
+          await t.pump();
           expect(editor, findsNothing);
-          expect(find.text('Search cards'), findsOneWidget);
+          expect(see.text('Search cards'), findsOneComponent);
         } else {
           expect(editor, findsNothing);
-          expect(find.text('Open board'), findsOneWidget);
+          expect(see.text('Open board'), findsOneComponent);
         }
       }
     },
   );
 
-  testWidgets(
+  testDashboard(
     'the platform back button unwinds project tabs before leaving projects',
     (t) async {
-      wide(t);
-      await t.pumpWidget(
+      await wide(t);
+      await t.show(
         FactoryApp(
+          initialUri: Uri(path: '/'),
           transport: (p, b) async =>
               p == 'pilots' ? pilotSnapshot : await fixture(p, b),
         ),
       );
-      await t.pumpAndSettle();
-      await t.tap(find.text('Projects').first);
-      await t.pumpAndSettle();
-      await t.tap(find.widgetWithText(ChoiceChip, 'Pilots'));
-      await t.pumpAndSettle();
+      await t.pump();
+      await t.tap(see.text('Projects').first);
+      await t.pump();
+      await t.tap(see.withText(ChoiceChip, 'Pilots'));
+      await t.pump();
+      expect(
+        t.component<ChoiceChip>(see.withText(ChoiceChip, 'Pilots')).selected,
+        isTrue,
+      );
+      await t.goBack();
+      await t.pump();
       expect(
         t
-            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Pilots'))
+            .component<ChoiceChip>(see.withText(ChoiceChip, 'Repositories'))
             .selected,
         isTrue,
       );
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      expect(
-        t
-            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Repositories'))
-            .selected,
-        isTrue,
-      );
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      expect(find.text('Open board'), findsOneWidget);
+      await t.goBack();
+      await t.pump();
+      expect(see.text('Open board'), findsOneComponent);
     },
   );
 
-  testWidgets(
+  testDashboard(
     'a signed-out route cannot reveal the editor or resurrect it in another session',
     (t) async {
-      wide(t);
+      await wide(t);
       var signedIn = false;
       var session = 0;
       Future<String> transport(String path, String body) async {
@@ -129,34 +127,31 @@ void main() {
       }
 
       Future<void> login() async {
-        await t.enterText(find.byType(TextField).first, 'tester');
-        await t.enterText(find.byType(TextField).last, 'test password only');
-        await t.tap(find.text('Open dashboard'));
-        await t.pumpAndSettle();
+        await t.enterText(see.byType(TextField).first, 'tester');
+        await t.enterText(see.byType(TextField).last, 'test password only');
+        await t.tap(see.text('Open dashboard'));
+        await t.pump();
       }
 
-      await t.pumpWidget(
+      await t.show(
         FactoryApp(initialUri: Uri.parse('/tasks/42'), transport: transport),
       );
-      await t.pumpAndSettle();
-      expect(find.text('Sign in'), findsOneWidget);
+      await t.pump();
+      expect(see.text('Sign in'), findsOneComponent);
       expect(editor, findsNothing);
       await login();
-      expect(editor, findsOneWidget);
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      await t.tap(find.byTooltip('My account'));
-      await t.pumpAndSettle();
-      await t.tap(find.byTooltip('Sign out'));
-      await t.pumpAndSettle();
+      expect(editor, findsOneComponent);
+      await t.goBack();
+      await t.pump();
+      await t.tap(see.byTooltip('My account'));
+      await t.pump();
+      await t.tap(see.byTooltip('Sign out'));
+      await t.pump();
       expect(signedIn, isFalse);
-      expect(find.text('Sign in'), findsOneWidget);
-      expect(
-        find.text('Prepare for release', skipOffstage: false),
-        findsNothing,
-      );
+      expect(see.text('Sign in'), findsOneComponent);
+      expect(plain.find.text('Prepare for release'), findsNothing);
       await login();
-      expect(find.text('Open board'), findsOneWidget);
+      expect(see.text('Open board'), findsOneComponent);
       expect(editor, findsNothing);
     },
   );
